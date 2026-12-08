@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=7"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
+    document.write('<script src="/i18n/en.js?v=8"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -466,6 +466,14 @@ header{position:sticky;top:0;z-index:90;background:var(--surface);border-bottom:
 .exec-box{background:var(--surf2);border-radius:9px;padding:17px 19px;border-left:4px solid var(--blue);font-size:.9rem;color:var(--text);line-height:1.8}
 [data-theme=dark] .exec-box{border-left-color:#7AB8E8}
 .det-txt{font-size:.9rem;color:var(--muted);line-height:1.85}
+/* BUG-022: ficha técnica, epígrafes y cita */
+.det-txt p{margin:0 0 12px}.det-txt ul{margin:0 0 12px 20px}.det-txt li{margin-bottom:6px}
+.det-h{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--text);margin:22px 0 8px}
+.m-ficha{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.82rem;background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:26px}
+.m-ficha dt{color:var(--faint);font-weight:600}.m-ficha dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.m-ficha a{color:var(--blue,#1A4F8C);font-weight:600}
+.m-cite-txt{font-size:.8rem;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.react-count:empty{display:none}
 .imp-list{background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.25);border-radius:9px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
 .imp-row{display:flex;gap:10px;font-size:.87rem;color:var(--muted);align-items:flex-start}
 .imp-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px}
@@ -1490,8 +1498,8 @@ footer{border-top:3px solid var(--gold)}
       <button class="ico-btn" onclick="toggleTheme()" title="Modo oscuro/claro" id="themeBtn">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <div class="ico-btn-wrap">
-        <button class="ico-btn" onclick="openAdminLogin()" title="Administración" id="adminBtn">
+      <div class="ico-btn-wrap hide" id="adminWrap"><!-- BUG-028: solo visible con sesión de administrador -->
+        <button class="ico-btn" onclick="openAdminLogin()" title="Panel de administración" aria-label="Panel de administración" id="adminBtn">
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         </button>
         <span class="admin-indicator hide" id="adminDot"></span>
@@ -1522,7 +1530,6 @@ footer{border-top:3px solid var(--gold)}
     <a class="mnl" data-v="comunidad" href="/#comunidad" onclick="goView('comunidad');closeMobileMenu();return false;">Comunidad</a>
     <div class="mnl mnl-lang" data-no-i18n><span>🌐 Idioma · Language</span><button type="button" class="lang-sw" role="switch" aria-checked="false" onclick="toggleLang()" id="langMnl" title="Idioma / Language" aria-label="English" data-no-i18n><span class="lang-sw-knob" aria-hidden="true"></span><span class="lang-sw-opt lang-sw-opt-es" lang="es">ES</span><span class="lang-sw-opt lang-sw-opt-en" lang="en">EN</span></button></div>
     <button type="button" class="mnl mnl-theme" id="themeMnl" onclick="toggleTheme()"><span id="themeMnlLbl">Modo oscuro</span><span class="mnl-theme-ico" aria-hidden="true">☾</span></button>
-    <a class="mnl mnl-admin" href="/" onclick="closeMobileMenu();openAdminLogin();return false;">Acceso editorial</a>
   </div>
 </div>
 
@@ -1869,6 +1876,14 @@ footer{border-top:3px solid var(--gold)}
             <input class="fin" id="fRef" type="text" placeholder="C-507/23 · TJUE"/>
           </div>
           <div class="fgrp">
+            <label class="flbl">ECLI</label>
+            <input class="fin" id="fEcli" type="text" placeholder="ECLI:EU:C:2024:123"/>
+          </div>
+          <div class="fgrp">
+            <label class="flbl">Enlace al texto oficial (EUR-Lex, CURIA, BOE)</label>
+            <input class="fin" id="fSourceUrl" type="url" placeholder="https://eur-lex.europa.eu/…"/>
+          </div>
+          <div class="fgrp">
             <label class="flbl">Minutos de lectura <span id="fMinsAuto" style="font-size:.72rem;color:var(--faint);font-style:italic"></span></label>
             <input class="fin" id="fMins" type="number" min="1" max="60" value="5"/>
           </div>
@@ -2071,9 +2086,6 @@ footer{border-top:3px solid var(--gold)}
       <div class="fc">
         <div class="fc-title">Editores del blog</div>
         <p style="font-size:.83rem;color:var(--muted);margin-bottom:6px;line-height:1.6">Crea cuentas para tus colaboradores. Cada editor accede con su propio email y contraseña y tiene acceso completo al panel.</p>
-        <div style="background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.3);border-radius:8px;padding:10px 14px;font-size:.76rem;color:var(--gold);margin-bottom:18px;line-height:1.6">
-          ⚠️ Para que los editores accedan sin confirmar email, activa <strong>«Auto-confirm users»</strong> en Supabase → Authentication → Settings.
-        </div>
         <div class="editors-list" id="editorsList"></div>
         <div class="fc-title" style="margin-bottom:16px;margin-top:8px">Añadir nuevo editor</div>
         <div class="fg">
@@ -2532,6 +2544,8 @@ footer{border-top:3px solid var(--gold)}
         <a href="/baja.html">Baja de la newsletter</a>
         <span style="color:rgba(255,255,255,.25)">·</span>
         <a href="#" onclick="cookieConsent.openConfig();return false">Configurar cookies</a>
+        <span style="color:rgba(255,255,255,.25)">·</span>
+        <a href="#" onclick="openAdminLogin();return false" rel="nofollow">Acceso editorial</a>
       </nav>
     </div>
   </div>
@@ -2554,9 +2568,9 @@ footer{border-top:3px solid var(--gold)}
       <div class="m-ref" id="mRef"></div>
       <!-- REACTIONS -->
       <div class="reactions-bar">
-        <button class="react-btn" id="r-interesting" onclick="react('interesting')">🧠 Interesante <span class="react-count" id="rc-interesting">0</span></button>
-        <button class="react-btn" id="r-important"   onclick="react('important')">⚖️ Importante <span class="react-count" id="rc-important">0</span></button>
-        <button class="react-btn" id="r-debatable"   onclick="react('debatable')">💬 Discutible <span class="react-count" id="rc-debatable">0</span></button>
+        <button class="react-btn" id="r-interesting" onclick="react('interesting')">🧠 Interesante <span class="react-count" id="rc-interesting"></span></button>
+        <button class="react-btn" id="r-important"   onclick="react('important')">⚖️ Importante <span class="react-count" id="rc-important"></span></button>
+        <button class="react-btn" id="r-debatable"   onclick="react('debatable')">💬 Discutible <span class="react-count" id="rc-debatable"></span></button>
       </div>
       <!-- SHARE -->
       <div class="share-bar">
@@ -2576,9 +2590,11 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
     <div class="m-body">
+      <div class="m-ficha hide" id="mFicha"></div>
       <div class="mb"><div class="mb-lbl">Resumen ejecutivo</div><div class="exec-box" id="mExec"></div></div>
       <div class="mb"><div class="mb-lbl">Explicación detallada</div><div class="det-txt" id="mDetail"></div></div>
       <div class="mb"><div class="mb-lbl">Impacto en tu día a día</div><div class="imp-list" id="mImps"></div></div>
+      <div class="mb m-cite"><div class="mb-lbl">Cómo citar este análisis</div><p class="m-cite-txt" id="mCite"></p></div>
 
       <!-- DEBATE DEL ARTÍCULO (foro.js) -->
       <div class="foro-art" id="artForo"></div>
@@ -2666,6 +2682,10 @@ async function loadArts() {
     cat:            a.cat,
     date:           a.date           || '',
     ref:            a.ref            || '',
+    ecli:           a.ecli           || '',
+    sourceUrl:      a.source_url     || '',
+    updatedAt:      a.updated_at     || null,
+    createdAt:      a.created_at     || null,
     summary:        a.summary        || '',
     exec:           a.exec           || '',
     detail:         a.detail         || '',
@@ -3141,6 +3161,40 @@ function setArtMeta(a,path){
   document.getElementById('ogUrl')?.setAttribute('content',url);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
 }
+/* BUG-022: el cuerpo lo escribe el editor (puede llevar enlaces <a>); se respeta como HTML, igual que antes,
+   pero las líneas en mayúsculas pasan a epígrafes y las que empiezan por «- » a listas. */
+function formatArtBody(text){
+  const out=[]; let list=null;
+  const flush=()=>{ if(list){ out.push('<ul>'+list.join('')+'</ul>'); list=null; } };
+  String(text||'').split('\n').forEach(raw=>{
+    const l=raw.trim();
+    if(!l){ flush(); return; }
+    if(/^[-•]\s+/.test(l)){ (list||(list=[])).push('<li>'+l.replace(/^[-•]\s+/,'')+'</li>'); return; }
+    flush();
+    const letters=l.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'');
+    if(letters.length>=4 && letters===letters.toUpperCase() && l.length<80) out.push('<h3 class="det-h">'+l+'</h3>');
+    else out.push('<p>'+l+'</p>');
+  });
+  flush();
+  return out.join('');
+}
+function fmtDateEs(iso){ try{ return new Date(iso).toLocaleDateString(window.OVERTON_LANG==='en'?'en-GB':'es-ES',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
+function renderFicha(a,path){
+  const rows=[];
+  if(a.ref)  rows.push(['Referencia',esc(a.ref)]);
+  if(a.ecli) rows.push(['ECLI',esc(a.ecli)]);
+  if(a.sourceUrl && /^https:\/\//.test(a.sourceUrl)){
+    let host=''; try{ host=new URL(a.sourceUrl).hostname.replace(/^www\./,''); }catch(e){}
+    rows.push(['Texto oficial',`<a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">${esc(host||'Abrir')} ↗</a>`]);
+  }
+  if(a.date) rows.push(['Publicado',esc(a.date)]);
+  if(a.updatedAt) rows.push(['Actualizado',esc(fmtDateEs(a.updatedAt))]);
+  const f=document.getElementById('mFicha');
+  f.innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  f.classList.toggle('hide',!rows.length);
+  const url='https://eldespachodeoverton.es'+path;
+  document.getElementById('mCite').innerHTML=`El Despacho de Overton, «${esc(a.title)}», ${esc(a.date||'')}${a.updatedAt?` <span>(actualizado el</span> ${esc(fmtDateEs(a.updatedAt))})`:''}, ${esc(url)}.`;
+}
 function openArt(id,opts){
   opts=opts||{};
   const raw=getArts().find(x=>x.id===id);
@@ -3152,6 +3206,7 @@ function openArt(id,opts){
     else { history.pushState({art:id,view:CURRENT_VIEW},'',path); _artPushed=true; }
   }
   setArtMeta(raw,path);
+  renderFicha(a,path);
   const typeLabel={sentencia:'Sentencia TJUE',directiva:'Legislación UE',medioambiente:'Medio Ambiente UE',opinion:'Artículo de Opinión',otro:'Documento'};
   document.getElementById('mType').textContent=typeLabel[a.type]||a.type;
   document.getElementById('mCat').textContent=a.cat;
@@ -3169,7 +3224,7 @@ function openArt(id,opts){
     const detBlock=document.getElementById('mDetail').closest('.mb');
     detBlock.querySelector('.mb-lbl').textContent='Explicación detallada';
     document.getElementById('mExec').textContent=a.exec||a.summary;
-    document.getElementById('mDetail').innerHTML=(a.detail||'').replace(/\n/g,'<br>');
+    document.getElementById('mDetail').innerHTML=formatArtBody(a.detail);
     document.getElementById('mImps').innerHTML=(a.impacts||[]).map(p=>`<div class="imp-row"><div class="imp-dot"></div><span>${p}</span></div>`).join('');
   }
   // Share links
@@ -3181,7 +3236,7 @@ function openArt(id,opts){
   // Reset reactions
   ['interesting','important','debatable'].forEach(r=>{
     document.getElementById('r-'+r).classList.remove('voted');
-    document.getElementById('rc-'+r).textContent='0';
+    document.getElementById('rc-'+r).textContent='';
   });
   document.getElementById('artOverlay').classList.add('open');
   document.body.style.overflow='hidden';
@@ -3214,7 +3269,7 @@ async function loadReactions(artId){
     const counts={interesting:0,important:0,debatable:0};
     data.forEach(r=>{ if(counts[r.reaction]!==undefined) counts[r.reaction]++; });
     ['interesting','important','debatable'].forEach(r=>{
-      document.getElementById('rc-'+r).textContent=counts[r];
+      document.getElementById('rc-'+r).textContent=counts[r]||''; // BUG-022: sin «0» hasta que haya votos
     });
     const key='overton_react_'+artId;
     const myVote=sessionStorage.getItem(key);
@@ -3657,7 +3712,7 @@ function scrollToContrib(){
 async function openAdminLogin(){
   const { data: { session } } = await db.auth.getSession();
   // Una sesión de miembro del foro NO da acceso al panel: solo las cuentas de la tabla admins
-  if(loggedIn || (session && await checkIsAdmin())){ loggedIn=true; migrateLocalSettings().catch(()=>{}); goView('admin'); return; }
+  if(loggedIn || (session && await checkIsAdmin())){ loggedIn=true; document.getElementById('adminWrap')?.classList.remove('hide'); migrateLocalSettings().catch(()=>{}); goView('admin'); return; }
   document.getElementById('loginSub').textContent = 'Acceso al panel de administración';
   document.getElementById('loginLbl').textContent = 'Contraseña';
   document.getElementById('loginBtn').textContent = 'Entrar';
@@ -3696,6 +3751,7 @@ async function doLogin(){
 function enterAdmin(name='Administrador', isEditor=false){
   loggedIn=true;
   document.getElementById('adminDot').classList.remove('hide');
+  document.getElementById('adminWrap')?.classList.remove('hide');
   const clearBtn=document.getElementById('btnClearForum');
   if(clearBtn) clearBtn.style.display='';
   // Show/hide editors tab for non-admins
@@ -3710,6 +3766,7 @@ async function adminLogout(){
   await db.auth.signOut();
   loggedIn=false;
   document.getElementById('adminDot').classList.add('hide');
+  document.getElementById('adminWrap')?.classList.add('hide');
   const clearBtn=document.getElementById('btnClearForum');
   if(clearBtn) clearBtn.style.display='none';
   goView('home');
@@ -3825,7 +3882,7 @@ function resetForm(){
   document.getElementById('editId').value='';
   document.getElementById('formTitle').textContent='Nuevo artículo';
   ['fType','fCat'].forEach(id=>{ document.getElementById(id).selectedIndex=0; });
-  ['fRef','fTitle','fSummary','fExec','fDetail','fImpShort','fOpinionContent'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['fRef','fEcli','fSourceUrl','fTitle','fSummary','fExec','fDetail','fImpShort','fOpinionContent'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   document.getElementById('fMins').value='5';
   if(document.getElementById('fStatus')) document.getElementById('fStatus').value='published';
   if(document.getElementById('fPublishAt')) document.getElementById('fPublishAt').value='';
@@ -3853,6 +3910,8 @@ function loadEdit(id){
   }
   fCat.value=a.cat;
   document.getElementById('fRef').value=a.ref||'';
+  document.getElementById('fEcli').value=a.ecli||'';
+  document.getElementById('fSourceUrl').value=a.sourceUrl||'';
   document.getElementById('fMins').value=a.mins||5;
   if(document.getElementById('fStatus')) document.getElementById('fStatus').value=a.status||'published';
   if(document.getElementById('fPublishAt')) document.getElementById('fPublishAt').value=a.publish_at?a.publish_at.slice(0,16):'';
@@ -3900,7 +3959,11 @@ async function publishPost(){
 
   if(!title){ toast('⚠️ El título es obligatorio','red'); return; }
 
-  let record = {type, cat, ref, mins, title, photo, date: dateStr, status, publish_at: publishAt||null};
+  const ecli      = document.getElementById('fEcli').value.trim();
+  const sourceUrl = document.getElementById('fSourceUrl').value.trim();
+  if(sourceUrl && !/^https:\/\//.test(sourceUrl)){ toast('⚠️ El enlace al texto oficial debe empezar por https://','red'); return; }
+  let record = {type, cat, ref, mins, title, photo, date: dateStr, status, publish_at: publishAt||null, ecli, source_url: sourceUrl};
+  if(editingId) record.updated_at = new Date().toISOString(); // BUG-022: «Actualizado el …»
 
   if(isOpinion){
     const opinionContent = document.getElementById('fOpinionContent').value.trim();
