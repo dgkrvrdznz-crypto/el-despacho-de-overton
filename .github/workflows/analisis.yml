@@ -1,0 +1,36 @@
+name: Páginas de análisis
+
+# BUG-008 (B): genera /analisis/<id>-<slug>/index.html por cada análisis publicado
+# y actualiza sitemap.xml. Mientras no se genera, el enlace funciona igual a través de 404.html.
+# Solo escribe en analisis/ y sitemap.xml.
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # cada 6 horas
+  workflow_dispatch:          # GitHub → Actions → Páginas de análisis → Run workflow, justo después de publicar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analisis
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generar páginas
+        run: node scripts/build-analisis.mjs
+      - name: Guardar cambios
+        run: |
+          git add analisis sitemap.xml
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Páginas de análisis actualizadas"
+          git push
