@@ -2686,6 +2686,7 @@ let editingId    = null;
 let activeAdmTab = 'articles';
 let ARTS         = []; // cache de artículos en memoria
 let ARTS_LOADED  = false; // true cuando la primera carga ha terminado (con o sin error)
+let ARTS_OK      = false; // true si esa carga funcionó (sin datos no se decide nada sobre indexación)
 let GLOSSARY     = []; // cache de términos del glosario
 /* BUG-005: términos duplicados que siguen en la base de datos pero no se muestran.
    Cada uno tiene una versión principal más completa en el glosario. */
@@ -2700,6 +2701,7 @@ const getArts = () => ARTS;
 async function loadArts() {
   const { data, error } = await db.from('articles').select('*').order('id', {ascending: false});
   ARTS_LOADED = true;
+  ARTS_OK = !error;
   if (error) {
     console.error('Error cargando artículos:', error.message);
     const grid=document.getElementById('grid');
@@ -2968,12 +2970,12 @@ const SEO_META={
   sentencias:{title:'Sentencias del TJUE — El Despacho de Overton',                               desc:'Análisis y comentarios de las sentencias más relevantes del Tribunal de Justicia de la Unión Europea. Derecho europeo explicado con rigor.'},
   directivas:{title:'Directivas y reglamentos de la UE — El Despacho de Overton',                desc:'Directivas y reglamentos de la Unión Europea explicados: qué dicen, a quién obligan y cómo afectan a ciudadanos y empresas.'},
   medioambiente:{title:'Derecho Europeo de Medio Ambiente — El Despacho de Overton',              desc:'Normativa medioambiental de la UE: directivas, reglamentos y sentencias sobre clima, biodiversidad y sostenibilidad.'},
-  opinion:{  title:'Opinión sobre Derecho Europeo — El Despacho de Overton',                      desc:'Artículos de opinión y análisis crítico sobre el derecho de la Unión Europea. Juristas y académicos especializados.'},
+  opinion:{  title:'Opinión sobre Derecho Europeo — El Despacho de Overton',                      desc:'Artículos de opinión y análisis crítico sobre el Derecho de la Unión Europea.'},
   glosario:{ title:'Glosario de Derecho Europeo — El Despacho de Overton',                        desc:'Diccionario y glosario de términos del derecho comunitario europeo. Definiciones claras de conceptos jurídicos de la UE.'},
   comunidad:{title:'Comunidad — Debate sobre Derecho Europeo | El Despacho de Overton',           desc:'Únete al debate. Tu análisis puede cambiar cómo otros entienden Europa. No hace falta ser abogado. Hace falta pensar. Leer es libre; para escribir basta con tu email.'},
-  about:{    title:'Sobre El Despacho de Overton — Equipo y misión',                               desc:'Conoce al equipo de El Despacho de Overton: juristas y académicos especializados en derecho de la Unión Europea.'},
+  about:{    title:'Sobre El Despacho de Overton',                               desc:'Qué es El Despacho de Overton y por qué existe: el Derecho de la Unión Europea explicado para quien no es jurista.'},
   otros:{    title:'Documentos y Análisis de Derecho Europeo — El Despacho de Overton',           desc:'Análisis, documentos e informes sobre derecho europeo en diversas materias.'},
-  pregunta:{ title:'Pregunta del Día — Debate Jurídico Europeo | El Despacho de Overton',          desc:'Vota cada dos días en una nueva pregunta de Derecho de la UE: Bruselas I, Roma I y II, protección del consumidor y más. Análisis jurídico automático.'},
+  pregunta:{ title:'Pregunta del Día — Debate Jurídico Europeo | El Despacho de Overton',          desc:'Una pregunta nueva cada día sobre Derecho de la UE: Bruselas I, Roma I y II, protección del consumidor y más. Vota y compara tu respuesta.'},
 };
 
 function updateSEOMeta(name){
@@ -2996,7 +2998,20 @@ function updateSEOMeta(name){
   const twDesc=document.getElementById('twDesc');
   if(twTitle) twTitle.setAttribute('content',meta.title);
   if(twDesc)  twDesc.setAttribute('content',meta.desc);
+  syncRobots(name);
   // Historia ya gestionada en goView() — no llamar replaceState/pushState aquí
+}
+/* BUG-015: una sección sin análisis publicados (p. ej. /opinion/) no se indexa hasta que tenga alguno.
+   Las páginas de sección son copias de index.html (scripts/build-secciones.mjs) y empiezan indexables. */
+const SECTION_TYPE={sentencias:'sentencia',directivas:'directiva',medioambiente:'medioambiente',opinion:'opinion',otros:'otro'};
+const ROBOTS_DEFAULT=document.querySelector('meta[name="robots"]')?.getAttribute('content')||'index, follow';
+function syncRobots(name){
+  const el=document.querySelector('meta[name="robots"]');
+  if(!el) return;
+  const type=SECTION_TYPE[name];
+  const now=Date.now();
+  const empty=type && ARTS_OK && !getArts().some(x=>x.type===type&&(x.status||'published')==='published'&&(!x.publish_at||new Date(x.publish_at).getTime()<=now));
+  el.setAttribute('content', empty ? 'noindex, follow' : ROBOTS_DEFAULT);
 }
 
 function closeNotFound(){ document.getElementById('notFoundNotice')?.classList.add('hide'); }
@@ -3093,6 +3108,7 @@ function updateSectionLinks(published){
   document.querySelectorAll('[data-sec-type]').forEach(el=>{
     el.classList.toggle('hide', !loggedIn && !types.has(el.dataset.secType));
   });
+  syncRobots(CURRENT_VIEW);
 }
 
 /* ── BÚSQUEDA (BUG-024): sin distinguir tildes ni mayúsculas, en todo el texto, todas las palabras ── */

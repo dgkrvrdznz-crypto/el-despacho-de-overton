@@ -1,142 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Generado por scripts/build-analisis.mjs. No editar a mano. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eldespachodeoverton.es/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/"/>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/sentencias/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/directivas/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/medioambiente/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/opinion/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/otros/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/glosario/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/comunidad/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/about/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://eldespachodeoverton.es/debate-del-dia/</loc>
-    <lastmod>2026-04-10</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/pregunta/</loc>
-    <lastmod>2026-04-11</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eldespachodeoverton.es/glosario/</loc>
+  </url>
+  <url>
+    <loc>https://eldespachodeoverton.es/comunidad/</loc>
+  </url>
+  <url>
+    <loc>https://eldespachodeoverton.es/about/</loc>
+  </url>
+  <url>
+    <loc>https://eldespachodeoverton.es/analisis/2-costa-contra-enel/</loc>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/aviso-legal.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/aviso-legal.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/legal-notice.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/legal-notice.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/aviso-legal.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/legal-notice.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/politica-privacidad.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/politica-privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/privacy-policy.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/privacy-policy.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/politica-privacidad.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/privacy-policy.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/politica-cookies.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/politica-cookies.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/cookie-policy.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/cookie-policy.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/politica-cookies.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/cookie-policy.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/terminos-condiciones.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/terminos-condiciones.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/terms-of-use.html"/>
   </url>
   <url>
     <loc>https://eldespachodeoverton.es/terms-of-use.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/terminos-condiciones.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/terms-of-use.html"/>
   </url>
-  <!-- analisis:start -->
-  <url>
-    <loc>https://eldespachodeoverton.es/analisis/2-costa-contra-enel/</loc>
-    <lastmod>2026-11-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <!-- analisis:end -->
 </urlset>
