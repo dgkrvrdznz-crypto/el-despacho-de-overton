@@ -360,8 +360,6 @@ header{position:sticky;top:0;z-index:90;background:var(--surface);border-bottom:
 .hero-mesh{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 70% 60% at 75% 50%,rgba(201,162,39,.10),transparent 70%),radial-gradient(ellipse 50% 80% at 10% 80%,rgba(45,109,181,.15),transparent 60%);pointer-events:none}
 .hero-content{position:relative;z-index:3;width:100%;max-width:860px;margin:0 auto}
 .hero-caption{position:absolute;bottom:16px;right:20px;z-index:4;font-size:.6rem;color:rgba(255,255,255,.28);letter-spacing:.12em;text-transform:uppercase}
-.eu-stars{font-size:1.1rem;letter-spacing:.28rem;margin-bottom:18px;opacity:.65;animation:twink 3s ease-in-out infinite alternate}
-@keyframes twink{from{opacity:.45}to{opacity:.85}}
 .hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.38);color:var(--gold-lt);font-size:.69rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:22px}
 .hero h1{font-family:var(--fh);font-size:clamp(2.4rem,5.5vw,4.1rem);font-weight:700;color:#fff;line-height:1.08;margin-bottom:18px}
 .hero h1 em{color:var(--gold-lt);font-style:italic}
@@ -675,9 +673,6 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
   .hero-p{font-size:.88rem}
   .hero-btns{flex-direction:column;align-items:center}
   .hero-btns button{width:100%;max-width:280px}
-  /* Pill y estrellas: evitar desborde visual en héroe */
-  .hero-pill{font-size:.62rem;padding:5px 12px;text-align:center;white-space:normal;max-width:calc(100vw - 36px)}
-  .eu-stars{letter-spacing:.12rem;font-size:.95rem}
 
   .stats-in{gap:0}
   .stat{padding:10px 14px;flex:1 1 50%}
@@ -907,13 +902,9 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 ═══════════════════════════════════════ */
 .draft-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(234,179,8,.2);color:#ca8a04;border:1px solid rgba(234,179,8,.35);margin-left:6px}
 
-/* ── ROTATING TAGLINE ── */
-.hero-tagline-wrap{height:1.6rem;overflow:hidden;margin-bottom:20px;display:flex;justify-content:center}
-.hero-tagline{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);animation:tagFade 8s ease-in-out infinite;text-align:center}
 /* ── FOUNDER VOICE ── */
 .hero-founder-quote{margin-top:22px;font-size:.82rem;color:rgba(255,255,255,.42);font-style:italic;letter-spacing:.01em;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.65;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
 .com-founder-line{font-size:.82rem;color:var(--faint);font-style:italic;margin-bottom:20px;padding-left:12px;border-left:2px solid var(--gold);margin-top:4px}
-@keyframes tagFade{0%,8%{opacity:0;transform:translateY(6px)}15%,85%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-6px)}}
 .foot-tagline{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:18px;min-height:1.2rem;animation:tagFadeLight 8s ease-in-out infinite}
 @keyframes tagFadeLight{0%,8%{opacity:0}15%,85%{opacity:1}92%,100%{opacity:0}}
 
@@ -1378,9 +1369,8 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 header{border-bottom:none}
 header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold-lt) 50%,var(--gold) 80%,transparent);opacity:.9;pointer-events:none}
 .logo-img{border-radius:50%;opacity:1;box-shadow:0 0 0 2px var(--gold),0 2px 10px rgba(201,162,39,.35)}
-.hero-emblem{display:block;width:118px;height:118px;margin:0 auto 18px;border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(201,162,39,.18),0 10px 40px rgba(201,162,39,.35);animation:emblemGlow 4s ease-in-out infinite alternate}
+.hero-emblem{display:block;width:72px;height:72px;margin:0 auto 22px;border-radius:50%;box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(201,162,39,.18),0 10px 40px rgba(201,162,39,.35);animation:emblemGlow 4s ease-in-out infinite alternate}
 @keyframes emblemGlow{from{box-shadow:0 0 0 3px var(--gold),0 0 0 8px rgba(201,162,39,.14),0 10px 30px rgba(201,162,39,.25)}to{box-shadow:0 0 0 3px var(--gold-lt),0 0 0 10px rgba(201,162,39,.24),0 10px 48px rgba(201,162,39,.45)}}
-.eu-stars{color:var(--gold-lt);opacity:.9;text-shadow:0 0 10px rgba(226,186,72,.55)}
 .hero-founder-quote{border-top:1px solid rgba(201,162,39,.35)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-lt),var(--gold) 55%,#A9861C);box-shadow:0 4px 16px rgba(201,162,39,.3)}
 .btn-ghost:hover{border-color:var(--gold-lt)!important;color:var(--gold-lt)!important}
@@ -1412,9 +1402,7 @@ footer{border-top:3px solid var(--gold)}
 .mnl-admin{font-size:.76rem;color:var(--faint);margin-top:10px;border-top:1px solid var(--border);border-radius:0;padding-top:14px}
 .chip-q{background:var(--surf2);border:1px solid var(--blue-mid);color:var(--text);font-family:var(--fb);cursor:pointer}
 @media(max-width:640px){
-  .hero-emblem{width:88px;height:88px;margin-bottom:14px}
-  .hero-tagline-wrap{height:auto;min-height:1.6rem}
-  .hero-tagline{white-space:normal;letter-spacing:.1em;font-size:.72rem}
+  .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
 </head>
@@ -1591,10 +1579,8 @@ footer{border-top:3px solid var(--gold)}
     <div class="hero-mesh"></div>
     <!-- Content -->
     <div class="hero-content">
-      <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="118" height="118"/>
-      <div class="eu-stars">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
-      <div class="hero-pill">🇪🇺 450 millones de personas. Una sola ley. ¿La entiendes?</div>
-      <div class="hero-tagline-wrap"><div class="hero-tagline" id="heroTagline">Europa no es aburrida. Te la han explicado mal.</div></div>
+      <!-- BUG-038: fuera estrellas, píldora y lema rotatorio; emblema pequeño para que el titular entre en la primera pantalla del móvil -->
+      <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="72" height="72"/>
       <h1 id="heroTitle">Las leyes europeas te afectan.<br/><em>Aquí las entenderás.</em></h1>
       <p class="hero-p" id="heroDesc">El TJUE decide sobre tus datos, tu trabajo y tus derechos. Te explicamos cada decisión como si importara, porque importa.</p>
       <div class="hero-btns">
@@ -4090,55 +4076,6 @@ function renderSaved(){
     </div>`).join('');
 }
 
-/* ── ROTATING PHRASES ── */
-const HERO_PHRASES = [
-  'El Derecho Europeo como espacio de debate',
-  'Interpretar Europa es construirla',
-  'La integración europea empieza en las ideas',
-  'El Derecho vive en su interpretación',
-  'La Unión Europea también se piensa',
-  'Del aula al pensamiento jurídico',
-  'Reflexión crítica sobre el Derecho de la Unión',
-  'Jóvenes juristas, nuevas perspectivas',
-  'Construyendo Europa desde el análisis',
-  'El Derecho como conversación',
-  'Publica tu idea',
-  'Escribe. Debate. Impacta.',
-  'Haz que tu opinión cuente',
-  'Únete al debate europeo',
-  'Da el paso: publica',
-  'Convierte tu argumento en influencia',
-  'Tu artículo empieza aquí',
-  'Europa necesita tu voz',
-  'No solo estudies Derecho, créalo',
-  'Sube tu punto de vista'
-];
-const FOOT_PHRASES = [
-  'Escribe. Debate. Impacta.',
-  'Europa necesita tu voz',
-  'Tu artículo empieza aquí',
-  'Convierte tu argumento en influencia',
-  'Da el paso: publica',
-  'Únete al debate europeo',
-  'Haz que tu opinión cuente',
-  'No solo estudies Derecho, créalo',
-  'Sube tu punto de vista',
-  'Publica tu idea'
-];
-let heroPhraseIdx = 0, footPhraseIdx = 0;
-function startRotatingPhrases(){
-  const heroEl = document.getElementById('heroTagline');
-  const footEl = document.getElementById('footTagline');
-  setInterval(()=>{
-    heroPhraseIdx = (heroPhraseIdx + 1) % HERO_PHRASES.length;
-    if(heroEl){ heroEl.style.animation='none'; heroEl.offsetHeight; heroEl.textContent=HERO_PHRASES[heroPhraseIdx]; heroEl.style.animation=''; }
-  }, 8000);
-  setInterval(()=>{
-    footPhraseIdx = (footPhraseIdx + 1) % FOOT_PHRASES.length;
-    if(footEl){ footEl.style.animation='none'; footEl.offsetHeight; footEl.textContent=FOOT_PHRASES[footPhraseIdx]; footEl.style.animation=''; }
-  }, 8000);
-}
-
 /* ── EDITORS ── */
 function renderEditors(){
   const editors=getEditors();
@@ -5009,7 +4946,6 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
   renderTeamPublic();
   updateStats();
   renderGrid();
-  startRotatingPhrases();
 
   // ②b Ajustes compartidos desde Supabase (lo que ven todos los visitantes)
   loadRemoteSettings().then(ok=>{
