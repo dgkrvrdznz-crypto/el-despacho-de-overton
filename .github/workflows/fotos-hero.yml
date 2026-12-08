@@ -1,0 +1,31 @@
+name: Fotos del hero (una vez)
+
+# BUG-032 (aprobado por Bitan el 08-12): se ejecuta solo al subir cambios de
+# scripts/fotos-hero.mjs en la rama de trabajo. Descarga las fotos a img/hero con sus
+# créditos. Se borra antes de fusionar.
+on:
+  push:
+    branches: [claude/project-thread-ai79b3]
+    paths: [scripts/fotos-hero.mjs]
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/fotos-hero.mjs
+      - name: Guardar
+        run: |
+          git add img/hero
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "BUG-032: fotos del hero y créditos descargados de Wikimedia Commons"
+          git push
