@@ -1505,11 +1505,12 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-      <a class="nl on" data-v="home"      href="/"           onclick="goView('home');return false;">Inicio</a>
-      <a class="nl"    data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);return false;">Contenido</a>
+      <!-- BUG-036: mismo esquema en cabecera, menú móvil y pie. «Inicio» es el logo; «Contenido» llevaba a la misma portada. -->
+      <a class="nl on" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);return false;">Análisis</a>
       <a class="nl"    data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');return false;">Debates</a>
-      <a class="nl"    data-v="glosario"  href="/#glosario"  onclick="goView('glosario');return false;">Glosario</a>
-      <a class="nl"    data-v="comunidad" href="/#comunidad" onclick="goView('comunidad');return false;">Comunidad</a>
+      <a class="nl"    data-v="glosario"  href="/glosario/"  onclick="goView('glosario');return false;">Glosario</a>
+      <a class="nl"    data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
+      <a class="nl"    data-v="about"     href="/about/"     onclick="goView('about');return false;">Sobre nosotros</a>
     </nav>
     <div class="nav-r">
       <div class="srch-w">
@@ -1545,11 +1546,11 @@ footer{border-top:3px solid var(--gold)}
     <form class="mnl-search" role="search" onsubmit="mobileSearch(event)">
       <input class="srch" id="srchMnl" type="search" name="overton-buscar-movil" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar artículos…" aria-label="Buscar artículos"/>
     </form>
-    <a class="mnl" data-v="home"      href="/"           onclick="goView('home');closeMobileMenu();return false;">Inicio</a>
-    <a class="mnl" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);closeMobileMenu();return false;">Contenido</a>
+    <a class="mnl" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);closeMobileMenu();return false;">Análisis</a>
     <a class="mnl" data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');closeMobileMenu();return false;">Debates</a>
-    <a class="mnl" data-v="glosario"  href="/#glosario"  onclick="goView('glosario');closeMobileMenu();return false;">Glosario</a>
-    <a class="mnl" data-v="comunidad" href="/#comunidad" onclick="goView('comunidad');closeMobileMenu();return false;">Comunidad</a>
+    <a class="mnl" data-v="glosario"  href="/glosario/"  onclick="goView('glosario');closeMobileMenu();return false;">Glosario</a>
+    <a class="mnl" data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');closeMobileMenu();return false;">Comunidad</a>
+    <a class="mnl" data-v="about"     href="/about/"     onclick="goView('about');closeMobileMenu();return false;">Sobre nosotros</a>
     <div class="mnl mnl-lang" data-no-i18n><span>🌐 Idioma · Language</span><button type="button" class="lang-sw" role="switch" aria-checked="false" onclick="toggleLang()" id="langMnl" title="Idioma / Language" aria-label="English" data-no-i18n><span class="lang-sw-knob" aria-hidden="true"></span><span class="lang-sw-opt lang-sw-opt-es" lang="es">ES</span><span class="lang-sw-opt lang-sw-opt-en" lang="en">EN</span></button></div>
     <button type="button" class="mnl mnl-theme" id="themeMnl" onclick="toggleTheme()"><span id="themeMnlLbl">Modo oscuro</span><span class="mnl-theme-ico" aria-hidden="true">☾</span></button>
   </div>
@@ -2392,8 +2393,8 @@ footer{border-top:3px solid var(--gold)}
     <div class="com-section-title">💬 Foro de debate</div>
     <div id="foroRoot" class="foro"><div class="foro-empty">Cargando…</div></div>
 
-    <!-- ── ¿QUIERES PUBLICAR CON NOSOTROS? ── -->
-    <div style="background:linear-gradient(135deg,#0C2D5C,#1A4F8C);border-radius:var(--r);padding:28px 30px;margin-top:20px;text-align:center">
+    <!-- ── ¿QUIERES PUBLICAR CON NOSOTROS? ── (BUG-035: solo a partir de CONTRIB_MIN_ARTS análisis) -->
+    <div class="js-contrib hide" style="background:linear-gradient(135deg,#0C2D5C,#1A4F8C);border-radius:var(--r);padding:28px 30px;margin-top:20px;text-align:center">
       <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.4);color:var(--gold-lt);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px">✍️ Colabora con nosotros</div>
       <div style="font-family:var(--fh);font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px">¿Quieres publicar con nosotros?</div>
       <p style="color:rgba(255,255,255,.7);font-size:.87rem;max-width:480px;margin:0 auto 20px">Si eres jurista, académico o simplemente apasionado del derecho europeo, escríbenos. Publicamos análisis rigurosos y accesibles.</p>
@@ -2524,14 +2525,15 @@ footer{border-top:3px solid var(--gold)}
 
       <!-- Col 2: Secciones -->
       <div class="foot-col">
-        <div class="foot-col-title">Secciones</div>
+        <div class="foot-col-title">Análisis</div>
         <a class="foot-lnk" data-sec-type="sentencia" href="/sentencias/" onclick="goView('sentencias');return false;">Sentencias TJUE</a>
         <a class="foot-lnk" data-sec-type="directiva" href="/directivas/" onclick="goView('directivas');return false;">Directivas y reglamentos</a>
         <a class="foot-lnk" data-sec-type="medioambiente" href="/medioambiente/" onclick="goView('medioambiente');return false;">Medio Ambiente</a>
         <a class="foot-lnk" data-sec-type="opinion" href="/opinion/" onclick="goView('opinion');return false;">Opinión</a>
         <a class="foot-lnk" data-sec-type="otro" href="/otros/" onclick="goView('otros');return false;">Otros</a>
-        <a class="foot-lnk" href="/glosario/" onclick="goView('glosario');return false;">§ Glosario jurídico</a>
-        <a class="foot-lnk" href="/comunidad/" onclick="goView('comunidad');return false;">› Comunidad</a>
+        <a class="foot-lnk" href="/pregunta/" onclick="goView('pregunta');return false;">Debates</a>
+        <a class="foot-lnk" href="/glosario/" onclick="goView('glosario');return false;">Glosario</a>
+        <a class="foot-lnk" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
       </div>
 
       <!-- Col 3: Proyecto -->
@@ -2539,9 +2541,9 @@ footer{border-top:3px solid var(--gold)}
         <div class="foot-col-title">Proyecto</div>
         <a class="foot-lnk" href="/about/" onclick="goView('about');return false;">Sobre nosotros</a>
         <a class="foot-lnk" href="/#newsletter" onclick="goView('home');setTimeout(scrollToNewsletter,260);return false;">Newsletter</a>
-        <a class="foot-lnk" href="/comunidad/" onclick="scrollToContrib();return false;">¿Quieres publicar?</a>
-        <div class="foot-col-title" style="margin-top:28px">Colaboradores</div>
-        <div class="sponsors-row" id="sponsorsRow" style="margin-top:8px"><span style="font-size:.73rem;color:rgba(255,255,255,.2)">Sé el primero</span></div>
+        <a class="foot-lnk js-contrib hide" href="/comunidad/" onclick="scrollToContrib();return false;">¿Quieres publicar?</a>
+        <div class="foot-col-title" id="sponsorsTitle" style="margin-top:28px;display:none">Colaboradores</div>
+        <div class="sponsors-row" id="sponsorsRow" style="margin-top:8px"></div>
         <a class="foot-lnk" style="margin-top:6px;font-size:.72rem;opacity:.6" href="mailto:hola@eldespachodeoverton.es">hola@eldespachodeoverton.es</a>
       </div>
     </div>
@@ -2936,11 +2938,20 @@ const SHARED_BLOCKS = {
   opinion:  ['view-newsletter'], otros:['view-newsletter'],
   comunidad:[], pregunta:[], admin:[]
 };
+/* BUG-035: las invitaciones a publicar solo aparecen cuando hay catálogo (antes, con un solo
+   análisis, el pie decía «Colaboradores: Sé el primero» y casi todas las vistas pedían colaborar). */
+const CONTRIB_MIN_ARTS = 10;
+function contribOpen(){
+  const now=Date.now();
+  return getArts().filter(x=>(x.status||'published')==='published'&&(!x.publish_at||new Date(x.publish_at).getTime()<=now)).length >= CONTRIB_MIN_ARTS;
+}
 function syncSharedBlocks(name){
   const show = SHARED_BLOCKS[name] || SHARED_BLOCKS.home;
+  const open = contribOpen();
   ['debateSection','contribSection','view-newsletter'].forEach(id=>{
-    document.getElementById(id)?.classList.toggle('hide', !show.includes(id));
+    document.getElementById(id)?.classList.toggle('hide', !show.includes(id) || (id==='contribSection' && !open));
   });
+  document.querySelectorAll('.js-contrib').forEach(el=>el.classList.toggle('hide', !open));
 }
 
 const SEO_META={
@@ -3634,8 +3645,10 @@ async function loadSponsors(){
   const {data}=await db.from('sponsors').select('*').eq('active',true);
   const row=document.getElementById('sponsorsRow');
   const sec=document.getElementById('sponsorsSec');
-  if(!data||!data.length){ if(sec) sec.style.display='none'; return; }
+  const ttl=document.getElementById('sponsorsTitle');
+  if(!data||!data.length){ if(sec) sec.style.display='none'; if(ttl) ttl.style.display='none'; return; }
   if(sec) sec.style.display='';
+  if(ttl) ttl.style.display='';
   row.innerHTML=data.map(s=>s.url
     ?`<a class="sponsor-badge" href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(s.name)}</a>`
     :`<span class="sponsor-badge">${esc(s.name)}</span>`
@@ -5029,6 +5042,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
   ]);
   renderGrid();
   updateStats(); // antes solo se calculaba antes de cargar los artículos → siempre 0
+  syncSharedBlocks(CURRENT_VIEW||'home'); // BUG-035: ya se sabe cuántos análisis hay
   if(PENDING_ART!==null){
     const id=PENDING_ART; PENDING_ART=null;
     if(getArts().some(x=>x.id===id)) openArt(id,{replace:true});

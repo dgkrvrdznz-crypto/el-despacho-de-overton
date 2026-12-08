@@ -25,6 +25,7 @@ var D = {
 "Inicio":"Home",
 "Contenido":"Content",
 "Debates":"Debates",
+"Análisis":"Analysis",
 "Glosario":"Glossary",
 "Comunidad":"Community",
 "Buscar artículos…":"Search articles…",
