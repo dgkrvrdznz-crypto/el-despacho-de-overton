@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=12"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
+    document.write('<script src="/i18n/en.js?v=13"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -841,6 +841,11 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 .debate-bar-yes{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);border-radius:8px;transition:width .8s ease}
 .debate-stats{display:flex;justify-content:space-between;font-size:.74rem;color:rgba(255,255,255,.6)}
 .debate-voted-msg{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:8px}
+/* BUG-021: sin porcentajes hasta tener votos suficientes, y aviso de que no es una muestra */
+.debate-wait{font-size:.82rem;color:rgba(255,255,255,.75);margin-top:4px}
+.debate-wait:empty{display:none}
+.debate-note{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:10px;font-style:italic}
+.debate-few .debate-bar-wrap,.debate-few .debate-stats{display:none}
 
 /* ═══════════════════════════════════════
    WRITE FOR US / CONTRIBUTOR
@@ -1268,8 +1273,8 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 /* ═══════════════════════════════════════
    COOKIE BANNER (CMP propia, conforme RGPD/LSSI/AEPD)
 ═══════════════════════════════════════ */
-#cookieBanner{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0D1E35;color:#DDE9F8;padding:22px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .35s cubic-bezier(.22,.68,0,1.2);font-family:var(--fb);border-top:3px solid var(--gold)}
-#cookieBanner.show{transform:translateY(0)}
+#cookieBanner{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0D1E35;color:#DDE9F8;padding:22px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .35s cubic-bezier(.22,.68,0,1.2),visibility 0s linear .35s;visibility:hidden;font-family:var(--fb);border-top:3px solid var(--gold)}
+#cookieBanner.show{transform:translateY(0);visibility:visible;transition:transform .35s cubic-bezier(.22,.68,0,1.2),visibility 0s} /* BUG-055: oculto de verdad (foco y lectores de pantalla) mientras no se muestra */
 .cb-wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:18px;justify-content:space-between}
 .cb-text{flex:1;min-width:280px}
 .cb-title{font-family:var(--fh);font-size:1.2rem;font-weight:700;color:var(--gold);margin-bottom:4px}
@@ -2379,7 +2384,9 @@ footer{border-top:3px solid var(--gold)}
           <span id="comDebateYesPct">50% Sí</span>
           <span id="comDebateNoPct">50% No</span>
         </div>
+        <div class="debate-wait" id="comDebateWait"></div>
         <div class="debate-voted-msg" id="comDebateVotedMsg"></div>
+        <div class="debate-note">Encuesta no representativa: cualquiera puede votar, una vez por navegador.</div>
       </div>
     </div>
 
@@ -2412,7 +2419,9 @@ footer{border-top:3px solid var(--gold)}
         <span id="debateYesPct">50% Sí</span>
         <span id="debateNoPct">50% No</span>
       </div>
+      <div class="debate-wait" id="debateWait"></div>
       <div class="debate-voted-msg" id="debateVotedMsg"></div>
+      <div class="debate-note">Encuesta no representativa: cualquiera puede votar, una vez por navegador.</div>
     </div>
   </div>
 </div>
@@ -3449,7 +3458,15 @@ async function loadDebateFromDB(){
     syncDebateInline();
   }catch(e){console.warn('loadDebateFromDB:',e);}
 }
+/* BUG-021: con menos de DEBATE_MIN_VOTES votos los porcentajes no dicen nada (2 votos = «100 %»),
+   así que solo se muestra cuántos votos van. */
+const DEBATE_MIN_VOTES = 20;
+function debateFew(d){ return ((d.yes_count||0)+(d.no_count||0)) < DEBATE_MIN_VOTES; }
+function debateWaitText(d){ return 'Votos recogidos: '+((d.yes_count||0)+(d.no_count||0))+' de '+DEBATE_MIN_VOTES+'. Los porcentajes se muestran a partir de '+DEBATE_MIN_VOTES+' votos.'; }
 function showDebateResults(d,voted){
+  const few=debateFew(d);
+  document.getElementById('debateResults').classList.toggle('debate-few',few);
+  document.getElementById('debateWait').textContent=few?debateWaitText(d):'';
   const total=(d.yes_count||0)+(d.no_count||0)||1;
   const yesPct=Math.round((d.yes_count||0)/total*100);
   const noPct=100-yesPct;
@@ -4861,6 +4878,9 @@ function syncDebateInline(){
   }
 }
 function syncDebateInlineResults(d,voted){
+  const few=debateFew(d);
+  document.getElementById('comDebateRes')?.classList.toggle('debate-few',few);
+  const cw=document.getElementById('comDebateWait'); if(cw) cw.textContent=few?debateWaitText(d):'';
   const total=(d.yes_count||0)+(d.no_count||0)||1;
   const yesPct=Math.round((d.yes_count||0)/total*100);
   const noPct=100-yesPct;
