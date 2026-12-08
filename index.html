@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=8"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
+    document.write('<script src="/i18n/en.js?v=9"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -213,13 +213,33 @@ function enContent(kind,row){
 }
 </script>
 
-<!-- Google Fonts: carga diferida hasta consentimiento de cookies de preferencias.
-     Antes del consentimiento se sirven sólo los fallbacks Georgia / system-ui.
-     Si el usuario acepta, cookieConsent.applyFonts() inserta dinámicamente los <link>. -->
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<!-- Tipografías alojadas en la propia web (/fonts, licencia OFL): sin peticiones a terceros ni consentimiento (BUG-029). -->
+<link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://dlqnrlenosemcsfyhltc.supabase.co"/>
 <link rel="dns-prefetch" href="https://dlqnrlenosemcsfyhltc.supabase.co"/>
 <style>
+/* Tipografías propias */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url(/fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:700;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext-700-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/outfit-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/outfit-latin-ext-300-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/outfit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/outfit-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/outfit-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/outfit-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* ═══════════════════════════════════════
    TOKENS
 ═══════════════════════════════════════ */
@@ -2542,8 +2562,6 @@ footer{border-top:3px solid var(--gold)}
         <a href="/terminos-condiciones.html" onclick="cookieConsent.openLegal('terminos');return false">Términos</a>
         <span style="color:rgba(255,255,255,.25)">·</span>
         <a href="/baja.html">Baja de la newsletter</a>
-        <span style="color:rgba(255,255,255,.25)">·</span>
-        <a href="#" onclick="cookieConsent.openConfig();return false">Configurar cookies</a>
         <span style="color:rgba(255,255,255,.25)">·</span>
         <a href="#" onclick="openAdminLogin();return false" rel="nofollow">Acceso editorial</a>
       </nav>
@@ -5483,7 +5501,7 @@ async function dqInit(){
           <div class="cb-cat-name">Preferencias</div>
           <label class="cb-tog"><input type="checkbox" id="cbCatPref"/><span class="cb-slider"></span></label>
         </div>
-        <div class="cb-cat-desc">Recuerdan tus elecciones (modo oscuro, idioma, tipografía Cormorant Garamond y Outfit servidas desde Google Fonts). Sin tu consentimiento se usan tipografías del sistema.</div>
+        <div class="cb-cat-desc">Reservada para funciones opcionales que necesiten tu permiso. Hoy no se usa ninguna.</div>
       </div>
       <div class="cb-cat">
         <div class="cb-cat-h">
@@ -5525,6 +5543,11 @@ window.cookieConsent = (function(){
   const VERSION = '1.0.0';
   const RENEW_MONTHS = 12;
   const DEFAULTS = { necessary:true, preferences:false, analytics:false, marketing:false };
+  /* BUG-029/030 (08-12-2026): la web solo guarda datos técnicos exentos (art. 22.2 LSSI-CE) y las
+     tipografías se sirven desde /fonts, así que no se pide consentimiento ni se muestra el banner.
+     Si se añade analítica con cookies, vídeos o contenido de terceros, poner true y actualizar
+     la política de cookies: el banner y el panel de configuración vuelven a funcionar. */
+  const CONSENT_NEEDED = false;
 
   function read(){
     try{
@@ -5557,15 +5580,6 @@ window.cookieConsent = (function(){
   }
   function closeConfig(){ document.getElementById('cbConfigOv').classList.remove('open'); }
 
-  function applyFonts(){
-    if(document.getElementById('odo-gfonts')) return;
-    const link = document.createElement('link');
-    link.id = 'odo-gfonts'; link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700&display=swap';
-    document.head.appendChild(link);
-  }
-  function removeFonts(){ const el=document.getElementById('odo-gfonts'); if(el) el.remove(); }
-
   function loadAnalytics(){
     if(window.__odoAnalyticsLoaded) return;
     window.__odoAnalyticsLoaded = true;
@@ -5596,7 +5610,6 @@ window.cookieConsent = (function(){
   }
 
   function applyState(state){
-    if(state.preferences){ applyFonts(); } else { removeFonts(); }
     if(state.analytics){ loadAnalytics(); } else { unloadAnalytics(); }
     if(state.marketing){ loadMarketing(); } else { unloadMarketing(); }
     document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(s=>{
@@ -5620,7 +5633,7 @@ window.cookieConsent = (function(){
   function init(){
     const stored=read();
     if(stored && stored.state){ applyState(stored.state); }
-    else { applyState(DEFAULTS); setTimeout(showBanner, 600); }
+    else { applyState(DEFAULTS); if(CONSENT_NEEDED) setTimeout(showBanner, 600); }
   }
 
   const LEGAL_SLUGS = (window.OVERTON_LANG==='en') ? {
@@ -5657,7 +5670,7 @@ window.cookieConsent = (function(){
   }
   function closeLegal(){ document.getElementById('legalAviso').classList.remove('open'); document.body.style.overflow=''; }
 
-  return { init, openConfig, closeConfig, acceptAll, rejectAll, saveConfig, applyFonts, openLegal, closeLegal, getState:()=>{ const s=read(); return s?s.state:{...DEFAULTS}; } };
+  return { init, openConfig, closeConfig, acceptAll, rejectAll, saveConfig, openLegal, closeLegal, getState:()=>{ const s=read(); return s?s.state:{...DEFAULTS}; } };
 })();
 
 cookieConsent.init();

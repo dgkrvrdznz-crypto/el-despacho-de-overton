@@ -487,7 +487,7 @@ var D = {
 "Siempre activas":"Always on",
 "Permiten la sesión iniciada, prevención de fraude y memoria del propio consentimiento. Sin ellas el sitio no funciona. Base jurídica: interés legítimo.":"They keep you signed in, prevent fraud and remember your consent. Without them the site doesn't work. Legal basis: legitimate interest.",
 "Preferencias":"Preferences",
-"Recuerdan tus elecciones (modo oscuro, idioma, tipografía Cormorant Garamond y Outfit servidas desde Google Fonts). Sin tu consentimiento se usan tipografías del sistema.":"They remember your choices (dark mode, language, the Cormorant Garamond and Outfit fonts served by Google Fonts). Without your consent, system fonts are used.",
+"Reservada para funciones opcionales que necesiten tu permiso. Hoy no se usa ninguna.":"Reserved for optional features that need your permission. None are used today.",
 "Analíticas":"Analytics",
 "Medición agregada de visitas y comportamiento para entender qué contenido funciona. Datos pseudonimizados. Solo se cargan tras tu consentimiento.":"Aggregated measurement of visits and behaviour to understand which content works. Pseudonymised data. Only loaded after your consent.",
 "Marketing y redes sociales":"Marketing and social media",
