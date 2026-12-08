@@ -134,13 +134,30 @@ for (const a of arts) {
   fs.writeFileSync(path.join(d, 'index.html'), page(a));
 }
 
-// Sitemap: bloque propio entre marcadores
-const smPath = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const block = '  <!-- analisis:start -->\n' + arts.map(a =>
-  `  <url>\n    <loc>${SITE}/analisis/${artDir(a)}/</loc>\n${a.created_at ? `    <lastmod>${a.created_at.slice(0, 10)}</lastmod>\n` : ''}    <priority>0.8</priority>\n  </url>\n`).join('') + '  <!-- analisis:end -->\n';
-sm = /<!-- analisis:start -->/.test(sm)
-  ? sm.replace(/  <!-- analisis:start -->[\s\S]*?<!-- analisis:end -->\n/, block)
-  : sm.replace('</urlset>', block + '</urlset>');
-fs.writeFileSync(smPath, sm);
+// BUG-041: el sitemap se rehace entero en cada ejecución, con fechas reales.
+// Las secciones solo entran si tienen análisis publicados; las fechas salen de los propios análisis.
+// Las páginas sin fecha fiable (glosario, comunidad…) van sin <lastmod>, que es opcional.
+const day = a => (a.updated_at || a.created_at || '').slice(0, 10);
+const maxDay = list => list.map(day).filter(Boolean).sort().pop();
+const SECTIONS = { sentencias: 'sentencia', directivas: 'directiva', medioambiente: 'medioambiente', opinion: 'opinion', otros: 'otro' };
+const LEGAL = [['aviso-legal.html', 'legal-notice.html'], ['politica-privacidad.html', 'privacy-policy.html'],
+  ['politica-cookies.html', 'cookie-policy.html'], ['terminos-condiciones.html', 'terms-of-use.html']];
+const url = (loc, lastmod, extra = '') =>
+  `  <url>\n    <loc>${SITE}${loc}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${extra}  </url>\n`;
+let sm = '<?xml version="1.0" encoding="UTF-8"?>\n'
+  + '<!-- Generado por scripts/build-analisis.mjs. No editar a mano. -->\n'
+  + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
+sm += url('/', maxDay(arts));
+for (const [v, type] of Object.entries(SECTIONS)) {
+  const list = arts.filter(a => a.type === type);
+  if (list.length) sm += url(`/${v}/`, maxDay(list));
+}
+for (const v of ['pregunta', 'glosario', 'comunidad', 'about']) sm += url(`/${v}/`);
+for (const a of arts) sm += url(`/analisis/${artDir(a)}/`, day(a));
+for (const [es, en] of LEGAL) {
+  const alt = `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/${es}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/${en}"/>\n`;
+  sm += url(`/${es}`, '', alt) + url(`/${en}`, '', alt);
+}
+sm += '</urlset>\n';
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 console.log(`Páginas de análisis: ${arts.length} (${[...keep].join(', ')})`);
