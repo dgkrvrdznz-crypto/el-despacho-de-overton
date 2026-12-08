@@ -1,0 +1,22 @@
+{
+  "parlamento": {
+    "file": "2019_European_Parliament_Strasbourg_Hemicycle_(cropped).jpg",
+    "error": "no existe en Commons"
+  },
+  "comision": {
+    "file": "Berlaymont_from_Schuman_Roundabout_(DSCF7103).jpg",
+    "error": "no existe en Commons"
+  },
+  "tribunal": {
+    "file": "Court_of_Justice_of_the_European_Union_(CJEU),_Luxembourg_(cropped).jpg",
+    "error": "no existe en Commons"
+  },
+  "consejo": {
+    "file": "European_Council_building,_Justus_Lipsius.jpg",
+    "error": "no existe en Commons"
+  },
+  "banderas": {
+    "file": "Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg",
+    "error": "no existe en Commons"
+  }
+}
