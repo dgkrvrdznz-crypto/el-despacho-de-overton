@@ -1,22 +1,427 @@
 {
   "parlamento": {
     "file": "2019_European_Parliament_Strasbourg_Hemicycle_(cropped).jpg",
-    "error": "no existe en Commons"
+    "liveUrlStatus": 404,
+    "error": "no existe en Commons",
+    "candidates": [
+      {
+        "title": "File:European Parliament Strasbourg Hemicycle - Diliff.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg",
+        "width": 6000,
+        "height": 3389,
+        "author": "Diliff",
+        "credit": "Own work",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg/1920px-European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of Louise Weiss building of the European Parliament, Strasbourg.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_Louise_Weiss_building_of_the_European_Parliament,_Strasbourg.jpg",
+        "width": 2000,
+        "height": 1333,
+        "author": "jeffowenphotos",
+        "credit": "078 Strasbourg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hemicycle_of_Louise_Weiss_building_of_the_European_Parliament%2C_Strasbourg.jpg/1920px-Hemicycle_of_Louise_Weiss_building_of_the_European_Parliament%2C_Strasbourg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of European Parliament, Strasbourg, with chamber orchestra performing.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_European_Parliament,_Strasbourg,_with_chamber_orchestra_performing.jpg",
+        "width": 2816,
+        "height": 2112,
+        "author": "inyucho",
+        "credit": "European Parliament, Strasbourg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hemicycle_of_European_Parliament%2C_Strasbourg%2C_with_chamber_orchestra_performing.jpg/1920px-Hemicycle_of_European_Parliament%2C_Strasbourg%2C_with_chamber_orchestra_performing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of the European Parliament, Strasbourg 2023 003.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_the_European_Parliament,_Strasbourg_2023_003.jpg",
+        "width": 2048,
+        "height": 1536,
+        "author": "Sebastian Wallroth",
+        "credit": "Own work",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_003.jpg/1920px-Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of the European Parliament, Strasbourg 2023 002.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_the_European_Parliament,_Strasbourg_2023_002.jpg",
+        "width": 2048,
+        "height": 1536,
+        "author": "Sebastian Wallroth",
+        "credit": "Own work",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_002.jpg/1920px-Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of the European Parliament, Strasbourg 2023 001.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_the_European_Parliament,_Strasbourg_2023_001.jpg",
+        "width": 2048,
+        "height": 1536,
+        "author": "Sebastian Wallroth",
+        "credit": "Own work",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_001.jpg/1920px-Hemicycle_of_the_European_Parliament%2C_Strasbourg_2023_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Hemicycle of European Parliament, Strasbourg, with chamber orchestra performing-2.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_European_Parliament,_Strasbourg,_with_chamber_orchestra_performing-2.jpg",
+        "width": 2816,
+        "height": 2112,
+        "author": "inyucho",
+        "credit": "European Parliament, Strasbourg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Hemicycle_of_European_Parliament%2C_Strasbourg%2C_with_chamber_orchestra_performing-2.jpg/1920px-Hemicycle_of_European_Parliament%2C_Strasbourg%2C_with_chamber_orchestra_performing-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
   },
   "comision": {
     "file": "Berlaymont_from_Schuman_Roundabout_(DSCF7103).jpg",
-    "error": "no existe en Commons"
+    "liveUrlStatus": 404,
+    "error": "no existe en Commons",
+    "candidates": [
+      {
+        "title": "File:Belgique - Bruxelles - Schuman - Berlaymont - 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+        "width": 5180,
+        "height": 2894,
+        "author": "EmDee",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg/1920px-Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Berlaymont building (DSCF7542-DSCF7548).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_(DSCF7542-DSCF7548).jpg",
+        "width": 6522,
+        "height": 4053,
+        "author": "Trougnouf (Benoit Brummer)",
+        "credit": "Own work",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Berlaymont_building_%28DSCF7542-DSCF7548%29.jpg/1920px-Berlaymont_building_%28DSCF7542-DSCF7548%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:European Commission headquarters, The Berlaymont Building, Brussels, Belgium ( Ank Kumar, Infosys Limited ).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Commission_headquarters,_The_Berlaymont_Building,_Brussels,_Belgium_(_Ank_Kumar,_Infosys_Limited_).jpg",
+        "width": 1958,
+        "height": 1306,
+        "author": "Ank Kumar",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/European_Commission_headquarters%2C_The_Berlaymont_Building%2C_Brussels%2C_Belgium_%28_Ank_Kumar%2C_Infosys_Limited_%29.jpg/1920px-European_Commission_headquarters%2C_The_Berlaymont_Building%2C_Brussels%2C_Belgium_%28_Ank_Kumar%2C_Infosys_Limited_%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Berlaymont building Brussels.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_Brussels.jpg",
+        "width": 3840,
+        "height": 2160,
+        "author": "KenSwe72",
+        "credit": "Own work",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Berlaymont_building_Brussels.jpg/1920px-Berlaymont_building_Brussels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Berlaymont building 2024.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_2024.jpg",
+        "width": 4032,
+        "height": 3024,
+        "author": "Cbliu",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Berlaymont_building_2024.jpg/1920px-Berlaymont_building_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Conference room in the Berlaymont building 2.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Conference_room_in_the_Berlaymont_building_2.JPG",
+        "width": 3264,
+        "height": 2448,
+        "author": "Gnom",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Conference_room_in_the_Berlaymont_building_2.JPG/1920px-Conference_room_in_the_Berlaymont_building_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
   },
   "tribunal": {
     "file": "Court_of_Justice_of_the_European_Union_(CJEU),_Luxembourg_(cropped).jpg",
-    "error": "no existe en Commons"
+    "liveUrlStatus": 404,
+    "error": "no existe en Commons",
+    "candidates": [
+      {
+        "title": "File:European Court of Justice (ECJ) in Luxembourg with flags 0017 (1674479483).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Justice_(ECJ)_in_Luxembourg_with_flags_0017_(1674479483).jpg",
+        "width": 2272,
+        "height": 1704,
+        "author": "Cédric Puisney from Brussels, Belgium",
+        "credit": "IMG_0017.JPG",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/European_Court_of_Justice_%28ECJ%29_in_Luxembourg_with_flags_0017_%281674479483%29.jpg/1920px-European_Court_of_Justice_%28ECJ%29_in_Luxembourg_with_flags_0017_%281674479483%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Luxembourg Kirchberg as from montée Pfaffenthal 01.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Luxembourg_Kirchberg_as_from_mont%C3%A9e_Pfaffenthal_01.jpg",
+        "width": 4069,
+        "height": 2845,
+        "author": "Cayambe",
+        "credit": "Own work",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Luxembourg_Kirchberg_as_from_mont%C3%A9e_Pfaffenthal_01.jpg/1920px-Luxembourg_Kirchberg_as_from_mont%C3%A9e_Pfaffenthal_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Luxembourg City - Kirchberg depuis Chemin du rempart - mars 2017.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Luxembourg_City_-_Kirchberg_depuis_Chemin_du_rempart_-_mars_2017.jpg",
+        "width": 5814,
+        "height": 3589,
+        "author": "Cayambe",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Luxembourg_City_-_Kirchberg_depuis_Chemin_du_rempart_-_mars_2017.jpg/1920px-Luxembourg_City_-_Kirchberg_depuis_Chemin_du_rempart_-_mars_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:European Court of Justice - Grand courtoom (3516682090).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Justice_-_Grand_courtoom_(3516682090).jpg",
+        "width": 3456,
+        "height": 2304,
+        "author": "Cédric Puisney from Brussels, Belgium",
+        "credit": "European Court of Justice - Grand courtoom",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/European_Court_of_Justice_-_Grand_courtoom_%283516682090%29.jpg/1920px-European_Court_of_Justice_-_Grand_courtoom_%283516682090%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:European Court of Justice model maquette (3515859355).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Justice_model_maquette_(3515859355).jpg",
+        "width": 3456,
+        "height": 2304,
+        "author": "Cédric Puisney from Brussels, Belgium",
+        "credit": "CJCE - maquette",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/European_Court_of_Justice_model_maquette_%283515859355%29.jpg/1920px-European_Court_of_Justice_model_maquette_%283515859355%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:EP - Kirchberg from the skies 2025 (1).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:EP_-_Kirchberg_from_the_skies_2025_(1).jpg",
+        "width": 1800,
+        "height": 1200,
+        "author": "Simon Schmitt - European Parliament",
+        "credit": "https://multimedia.europarl.europa.eu/en/photoset/p_EP-189169A",
+        "license": "European Parliament",
+        "licenseUrl": "https://www.europarl.europa.eu/legal-notice/",
+        "attributionRequired": "true",
+        "attribution": "© European Union",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e7/EP_-_Kirchberg_from_the_skies_2025_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "title": "File:EP - Kirchberg from the skies 2025 (3).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:EP_-_Kirchberg_from_the_skies_2025_(3).jpg",
+        "width": 1800,
+        "height": 1183,
+        "author": "Simon Schmitt - European Parliament",
+        "credit": "https://multimedia.europarl.europa.eu/en/photoset/p_EP-189169A",
+        "license": "European Parliament",
+        "licenseUrl": "https://www.europarl.europa.eu/legal-notice/",
+        "attributionRequired": "true",
+        "attribution": "© European Union",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/22/EP_-_Kirchberg_from_the_skies_2025_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "title": "File:University of Luxembourg - Kirchberg Campus.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:University_of_Luxembourg_-_Kirchberg_Campus.jpg",
+        "width": 3886,
+        "height": 2253,
+        "author": "Manis404 at English Wikipedia",
+        "credit": "Transferred from en.wikipedia to Commons by Jsayre64 using CommonsHelper.",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attributionRequired": "true",
+        "attribution": "Manis404 at English Wikipedia",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/University_of_Luxembourg_-_Kirchberg_Campus.jpg/1920px-University_of_Luxembourg_-_Kirchberg_Campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
   },
   "consejo": {
     "file": "European_Council_building,_Justus_Lipsius.jpg",
-    "error": "no existe en Commons"
+    "liveUrlStatus": 404,
+    "error": "no existe en Commons",
+    "candidates": [
+      {
+        "title": "File:Justus Lipsius building, 2010, Brussels - panoramio.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Justus_Lipsius_building,_2010,_Brussels_-_panoramio.jpg",
+        "width": 1709,
+        "height": 1282,
+        "author": "Aulo Aasmaa",
+        "credit": "https://web.archive.org/web/20161017145805/http://www.panoramio.com/photo/41815219",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attributionRequired": "true",
+        "attribution": "Aulo Aasmaa",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Justus_Lipsius_building%2C_2010%2C_Brussels_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "title": "File:Justus Lipsius building 2007-05-08.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Justus_Lipsius_building_2007-05-08.jpg",
+        "width": 3708,
+        "height": 2391,
+        "author": "Szilas",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Justus_Lipsius_building_2007-05-08.jpg/1920px-Justus_Lipsius_building_2007-05-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Justus Lipsius building 2007-05-08 02.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Justus_Lipsius_building_2007-05-08_02.jpg",
+        "width": 3728,
+        "height": 2404,
+        "author": "Szilas",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Justus_Lipsius_building_2007-05-08_02.jpg/1920px-Justus_Lipsius_building_2007-05-08_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:Justus Lipsius building interior during the German Presidency, 2007 03.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Justus_Lipsius_building_interior_during_the_German_Presidency,_2007_03.jpg",
+        "width": 3770,
+        "height": 2467,
+        "author": "Szilas",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Justus_Lipsius_building_interior_during_the_German_Presidency%2C_2007_03.jpg/1920px-Justus_Lipsius_building_interior_during_the_German_Presidency%2C_2007_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
   },
   "banderas": {
     "file": "Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg",
-    "error": "no existe en Commons"
+    "liveUrlStatus": 404,
+    "error": "no existe en Commons",
+    "candidates": [
+      {
+        "title": "File:Flags of Nato, Bulgaria, European Union - Military club, Plovdiv, Bulgaria.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Flags_of_Nato,_Bulgaria,_European_Union_-_Military_club,_Plovdiv,_Bulgaria.JPG",
+        "width": 3264,
+        "height": 2448,
+        "author": "Brejnev",
+        "credit": "Own work",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "attributionRequired": "false",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Flags_of_Nato%2C_Bulgaria%2C_European_Union_-_Military_club%2C_Plovdiv%2C_Bulgaria.JPG/1920px-Flags_of_Nato%2C_Bulgaria%2C_European_Union_-_Military_club%2C_Plovdiv%2C_Bulgaria.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:14 EU Member Flags in front of European Parliament in Brussels.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:14_EU_Member_Flags_in_front_of_European_Parliament_in_Brussels.jpg",
+        "width": 2592,
+        "height": 1728,
+        "author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+        "credit": "Own work",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "attributionRequired": "true",
+        "attribution": "Marek Slusarczyk",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/14_EU_Member_Flags_in_front_of_European_Parliament_in_Brussels.jpg/1920px-14_EU_Member_Flags_in_front_of_European_Parliament_in_Brussels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:European union flags on Castle Street, Hull - geograph.org.uk - 4652708.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_union_flags_on_Castle_Street,_Hull_-_geograph.org.uk_-_4652708.jpg",
+        "width": 1600,
+        "height": 1065,
+        "author": "Ian S",
+        "credit": "Geograph Britain and Ireland",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "attributionRequired": "true",
+        "attribution": "European union flags on Castle Street, Hull by Ian S",
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/46/European_union_flags_on_Castle_Street%2C_Hull_-_geograph.org.uk_-_4652708.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+        "title": "File:Slovak flag and European Union flag together.JPG",
+        "page": "https://commons.wikimedia.org/wiki/File:Slovak_flag_and_European_Union_flag_together.JPG",
+        "width": 5456,
+        "height": 3632,
+        "author": "Kiwiev",
+        "credit": "Own work",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "attributionRequired": "false",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Slovak_flag_and_European_Union_flag_together.JPG/1920px-Slovak_flag_and_European_Union_flag_together.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+        "title": "File:European Union and Bulgarian flag.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:European_Union_and_Bulgarian_flag.jpg",
+        "width": 3496,
+        "height": 2856,
+        "author": "Tiia Monto",
+        "credit": "Own work",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": "true",
+        "attribution": "",
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/European_Union_and_Bulgarian_flag.jpg/1920px-European_Union_and_Bulgarian_flag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+    ]
   }
 }
