@@ -1,17 +1,18 @@
 // BUG-032: descarga las cinco fotos del hero desde Wikimedia Commons a /img/hero
 // y guarda autor, licencia y enlace de cada una en img/hero/creditos.json.
 // Se ejecuta en GitHub Actions (el entorno de trabajo no llega a Commons).
-// Primera pasada (08-12): ninguno de los cinco nombres existía en Commons. Esta pasada
+// Primera pasada (08-12): ninguno de los cinco nombres existía en Commons (las URL daban 404).
+// Tercera pasada: archivos sustitutos elegidos entre las candidatas con licencia libre. Esta pasada
 // sigue redirecciones, comprueba si las URL que usa la web responden y, para las que
 // no existan, guarda candidatas (sin descargarlas) para elegir una con licencia libre.
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const FILES = {
-  parlamento: { file: '2019_European_Parliament_Strasbourg_Hemicycle_(cropped).jpg', q: 'European Parliament Strasbourg hemicycle', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg/1280px-2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg' },
-  comision: { file: 'Berlaymont_from_Schuman_Roundabout_(DSCF7103).jpg', q: 'Berlaymont building Brussels', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg/1280px-Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg' },
-  tribunal: { file: 'Court_of_Justice_of_the_European_Union_(CJEU),_Luxembourg_(cropped).jpg', q: 'Court of Justice of the European Union Luxembourg Kirchberg', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg/1280px-Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg' },
-  consejo: { file: 'European_Council_building,_Justus_Lipsius.jpg', q: 'Justus Lipsius building Brussels', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/European_Council_building%2C_Justus_Lipsius.jpg/1280px-European_Council_building%2C_Justus_Lipsius.jpg' },
-  banderas: { file: 'Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg', q: 'flags of the European Union member states', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg/1280px-Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg' },
+  parlamento: { file: 'European Parliament Strasbourg Hemicycle - Diliff.jpg', q: 'European Parliament Strasbourg hemicycle', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg/1280px-2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg' },
+  comision: { file: 'Berlaymont building Brussels.jpg', q: 'Berlaymont building Brussels', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg/1280px-Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg' },
+  tribunal: { file: 'European Court of Justice (ECJ) in Luxembourg with flags 0017 (1674479483).jpg', q: 'Court of Justice of the European Union Luxembourg Kirchberg', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg/1280px-Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg' },
+  consejo: { file: 'Justus Lipsius building 2007-05-08.jpg', q: 'Justus Lipsius building Brussels', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/European_Council_building%2C_Justus_Lipsius.jpg/1280px-European_Council_building%2C_Justus_Lipsius.jpg' },
+  banderas: { file: '14 EU Member Flags in front of European Parliament in Brussels.jpg', q: 'flags of the European Union member states', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg/1280px-Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg' },
 };
 const UA = 'ElDespachoDeOverton/1.0 (https://eldespachodeoverton.es)';
 const strip = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
