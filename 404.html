@@ -15,6 +15,12 @@
   if(views.indexOf(view) !== -1){
     sessionStorage.setItem('__overton_view__', view === 'debate-del-dia' ? 'home' : view);
   }
+  // Análisis: /analisis/<id>-<slug>/ → /?_art=<id> (index.html restaura la URL y lo abre)
+  var art = path.match(/^\/analisis\/(\d+)/);
+  if(art){
+    location.replace(location.protocol + '//' + location.host + '/?_art=' + art[1]);
+    return;
+  }
   // Redirigir al index preservando query y hash
   var redirect = location.protocol + '//' + location.host + '/' +
     (location.search ? location.search + '&' : '?') + '_404=1' +

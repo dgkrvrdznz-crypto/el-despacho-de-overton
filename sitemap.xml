@@ -132,4 +132,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/terminos-condiciones.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/terms-of-use.html"/>
   </url>
+  <!-- analisis:start -->
+  <url>
+    <loc>https://eldespachodeoverton.es/analisis/2-costa-contra-enel/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- analisis:end -->
 </urlset>
