@@ -2624,6 +2624,8 @@ const db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
 /* ── ROUTING STATE ── */
 let _routerPush = true; // false cuando goView viene de popstate o init (usa replaceState)
+let CURRENT_VIEW = 'home';
+let PENDING_ART = null; // id de análisis pedido por URL, se abre al cargar los datos
 const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta'];
 
 /* ── STATE ── */
@@ -2809,6 +2811,8 @@ function syncThemeUI(){
 /* ── VIEWS ── */
 const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta'];
 function goView(name){
+  CURRENT_VIEW = name;
+  if(currentArtId!==null) closeArtUI(); // BUG-008: navegar cierra el análisis abierto
   ALL_VIEWS.forEach(id => document.getElementById(id).classList.add('hide'));
   const secSubline = document.getElementById('secSubline');
   if(name==='home'){
@@ -3069,9 +3073,36 @@ function renderGrid(){
 
 /* ── ARTICLE MODAL ── */
 let currentArtId = null;
-function openArt(id){
-  const a=enContent('articles',getArts().find(x=>x.id===id)); if(!a) return;
+/* BUG-008: cada análisis tiene su URL, /analisis/<id>-<slug>/ */
+function artSlug(t){
+  return String(t||'').split(':')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'');
+}
+function artPath(a){ const s=artSlug(a.title); return '/analisis/'+a.id+(s?'-'+s:'')+'/'; }
+function viewPath(v){ return (!v||v==='home') ? '/' : '/'+v+'/'; }
+let _artPushed = false; // true si abrir el análisis añadió una entrada al historial
+function setArtMeta(a,path){
+  const url='https://eldespachodeoverton.es'+path;
+  const title=a.title+' — El Despacho de Overton';
+  const desc=(a.summary||a.exec||'').replace(/\s+/g,' ').trim().slice(0,300);
+  document.title=title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content',desc);
+  ['ogTitle','twTitle'].forEach(i=>document.getElementById(i)?.setAttribute('content',title));
+  ['ogDesc','twDesc'].forEach(i=>document.getElementById(i)?.setAttribute('content',desc));
+  document.getElementById('ogUrl')?.setAttribute('content',url);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
+}
+function openArt(id,opts){
+  opts=opts||{};
+  const raw=getArts().find(x=>x.id===id);
+  const a=enContent('articles',raw); if(!a) return;
   currentArtId = id;
+  const path=artPath(raw);
+  if(!opts.fromPop && location.pathname!==path){
+    if(opts.replace){ history.replaceState({art:id,view:CURRENT_VIEW},'',path); _artPushed=false; }
+    else { history.pushState({art:id,view:CURRENT_VIEW},'',path); _artPushed=true; }
+  }
+  setArtMeta(raw,path);
   const typeLabel={sentencia:'Sentencia TJUE',directiva:'Legislación UE',medioambiente:'Medio Ambiente UE',opinion:'Artículo de Opinión',otro:'Documento'};
   document.getElementById('mType').textContent=typeLabel[a.type]||a.type;
   document.getElementById('mCat').textContent=a.cat;
@@ -3093,7 +3124,7 @@ function openArt(id){
     document.getElementById('mImps').innerHTML=(a.impacts||[]).map(p=>`<div class="imp-row"><div class="imp-dot"></div><span>${p}</span></div>`).join('');
   }
   // Share links
-  const url = encodeURIComponent('https://eldespachodeoverton.es');
+  const url = encodeURIComponent('https://eldespachodeoverton.es'+path);
   const txt = encodeURIComponent(a.title+' — El Despacho de Overton');
   document.getElementById('shareWa').href=`https://wa.me/?text=${txt}%20${url}`;
   document.getElementById('shareTw').href=`https://x.com/intent/tweet?text=${txt}&url=${url}`;
@@ -3110,7 +3141,14 @@ function openArt(id){
   loadReactions(id);
   if(window.foroArticleBlock) foroArticleBlock(id);
 }
-function closeArt(){ document.getElementById('artOverlay').classList.remove('open'); document.body.style.overflow=''; currentArtId=null; }
+function closeArtUI(){ document.getElementById('artOverlay').classList.remove('open'); document.body.style.overflow=''; currentArtId=null; }
+function closeArt(){
+  if(currentArtId===null) return;
+  if(_artPushed && history.state && history.state.art===currentArtId){ _artPushed=false; history.back(); return; } // popstate cierra
+  closeArtUI();
+  if(/^\/analisis\//.test(location.pathname)) history.replaceState({view:CURRENT_VIEW},'',viewPath(CURRENT_VIEW));
+  updateSEOMeta(CURRENT_VIEW);
+}
 function overlayClick(e){ if(e.target===document.getElementById('artOverlay')) closeArt(); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&currentArtId!==null) closeArt(); });
 
@@ -4818,6 +4856,16 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
       history.replaceState(history.state,'',location.pathname+(qs==='?'?'':qs)+location.hash);
       if(!ssView) document.getElementById('notFoundNotice')?.classList.remove('hide');
     }
+    // BUG-008: análisis abierto por URL (/analisis/2-…/ o, desde 404.html, /?_art=2)
+    const artQ = location.search.match(/[?&]_art=(\d+)/);
+    const artP = location.pathname.match(/^\/analisis\/(\d+)/);
+    if(artQ || artP){
+      PENDING_ART = Number((artQ||artP)[1]);
+      if(artQ){ const qs=location.search.replace(/[?&]_art=\d+(?=&|$)/,'').replace(/^&/,'?'); history.replaceState({view:'home'},'','/'+(qs==='?'?'':qs)+location.hash); }
+      goView('home');
+      _routerPush = true;
+      return;
+    }
     if(ssView && !VALID_VIEWS.includes(ssView)) sessionStorage.removeItem('__overton_view__');
     if(ssView && VALID_VIEWS.includes(ssView)){
       sessionStorage.removeItem('__overton_view__');
@@ -4850,11 +4898,22 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
   ]);
   renderGrid();
   updateStats(); // antes solo se calculaba antes de cargar los artículos → siempre 0
+  if(PENDING_ART!==null){
+    const id=PENDING_ART; PENDING_ART=null;
+    if(getArts().some(x=>x.id===id)) openArt(id,{replace:true});
+    else document.getElementById('notFoundNotice')?.classList.remove('hide');
+  }
 })();
 
 /* ── POPSTATE — botón atrás/adelante del navegador ── */
 window.addEventListener('popstate', function(e){
-  const view = (e.state && e.state.view) ||
+  const st = e.state || {};
+  const m = location.pathname.match(/^\/analisis\/(\d+)/);
+  // BUG-008: adelante hacia un análisis
+  if(st.art || m){ openArt(Number(st.art || m[1]),{fromPop:true}); _artPushed=false; return; }
+  // Atrás desde un análisis: se cierra sin recargar la vista ni mover el scroll
+  if(currentArtId!==null && (st.view||'home')===CURRENT_VIEW){ closeArtUI(); updateSEOMeta(CURRENT_VIEW); return; }
+  const view = st.view ||
                location.pathname.replace(/^\/|\/$/g,'') ||
                'home';
   _routerPush = false; // popstate nunca hace pushState
