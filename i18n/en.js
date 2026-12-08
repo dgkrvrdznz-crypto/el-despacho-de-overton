@@ -48,6 +48,7 @@ var D = {
 "Parlamento Europeo · Estrasburgo":"European Parliament · Strasbourg",
 "Comisión Europea · Berlaymont":"European Commission · Berlaymont",
 "Tribunal de Justicia · Luxemburgo":"Court of Justice · Luxembourg",
+"Fotos del encabezado, reducidas, vía Wikimedia Commons:":"Header photos, resized, via Wikimedia Commons:",
 "Consejo de la UE · Justus Lipsius, Bruselas":"Council of the EU · Justus Lipsius, Brussels",
 "27 Estados Miembros · Unión Europea":"27 Member States · European Union",
 "Sentencias analizadas":"Judgments analysed",

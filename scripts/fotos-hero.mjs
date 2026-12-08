@@ -1,6 +1,7 @@
 // BUG-032: descarga las cinco fotos del hero desde Wikimedia Commons a /img/hero
 // y guarda autor, licencia y enlace de cada una en img/hero/creditos.json.
-// Se ejecuta en GitHub Actions (el entorno de trabajo no llega a Commons).
+// Se ejecutó con una tarea de GitHub Actions de un solo uso (ya borrada), porque el entorno
+// de trabajo no llega a Commons. Las .jpg resultantes se pasaron a WebP (1600 y 960 px).
 // Primera pasada (08-12): ninguno de los cinco nombres existía en Commons (las URL daban 404).
 // Tercera pasada: archivos sustitutos elegidos entre las candidatas con licencia libre. Esta pasada
 // sigue redirecciones, comprueba si las URL que usa la web responden y, para las que

@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=11"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
+    document.write('<script src="/i18n/en.js?v=12"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -355,7 +355,7 @@ header{position:sticky;top:0;z-index:90;background:var(--surface);border-bottom:
 .hero-slides{position:absolute;inset:0;z-index:0}
 .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2s ease;will-change:opacity}
 .hero-slide.active{opacity:1}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,34,68,.62) 0%,rgba(26,79,140,.52) 50%,rgba(13,48,104,.60) 100%);z-index:1}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,34,68,.84) 0%,rgba(20,60,115,.78) 50%,rgba(13,48,104,.86) 100%);z-index:1} /* BUG-032: más opaco ahora que las fotos cargan de verdad, para que el texto se lea */
 .hero-mesh{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 70% 60% at 75% 50%,rgba(201,162,39,.10),transparent 70%),radial-gradient(ellipse 50% 80% at 10% 80%,rgba(45,109,181,.15),transparent 60%);pointer-events:none}
 .hero-content{position:relative;z-index:3;width:100%;max-width:860px;margin:0 auto}
 .hero-caption{position:absolute;bottom:16px;right:20px;z-index:4;font-size:.6rem;color:rgba(255,255,255,.28);letter-spacing:.12em;text-transform:uppercase}
@@ -1179,6 +1179,8 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 /* Bottom bar */
 .foot-bottom-bar{border-top:1px solid rgba(255,255,255,.07);padding:16px 24px}
 .foot-bottom-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-credits{max-width:1180px;margin:10px auto 0;padding:0 24px;font-size:.66rem;line-height:1.5;color:rgba(255,255,255,.38)}
+.foot-credits a{color:inherit;text-decoration:underline}
 .foot-copy{font-size:.68rem;color:rgba(255,255,255,.22)}
 .foot-legal{display:flex;gap:20px}
 .foot-legal-lnk{font-size:.68rem;color:rgba(255,255,255,.28);transition:color .18s}
@@ -1572,12 +1574,18 @@ footer{border-top:3px solid var(--gold)}
   <section class="hero">
     <!-- Background slideshow -->
     <div class="hero-slides" id="heroSlides">
-      <div class="hero-slide active" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg/1280px-2019_European_Parliament_Strasbourg_Hemicycle_%28cropped%29.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg/1280px-Berlaymont_from_Schuman_Roundabout_%28DSCF7103%29.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg/1280px-Court_of_Justice_of_the_European_Union_%28CJEU%29%2C_Luxembourg_%28cropped%29.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/European_Council_building%2C_Justus_Lipsius.jpg/1280px-European_Council_building%2C_Justus_Lipsius.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg/1280px-Flags_of_the_European_Union_and_of_the_Member_States_of_the_EU.jpg')"></div>
+      <!-- BUG-032/BUG-054: fotos alojadas en /img/hero (las de Wikimedia daban 404); créditos en el pie.
+           Solo se descarga la primera; cada una de las demás, justo antes de mostrarse. -->
+      <div class="hero-slide active" data-k="parlamento"></div>
+      <div class="hero-slide" data-k="comision"></div>
+      <div class="hero-slide" data-k="tribunal"></div>
+      <div class="hero-slide" data-k="consejo"></div>
+      <div class="hero-slide" data-k="banderas"></div>
     </div>
+    <script>
+    function heroBg(el){ if(el&&!el.style.backgroundImage) el.style.backgroundImage="url('/img/hero/"+el.dataset.k+"-"+(innerWidth*(devicePixelRatio||1)>1400?1600:960)+".webp')"; }
+    heroBg(document.querySelector('#heroSlides .hero-slide'));
+    </script>
     <div class="hero-overlay"></div>
     <div class="hero-mesh"></div>
     <!-- Content -->
@@ -2572,6 +2580,7 @@ footer{border-top:3px solid var(--gold)}
         <a href="#" onclick="openAdminLogin();return false" rel="nofollow">Acceso editorial</a>
       </nav>
     </div>
+    <p class="foot-credits"><span>Fotos del encabezado, reducidas, vía Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:European_Parliament_Strasbourg_Hemicycle_-_Diliff.jpg" target="_blank" rel="noopener">Diliff</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Berlaymont_building_Brussels.jpg" target="_blank" rel="noopener">KenSwe72</a> (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener license">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:European_Court_of_Justice_(ECJ)_in_Luxembourg_with_flags_0017_(1674479483).jpg" target="_blank" rel="noopener">Cédric Puisney</a> (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Justus_Lipsius_building_2007-05-08.jpg" target="_blank" rel="noopener">Szilas</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:14_EU_Member_Flags_in_front_of_European_Parliament_in_Brussels.jpg" target="_blank" rel="noopener">Marek Ślusarczyk (Tupungato)</a> (<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener license">CC BY 3.0</a>).</p>
   </div>
 
   <!-- Hidden sponsors section for admin -->
@@ -4936,9 +4945,11 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
   const capEl=document.getElementById('heroCaption');
   if(!slides.length) return;
   let idx=0;
+  setTimeout(()=>heroBg(slides[1]),3000);
   setInterval(()=>{
     slides[idx].classList.remove('active');
     idx=(idx+1)%slides.length;
+    heroBg(slides[idx]); heroBg(slides[(idx+1)%slides.length]); // la siguiente ya precargada
     slides[idx].classList.add('active');
     if(capEl) capEl.textContent=captions[idx]||'';
   },7000);
