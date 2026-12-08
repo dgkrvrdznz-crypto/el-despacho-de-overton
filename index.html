@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=6"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
+    document.write('<script src="/i18n/en.js?v=7"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -272,6 +272,7 @@ a{text-decoration:none;color:inherit}
 button{font-family:var(--fb);cursor:pointer}
 textarea,input,select{font-family:var(--fb)}
 .hide{display:none!important}
+.empty-glos{margin:0 0 16px;font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
@@ -1770,6 +1771,7 @@ footer{border-top:3px solid var(--gold)}
     </div>
     <p id="secSubline" style="color:var(--muted);font-size:.84rem;margin:-14px 0 18px;font-style:italic">Aquí no hace falta que seas experto. Hace falta que tengas criterio.</p>
     <div class="chips" id="chipsRow"></div>
+    <div class="empty-glos hide" id="glosSuggest" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
   </div>
 </div>
@@ -1851,16 +1853,15 @@ footer{border-top:3px solid var(--gold)}
           <div class="fgrp">
             <label class="flbl">Categoría *</label>
             <select class="fsel" id="fCat">
-              <option value="Privacidad">🔒 Privacidad</option>
-              <option value="Economía">💶 Economía</option>
-              <option value="Laboral">👷 Laboral</option>
-              <option value="Consumo">🛒 Consumo</option>
-              <option value="Medio Ambiente">🌿 Medio Ambiente</option>
-              <option value="Digital">💻 Digital</option>
-              <option value="Derechos Fundamentales">🏛️ Derechos Fundamentales</option>
-              <option value="Sanidad">🏥 Sanidad</option>
-              <option value="Migración">✈️ Migración</option>
-              <option value="Otro">📁 Otro</option>
+              <!-- BUG-023: lista cerrada de materias -->
+              <option value="Principios y fuentes">Principios y fuentes</option>
+              <option value="Tutela judicial y cuestión prejudicial">Tutela judicial y cuestión prejudicial</option>
+              <option value="Mercado interior y competencia">Mercado interior y competencia</option>
+              <option value="Datos y Derecho digital">Datos y Derecho digital</option>
+              <option value="Derecho internacional privado europeo">Derecho internacional privado europeo</option>
+              <option value="Estado de Derecho y derechos fundamentales">Estado de Derecho y derechos fundamentales</option>
+              <option value="Medio ambiente y clima">Medio ambiente y clima</option>
+              <option value="Acción exterior y Derecho internacional">Acción exterior y Derecho internacional</option>
             </select>
           </div>
           <div class="fgrp">
@@ -2388,7 +2389,7 @@ footer{border-top:3px solid var(--gold)}
 </div>
 
 <!-- ════════════════════ ¿QUIERES PUBLICAR? ════════════════════ -->
-<div class="contrib-sec">
+<div class="contrib-sec" id="contribSection">
   <div class="contrib-in">
     <div class="contrib-icon">✍️</div>
     <div class="contrib-title">¿Quieres <em>publicar</em> con nosotros?</div>
@@ -2867,6 +2868,7 @@ function goView(name){
     document.getElementById('view-pregunta').classList.remove('hide');
     dqInit();
   }
+  syncSharedBlocks(name);
   document.querySelectorAll('.nl').forEach(n=>n.classList.toggle('on',n.dataset.v===name));
   document.querySelectorAll('.mnl').forEach(n=>n.classList.toggle('on',n.dataset.v===name));
   renderGrid();
@@ -2878,6 +2880,23 @@ function goView(name){
     else            history.replaceState({view:name},'',newPath);
   }
   updateSEOMeta(name);
+}
+
+/* BUG-020: debate semanal, «¿Quieres publicar?» y newsletter solo donde encajan.
+   Antes salían debajo de todas las vistas (en Comunidad, dos veces; en la Pregunta del día, encima de la pregunta). */
+const SHARED_BLOCKS = {
+  home:     ['debateSection','contribSection','view-newsletter'],
+  about:    ['contribSection','view-newsletter'],
+  glosario: ['view-newsletter'],
+  sentencias:['view-newsletter'], directivas:['view-newsletter'], medioambiente:['view-newsletter'],
+  opinion:  ['view-newsletter'], otros:['view-newsletter'],
+  comunidad:[], pregunta:[], admin:[]
+};
+function syncSharedBlocks(name){
+  const show = SHARED_BLOCKS[name] || SHARED_BLOCKS.home;
+  ['debateSection','contribSection','view-newsletter'].forEach(id=>{
+    document.getElementById(id)?.classList.toggle('hide', !show.includes(id));
+  });
 }
 
 const SEO_META={
@@ -3012,10 +3031,33 @@ function updateSectionLinks(published){
   });
 }
 
+/* ── BÚSQUEDA (BUG-024): sin distinguir tildes ni mayúsculas, en todo el texto, todas las palabras ── */
+function fold(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function matchesAll(q, fields){
+  const hay=fold(fields.filter(Boolean).join(' \n '));
+  return fold(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
+function artMatches(a,q){
+  return matchesAll(q,[a.title,a.summary,a.exec,a.detail,a.opinionContent,a.ref,a.cat,(a.impacts||[]).join(' ')]);
+}
+function glossaryHits(q,max){
+  if(!q||!GLOSSARY.length) return [];
+  const list=window.OVERTON_LANG==='en'?GLOSSARY.map(g=>enContent('glossary',g)):GLOSSARY;
+  const words=fold(q).split(/\s+/).filter(w=>w.length>=4);
+  const byTerm=list.filter(g=>matchesAll(q,[g.term]));
+  const some=list.filter(g=>!byTerm.includes(g)&&words.length&&words.some(w=>fold(g.term).includes(w)));
+  return byTerm.concat(some).slice(0,max||4);
+}
+function openGlossaryTerm(term){
+  goView('glosario');
+  const i=document.getElementById('glosSearch'); if(i){ i.value=term; }
+  if(GLOSSARY.length) renderGlossary();
+}
+
 /* ── GRID ── */
 function renderGrid(){
   buildChips();
-  const q=document.getElementById('srchInput').value.toLowerCase().trim();
+  const q=document.getElementById('srchInput').value.trim();
   const now = new Date();
   const filtered=getArts().map(a=>enContent('articles',a)).filter(a=>{
     if(!loggedIn){
@@ -3024,10 +3066,17 @@ function renderGrid(){
     }
     if(activeTab!=='all'&&a.type!==activeTab) return false;
     if(activeCat!=='all'&&a.cat!==activeCat) return false;
-    if(q&&!(a.title.toLowerCase().includes(q)||a.summary.toLowerCase().includes(q)||a.cat.toLowerCase().includes(q))) return false;
+    if(q&&!artMatches(a,q)) return false;
     return true;
   });
   const grid=document.getElementById('grid');
+  // BUG-024: términos del glosario que coinciden con la búsqueda
+  const sug=document.getElementById('glosSuggest');
+  if(sug){
+    const gh=q?glossaryHits(q,4):[];
+    sug.classList.toggle('hide',!gh.length);
+    sug.innerHTML=gh.length?`<span>En el glosario:</span> ${gh.map(g=>`<button class="chip" data-term="${esc(g.term)}" onclick="openGlossaryTerm(this.dataset.term)">${esc(g.term)}</button>`).join(' ')}`:'';
+  }
   if(!filtered.length){
     if(!ARTS_LOADED){
       grid.innerHTML=`<div class="empty"><p>Cargando análisis…</p></div>`;
@@ -3798,7 +3847,11 @@ function loadEdit(id){
   document.getElementById('editId').value=id;
   document.getElementById('formTitle').textContent='Editar artículo';
   document.getElementById('fType').value=a.type;
-  document.getElementById('fCat').value=a.cat;
+  const fCat=document.getElementById('fCat');
+  if(a.cat && ![...fCat.options].some(op=>op.value===a.cat)){ // categoría antigua: se conserva para no perderla al guardar
+    const op=document.createElement('option'); op.value=a.cat; op.textContent=a.cat+' (antigua)'; op.dataset.legacy='1'; fCat.appendChild(op);
+  }
+  fCat.value=a.cat;
   document.getElementById('fRef').value=a.ref||'';
   document.getElementById('fMins').value=a.mins||5;
   if(document.getElementById('fStatus')) document.getElementById('fStatus').value=a.status||'published';
@@ -4561,17 +4614,14 @@ function setGlosCat(cat){
 
 function renderGlossary(){
   buildGlossCats();
-  const q=(document.getElementById('glosSearch')?.value||'').toLowerCase().trim();
+  const q=(document.getElementById('glosSearch')?.value||'').trim();
   const list=window.OVERTON_LANG==='en'
     ? GLOSSARY.map(g=>enContent('glossary',g)).sort((a,b)=>a.term.localeCompare(b.term,'en'))
     : GLOSSARY;
   const filtered=list.filter(g=>{
     if(glosActiveCat!=='all'&&g.category!==glosActiveCat) return false;
     if(q&&!(
-      g.term.toLowerCase().includes(q)||
-      (g.definition||'').toLowerCase().includes(q)||
-      (g.simple_explanation||'').toLowerCase().includes(q)||
-      (g.practical_example||'').toLowerCase().includes(q)
+      matchesAll(q,[g.term,g.definition,g.simple_explanation,g.practical_example])
     )) return false;
     return true;
   });
@@ -5568,7 +5618,7 @@ if(window.OVERTON_LANG==='en'){
    esconden todos los artículos. Si no lo ha escrito el visitante, se limpia. */
 (function(){
   const inp=document.getElementById('srchInput'); if(!inp) return;
-  let typed=false; inp.addEventListener('keydown',()=>{typed=true;});
+  let typed=false; const mark=()=>{typed=true;}; ['keydown','paste','drop'].forEach(ev=>inp.addEventListener(ev,mark)); // PR #4: pegar o arrastrar también cuenta
   const clean=()=>{ if(!typed && inp.value && document.activeElement!==inp){ inp.value=''; if(typeof renderGrid==='function') renderGrid(); } };
   [300,1000,2500].forEach(t=>setTimeout(clean,t));
 })();

@@ -104,6 +104,15 @@ var D = {
 "Sanidad":"Health",
 "Migración":"Migration",
 "Otro":"Other",
+"En el glosario:":"In the glossary:",
+"Principios y fuentes":"Principles and sources",
+"Tutela judicial y cuestión prejudicial":"Judicial protection and preliminary references",
+"Mercado interior y competencia":"Internal market and competition",
+"Datos y Derecho digital":"Data and digital law",
+"Derecho internacional privado europeo":"European private international law",
+"Estado de Derecho y derechos fundamentales":"Rule of law and fundamental rights",
+"Medio ambiente y clima":"Environment and climate",
+"Acción exterior y Derecho internacional":"External action and international law",
 
 /* Ventana del artículo */
 "Sentencia TJUE":"CJEU Judgment",
