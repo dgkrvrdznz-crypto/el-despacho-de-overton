@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════════
    Traducciones al inglés del contenido guardado en Supabase
-   (glosario y artículos).
+   (glosario, artículos y preguntas de la encuesta semanal, tabla debate).
    Campos de artículos: title, date, ref, summary, exec, detail,
    impShort, impacts[], opinionContent. Solo se carga en la versión EN.
    Clave = id de la fila en Supabase. Si un id no está aquí, se
@@ -177,5 +177,25 @@ articles: {
   "It opened the debate, still alive today, over who has the last word: the Court of Justice or national constitutional courts."
  ]
 }
+},
+debate: {
+1:{question:"Should the European Union have its own standing army?"},
+2:{question:"Is the EU a useful body for the development of civilisation?"},
+3:{question:"Has Spain lost real sovereignty by belonging to the EU?"},
+4:{question:"Has European integration gone too far?"},
+5:{question:"Is the European Commission too independent of citizens?"},
+6:{question:"Have the Member States lost their legal sovereignty?"},
+7:{question:"Was Brexit the right decision for the United Kingdom?"},
+8:{question:"Should the EU be able to sanction non-compliant States more severely?"},
+9:{question:"Are small States over-represented in the EU?"},
+10:{question:"Should the EU intervene in the domestic policies of the States?"},
+11:{question:"Is the EU a global power in international law?"},
+12:{question:"Is the EU's foreign policy weak and ineffective?"},
+13:{question:"Should the EU have its own seat at the UN?"},
+14:{question:"Does the EU impose its values on the rest of the world?"},
+15:{question:"Does the EU really respect international law in its external action?"},
+16:{question:"Do European citizens have enough influence in the EU?"},
+17:{question:"Should the Schengen system be kept as it is?"},
+18:{question:"Has the euro really benefited all Member States?"}
 }
 };

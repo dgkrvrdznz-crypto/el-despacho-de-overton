@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=10"><\/script><script src="/i18n/content-en.js?v=3"><\/script>');
+    document.write('<script src="/i18n/en.js?v=11"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -1213,6 +1213,7 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 .dq-badge-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:dq-pulse 2s ease-in-out infinite}
 @keyframes dq-pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .dq-topic-tag{font-size:.71rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);background:rgba(201,162,39,.1);padding:4px 11px;border-radius:12px;border:1px solid rgba(201,162,39,.2)}
+.dq-lang-note{font-size:.82rem;line-height:1.5;color:var(--muted);background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:0 0 16px}
 .dq-timer{font-size:.7rem;color:var(--faint);text-align:right}
 .dq-timer strong{color:var(--muted);font-weight:600}
 .dq-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:36px 40px;box-shadow:var(--sh-md);margin-bottom:24px}
@@ -2371,7 +2372,7 @@ footer{border-top:3px solid var(--gold)}
 
     <!-- ── DEBATE INLINE ── -->
     <div class="com-debate-inline" id="comDebateInline">
-      <div class="com-debate-pill">🗳️ Debate del día</div>
+      <div class="com-debate-pill">🗳️ Debate de la semana</div>
       <div class="com-debate-q" id="comDebateQ">Cargando debate…</div>
       <div class="com-debate-btns" id="comDebateBtns">
         <button class="debate-vote-btn yes" onclick="voteDebateProxy('yes')">✓ Sí</button>
@@ -2473,6 +2474,8 @@ footer{border-top:3px solid var(--gold)}
       </div>
       <div class="dq-timer">Siguiente pregunta en <strong id="dqCountdown">—</strong></div>
     </div>
+    <!-- BUG-025: las 57 preguntas se traducirán al revisarlas (BUG-004); mientras, aviso honesto en inglés -->
+    <p class="dq-lang-note" id="dqLangNote" hidden>The daily question is only available in Spanish for now. English versions will come with the content review.</p>
 
     <!-- Main question card -->
     <div class="dq-card" id="dqCard">
@@ -2905,7 +2908,9 @@ function goView(name){
     if(window.foroShow) foroShow();
   } else if(name==='pregunta'){
     document.getElementById('view-pregunta').classList.remove('hide');
-    dqInit();
+    // BUG-053: al entrar directamente por /pregunta/, goView corre antes de que exista dqState
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>dqInit(),{once:true});
+    else dqInit();
   }
   syncSharedBlocks(name);
   document.querySelectorAll('.nl').forEach(n=>n.classList.toggle('on',n.dataset.v===name));
@@ -3387,7 +3392,7 @@ const DAILY_DEBATES=[
 let debateData=null;
 function loadDebate(){
   // SYNC: muestra debate del array local inmediatamente (sin esperar red)
-  const dayIdx=Math.floor(Date.now()/86400000)%DAILY_DEBATES.length;
+  const dayIdx=Math.floor(Date.now()/(7*86400000))%DAILY_DEBATES.length; // BUG-019: «de la semana», cambia cada 7 días
   const question=DAILY_DEBATES[dayIdx];
   const key='overton_debate_day_'+dayIdx;
   const votesKey='overton_debate_votes_'+dayIdx;
@@ -3403,8 +3408,9 @@ function loadDebate(){
 
 async function loadDebateFromDB(){
   try{
-    const {data}=await db.from('debate').select('*').eq('active',true).limit(1).maybeSingle();
-    if(!data||!data.question) return;
+    const {data:row}=await db.from('debate').select('*').eq('active',true).limit(1).maybeSingle();
+    if(!row||!row.question) return;
+    const data=enContent('debate',row); // BUG-025: pregunta traducida en la versión inglesa
     const key='overton_debate_db_'+data.id;
     const voted=localStorage.getItem(key);
     debateData={id:key,question:data.question,yes_count:data.yes_count||0,no_count:data.no_count||0,dbId:data.id};
@@ -3453,7 +3459,7 @@ function voteDebate(vote){
         else { console.log('[Debate] Voto guardado en DB'); }
       });
   } else {
-    const dayIdx=Math.floor(Date.now()/86400000)%DAILY_DEBATES.length;
+    const dayIdx=Math.floor(Date.now()/(7*86400000))%DAILY_DEBATES.length; // BUG-019: «de la semana», cambia cada 7 días
     const votesKey='overton_debate_votes_'+dayIdx;
     const votes=JSON.parse(localStorage.getItem(votesKey)||'{"yes":0,"no":0}');
     votes[vote]=(votes[vote]||0)+1;
@@ -5147,7 +5153,7 @@ function getDQIndex(){
   const now = new Date();
   const msPerDay = 86400000;
   const daysSinceBase = Math.floor((now - DQ_BASE_DATE) / msPerDay);
-  return Math.floor(daysSinceBase / 2) % DQ_BANK.length;
+  return daysSinceBase % DQ_BANK.length; // BUG-019: cambia cada día, como dice su nombre (antes cada 2)
 }
 
 function getDQHistoryIndices(count){
@@ -5165,8 +5171,7 @@ function getDQNextChange(){
   const msPerDay = 86400000;
   const daysSinceBase = Math.floor((now - DQ_BASE_DATE) / msPerDay);
   const msIntoCycle = (now - DQ_BASE_DATE) - daysSinceBase * msPerDay;
-  const cycleDay = daysSinceBase % 2; // 0 o 1
-  const msLeft = (2 - cycleDay) * msPerDay - msIntoCycle;
+  const msLeft = msPerDay - msIntoCycle;
   const h = Math.floor(msLeft / 3600000);
   const m = Math.floor((msLeft % 3600000) / 60000);
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
@@ -5409,6 +5414,7 @@ async function dqRenderHistory(){
 /* ── INICIALIZACIÓN ──────────────────────────────────── */
 async function dqInit(){
   dqState.idx = getDQIndex();
+  { const n=document.getElementById('dqLangNote'); if(n) n.hidden = window.OVERTON_LANG!=='en'; }
   const q = DQ_BANK[dqState.idx];
   // Recuperar voto local
   const localKey = `dq_vote_${dqState.idx}`;
