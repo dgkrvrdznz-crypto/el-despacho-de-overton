@@ -18,6 +18,7 @@ export function artSlug(t) {
 }
 const artDir = a => { const s = artSlug(a.title); return `${a.id}${s ? '-' + s : ''}`; };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fechaEs = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 const TYPE = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Documento' };
 
 // El cuerpo lo escribe el editor desde el panel (puede llevar enlaces <a>); se respeta igual que en la web.
@@ -44,7 +45,7 @@ function page(a) {
   const desc = String(a.summary || a.exec || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const iso = (a.created_at || '').slice(0, 10);
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, url,
-    image: `${SITE}/og-default.png`, datePublished: iso || undefined, inLanguage: 'es',
+    image: `${SITE}/og-default.png`, datePublished: iso || undefined, dateModified: a.updated_at ? a.updated_at.slice(0, 10) : undefined, inLanguage: 'es',
     publisher: { '@type': 'Organization', name: 'El Despacho de Overton', url: SITE + '/' },
     mainEntityOfPage: url };
   const impacts = Array.isArray(a.impacts) ? a.impacts : [];
@@ -90,6 +91,7 @@ h1{font-family:Georgia,serif;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.
 h2{font-size:.86rem;letter-spacing:.06em;color:var(--blue);margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
 p,li{font-size:.98rem;margin-bottom:12px}ul{margin:0 0 14px 20px}
 a{color:var(--blue)}
+.ficha{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.85rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:-10px 0 22px}.ficha dt{color:var(--muted);font-weight:600}.ficha dd{overflow-wrap:anywhere}
 .cta{margin-top:40px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.92rem}
 .cta a{font-weight:700}
 footer{text-align:center;font-size:.78rem;color:var(--muted);padding:24px 16px 40px}
@@ -102,7 +104,8 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding:24px 16px 4
 <div class="crumb"><a href="/">Inicio</a> › Análisis</div>
 <div class="meta">${esc(TYPE[a.type] || 'Análisis')}${a.cat ? ' · ' + esc(a.cat) : ''}</div>
 <h1>${esc(a.title)}</h1>
-<p class="ref">${esc(a.ref || '')}${a.date ? ' · Publicado el ' + esc(a.date) : ''}</p>
+<p class="ref">${esc(a.ref || '')}${a.date ? ' · Publicado el ' + esc(a.date) : ''}${a.updated_at ? ' · Actualizado el ' + esc(fechaEs(a.updated_at)) : ''}</p>
+${(a.ecli || /^https:\/\//.test(a.source_url || '')) ? `<dl class="ficha">${a.ecli ? `<dt>ECLI</dt><dd>${esc(a.ecli)}</dd>` : ''}${/^https:\/\//.test(a.source_url || '') ? `<dt>Texto oficial</dt><dd><a href="${esc(a.source_url)}" rel="noopener">${esc(new URL(a.source_url).hostname.replace(/^www\./, ''))} ↗</a></dd>` : ''}</dl>` : ''}
 ${main}
 <div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
 </main>
