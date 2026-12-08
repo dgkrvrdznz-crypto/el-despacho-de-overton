@@ -1,7 +1,7 @@
-/* El Despacho de Overton — Service Worker v4
+/* El Despacho de Overton — Service Worker v5
    Siempre red primero: la copia guardada solo se usa si no hay conexión.
    Así una versión vieja guardada en el navegador nunca puede tapar la nueva. */
-const CACHE = 'overton-v4';
+const CACHE = 'overton-v5';
 const PRECACHE = ['/', '/manifest.json', '/logo.png'];
 
 self.addEventListener('install', e => {
@@ -28,11 +28,13 @@ self.addEventListener('fetch', e => {
     fetch(req).then(res => {
       if (res.ok && (req.mode === 'navigate' || PRECACHE.includes(url.pathname))) {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req.mode === 'navigate' ? '/' : req, copy)).catch(() => {});
+        // BUG-049: cada página se guarda con su propia dirección (antes todas pisaban la copia de «/»)
+        caches.open(CACHE).then(c => c.put(req.mode === 'navigate' ? url.origin + url.pathname : req, copy)).catch(() => {});
       }
       return res;
     }).catch(() =>
-      caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('/') : Response.error()))
+      caches.match(req.mode === 'navigate' ? url.origin + url.pathname : req)
+        .then(r => r || (req.mode === 'navigate' ? caches.match('/') : Response.error()))
     )
   );
 });
