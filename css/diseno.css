@@ -357,3 +357,53 @@ html.rd .card.rd-lead .c-photo-wrap{display:block;grid-column:1;grid-row:1/span 
 html.rd .card.rd-lead .c-photo-wrap img{height:100%}
 /* 12 estrellas de la UE en el pie, discretas, en oro */
 html.rd .foot-eu-stars{display:block;font-size:.7rem;letter-spacing:.5em;color:var(--rd-gold);text-align:left;margin:0 0 14px;padding:0}
+
+/* ===== Etapa 2: sistema común (ventanas, avisos, idioma, menú móvil, pie) ===== */
+/* Ventanas: papel, filo fino, sin esquinas ni sombra */
+html.rd .adm-box,html.rd .cb-modal,html.rd .legal-modal{background:var(--rd-bg)!important;color:var(--rd-fg)!important;border:1px solid var(--rd-fg);border-radius:0!important;box-shadow:none!important;animation:none}
+html.rd .adm-ov,html.rd .cb-overlay,html.rd .legal-ov{background:rgba(13,20,36,.55)!important;backdrop-filter:blur(6px)}
+html.rd .cb-modal-h,html.rd .cb-modal-f{background:transparent!important;border-color:var(--hair)!important}
+html.rd .cb-modal-h h3{font:400 clamp(1.8rem,3vw,2.4rem)/1 var(--rd-serif)!important;color:var(--rd-fg)!important;letter-spacing:-.015em}
+html.rd .cb-modal-h p,html.rd .cb-cat-desc{color:var(--rd-muted)!important;font-family:var(--rd-sans)}
+html.rd .cb-cat{border-color:var(--hair)!important}
+html.rd .cb-cat-name{font:500 .75rem/1.2 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg)!important}
+html.rd .cb-tog .cb-slider{background:var(--hair)!important}
+html.rd .cb-tog input:checked + .cb-slider{background:var(--rd-gold)!important}
+html.rd .cb-tog input:disabled + .cb-slider{background:var(--rd-muted)!important;opacity:.45}
+/* Botones comunes: píldora, mono en mayúsculas */
+html.rd .cb-btn,html.rd .adm-ov .btn,html.rd .adm-ov button{border-radius:999px!important}
+html.rd .cb-btn{font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.95em 1.4em!important}
+html.rd .cb-btn-reject,html.rd .cb-btn-config{background:transparent!important;color:var(--rd-fg)!important;border:1px solid var(--rd-fg)!important}
+html.rd .cb-btn-reject:hover,html.rd .cb-btn-config:hover{background:var(--rd-fg)!important;color:var(--rd-bg)!important}
+html.rd .cb-btn-accept{background:var(--rd-gold)!important;color:var(--rd-ink)!important;border-color:var(--rd-gold)!important}
+/* Banner de cookies (si se vuelve a mostrar), con la misma tinta del pie */
+html.rd #cookieBanner{background:var(--rd-night)!important;box-shadow:none!important;border-top:1px solid rgba(236,231,220,.18)}
+html.rd #cookieBanner .cb-btn-reject,html.rd #cookieBanner .cb-btn-config{color:#ECE7DC!important;border-color:rgba(236,231,220,.6)!important}
+/* Ventana legal */
+html.rd .legal-close{border-radius:999px;background:transparent;border:1px solid var(--rd-fg);color:var(--rd-fg)}
+html.rd .legal-modal h1,html.rd .legal-modal h2{font-family:var(--rd-serif)!important;font-weight:400!important;color:var(--rd-fg)!important;letter-spacing:-.01em}
+html.rd .legal-modal p,html.rd .legal-modal li{font-family:var(--rd-sans);color:var(--rd-fg)}
+html.rd .legal-modal a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
+/* Selector de idioma: la opción activa en tinta sobre papel, también en oscuro */
+html.rd .lang-sw-knob{background:var(--rd-fg)!important;box-shadow:none!important}
+html.rd .lang-sw-opt{color:var(--rd-muted)!important}
+html.rd .lang-sw[aria-checked=false] .lang-sw-opt-es,html.rd .lang-sw[aria-checked=true] .lang-sw-opt-en{color:var(--rd-bg)!important}
+/* Menú móvil: cabecera con el nombre en su sitio */
+html.rd .mobile-nav-hdr{background:var(--rd-bg)!important;border-color:var(--hair)!important;padding:16px 20px}
+html.rd .mobile-nav-hdr .logo-name{position:static!important;transform:none!important;height:auto!important;line-height:1.1!important;font:400 1.35rem/1.1 var(--rd-serif)!important;color:var(--rd-fg)}
+html.rd .mobile-nav-hdr .logo-name em{color:inherit!important;font-style:italic!important}
+html.rd .mobile-nav-hdr .ico-btn{border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--rd-fg)}
+/* Aviso de página no encontrada */
+html.rd .nf-notice{background:var(--rd-ink)!important;border:0!important;color:#ECE7DC}
+html.rd .nf-in{max-width:none;padding:14px var(--rd-m)}
+html.rd .nf-notice p{font:400 .95rem/1.5 var(--rd-sans);color:#ECE7DC}
+html.rd .nf-notice strong{font:400 1.15rem/1.3 var(--rd-serif);margin-right:.4em}
+html.rd .nf-notice a{color:#ECE7DC;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
+html.rd .nf-close{border-radius:999px;border:1px solid rgba(236,231,220,.5);background:transparent;color:#ECE7DC}
+/* Pie en móvil: todo alineado al mismo margen */
+@media (max-width:700px){
+html.rd .foot-bottom-in{padding-left:0!important;padding-right:0!important}
+html.rd .foot-legal{flex-wrap:wrap;gap:6px 14px!important}
+html.rd .foot-legal span{display:none}
+}
+@media (max-width:700px){html.rd .foot-credits{padding-left:0!important;padding-right:0!important}}
