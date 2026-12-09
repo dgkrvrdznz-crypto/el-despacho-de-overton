@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="light" class="rd">
 <head>
 <!-- HTTPS redirect -->
 <script>if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https:'+location.href.substring(location.protocol.length));</script>
@@ -105,9 +105,10 @@ function enContent(kind,row){
 <!-- ══════════════════════════════════════════════
      FAVICON
 ══════════════════════════════════════════════ -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231A4F8C'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23C9A227'>⚖</text></svg>"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D1424'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23C9A227'>⚖</text></svg>"/>
 <link rel="manifest" href="/manifest.json"/>
-<meta name="theme-color" content="#1A4F8C"/>
+<meta name="theme-color" content="#ECE7DC" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#0B1838" media="(prefers-color-scheme: dark)"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
@@ -214,8 +215,8 @@ function enContent(kind,row){
 </script>
 
 <!-- Tipografías alojadas en la propia web (/fonts, licencia OFL): sin peticiones a terceros ni consentimiento (BUG-029). -->
-<link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://dlqnrlenosemcsfyhltc.supabase.co"/>
 <link rel="dns-prefetch" href="https://dlqnrlenosemcsfyhltc.supabase.co"/>
 <style>
@@ -1419,6 +1420,7 @@ footer{border-top:3px solid var(--gold)}
   .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
+<link rel="stylesheet" href="/css/diseno.css?v=1"/>
 </head>
 <body>
 
@@ -1574,36 +1576,44 @@ footer{border-top:3px solid var(--gold)}
 
 <!-- ════════════════════ HERO ════════════════════ -->
 <div id="view-home">
-  <section class="hero">
-    <!-- Background slideshow -->
-    <div class="hero-slides" id="heroSlides">
-      <!-- BUG-032/BUG-054: fotos alojadas en /img/hero (las de Wikimedia daban 404); créditos en el pie.
-           Solo se descarga la primera; cada una de las demás, justo antes de mostrarse. -->
-      <div class="hero-slide active" data-k="parlamento"></div>
-      <div class="hero-slide" data-k="comision"></div>
-      <div class="hero-slide" data-k="tribunal"></div>
-      <div class="hero-slide" data-k="consejo"></div>
-      <div class="hero-slide" data-k="banderas"></div>
-    </div>
-    <script>
-    function heroBg(el){ if(el&&!el.style.backgroundImage) el.style.backgroundImage="url('/img/hero/"+el.dataset.k+"-"+(innerWidth*(devicePixelRatio||1)>1400?1600:960)+".webp')"; }
-    heroBg(document.querySelector('#heroSlides .hero-slide'));
-    </script>
-    <div class="hero-overlay"></div>
-    <div class="hero-mesh"></div>
-    <!-- Content -->
-    <div class="hero-content">
-      <!-- BUG-038: fuera estrellas, píldora y lema rotatorio; emblema pequeño para que el titular entre en la primera pantalla del móvil -->
-      <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="72" height="72"/>
-      <h1 id="heroTitle">Las leyes europeas te afectan.<br/><em>Aquí las entenderás.</em></h1>
-      <p class="hero-p" id="heroDesc">Sentencias del Tribunal de Justicia y normas de la UE que afectan a tus datos, tu trabajo y tus derechos, explicadas sin tecnicismos.</p>
-      <div class="hero-btns">
-        <button class="btn-gold" onclick="scrollToGrid()">Empezar a leer →</button>
-        <button class="btn-ghost" onclick="goView('comunidad')">Unirme al debate</button>
+  <section class="hero rd-hero" aria-labelledby="heroTitle">
+    <!-- la cabecera del medio, compuesta a todo lo ancho, y las cinco fotos de las instituciones como láminas -->
+    <div class="rd-mast"><span class="rd-mask"><span class="rd-fit" id="rdMast" aria-hidden="true">El Despacho <em>de Overton</em></span></span></div>
+    <div class="rd-hero-grid">
+      <div class="hero-content">
+        <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="72" height="72"/>
+        <p class="rd-label rd-hi">Europa explicada. Sin filtros.</p>
+        <h1 id="heroTitle">Las leyes europeas te afectan.<br/><em>Aquí las entenderás.</em></h1>
+        <p class="hero-p" id="heroDesc">Sentencias del Tribunal de Justicia y normas de la UE que afectan a tus datos, tu trabajo y tus derechos, explicadas sin tecnicismos.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="scrollToGrid()">Empezar a leer →</button>
+          <button class="btn-ghost" onclick="goView('comunidad')">Unirme al debate</button>
+        </div>
+      </div>
+      <div class="rd-plates">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide active" data-k="parlamento"></div>
+          <div class="hero-slide" data-k="comision"></div>
+          <div class="hero-slide" data-k="tribunal"></div>
+          <div class="hero-slide" data-k="consejo"></div>
+          <div class="hero-slide" data-k="banderas"></div>
+        </div>
+        <script>
+        function heroBg(el){ if(el&&!el.style.backgroundImage) el.style.backgroundImage="url('/img/hero/"+el.dataset.k+"-"+(innerWidth*(devicePixelRatio||1)>1400?1600:960)+".webp')"; }
+        heroBg(document.querySelector('#heroSlides .hero-slide'));
+        </script>
+        <div class="hero-caption" id="heroCaption">Parlamento Europeo · Estrasburgo</div>
       </div>
     </div>
-    <div class="hero-caption" id="heroCaption">Parlamento Europeo · Estrasburgo</div>
   </section>
+
+  <!-- la frase de la casa, fija en pantalla y encendida palabra a palabra al bajar -->
+  <section class="rd-stage" id="rdStage" aria-label="Aquí no hace falta que seas experto. Hace falta que tengas criterio.">
+    <div class="rd-stage-in">
+      <p class="rd-statement" id="rdStatement">Aquí no hace falta que seas experto. Hace falta que tengas <em>criterio.</em></p>
+    </div>
+  </section>
+
 
   <!-- QUÉ HAY AQUÍ (BUG-002: sin cifras hasta que haya volumen) -->
   <div class="stats-bar">
@@ -3943,7 +3953,8 @@ function saveCustomize(){
 }
 function applySiteSettings(d){
   if(!d) d=getSite();
-  if(d.name){ document.querySelectorAll('.logo-name').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')||d.name}); document.querySelector('.foot-logo').innerHTML=d.name.replace('de Overton','<em>de Overton</em>'); }
+  if(d.name){ document.querySelectorAll('.logo-name').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')||d.name}); document.querySelectorAll('.foot-logo,.foot-logo-new,.rd-footname .rd-fit,#rdMast').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')}); } // antes fallaba: .foot-logo ya no existía
+  if(d.sub) document.querySelectorAll('.rd-hero .rd-label').forEach(el=>{el.textContent=d.sub});
   if(d.sub)  document.querySelector('.logo-sub').textContent=d.sub;
   if(d.heroTitle) document.getElementById('heroTitle').innerHTML=d.heroTitle.replace('[br]','<br/>').replace(/sin\s+tecnicismos/i,'<em>sin tecnicismos</em>');
   if(d.heroDesc)  document.getElementById('heroDesc').textContent=d.heroDesc;
@@ -5746,5 +5757,6 @@ if(window.OVERTON_LANG==='en'){
   [300,1000,2500].forEach(t=>setTimeout(clean,t));
 })();
 </script>
+<script src="/js/diseno.js?v=1"></script>
 </body>
 </html>
