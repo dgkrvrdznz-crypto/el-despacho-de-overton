@@ -17,29 +17,37 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="/logo.png"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Costa contra ENEL: la factura de la luz que puso el Derecho europeo por encima de las leyes nacionales","description":"Un abogado italiano se negó a pagar una factura de la luz para protestar contra la nacionalización de la electricidad. Su caso llegó al Tribunal de Justicia, que dejó claro algo que hoy damos por hecho: si una ley nacional choca con el Derecho europeo, gana el Derecho europeo.","url":"https://eldespachodeoverton.es/analisis/2-costa-contra-enel/","image":"https://eldespachodeoverton.es/og-default.png","datePublished":"2026-11-10","dateModified":"2026-12-09","inLanguage":"es","author":{"@type":"Person","name":"Esteban Sánchez García","url":"https://eldespachodeoverton.es/about/"},"publisher":{"@type":"Organization","name":"El Despacho de Overton","url":"https://eldespachodeoverton.es/"},"mainEntityOfPage":"https://eldespachodeoverton.es/analisis/2-costa-contra-enel/"}</script>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
-:root{--bg:#F0F5FB;--card:#fff;--ink:#0A1828;--muted:#4A6280;--navy:#0A2244;--blue:#1A4F8C;--gold:#C9A227;--line:#C8D5EC}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1522;--card:#111f31;--ink:#e6edf6;--muted:#9fb3cc;--navy:#e6edf6;--blue:#7ab8e8;--line:#22364f}}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
+:root{--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--blue:#14286B;--night:#0B1838;--gold:#C9A227;--line:rgba(13,20,36,.16);--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--blue:#9DB2F0;--line:rgba(236,231,220,.18)}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
-header{background:#0A2244;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{color:#fff;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px}.logo img{height:32px;border-radius:5px}.logo em{color:#C9A227;font-style:normal}
-header nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;margin-left:14px}
-main{max-width:760px;margin:0 auto;padding:40px 16px 72px}
-.crumb{font-size:.78rem;color:var(--muted);margin-bottom:18px}.crumb a{color:var(--blue);text-decoration:none}
-.meta{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-h1{font-family:Georgia,serif;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;color:var(--navy);margin-bottom:10px}
-.ref{font-size:.85rem;color:var(--muted);font-style:italic;margin-bottom:26px}
-.lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.exec,.imp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
-h2{font-size:.86rem;letter-spacing:.06em;color:var(--blue);margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--gold)}
-p,li{font-size:.98rem;margin-bottom:12px}ul{margin:0 0 14px 20px}
-a{color:var(--blue)}
-.ficha{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.85rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:-10px 0 22px}.ficha dt{color:var(--muted);font-weight:600}.ficha dd{overflow-wrap:anywhere}
-.by{font-size:.9rem;margin:-6px 0 14px;color:var(--muted)}
-.cta{margin-top:40px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.92rem}
-.cta a{font-weight:700}
-footer{text-align:center;font-size:.78rem;color:var(--muted);padding:24px 16px 40px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+header{border-bottom:1px solid var(--line);padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.4rem/1 var(--serif);letter-spacing:-.02em}.logo img{height:30px;border-radius:50%}.logo em{font-style:italic}
+header nav a{color:var(--ink);text-decoration:none;font:500 .6875rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-left:18px}
+header nav a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:clamp(40px,8vh,80px) 18px 80px}
+.crumb,.meta,.lbl,.ref,.by{font:500 .6875rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.crumb{margin-bottom:22px}.crumb a{text-decoration:none}
+.meta{color:var(--gold);margin-bottom:12px}
+h1{font:400 clamp(2.2rem,6vw,3.8rem)/1 var(--serif);letter-spacing:-.025em;color:var(--ink);margin-bottom:18px}
+.by{margin-bottom:6px}.ref{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lbl{margin-bottom:10px}
+.exec,.imp{border-left:2px solid var(--gold);padding:2px 0 2px 20px;margin-bottom:26px}
+.exec p{font:400 1.3rem/1.45 var(--serif);color:var(--ink)}
+h2{font:400 clamp(1.5rem,3vw,2rem)/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margin:40px 0 12px}
+p,li{font-size:1.02rem;margin-bottom:12px}ul{margin:0 0 14px 20px}li::marker{color:var(--gold)}
+.ficha{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.9rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:-8px 0 26px}.ficha dt{font:500 .6875rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.ficha dd{overflow-wrap:anywhere}
+.cta{margin-top:48px;padding:26px 0;border-top:1px solid var(--ink);font:400 1.25rem/1.4 var(--serif)}
+footer{background:var(--night);color:rgba(236,231,220,.75);font:500 .6875rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:28px clamp(18px,4vw,48px) 36px}
+footer a{color:rgba(236,231,220,.9);text-decoration:none}
 </style>
 </head>
 <body>

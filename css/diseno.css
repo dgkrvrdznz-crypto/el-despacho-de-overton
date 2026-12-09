@@ -543,3 +543,21 @@ html.rd .sponsors-row{justify-content:flex-start!important;gap:10px!important}
 html.rd .sponsor-badge{background:transparent!important;border:1px solid var(--hair)!important;border-radius:999px!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.8em 1.1em!important;box-shadow:none!important}
 html.rd a.sponsor-badge:hover{border-color:var(--rd-gold)!important}
 html.rd #sponsorsTitle{text-align:left!important}
+
+/* ===== Etapa 8 ===== */
+/* Hero en inglés: el título es más largo; que no pise las láminas */
+html.rd .rd-hero .hero-content{position:relative;z-index:2}
+html.rd[lang=en] .rd-hero h1{font-size:clamp(2.1rem,4vw,3.8rem)!important}
+/* Panel de administración: repaso sobrio (mismas funciones) */
+html.rd .admin-hdr{background:var(--rd-ink)!important;border-radius:0!important;box-shadow:none!important}
+html.rd .admin-hdr h2{font:400 clamp(1.6rem,2.6vw,2.2rem)/1 var(--rd-serif)!important;color:#ECE7DC!important}
+html.rd .admin-hdr p{color:rgba(236,231,220,.6)!important}
+html.rd .adm-tab{border-radius:999px!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.06em}
+html.rd .adm-tab.on{background:var(--rd-fg)!important;color:var(--rd-bg)!important;border-color:var(--rd-fg)!important}
+html.rd .fc{background:none!important;border:0!important;border-top:1px solid var(--rd-fg)!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html.rd .fc-title{font:400 1.6rem/1.1 var(--rd-serif)!important;color:var(--rd-fg)!important;border-color:var(--hair)!important}
+html.rd .fin,html.rd .fsel,html.rd .ftxt{border-radius:0!important;background:transparent!important;border:1px solid var(--hair)!important;color:var(--rd-fg)!important}
+html.rd .fin:focus,html.rd .fsel:focus,html.rd .ftxt:focus{border-color:var(--rd-gold)!important;outline:none}
+html.rd .stat-card{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;text-align:left!important}
+html.rd .stat-card-n{font:400 2.6rem/1 var(--rd-serif)!important;color:var(--rd-fg)!important}
+html.rd .stat-card-l{font:500 .6875rem/1.3 var(--rd-mono)!important;color:var(--rd-muted)!important}
