@@ -846,6 +846,7 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 /* BUG-021: sin porcentajes hasta tener votos suficientes, y aviso de que no es una muestra */
 .debate-wait{font-size:.82rem;color:rgba(255,255,255,.75);margin-top:4px}
 .debate-wait:empty{display:none}
+.debate-ctx{font-size:.88rem;color:rgba(255,255,255,.72);line-height:1.55;margin:-14px auto 22px;max-width:640px}
 .debate-note{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:10px;font-style:italic}
 .debate-few .debate-bar-wrap,.debate-few .debate-stats{display:none}
 
@@ -2376,6 +2377,7 @@ footer{border-top:3px solid var(--gold)}
     <div class="com-debate-inline" id="comDebateInline">
       <div class="com-debate-pill">🗳️ Debate de la semana</div>
       <div class="com-debate-q" id="comDebateQ">Cargando debate…</div>
+      <p class="debate-ctx" id="comDebateCtx" hidden></p>
       <div class="com-debate-btns" id="comDebateBtns">
         <button class="debate-vote-btn yes" onclick="voteDebateProxy('yes')">✓ Sí</button>
         <button class="debate-vote-btn no"  onclick="voteDebateProxy('no')">✗ No</button>
@@ -2411,6 +2413,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="debate-in">
     <div class="debate-pill">🗳️ Debate de la semana</div>
     <div class="debate-q" id="debateQuestion">Cargando debate…</div>
+    <p class="debate-ctx" id="debateContext" hidden></p>
     <div class="debate-btns" id="debateBtns">
       <button class="debate-vote-btn yes" id="debateYes" onclick="voteDebate('yes')">✓ Sí</button>
       <button class="debate-vote-btn no"  id="debateNo"  onclick="voteDebate('no')">✗ No</button>
@@ -3450,6 +3453,7 @@ async function loadDebateFromDB(){
     const voted=localStorage.getItem(key);
     debateData={id:key,question:data.question,yes_count:data.yes_count||0,no_count:data.no_count||0,dbId:data.id};
     document.getElementById('debateQuestion').textContent=data.question;
+    setDebateContext(data.context); // BUG-021: una línea de contexto jurídico bajo la pregunta
     if(voted){
       showDebateResults(debateData,voted);
     } else {
@@ -4876,6 +4880,12 @@ async function renderAdmComments(){ if(window.foroRenderAdmin) return foroRender
    NEWSLETTER
 ══════════════════════════════════════ */
 /* Sincroniza el bloque de debate inline en Comunidad con el estado actual */
+function setDebateContext(txt){
+  ['debateContext','comDebateCtx'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.textContent=txt||''; el.hidden=!txt;
+  });
+}
 function syncDebateInline(){
   // Leer pregunta del debate principal (ID correcto)
   const qEl=document.getElementById('debateQuestion');
