@@ -3952,7 +3952,8 @@ function saveCustomize(){
 }
 function applySiteSettings(d){
   if(!d) d=getSite();
-  if(d.name){ document.querySelectorAll('.logo-name').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')||d.name}); document.querySelector('.foot-logo').innerHTML=d.name.replace('de Overton','<em>de Overton</em>'); }
+  if(d.name){ document.querySelectorAll('.logo-name').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')||d.name}); document.querySelectorAll('.foot-logo,.foot-logo-new,.rd-footname .rd-fit,#rdMast').forEach(el=>{el.innerHTML=d.name.replace('de Overton','<em>de Overton</em>')}); } // antes fallaba: .foot-logo ya no existía
+  if(d.sub) document.querySelectorAll('.rd-hero .rd-label').forEach(el=>{el.textContent=d.sub});
   if(d.sub)  document.querySelector('.logo-sub').textContent=d.sub;
   if(d.heroTitle) document.getElementById('heroTitle').innerHTML=d.heroTitle.replace('[br]','<br/>').replace(/sin\s+tecnicismos/i,'<em>sin tecnicismos</em>');
   if(d.heroDesc)  document.getElementById('heroDesc').textContent=d.heroDesc;

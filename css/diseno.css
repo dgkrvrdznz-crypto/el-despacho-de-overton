@@ -407,3 +407,16 @@ html.rd .foot-legal{flex-wrap:wrap;gap:6px 14px!important}
 html.rd .foot-legal span{display:none}
 }
 @media (max-width:700px){html.rd .foot-credits{padding-left:0!important;padding-right:0!important}}
+
+/* ===== Etapa 3: portada ===== */
+/* Mapa en modo oscuro: países en azul claro sobre la noche, panel con filo para separarlo del fondo */
+html.rd[data-theme=dark] .eu-country{fill:#3D5BC9;stroke:var(--rd-bg)}
+html.rd[data-theme=dark] .eu-country:hover{fill:#5A77DD}
+html.rd[data-theme=dark] .eu-context{fill:rgba(236,231,220,.12)!important;stroke:var(--rd-bg)}
+html.rd[data-theme=dark] .eu-panel{border:1px solid rgba(236,231,220,.22)}
+html.rd[data-theme=dark] .eu-leg-dot{outline:1px solid rgba(236,231,220,.3)}
+/* Panel del mapa: cifra grande en serifa, sin filos dobles */
+html.rd .eu-panel .eu-statnum,html.rd .eu-panel .eu-statlbl,html.rd .eu-panel .eu-statnote{border:0!important}
+html.rd .eu-panel .eu-statnum{font:400 clamp(2.6rem,4vw,3.6rem)/1 var(--rd-serif)!important;color:var(--rd-gold)!important;letter-spacing:-.02em}
+html.rd .eu-panel .eu-statlbl{font:500 .6875rem/1.4 var(--rd-mono)!important;letter-spacing:.08em;color:rgba(236,231,220,.75)!important}
+html.rd .eu-panel .eu-statnote{font-size:.8rem;color:rgba(236,231,220,.6)!important;padding:0!important;margin-top:6px}
