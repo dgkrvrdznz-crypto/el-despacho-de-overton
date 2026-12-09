@@ -296,6 +296,7 @@ var D = {
 "✓ Sí":"✓ Yes",
 "✗ No":"✗ No",
 "Votaste: Sí ✓":"You voted: Yes ✓",
+"Encuesta no representativa: cualquiera puede votar, una vez por navegador.":"Non-representative poll: anyone can vote, once per browser.",
 "Votaste: No ✓":"You voted: No ✓",
 "Ya has votado en este debate":"You have already voted in this debate",
 "¡Voto registrado! 🗳️":"Vote recorded! 🗳️",
@@ -789,6 +790,7 @@ var MES = {ene:'Jan',feb:'Feb',mar:'Mar',abr:'Apr',may:'May',jun:'Jun',jul:'Jul'
 var P = [
   [/^(\d+) mensajes?$/, function(m,n){ return n+(n==='1'?' message':' messages'); }],
   [/^(\d+) de (\d+) términos$/, '$1 of $2 terms'],
+  [/^Votos recogidos: (\d+) de (\d+)\. Los porcentajes se muestran a partir de (\d+) votos\.$/, 'Votes so far: $1 of $2. Percentages are shown from $3 votes on.'],
   [/^(\d+)% Sí(?: \((\d+)\))?$/, function(m,p,n){ return p+'% Yes'+(n!=null?' ('+n+')':''); }],
   [/^(\d+)% No(?: \((\d+)\))?$/, function(m,p,n){ return p+'% No'+(n!=null?' ('+n+')':''); }],
   [/^(\d+) votos? totales$/, function(m,n){ return n+(n==='1'?' vote':' votes')+' in total'; }],
