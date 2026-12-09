@@ -171,6 +171,18 @@ var D = {
 "equipo":"team",
 "El equipo aún no ha sido configurado.":"The team has not been set up yet.",
 "Accede al panel de administración para añadir miembros.":"Go to the admin panel to add members.",
+"El Despacho de Overton explica el Derecho de la Unión Europea a quien no es jurista: qué dicen las sentencias del Tribunal de Justicia, qué cambian las directivas y los reglamentos y por qué importan en el día a día.":"El Despacho de Overton explains European Union law to people who are not lawyers: what the judgments of the Court of Justice say, what directives and regulations change and why they matter in everyday life.",
+"El nombre viene de la ventana de Overton, el margen de ideas que una sociedad considera aceptables en el debate público en un momento dado. Muchas normas europeas se quedan fuera de esa conversación porque casi nadie las conoce. Este sitio intenta acercarlas: explicar con rigor y en lenguaje claro lo que ya es Derecho, para que se pueda debatir con conocimiento de causa.":"The name comes from the Overton window, the range of ideas a society considers acceptable in public debate at a given time. Many European rules stay out of that conversation because hardly anyone knows them. This site tries to bring them closer: to explain rigorously and in plain language what is already law, so that it can be debated with knowledge of the facts.",
+"Los análisis describen las resoluciones y las normas y enlazan a los textos oficiales. Los artículos de opinión, cuando los haya, irán firmados y señalados como tales. Nada de lo publicado es asesoramiento jurídico.":"The analyses describe the rulings and the rules and link to the official texts. Opinion pieces, when there are any, will be signed and labelled as such. Nothing published here is legal advice.",
+"Quién":"Who",
+"escribe":"writes",
+"Fundador y editor":"Founder and editor",
+"Doble grado en Derecho y Relaciones Laborales · Universidad Complutense de Madrid":"Double degree in Law and Labour Relations · Complutense University of Madrid",
+"Estudia el doble grado en Derecho y Relaciones Laborales en la Universidad Complutense de Madrid. Le interesan el Derecho de la Unión Europea, el Derecho internacional y las relaciones en el entorno profesional.":"He is studying for a double degree in Law and Labour Relations at the Complutense University of Madrid. His interests are European Union law, international law and relationships in the professional environment.",
+"Tiene el certificado de inglés de Cambridge (B2, con puntuación de nivel C1) y estudia alemán desde los siete años; ahora prepara el B2 del Goethe-Institut.":"He holds the Cambridge English certificate (B2, with a C1-level score) and has studied German since the age of seven; he is now preparing for the Goethe-Institut B2.",
+"Participó en las Olimpiadas de Economía de Madrid 2023 y forma parte del proyecto docente que dirigirá el profesor Adrián Arrébola Blanco.":"He took part in the Madrid Economics Olympiad 2023 and is part of the teaching project to be led by Professor Adrián Arrébola Blanco.",
+"Escribe y revisa los análisis de El Despacho de Overton.":"He writes and reviews the analyses published on El Despacho de Overton.",
+"Por":"By",
 
 /* Glosario */
 /* Categorías del glosario */

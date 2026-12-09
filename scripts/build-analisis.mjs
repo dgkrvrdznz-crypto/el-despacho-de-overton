@@ -39,6 +39,8 @@ function body(text) {
   return out.join('\n');
 }
 
+const AUTHOR = 'Esteban Sánchez García'; // BUG-003: firma de los análisis (igual que SITE_AUTHOR en index.html)
+
 function page(a) {
   const dir = artDir(a), url = `${SITE}/analisis/${dir}/`;
   const title = `${a.title} — El Despacho de Overton`;
@@ -46,6 +48,7 @@ function page(a) {
   const iso = (a.created_at || '').slice(0, 10);
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, url,
     image: `${SITE}/og-default.png`, datePublished: iso || undefined, dateModified: a.updated_at ? a.updated_at.slice(0, 10) : undefined, inLanguage: 'es',
+    author: { '@type': 'Person', name: AUTHOR, url: SITE + '/about/' },
     publisher: { '@type': 'Organization', name: 'El Despacho de Overton', url: SITE + '/' },
     mainEntityOfPage: url };
   const impacts = Array.isArray(a.impacts) ? a.impacts : [];
@@ -92,6 +95,7 @@ h2{font-size:.86rem;letter-spacing:.06em;color:var(--blue);margin:32px 0 10px;pa
 p,li{font-size:.98rem;margin-bottom:12px}ul{margin:0 0 14px 20px}
 a{color:var(--blue)}
 .ficha{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.85rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:-10px 0 22px}.ficha dt{color:var(--muted);font-weight:600}.ficha dd{overflow-wrap:anywhere}
+.by{font-size:.9rem;margin:-6px 0 14px;color:var(--muted)}
 .cta{margin-top:40px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.92rem}
 .cta a{font-weight:700}
 footer{text-align:center;font-size:.78rem;color:var(--muted);padding:24px 16px 40px}
@@ -104,6 +108,7 @@ footer{text-align:center;font-size:.78rem;color:var(--muted);padding:24px 16px 4
 <div class="crumb"><a href="/">Inicio</a> › Análisis</div>
 <div class="meta">${esc(TYPE[a.type] || 'Análisis')}${a.cat ? ' · ' + esc(a.cat) : ''}</div>
 <h1>${esc(a.title)}</h1>
+<p class="by">Por <a href="/about/">${esc(AUTHOR)}</a></p>
 <p class="ref">${esc(a.ref || '')}${a.date ? ' · Publicado el ' + esc(a.date) : ''}${a.updated_at ? ' · Actualizado el ' + esc(fechaEs(a.updated_at)) : ''}</p>
 ${(a.ecli || /^https:\/\//.test(a.source_url || '')) ? `<dl class="ficha">${a.ecli ? `<dt>ECLI</dt><dd>${esc(a.ecli)}</dd>` : ''}${/^https:\/\//.test(a.source_url || '') ? `<dt>Texto oficial</dt><dd><a href="${esc(a.source_url)}" rel="noopener">${esc(new URL(a.source_url).hostname.replace(/^www\./, ''))} ↗</a></dd>` : ''}</dl>` : ''}
 ${main}

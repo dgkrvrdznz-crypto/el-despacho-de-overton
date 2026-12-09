@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=13"><\/script><script src="/i18n/content-en.js?v=4"><\/script>');
+    document.write('<script src="/i18n/en.js?v=14"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -474,6 +474,8 @@ header{position:sticky;top:0;z-index:90;background:var(--surface);border-bottom:
 .m-cat{font-size:.66rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em}
 .m-title{font-family:var(--fh);font-size:1.9rem;font-weight:700;color:#fff;line-height:1.15;margin-bottom:7px}
 .m-ref{font-size:.72rem;color:rgba(255,255,255,.35);font-style:italic}
+.m-byline{font-size:.76rem;color:rgba(255,255,255,.62);margin-top:6px}
+.m-byline a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .m-close{position:absolute;z-index:3;top:13px;right:13px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.7);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
 .m-close:hover{background:rgba(255,255,255,.22)}
 .m-body{padding:32px 36px}
@@ -630,7 +632,7 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 .team-photo{width:100%;height:240px;overflow:hidden;background:linear-gradient(140deg,var(--blue),#0a2244);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .team-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;transition:transform .4s ease}
 .team-card:hover .team-photo img{transform:scale(1.04)}
-.team-photo-ph{font-size:4rem;opacity:.6;padding:48px 0}
+.team-photo-ph{font-size:2.6rem;color:rgba(255,255,255,.8);padding:60px 0;text-align:center;letter-spacing:.06em;font-family:"Cormorant Garamond",Georgia,serif}
 .team-info{padding:20px}
 .team-name{font-family:var(--fh);font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:4px}
 .team-role{font-size:.82rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
@@ -1816,7 +1818,7 @@ footer{border-top:3px solid var(--gold)}
       <div>
         <div class="about-kicker" id="aboutKicker">Sobre el proyecto</div>
         <h2 class="about-h2" id="aboutTitle">El Despacho de Overton</h2>
-        <p class="about-txt" id="aboutText">Este blog nació de una pregunta sencilla: ¿por qué algo tan determinante como el derecho europeo resulta tan opaco para la mayoría de ciudadanos?<br><br>En <strong>El Despacho de Overton</strong> analizamos sentencias del Tribunal de Justicia de la Unión Europea y directivas comunitarias de forma rigurosa, objetiva y —sobre todo— comprensible. Sin jerga innecesaria, sin sesgos, con ejemplos reales.<br><br>La <em>Ventana de Overton</em> describe el rango de ideas que una sociedad considera aceptables en un momento dado. Queremos ampliar esa ventana: que cada ciudadano conozca las normas que le afectan directamente.</p>
+        <p class="about-txt" id="aboutText">El Despacho de Overton explica el Derecho de la Unión Europea a quien no es jurista: qué dicen las sentencias del Tribunal de Justicia, qué cambian las directivas y los reglamentos y por qué importan en el día a día.<br><br>El nombre viene de la ventana de Overton, el margen de ideas que una sociedad considera aceptables en el debate público en un momento dado. Muchas normas europeas se quedan fuera de esa conversación porque casi nadie las conoce. Este sitio intenta acercarlas: explicar con rigor y en lenguaje claro lo que ya es Derecho, para que se pueda debatir con conocimiento de causa.<br><br>Los análisis describen las resoluciones y las normas y enlazan a los textos oficiales. Los artículos de opinión, cuando los haya, irán firmados y señalados como tales. Nada de lo publicado es asesoramiento jurídico.</p>
         <div class="about-tags" id="aboutTagsEl"></div>
       </div>
     </div>
@@ -1825,7 +1827,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-title">Nuestro <em>equipo</em></div>
+        <div class="sec-title">Quién <em>escribe</em></div>
         <div class="sec-bar"></div>
       </div>
     </div>
@@ -2594,6 +2596,7 @@ footer{border-top:3px solid var(--gold)}
       </div>
       <div class="m-title" id="mTitle"></div>
       <div class="m-ref" id="mRef"></div>
+      <div class="m-byline" id="mByline"></div>
       <!-- REACTIONS -->
       <div class="reactions-bar">
         <button class="react-btn" id="r-interesting" onclick="react('interesting')">🧠 Interesante <span class="react-count" id="rc-interesting"></span></button>
@@ -3248,7 +3251,7 @@ function renderFicha(a,path){
   f.innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
   f.classList.toggle('hide',!rows.length);
   const url='https://eldespachodeoverton.es'+path;
-  document.getElementById('mCite').innerHTML=`El Despacho de Overton, «${esc(a.title)}», ${esc(a.date||'')}${a.updatedAt?` <span>(actualizado el</span> ${esc(fmtDateEs(a.updatedAt))})`:''}, ${esc(url)}.`;
+  document.getElementById('mCite').innerHTML=`${esc(SITE_AUTHOR.name)}, «${esc(a.title)}», El Despacho de Overton, ${esc(a.date||'')}${a.updatedAt?` <span>(actualizado el</span> ${esc(fmtDateEs(a.updatedAt))})`:''}, ${esc(url)}.`;
 }
 function openArt(id,opts){
   opts=opts||{};
@@ -3267,6 +3270,7 @@ function openArt(id,opts){
   document.getElementById('mCat').textContent=a.cat;
   document.getElementById('mTitle').textContent=a.title;
   document.getElementById('mRef').textContent=a.ref||'';
+  document.getElementById('mByline').innerHTML='Por <a href="/about/">'+esc(SITE_AUTHOR.name)+'</a>';
   if(a.type==='opinion'){
     document.getElementById('mExec').closest('.mb').style.display='none';
     document.getElementById('mImps').closest('.mb').style.display='none';
@@ -4194,6 +4198,14 @@ function applyPhoto(){
 
 /* ── TEAM ── */
 const K_TEAM = 'overton_team';
+/* BUG-003: autor del sitio. Firma los análisis y aparece en «Sobre nosotros»
+   mientras el equipo no se configure en el panel. Texto revisado por Bitan antes de publicarse. */
+const SITE_AUTHOR = {
+  id:'autor', name:'Esteban Sánchez García', role:'Fundador y editor',
+  spec:'Doble grado en Derecho y Relaciones Laborales · Universidad Complutense de Madrid',
+  bio:'Estudia el doble grado en Derecho y Relaciones Laborales en la Universidad Complutense de Madrid. Le interesan el Derecho de la Unión Europea, el Derecho internacional y las relaciones en el entorno profesional.\nTiene el certificado de inglés de Cambridge (B2, con puntuación de nivel C1) y estudia alemán desde los siete años; ahora prepara el B2 del Goethe-Institut.\nParticipó en las Olimpiadas de Economía de Madrid 2023 y forma parte del proyecto docente que dirigirá el profesor Adrián Arrébola Blanco.\nEscribe y revisa los análisis de El Despacho de Overton.',
+  photo:'', linkedin:''
+};
 const getTeam  = () => getSetting('team');
 const saveTeam = d => setSetting('team', d);
 let teamEditingId = null;
@@ -4310,7 +4322,7 @@ function saveTeamMember(){
   toast('✅ Miembro guardado','gold');
 }
 function renderTeamPublic(){
-  const members=getTeam();
+  const members=getTeam().length?getTeam():[SITE_AUTHOR];
   const el=document.getElementById('teamGrid');
   if(!el) return;
   if(!members.length){
@@ -4320,14 +4332,14 @@ function renderTeamPublic(){
   el.innerHTML=members.map(m=>`
     <div class="team-card">
       <div class="team-photo">
-        ${m.photo?`<img src="${m.photo}" alt="${m.name}" style="object-position:${m.photoPos||'top center'}"/>`:`<div class="team-photo-ph">👤</div>`}
+        ${m.photo?`<img src="${m.photo}" alt="${m.name}" style="object-position:${m.photoPos||'top center'}"/>`:`<div class="team-photo-ph">${m.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('')}</div>`}
       </div>
       <div class="team-info">
         <div class="team-name">${m.name}</div>
         ${m.role?`<div class="team-role">${m.role}</div>`:''}
-        ${m.spec?`<div class="team-spec">🏛️ ${m.spec}</div>`:''}
+        ${m.spec?`<div class="team-spec">${m.spec}</div>`:''}
         ${m.bio?`<div class="team-bio">${m.bio.replace(/\n/g,'<br>')}</div>`:''}
-        ${m.linkedin?`<a href="${m.linkedin}" target="_blank" rel="noopener" class="team-linkedin">🔗 LinkedIn</a>`:''}
+        ${m.linkedin?`<a href="${m.linkedin}" target="_blank" rel="noopener" class="team-linkedin">LinkedIn</a>`:''}
       </div>
     </div>`).join('');
 }
