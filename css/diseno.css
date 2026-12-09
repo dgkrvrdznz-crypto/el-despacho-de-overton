@@ -523,3 +523,23 @@ html.rd .foro-btns button,html.rd .foro-row button,html.rd .foro-new,html.rd .fo
 html.rd .foro-debate-cta{border-radius:999px!important;background:transparent!important;border:1px solid currentColor!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.9em 1.3em!important}
 html.rd .foro-adm-row{border-color:var(--hair)!important}
 @media(max-width:600px){html.rd .foro-card{gap:12px!important}}
+
+/* ===== Etapa 7: sobre nosotros, equipo, colaborar, patrocinadores ===== */
+html.rd .about-tag{border-radius:999px!important;background:transparent!important;border:1px solid var(--hair)!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.75em 1em!important}
+html.rd .about-photo-placeholder{border-radius:0!important;box-shadow:none!important}
+/* Equipo: ficha sin caja, retrato con filo */
+html.rd .team-card{background:none!important;border:0!important;border-top:1px solid var(--rd-fg)!important;border-radius:0!important;box-shadow:none!important;padding-top:18px!important}
+html.rd .team-photo,html.rd .team-photo img,html.rd .team-photo-ph{border-radius:0!important}
+html.rd .team-photo-ph{background:var(--rd-blue)!important;color:#ECE7DC!important;font:400 2.4rem/1 var(--rd-serif)!important;letter-spacing:.06em}
+html.rd .team-name{font:400 clamp(1.5rem,2.2vw,2rem)/1.1 var(--rd-serif)!important;color:var(--rd-fg)!important;letter-spacing:-.01em}
+html.rd .team-role{font:500 .6875rem/1.4 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-gold)!important}
+html.rd .team-spec{background:none!important;border:0!important;border-left:2px solid var(--rd-gold)!important;border-radius:0!important;padding:2px 0 2px 12px!important;color:var(--rd-fg)!important;font:400 .95rem/1.5 var(--rd-sans)!important}
+html.rd .team-bio{color:var(--rd-fg)!important;font:400 1rem/1.6 var(--rd-sans)!important}
+html.rd .team-linkedin{border-radius:999px!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em}
+/* Enlaces dentro de texto: subrayado de oro y color del texto, en claro y en oscuro */
+html.rd .metodo-item a,html.rd .about-txt a,html.rd .contrib-sec a,html.rd .consent-box a,html.rd .nl-landing a,html.rd .nl-legal a{color:inherit!important;text-decoration:underline!important;text-decoration-color:var(--rd-gold)!important;text-underline-offset:3px;word-break:break-word}
+/* Patrocinadores del pie */
+html.rd .sponsors-row{justify-content:flex-start!important;gap:10px!important}
+html.rd .sponsor-badge{background:transparent!important;border:1px solid var(--hair)!important;border-radius:999px!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.8em 1.1em!important;box-shadow:none!important}
+html.rd a.sponsor-badge:hover{border-color:var(--rd-gold)!important}
+html.rd #sponsorsTitle{text-align:left!important}
