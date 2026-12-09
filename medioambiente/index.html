@@ -627,6 +627,13 @@ footer{background:#050F1E;color:rgba(255,255,255,.42);padding:34px 24px;text-ali
 /* ═══════════════════════════════════════
    TEAM CARDS
 ═══════════════════════════════════════ */
+.metodo{padding-top:56px}
+.metodo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.metodo-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.metodo-item h3{font-family:var(--fh);font-size:1.15rem;margin:0 0 8px;color:var(--text)}
+.metodo-item p{font-size:.9rem;line-height:1.65;color:var(--muted);margin:0 0 8px}
+.metodo-item p:last-child{margin-bottom:0}
+.metodo-item a{color:var(--blue);word-break:break-all}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:10px}
 .team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);transition:transform .22s,box-shadow .22s}
 .team-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
@@ -1825,6 +1832,22 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
   </section>
+  <!-- BUG-018: MÉTODO -->
+  <div class="wrap metodo" id="metodo">
+    <div class="sec-head">
+      <div>
+        <div class="sec-title">Cómo <em>trabajamos</em></div>
+        <div class="sec-bar"></div>
+      </div>
+    </div>
+    <div class="metodo-grid">
+      <div class="metodo-item"><h3>Fuentes</h3><p>Cada análisis parte del texto oficial de la sentencia o de la norma, publicado en EUR-Lex o en la web del Tribunal de Justicia, y lo enlaza en su ficha con la referencia y, cuando lo tiene, el ECLI.</p><p>Las conclusiones de los abogados generales, la doctrina y la prensa sirven de apoyo y se citan cuando se usan.</p></div>
+      <div class="metodo-item"><h3>Hechos y opinión</h3><p>Los análisis explican qué se decidió, por qué y a quién afecta, ciñéndose al texto. Las valoraciones van en artículos de opinión firmados y señalados como tales.</p></div>
+      <div class="metodo-item"><h3>Revisión y correcciones</h3><p>Antes de publicar se comprueban con la fuente original las fechas, los números de asunto, los artículos citados y las cifras. Si después aparece un error, se corrige y la ficha del análisis muestra la fecha de actualización.</p><p>Si ves un error, escríbenos a <a href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a>.</p></div>
+      <div class="metodo-item"><h3>Pregunta del día y debates</h3><p>Son encuestas abiertas: cualquiera puede votar, una vez por navegador, y los resultados no son representativos. Las explicaciones de cada respuesta citan la norma o la jurisprudencia en que se basan.</p></div>
+      <div class="metodo-item"><h3>Lo que no hacemos</h3><p>No damos asesoramiento jurídico sobre casos concretos y no publicamos contenido patrocinado sin señalarlo.</p></div>
+    </div>
+  </div>
   <!-- TEAM SECTION -->
   <div class="wrap">
     <div class="sec-head">
@@ -2549,6 +2572,7 @@ footer{border-top:3px solid var(--gold)}
       <div class="foot-col">
         <div class="foot-col-title">Proyecto</div>
         <a class="foot-lnk" href="/about/" onclick="goView('about');return false;">Sobre nosotros</a>
+        <a class="foot-lnk" href="/about/#metodo" onclick="goMetodo();return false;">Método</a>
         <a class="foot-lnk" href="/#newsletter" onclick="goView('home');setTimeout(scrollToNewsletter,260);return false;">Newsletter</a>
         <a class="foot-lnk js-contrib hide" href="/comunidad/" onclick="scrollToContrib();return false;">¿Quieres publicar?</a>
         <div class="foot-col-title" id="sponsorsTitle" style="margin-top:28px;display:none">Colaboradores</div>
@@ -4881,6 +4905,10 @@ async function renderAdmComments(){ if(window.foroRenderAdmin) return foroRender
    NEWSLETTER
 ══════════════════════════════════════ */
 /* Sincroniza el bloque de debate inline en Comunidad con el estado actual */
+function goMetodo(){ // BUG-018: el método está en «Sobre nosotros»
+  goView('about');
+  setTimeout(()=>document.getElementById('metodo')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
 function setDebateContext(txt){
   ['debateContext','comDebateCtx'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
@@ -5027,6 +5055,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
     const pathView = location.pathname.replace(/^\/|\/$/g,'');
     if(VALID_VIEWS.includes(pathView)){
       goView(pathView);
+      if(pathView==='about' && location.hash==='#metodo') setTimeout(()=>document.getElementById('metodo')?.scrollIntoView({block:'start'}),150);
       _routerPush = true;
       return;
     }

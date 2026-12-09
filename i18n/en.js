@@ -183,6 +183,21 @@ var D = {
 "Participó en las Olimpiadas de Economía de Madrid 2023 y forma parte del proyecto docente que dirigirá el profesor Adrián Arrébola Blanco.":"He took part in the Madrid Economics Olympiad 2023 and is part of the teaching project to be led by Professor Adrián Arrébola Blanco.",
 "Escribe y revisa los análisis de El Despacho de Overton.":"He writes and reviews the analyses published on El Despacho de Overton.",
 "Por":"By",
+"Cómo":"How",
+"trabajamos":"we work",
+"Fuentes":"Sources",
+"Cada análisis parte del texto oficial de la sentencia o de la norma, publicado en EUR-Lex o en la web del Tribunal de Justicia, y lo enlaza en su ficha con la referencia y, cuando lo tiene, el ECLI.":"Each analysis starts from the official text of the judgment or the rule, published on EUR-Lex or on the Court of Justice website, and links to it in its fact box with the reference and, where there is one, the ECLI.",
+"Las conclusiones de los abogados generales, la doctrina y la prensa sirven de apoyo y se citan cuando se usan.":"Advocates General's opinions, academic writing and press coverage are used as support and cited when used.",
+"Hechos y opinión":"Facts and opinion",
+"Los análisis explican qué se decidió, por qué y a quién afecta, ciñéndose al texto. Las valoraciones van en artículos de opinión firmados y señalados como tales.":"The analyses explain what was decided, why and whom it affects, sticking to the text. Assessments go in opinion pieces that are signed and labelled as such.",
+"Revisión y correcciones":"Checks and corrections",
+"Antes de publicar se comprueban con la fuente original las fechas, los números de asunto, los artículos citados y las cifras. Si después aparece un error, se corrige y la ficha del análisis muestra la fecha de actualización.":"Before publication, dates, case numbers, cited articles and figures are checked against the original source. If an error turns up later, it is corrected and the analysis fact box shows the date of the update.",
+"Si ves un error, escríbenos a":"If you spot an error, write to us at",
+"Pregunta del día y debates":"Question of the day and debates",
+"Son encuestas abiertas: cualquiera puede votar, una vez por navegador, y los resultados no son representativos. Las explicaciones de cada respuesta citan la norma o la jurisprudencia en que se basan.":"They are open polls: anyone can vote, once per browser, and the results are not representative. The explanation for each answer cites the rule or case law it is based on.",
+"Lo que no hacemos":"What we don't do",
+"No damos asesoramiento jurídico sobre casos concretos y no publicamos contenido patrocinado sin señalarlo.":"We do not give legal advice on specific cases and we do not publish sponsored content without labelling it.",
+"Método":"Method",
 
 /* Glosario */
 /* Categorías del glosario */
