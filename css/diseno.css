@@ -437,3 +437,41 @@ html.rd .foro-art-box a{color:inherit;text-decoration:underline;text-decoration-
 html.rd .imp-list{background:none!important;border:0!important;border-left:2px solid var(--rd-gold)!important;border-radius:0!important;padding:4px 0 4px 18px!important;gap:12px}
 html.rd .imp-row{font:400 1rem/1.55 var(--rd-sans)!important;color:var(--rd-fg)!important}
 html.rd .imp-dot{background:var(--rd-gold);width:6px;height:6px;margin-top:10px}
+
+/* ===== Etapa 5: debates y glosario ===== */
+/* Pregunta del día: etiquetas en mono sin píldoras de color */
+html.rd .dq-badge,html.rd .dq-topic-tag,html.rd .dq-vs-community{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;font:500 .6875rem/1.3 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .dq-topic-tag{color:var(--rd-gold)!important;margin-left:14px}
+html.rd .dq-badge-dot{background:var(--rd-gold)!important}
+html.rd .dq-vs-community{color:var(--rd-fg)!important}
+html.rd .dq-timer,html.rd .dq-total-votes{font:500 .6875rem/1.3 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)}
+html.rd .dq-opt.voted,html.rd .dq-opt.selected,html.rd .dq-opt.mine,html.rd .dq-opt[class*=sel]{background:none!important;border-color:var(--hair)!important;box-shadow:inset 3px 0 0 var(--rd-gold)!important}
+html.rd .dq-opt-letter{border-radius:50%;background:transparent!important;border:1px solid var(--hair);color:var(--rd-muted)!important;font:500 .6875rem var(--rd-mono)}
+html.rd .dq-opt-bar-bg,html.rd .dq-hist-bar-bg{background:var(--hair)!important;border-radius:0!important;height:3px!important}
+html.rd .dq-opt-bar-fill,html.rd .dq-hist-bar-fill{background:var(--rd-fg)!important;border-radius:0!important}
+html.rd .dq-opt-pct,html.rd .dq-opt-votes,html.rd .dq-hist-pct{font-family:var(--rd-mono)!important;color:var(--rd-muted)!important}
+html.rd .dq-change-vote,html.rd .dq-history-toggle{border-radius:999px!important;border:1px solid var(--rd-fg)!important;background:transparent!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.9em 1.3em!important}
+html.rd .dq-analysis{background:none!important;border:0!important;border-left:2px solid var(--rd-gold)!important;border-radius:0!important;padding:4px 0 4px 20px!important}
+html.rd .dq-analysis-text{font:400 italic 1.15rem/1.5 var(--rd-serif)!important;color:var(--rd-fg)!important}
+/* Preguntas anteriores: filas con filo, sin cajas */
+html.rd .dq-history-list{gap:0!important}
+html.rd .dq-hist-item{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;padding:20px 0!important}
+html.rd .dq-hist-q{font:400 1.25rem/1.25 var(--rd-serif)!important;color:var(--rd-fg)!important;margin-bottom:12px}
+html.rd .dq-hist-bar-row{font-family:var(--rd-sans);color:var(--rd-muted)!important}
+html.rd .dq-hist-topic{font:500 .6875rem/1 var(--rd-mono)!important;color:var(--rd-gold)!important}
+@media (max-width:700px){
+ html.rd .dq-opt{flex-wrap:wrap}
+ html.rd .dq-opt-text{flex:1 1 calc(100% - 44px)}
+ html.rd .dq-opt-bar-wrap{flex:1 1 100%;margin-left:42px}
+ html.rd .dq-hist-bar-label{width:42%}
+}
+/* Glosario: categoría como texto, ficha sin caja */
+html.rd .glos-cat-badge{background:none!important;border:0!important;padding:0!important;color:var(--rd-gold)!important}
+html.rd .glos-srch:focus,html.rd #glosSearch:focus{outline:none;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--rd-gold)!important}
+html.rd #glosSearch{border:0!important;border-bottom:1px solid var(--rd-fg)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html.rd .glos-card{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;box-shadow:none!important}
+html.rd .glos-block{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
+html.rd .glos-block-lbl{font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .glos-src a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
+html.rd .dq-history-toggle{width:auto!important;display:inline-flex!important}
+html.rd .glos-src-row a,html.rd .glos-card a{color:var(--rd-fg)!important;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
