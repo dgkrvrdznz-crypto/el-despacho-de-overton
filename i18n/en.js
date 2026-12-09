@@ -204,6 +204,8 @@ var D = {
 "Pregunta del día y debates":"Question of the day and debates",
 "Son encuestas abiertas: cualquiera puede votar, una vez por navegador, y los resultados no son representativos. Las explicaciones de cada respuesta citan la norma o la jurisprudencia en que se basan.":"They are open polls: anyone can vote, once per browser, and the results are not representative. The explanation for each answer cites the rule or case law it is based on.",
 "Lo que no hacemos":"What we don't do",
+"Uso de inteligencia artificial":"Use of artificial intelligence",
+"Se usa inteligencia artificial solo como apoyo en la redacción y en la comprobación de datos. Cada texto se revisa con las fuentes oficiales antes de publicarse.":"Artificial intelligence is used only to help with drafting and fact-checking. Every text is checked against the official sources before publication.",
 "No damos asesoramiento jurídico sobre casos concretos y no publicamos contenido patrocinado sin señalarlo.":"We do not give legal advice on specific cases and we do not publish sponsored content without labelling it.",
 "Método":"Method",
 

@@ -223,7 +223,7 @@ function renderList(){
   if(!F.threads.length){
     list.innerHTML = '<div class="foro-empty"><strong>'+(F.topic==='all'?'Todavía no hay debates':'Todavía no hay debates en este tema')+'</strong>'+
       (writingOpen() ? 'Abre el primero: una sentencia que te haya sorprendido, una norma que no entiendas o una pregunta que el derecho no responde bien.'
-                     : '<span>'+MSG_LECTURA+'</span> <span>Mientras tanto, puedes escribirnos a</span> <a href="mailto:hola@eldespachodeoverton.es">hola@eldespachodeoverton.es</a>.')+'</div>';
+                     : '<span>'+MSG_LECTURA+'</span> <span>Mientras tanto, puedes escribirnos a</span> <a href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a>.')+'</div>';
     return;
   }
   list.innerHTML = F.threads.map(card).join('');
@@ -560,7 +560,7 @@ window.foroArticleBlock = async function(artId){
       (rr.data||[]).map(function(x){ return '<div class="foro-art-q" data-no-i18n><b>'+esc(alias(x))+':</b> '+esc(x.body)+'</div>'; }).join('')+
       '<button class="btn-gold" id="artForoGo" style="font-size:.8rem;padding:9px 20px;margin-top:6px">Ir al debate →</button>';
   } else if(!writingOpen()){
-    html = '<p><span>'+MSG_LECTURA+'</span> <span>Si quieres comentar este análisis, escríbenos a</span> <a href="mailto:hola@eldespachodeoverton.es">hola@eldespachodeoverton.es</a>.</p>';
+    html = '<p><span>'+MSG_LECTURA+'</span> <span>Si quieres comentar este análisis, escríbenos a</span> <a href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a>.</p>';
   } else {
     html = '<p>Nadie ha abierto todavía el debate sobre este artículo. ¿Qué opinas tú?</p>'+
       '<button class="btn-gold" id="artForoNew" style="font-size:.8rem;padding:9px 20px">Debatir esto →</button>';
