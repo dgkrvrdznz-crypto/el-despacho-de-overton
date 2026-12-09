@@ -475,3 +475,51 @@ html.rd .glos-block-lbl{font:500 .6875rem/1 var(--rd-mono)!important;text-transf
 html.rd .glos-src a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
 html.rd .dq-history-toggle{width:auto!important;display:inline-flex!important}
 html.rd .glos-src-row a,html.rd .glos-card a{color:var(--rd-fg)!important;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
+
+/* ===== Etapa 6: comunidad y foro (sobre foro.css) ===== */
+html.rd .foro{--f-r:0}
+html.rd .foro-chip{border-radius:999px!important;background:transparent!important;border:1px solid var(--hair)!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.8em 1.1em!important}
+html.rd .foro-chip.on{background:var(--rd-fg)!important;border-color:var(--rd-fg)!important;color:var(--rd-bg)!important}
+html.rd .foro-sort,html.rd .foro-sort button{font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .foro-sort button{border-radius:0!important;background:none!important;border-bottom:1px solid transparent!important}
+html.rd .foro-sort button.on{color:var(--rd-fg)!important;border-bottom-color:var(--rd-gold)!important}
+html.rd .foro-list{gap:0!important;border-bottom:1px solid var(--hair)}
+html.rd .foro-card{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0!important;gap:22px!important}
+html.rd .foro-card:hover .foro-card-title{transform:translateX(10px)}
+html.rd .foro-card-score{color:var(--rd-muted)!important;font-family:var(--rd-mono)}
+html.rd .foro-card-score b{font:400 1.6rem/1 var(--rd-serif)!important;color:var(--rd-fg)!important}
+html.rd .foro-tag{background:none!important;padding:0!important;margin-right:12px;border-radius:0!important;font:500 .6875rem/1 var(--rd-mono)!important;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .foro-tag.art{color:var(--rd-gold)!important}
+html.rd .foro-card-title{font:400 clamp(1.3rem,2vw,1.75rem)/1.15 var(--rd-serif)!important;letter-spacing:-.01em;color:var(--rd-fg)!important;transition:transform .6s var(--rd-expo)}
+html.rd .foro-card-ex,html.rd .foro-meta,html.rd .foro-meta b,html.rd .foro-role,html.rd .foro-me{color:var(--rd-muted)!important;font-family:var(--rd-sans)}
+html.rd .foro-meta{font:500 .6875rem/1.4 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.06em}
+html.rd .foro-empty,html.rd .foro-login-cta{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;text-align:left!important;padding:24px 0!important;color:var(--rd-muted)!important}
+html.rd .foro-empty strong{font:400 1.6rem/1.2 var(--rd-serif)!important;color:var(--rd-fg)!important}
+html.rd .foro-back,html.rd .foro-link{font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg)!important;text-decoration:none!important}
+html.rd .foro-back::after{content:"";display:block;height:1px;background:var(--rd-gold);margin-top:4px}
+html.rd .foro-thread{background:none!important;border:0!important;border-top:1px solid var(--rd-fg)!important;border-radius:0!important;padding:24px 0 0!important}
+html.rd .foro-thread h3{font:400 clamp(1.9rem,3.4vw,3rem)/1.05 var(--rd-serif)!important;letter-spacing:-.02em;color:var(--rd-fg)!important}
+html.rd .foro-author b{color:var(--rd-fg)!important}
+html.rd .foro-av{border-radius:50%;font-family:var(--rd-mono)}
+html.rd .foro-body{font:400 1.02rem/1.65 var(--rd-sans)!important;color:var(--rd-fg)!important;max-width:46em}
+html.rd .foro-artlink{border-radius:0!important;border:0!important;border-left:2px solid var(--rd-gold)!important;padding:4px 0 4px 12px!important;color:var(--rd-fg)!important;background:none!important}
+html.rd .foro-act{border-radius:999px!important;border:1px solid var(--hair)!important;background:transparent!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.06em;padding:.7em 1em!important}
+html.rd .foro-act:hover{border-color:var(--rd-fg)!important}
+html.rd .foro-act.on{background:var(--rd-fg)!important;color:var(--rd-bg)!important;border-color:var(--rd-fg)!important}
+html.rd .foro-act.warn:hover{border-color:#B3261E!important;color:#B3261E!important}
+html.rd .foro-replies-h{font:500 .6875rem/1 var(--rd-mono)!important;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .foro-reply{border-color:var(--hair)!important}
+html.rd .foro-composer{background:none!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;padding:18px 0 0!important}
+html.rd .foro-ta,html.rd .foro-in,html.rd .foro-sel{background:transparent!important;border:0!important;border-bottom:1px solid var(--rd-fg)!important;border-radius:0!important;color:var(--rd-fg)!important;font:400 1rem/1.5 var(--rd-sans)!important;padding:10px 0!important}
+html.rd .foro-ta:focus,html.rd .foro-in:focus,html.rd .foro-sel:focus{outline:none;border-bottom-color:var(--rd-gold)!important}
+html.rd .foro-hint{font:500 .6875rem/1 var(--rd-mono)!important;color:var(--rd-muted)!important}
+html.rd .foro-ov{background:rgba(13,20,36,.55)!important;backdrop-filter:blur(6px)}
+html.rd .foro-box{background:var(--rd-bg)!important;color:var(--rd-fg)!important;border:1px solid var(--rd-fg);border-radius:0!important;box-shadow:none!important;padding:30px!important}
+html.rd .foro-box h4{font:400 clamp(1.8rem,3vw,2.4rem)/1 var(--rd-serif)!important;color:var(--rd-fg)!important;letter-spacing:-.015em;margin-bottom:10px!important}
+html.rd .foro-box p,html.rd .foro-check{color:var(--rd-muted)!important;font-family:var(--rd-sans)}
+html.rd .foro-box label.foro-lbl{font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)!important}
+html.rd .foro-check a{color:var(--rd-fg)!important;text-decoration:underline;text-decoration-color:var(--rd-gold)}
+html.rd .foro-btns button,html.rd .foro-row button,html.rd .foro-new,html.rd .foro-more,html.rd .foro-login-cta button{border-radius:999px!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.95em 1.4em!important}
+html.rd .foro-debate-cta{border-radius:999px!important;background:transparent!important;border:1px solid currentColor!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.08em;padding:.9em 1.3em!important}
+html.rd .foro-adm-row{border-color:var(--hair)!important}
+@media(max-width:600px){html.rd .foro-card{gap:12px!important}}
