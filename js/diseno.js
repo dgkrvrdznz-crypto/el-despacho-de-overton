@@ -97,7 +97,7 @@
     var arts=[]; try{ arts=(typeof getArts==='function'?getArts():[]); }catch(e){}
     cards.forEach(function(c,i){
       if(c.dataset.rd) return; c.dataset.rd='1';
-      var id=+((c.getAttribute('onclick')||'').match(/\d+/)||[0])[0], a=arts.find(function(x){return x.id===id})||{};
+      var id=+((c.getAttribute('onclick')||'').match(/\d+/)||[0])[0], a=arts.find(function(x){return String(x.id)===String(id)})||{};
       c.setAttribute('role','link'); c.setAttribute('tabindex','0');
       c.addEventListener('keydown',function(e){ if(e.key==='Enter') c.click(); });
       var no=document.createElement('span'); no.className='rd-no'; no.textContent=String(cards.length-i).padStart(2,'0'); c.insertBefore(no,c.firstChild);

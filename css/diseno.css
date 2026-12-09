@@ -420,3 +420,20 @@ html.rd .eu-panel .eu-statnum,html.rd .eu-panel .eu-statlbl,html.rd .eu-panel .e
 html.rd .eu-panel .eu-statnum{font:400 clamp(2.6rem,4vw,3.6rem)/1 var(--rd-serif)!important;color:var(--rd-gold)!important;letter-spacing:-.02em}
 html.rd .eu-panel .eu-statlbl{font:500 .6875rem/1.4 var(--rd-mono)!important;letter-spacing:.08em;color:rgba(236,231,220,.75)!important}
 html.rd .eu-panel .eu-statnote{font-size:.8rem;color:rgba(236,231,220,.6)!important;padding:0!important;margin-top:6px}
+
+/* ===== Etapa 4: análisis ===== */
+/* Sin resultados: frase en serifa, sin caja ni icono */
+html.rd .grid .empty{text-align:left;padding:clamp(40px,8vh,80px) 0;color:var(--rd-muted);background:none!important;border:0!important}
+html.rd .grid .empty-ico{display:none}
+html.rd .grid .empty p{font:400 clamp(1.6rem,2.6vw,2.4rem)/1.15 var(--rd-serif);color:var(--rd-fg);letter-spacing:-.015em}
+html.rd .empty-glos{justify-content:flex-start;font:500 .6875rem/1.4 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)}
+html.rd .empty-glos button,html.rd .empty-glos a{border-radius:999px!important}
+/* Debate del artículo (foro.js) */
+html.rd .foro-art-h{font:500 .6875rem/1.4 var(--rd-mono)!important;letter-spacing:.08em!important;color:var(--rd-muted)!important}
+html.rd .foro-art-box{background:transparent!important;border:0!important;border-top:1px solid var(--hair)!important;border-radius:0!important;padding:18px 0 0!important}
+html.rd .foro-art-box p{font:400 1rem/1.55 var(--rd-sans)!important;color:var(--rd-fg)!important}
+html.rd .foro-art-box a{color:inherit;text-decoration:underline;text-decoration-color:var(--rd-gold);text-underline-offset:3px}
+/* Impacto en tu día a día: lista limpia con filo de oro */
+html.rd .imp-list{background:none!important;border:0!important;border-left:2px solid var(--rd-gold)!important;border-radius:0!important;padding:4px 0 4px 18px!important;gap:12px}
+html.rd .imp-row{font:400 1rem/1.55 var(--rd-sans)!important;color:var(--rd-fg)!important}
+html.rd .imp-dot{background:var(--rd-gold);width:6px;height:6px;margin-top:10px}
