@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=16"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
+    document.write('<script src="/i18n/en.js?v=17"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -147,7 +147,7 @@ function enContent(kind,row){
         "height": 630
       },
       "description": "Publicación digital especializada en análisis de derecho de la Unión Europea.",
-      "email": "sanchezgarciaesteban05@gmail.com",
+      "email": "eldespachodeoverton@gmail.com",
       "foundingDate": "2024",
       "knowsAbout": ["Derecho europeo", "Sentencias TJUE", "Directivas y reglamentos de la UE", "Derecho comunitario", "Normativa europea"]
     },
@@ -1421,6 +1421,7 @@ footer{border-top:3px solid var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="/css/diseno.css?v=2"/>
+<link rel="stylesheet" href="/css/noticias.css?v=1"/>
 </head>
 <body>
 
@@ -1490,7 +1491,7 @@ footer{border-top:3px solid var(--gold)}
 
   <h2>Sobre El Despacho de Overton</h2>
   <p>Somos un equipo de juristas y académicos apasionados por el <strong>derecho de la Unión Europea</strong>. Nuestro objetivo es hacer el derecho europeo accesible, riguroso y relevante para estudiantes, profesionales y ciudadanos.</p>
-  <p>📬 Contacto: <a href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a></p>
+  <p>📬 Contacto: <a href="mailto:eldespachodeoverton@gmail.com">eldespachodeoverton@gmail.com</a></p>
   <p>🌐 Web: <a href="https://eldespachodeoverton.es">eldespachodeoverton.es</a></p>
 
   <p><small>Para la experiencia completa, activa JavaScript en tu navegador.</small></p>
@@ -1514,6 +1515,7 @@ footer{border-top:3px solid var(--gold)}
     <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
       <!-- BUG-036: mismo esquema en cabecera, menú móvil y pie. «Inicio» es el logo; «Contenido» llevaba a la misma portada. -->
       <a class="nl on" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);return false;">Análisis</a>
+      <a class="nl"    data-v="noticias"  href="/noticias/"  onclick="goView('noticias');return false;">Noticias</a>
       <a class="nl"    data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');return false;">Debates</a>
       <a class="nl"    data-v="glosario"  href="/glosario/"  onclick="goView('glosario');return false;">Glosario</a>
       <a class="nl"    data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
@@ -1554,6 +1556,7 @@ footer{border-top:3px solid var(--gold)}
       <input class="srch" id="srchMnl" type="search" name="overton-buscar-movil" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar artículos…" aria-label="Buscar artículos"/>
     </form>
     <a class="mnl" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);closeMobileMenu();return false;">Análisis</a>
+    <a class="mnl" data-v="noticias"  href="/noticias/"  onclick="goView('noticias');closeMobileMenu();return false;">Noticias</a>
     <a class="mnl" data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');closeMobileMenu();return false;">Debates</a>
     <a class="mnl" data-v="glosario"  href="/glosario/"  onclick="goView('glosario');closeMobileMenu();return false;">Glosario</a>
     <a class="mnl" data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');closeMobileMenu();return false;">Comunidad</a>
@@ -1851,7 +1854,7 @@ footer{border-top:3px solid var(--gold)}
     <div class="metodo-grid">
       <div class="metodo-item"><h3>Fuentes</h3><p>Cada análisis parte del texto oficial de la sentencia o de la norma, publicado en EUR-Lex o en la web del Tribunal de Justicia, y lo enlaza en su ficha con la referencia y, cuando lo tiene, el ECLI.</p><p>Las conclusiones de los abogados generales, la doctrina y la prensa sirven de apoyo y se citan cuando se usan.</p></div>
       <div class="metodo-item"><h3>Hechos y opinión</h3><p>Los análisis explican qué se decidió, por qué y a quién afecta, ciñéndose al texto. Las valoraciones van en artículos de opinión firmados y señalados como tales.</p></div>
-      <div class="metodo-item"><h3>Revisión y correcciones</h3><p>Antes de publicar se comprueban con la fuente original las fechas, los números de asunto, los artículos citados y las cifras. Si después aparece un error, se corrige y la ficha del análisis muestra la fecha de actualización.</p><p>Si ves un error, escríbenos a <a href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a>.</p></div>
+      <div class="metodo-item"><h3>Revisión y correcciones</h3><p>Antes de publicar se comprueban con la fuente original las fechas, los números de asunto, los artículos citados y las cifras. Si después aparece un error, se corrige y la ficha del análisis muestra la fecha de actualización.</p><p>Si ves un error, escríbenos a <a href="mailto:eldespachodeoverton@gmail.com">eldespachodeoverton@gmail.com</a>.</p></div>
       <div class="metodo-item"><h3>Pregunta del día y debates</h3><p>Son encuestas abiertas: cualquiera puede votar, una vez por navegador, y los resultados no son representativos. Las explicaciones de cada respuesta citan la norma o la jurisprudencia en que se basan.</p></div>
       <div class="metodo-item"><h3>Uso de inteligencia artificial</h3><p>Se usa inteligencia artificial solo como apoyo en la redacción y en la comprobación de datos. Cada texto se revisa con las fuentes oficiales antes de publicarse.</p></div>
       <div class="metodo-item"><h3>Lo que no hacemos</h3><p>No damos asesoramiento jurídico sobre casos concretos y no publicamos contenido patrocinado sin señalarlo.</p></div>
@@ -2391,6 +2394,25 @@ footer{border-top:3px solid var(--gold)}
   </div>
 </div>
 
+<!-- ════════════════════ NOTICIAS (js/noticias.js · noticias.json) ════════════════════ -->
+<div id="view-noticias" class="hide">
+  <div class="nt-wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title" id="noticias">Noticias <em>de la UE</em></h2>
+        <div class="sec-bar"></div>
+      </div>
+    </div>
+    <p class="nt-lede">Lo que se mueve en Bruselas, Luxemburgo y Estrasburgo, en titulares. Cada uno lleva a su fuente original.</p>
+    <div class="nt-bar">
+      <div class="nt-chips" id="ntChips" role="group" aria-label="Filtrar por fuente"></div>
+      <span class="nt-upd" id="ntUpd"></span>
+    </div>
+    <ol class="nt-list" id="ntList" aria-live="polite"><li class="nt-empty">Cargando titulares…</li></ol>
+    <p class="nt-note">Mostramos solo el titular, el medio, la fecha y el enlace; el texto completo está en la web de cada fuente. Las notas oficiales proceden del Tribunal de Justicia y del Parlamento Europeo. La lista se actualiza automáticamente cada tres días.</p>
+  </div>
+</div>
+
 <!-- ════════════════════ COMUNIDAD ════════════════════ -->
 <div id="view-comunidad" class="hide">
   <div class="com-wrap">
@@ -2435,7 +2457,7 @@ footer{border-top:3px solid var(--gold)}
       <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.4);color:var(--gold-lt);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px">✍️ Colabora con nosotros</div>
       <div style="font-family:var(--fh);font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px">¿Quieres publicar con nosotros?</div>
       <p style="color:rgba(255,255,255,.7);font-size:.87rem;max-width:480px;margin:0 auto 20px">Si eres jurista, académico o simplemente apasionado del derecho europeo, escríbenos. Publicamos análisis rigurosos y accesibles.</p>
-      <a href="mailto:sanchezgarciaesteban05@gmail.com?subject=Propuesta%20de%20colaboraci%C3%B3n" style="display:inline-block;background:var(--gold);color:#0c1929;font-weight:700;font-size:.84rem;padding:11px 26px;border-radius:8px;text-decoration:none">Enviar propuesta</a>
+      <a href="mailto:eldespachodeoverton@gmail.com?subject=Propuesta%20de%20colaboraci%C3%B3n" style="display:inline-block;background:var(--gold);color:#0c1929;font-weight:700;font-size:.84rem;padding:11px 26px;border-radius:8px;text-decoration:none">Enviar propuesta</a>
     </div>
   </div>
 </div>
@@ -2571,6 +2593,7 @@ footer{border-top:3px solid var(--gold)}
         <a class="foot-lnk" data-sec-type="medioambiente" href="/medioambiente/" onclick="goView('medioambiente');return false;">Medio Ambiente</a>
         <a class="foot-lnk" data-sec-type="opinion" href="/opinion/" onclick="goView('opinion');return false;">Opinión</a>
         <a class="foot-lnk" data-sec-type="otro" href="/otros/" onclick="goView('otros');return false;">Otros</a>
+        <a class="foot-lnk" href="/noticias/" onclick="goView('noticias');return false;">Noticias</a>
         <a class="foot-lnk" href="/pregunta/" onclick="goView('pregunta');return false;">Debates</a>
         <a class="foot-lnk" href="/glosario/" onclick="goView('glosario');return false;">Glosario</a>
         <a class="foot-lnk" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
@@ -2585,7 +2608,7 @@ footer{border-top:3px solid var(--gold)}
         <a class="foot-lnk js-contrib hide" href="/comunidad/" onclick="scrollToContrib();return false;">¿Quieres publicar?</a>
         <div class="foot-col-title" id="sponsorsTitle" style="margin-top:28px;display:none">Colaboradores</div>
         <div class="sponsors-row" id="sponsorsRow" style="margin-top:8px"></div>
-        <a class="foot-lnk" style="margin-top:6px;font-size:.72rem;opacity:.6" href="mailto:sanchezgarciaesteban05@gmail.com">sanchezgarciaesteban05@gmail.com</a>
+        <a class="foot-lnk" style="margin-top:6px;font-size:.72rem;opacity:.6" href="mailto:eldespachodeoverton@gmail.com">eldespachodeoverton@gmail.com</a>
       </div>
     </div>
   </div>
@@ -2694,7 +2717,7 @@ footer{border-top:3px solid var(--gold)}
 <!-- ════════════════════ JS ════════════════════ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/foro.css?v=1"/>
-<script src="/foro.js?v=3"></script>
+<script src="/foro.js?v=4"></script>
 <script>
 /* ── SUPABASE CONFIG — Rellena tus credenciales después de crear el proyecto ── */
 const SUPA_URL = 'https://dlqnrlenosemcsfyhltc.supabase.co';
@@ -2710,7 +2733,7 @@ const db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 let _routerPush = true; // false cuando goView viene de popstate o init (usa replaceState)
 let CURRENT_VIEW = 'home';
 let PENDING_ART = null; // id de análisis pedido por URL, se abre al cargar los datos
-const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta'];
+const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias'];
 
 /* ── STATE ── */
 let loggedIn     = false;
@@ -2899,7 +2922,7 @@ function syncThemeUI(){
 }
 
 /* ── VIEWS ── */
-const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta'];
+const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta','view-noticias'];
 function goView(name){
   CURRENT_VIEW = name;
   if(currentArtId!==null) closeArtUI(); // BUG-008: navegar cierra el análisis abierto
@@ -2953,6 +2976,9 @@ function goView(name){
     document.getElementById('view-comunidad').classList.remove('hide');
     syncDebateInline();
     if(window.foroShow) foroShow();
+  } else if(name==='noticias'){
+    document.getElementById('view-noticias').classList.remove('hide');
+    if(window.noticiasShow) noticiasShow();
   } else if(name==='pregunta'){
     document.getElementById('view-pregunta').classList.remove('hide');
     // BUG-053: al entrar directamente por /pregunta/, goView corre antes de que exista dqState
@@ -3009,6 +3035,7 @@ const SEO_META={
   comunidad:{title:'Comunidad — Debate sobre Derecho Europeo | El Despacho de Overton',           desc:'Foro para debatir sobre sentencias y normas de la UE con otros lectores. No hace falta ser jurista. Leer es libre; para escribir basta con tu email.'},
   about:{    title:'Sobre El Despacho de Overton',                               desc:'Qué es El Despacho de Overton y por qué existe: el Derecho de la Unión Europea explicado para quien no es jurista.'},
   otros:{    title:'Documentos y Análisis de Derecho Europeo — El Despacho de Overton',           desc:'Análisis, documentos e informes sobre derecho europeo en diversas materias.'},
+  noticias:{ title:'Noticias de la UE — El Despacho de Overton',                                  desc:'Los titulares del día sobre la Unión Europea: notas oficiales del Tribunal de Justicia y del Parlamento Europeo y medios de referencia, con enlace a la fuente original.'},
   pregunta:{ title:'Pregunta del Día — Debate Jurídico Europeo | El Despacho de Overton',          desc:'Una pregunta nueva cada día sobre Derecho de la UE: Bruselas I, Roma I y II, protección del consumidor y más. Vota y compara tu respuesta.'},
 };
 
@@ -5758,5 +5785,6 @@ if(window.OVERTON_LANG==='en'){
 })();
 </script>
 <script src="/js/diseno.js?v=2"></script>
+<script src="/js/noticias.js?v=1" defer></script>
 </body>
 </html>

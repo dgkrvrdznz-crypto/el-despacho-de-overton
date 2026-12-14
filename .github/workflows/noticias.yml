@@ -1,0 +1,40 @@
+name: Noticias
+
+# Sección Noticias (/noticias/): recoge titulares sobre la UE (titular, medio, fecha y enlace)
+# de fuentes oficiales y medios de referencia y los guarda en noticias.json.
+# Solo escribe noticias.json. No copia textos de las noticias.
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/noticias.mjs', '.github/workflows/noticias.yml']
+  schedule:
+    - cron: '23 6 */3 * *'   # cada 3 días, a primera hora (hora de Madrid: 07:23 u 08:23)
+  workflow_dispatch:          # GitHub → Actions → Noticias → Run workflow, para actualizar a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recoger titulares
+        run: node scripts/noticias.mjs
+      - name: Guardar cambios
+        run: |
+          git add noticias.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Noticias actualizadas"
+          git pull --rebase origin main
+          git push
