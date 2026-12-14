@@ -34,5 +34,57 @@
       return '<li><span class="id-crono-f">' + esc(it.fecha || '') + '</span><span class="id-crono-t">' + esc(it.texto || '') + '</span></li>';
     }).join('') + '</ol>';
   }
-  window.IDT = { ico: ico, tipo: tipo, indicador: indicador, cronologia: cronologia, GRADOS: GRADOS };
+
+  // Cabeceras de sección: símbolo (uno por cabecera), color de sección y, donde toca, fondo de cabecera.
+  var SECCION = {
+    sentencias:    { simbolo: 'sala-de-vistas', fondo: 'catastral' },
+    directivas:    { simbolo: 'diario-oficial', fondo: 'papel-oficio' },
+    medioambiente: { simbolo: 'tratado' },
+    opinion:       { simbolo: 'ponderacion' },
+    otros:         { simbolo: 'biblioteca' },
+    glosario:      { simbolo: 'texto-glosado', fondo: 'papel-oficio' },
+    noticias:      { simbolo: 'hemeroteca' },
+    pregunta:      { simbolo: 'voto' }
+  };
+  function cabecera(head, sec){
+    if (!head) return;
+    var d = SECCION[sec];
+    var slot = head.querySelector(':scope > .sec-simb');
+    head.classList.remove('id-fondo--catastral', 'id-fondo--papel-oficio', 'sec-id');
+    head.removeAttribute('data-sec');
+    if (!d) { if (slot) slot.remove(); return; }
+    if (!slot) { slot = document.createElement('div'); slot.className = 'sec-simb'; head.insertBefore(slot, head.firstChild); }
+    slot.innerHTML = ico(d.simbolo, 'id-simbolo');
+    head.classList.add('sec-id');
+    head.dataset.sec = sec;
+    if (d.fondo) head.classList.add('id-fondo--' + d.fondo);
+  }
+  function seccion(view){
+    cabecera(document.querySelector('#view-blog .sec-head'), view);
+    cabecera(document.querySelector('#view-glosario .sec-head'), 'glosario');
+    cabecera(document.querySelector('#view-noticias .sec-head'), 'noticias');
+    var dq = document.querySelector('#view-pregunta .dq-wrap');
+    if (dq && !dq.querySelector(':scope > .sec-simb')) dq.insertAdjacentHTML('afterbegin', '<div class="sec-simb dq-simb">' + ico('voto', 'id-simbolo') + '</div>');
+  }
+
+  // Glosario: solo los conceptos que tienen una pieza que los represente de verdad
+  var CONCEPTOS = [
+    [/^Parlamento Europeo$/i, 'hemiciclo'],
+    [/^Consejo de la Uni[oó]n Europea$/i, 'doble-mayoria'],
+    [/^Consejo Europeo$/i, 'unanimidad'],
+    [/Tribunal de Justicia/i, 'sala-de-vistas'],
+    [/^Tratado d/i, 'tratado'],
+    [/primac[ií]a/i, 'piramide-normativa'],
+    [/prejudicial/i, 'dialogo-prejudicial'],
+    [/derechos fundamentales|^Carta de los Derechos/i, 'esfera-protegida'],
+    [/Diario Oficial/i, 'diario-oficial'],
+    [/separaci[oó]n de poderes|Estado de Derecho/i, 'tres-poderes'],
+    [/proporcionalidad/i, 'ponderacion'],
+    [/procedimiento legislativo/i, 'procedimiento']
+  ];
+  function concepto(term){
+    for (var i = 0; i < CONCEPTOS.length; i++) if (CONCEPTOS[i][0].test(term || '')) return ico(CONCEPTOS[i][1], 'glos-simb');
+    return '';
+  }
+  window.IDT = { ico: ico, tipo: tipo, indicador: indicador, cronologia: cronologia, seccion: seccion, concepto: concepto, GRADOS: GRADOS };
 })();

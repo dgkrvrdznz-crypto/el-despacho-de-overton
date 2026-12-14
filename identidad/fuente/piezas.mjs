@@ -188,6 +188,9 @@ export const FILETES = {
   fi:['#FFFFFF','#002F6C','#FFFFFF'], gr:['#0D5EAF','#FFFFFF','#0D5EAF'], lu:['#EF3340','#FFFFFF','#00A3E0'], ee:['#0072CE','#000000','#FFFFFF'],
   lv:['#9E3039','#FFFFFF','#9E3039'], lt:['#FDB913','#006A44','#C1272D'], hu:['#CE2939','#FFFFFF','#477050'], bg:['#FFFFFF','#00966E','#D62612'],
   ro:['#002B7F','#FCD116','#CE1126'], cz:['#FFFFFF','#11457E','#D7141A'],
+  // simplificados: solo los colores de la bandera, sin escudo
+  pt:['#006600','#FF0000','#FF0000'], sk:['#FFFFFF','#0B4EA2','#EE1C25'], si:['#FFFFFF','#005DA4','#ED1C24'], hr:['#FF0000','#FFFFFF','#171796'],
+  mt:['#FFFFFF','#CF142B'], cy:['#FFFFFF','#D57800','#FFFFFF'],
 };
 
 // ---------- fondos (teselas para background-image) ----------

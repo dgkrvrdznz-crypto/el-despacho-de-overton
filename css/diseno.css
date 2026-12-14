@@ -712,3 +712,67 @@ html.rd #mCronoBox{margin-top:8px}
 .id-crono li:last-child::before{background:var(--id-azul)}
 .id-crono-f{display:block;font:500 .75rem/1.4 var(--rd-mono,ui-monospace);letter-spacing:.06em;color:var(--rd-muted,#5E6470)}
 .id-crono-t{display:block;font-size:1.0625rem;line-height:1.55}
+
+/* ── Identidad gráfica · fase 3: secciones ──
+   Color de sección solo en filetes y campos de lámina (nunca en texto). Un símbolo por cabecera.
+   Fondos de cabecera solo en Sentencias (catastral), Directivas y Glosario (papel de oficio). */
+html.rd .card .badge{display:inline-flex;align-items:center;gap:8px}
+html.rd .card .badge::before{content:"";width:14px;height:3px;background:var(--id-sec-otros);flex:0 0 auto}
+html.rd .card .badge.b-s::before{background:var(--id-sec-sentencias)}
+html.rd .card .badge.b-d::before{background:var(--id-sec-directivas)}
+html.rd .card .badge.b-ma::before{background:var(--id-sec-medioambiente)}
+html.rd .card .badge.b-op::before{background:var(--id-sec-opinion)}
+/* Lámina del primer análisis: campo del color de sección y, en lugar de círculos, el motivo de la marca */
+.rd-plate{background:#15286C}
+.rd-plate[data-t=directiva]{background:color-mix(in srgb,#5B6B84 72%,#0B1838)}
+.rd-plate[data-t=medioambiente]{background:#2F5D50}
+.rd-plate[data-t=opinion]{background:color-mix(in srgb,#B5553A 72%,#0B1838)}
+.rd-plate[data-t=otro]{background:#6E2233}
+.rd-plate::before{right:7%;top:auto;bottom:7%;width:42%;aspect-ratio:120/64;border:0;border-radius:0;box-shadow:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64'%3E%3Cg fill='none' stroke='%23ECE7DC' stroke-width='1.5'%3E%3Crect x='5.75' y='8.75' width='4.5' height='46.5'/%3E%3Crect x='21.75' y='8.75' width='4.5' height='46.5'/%3E%3Crect x='37.75' y='8.75' width='4.5' height='46.5'/%3E%3Crect x='101.75' y='8.75' width='4.5' height='46.5'/%3E%3C/g%3E%3Cg fill='%23ECE7DC'%3E%3Crect x='53' y='8' width='6' height='48'/%3E%3Crect x='69' y='8' width='6' height='48'/%3E%3Crect x='85' y='8' width='6' height='48'/%3E%3C/g%3E%3Crect x='48' y='2' width='48' height='60' fill='none' stroke='%23ECE7DC' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat}
+.rd-plate::after{display:none}
+/* Cabecera de sección: símbolo encima del título, filete del color de sección y fondo a la derecha que se desvanece */
+html.rd .sec-head.sec-id{position:relative;display:block;background-color:transparent}
+html.rd .sec-head .sec-simb{line-height:0;margin:6px 0 14px}
+html.rd .sec-head .sec-simb .id-simbolo{width:56px;height:56px}
+@media (min-width:700px){html.rd .sec-head .sec-simb .id-simbolo{width:64px;height:64px}}
+html.rd .sec-head.sec-id{--sec:var(--rd-acc)}
+html.rd .sec-head[data-sec=sentencias]{--sec:var(--id-sec-sentencias)}
+html.rd .sec-head[data-sec=directivas]{--sec:var(--id-sec-directivas)}
+html.rd .sec-head[data-sec=medioambiente]{--sec:var(--id-sec-medioambiente)}
+html.rd .sec-head[data-sec=opinion]{--sec:var(--id-sec-opinion)}
+html.rd .sec-head[data-sec=otros]{--sec:var(--id-sec-otros)}
+html.rd .sec-head[data-sec=glosario]{--sec:var(--id-sec-glosario)}
+html.rd .sec-head[data-sec=noticias]{--sec:var(--id-sec-noticias)}
+html.rd .sec-head.sec-id{background:linear-gradient(var(--sec),var(--sec)) 0 0/64px 4px no-repeat,linear-gradient(var(--hair),var(--hair)) 0 0/100% 1px no-repeat!important}
+html.rd .sec-head.sec-id[class*=id-fondo--]::after{content:"";position:absolute;right:0;top:1px;bottom:0;width:min(46%,520px);background-image:inherit;background:var(--fondo) 0 0/64px 64px repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none;z-index:-1}
+html.rd .sec-head.sec-id>*{position:relative}
+html.rd .sec-head.id-fondo--catastral{--fondo:url(/identidad/fondos/catastral-claro.svg)}
+html.rd .sec-head.id-fondo--papel-oficio{--fondo:url(/identidad/fondos/papel-oficio-claro.svg)}
+[data-theme=dark] .sec-head.id-fondo--catastral{--fondo:url(/identidad/fondos/catastral-oscuro.svg)}
+[data-theme=dark] .sec-head.id-fondo--papel-oficio{--fondo:url(/identidad/fondos/papel-oficio-oscuro.svg)}
+@media (max-width:700px){html.rd .sec-head.sec-id[class*=id-fondo--]::after{width:55%}}
+/* Glosario: símbolo solo en los conceptos que tienen pieza propia, a la derecha de la definición */
+html.rd .glos-simb{float:right;width:56px;height:56px;margin:2px 0 10px 18px}
+@media (max-width:520px){html.rd .glos-simb{width:44px;height:44px}}
+html.rd .glos-card-simple::after,html.rd .glos-card-body::after{content:"";display:table;clear:both}
+html.rd .glos-cat-badge{color:var(--rd-gold-ink)!important}
+[data-theme=dark] .glos-cat-badge{color:var(--rd-gold)!important}
+/* Cartograma de la UE: 27 casillas iguales con las siglas en texto; la elegida en oro */
+html.rd .eu-carto{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:clamp(4px,.7vw,8px);max-width:600px;padding:8px 0}
+html.rd .eu-carto .eu-country{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--rd-blue);color:#ECE7DC;font:500 clamp(.75rem,1.1vw,.875rem)/1 var(--rd-mono);letter-spacing:.06em;cursor:pointer;transition:background .3s var(--rd-expo),transform .4s var(--rd-expo);fill:none;stroke:none}
+html.rd .eu-carto .eu-country:hover{background:#2A43A0;transform:translateY(-2px)}
+html.rd .eu-carto .eu-country:focus-visible{outline:2px solid var(--rd-gold);outline-offset:2px}
+html.rd .eu-carto .eu-country.eu-active{background:var(--rd-gold)!important;color:#0B1838}
+html.rd[data-theme=dark] .eu-carto .eu-country{background:#3D5BC9;color:#FFFFFF}
+html.rd[data-theme=dark] .eu-carto .eu-country:hover{background:#5A77DD}
+html.rd .eu-panel .eu-filete{width:44px;height:14px;display:block;margin:0 0 14px;box-shadow:0 0 0 1px rgba(236,231,220,.35)}
+html.rd .eu-panel .eu-ccap{font:500 .75rem/1.4 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+html.rd .eu-panel .eu-organ{border-left-width:3px!important;border-left-color:#8EA2EC!important}
+@media (max-width:700px){html.rd .eu-carto{max-width:none}}
+/* Debates: el símbolo Voto encabeza la pregunta del día; el tema, en oro de tinta para que se lea */
+html.rd .dq-simb{line-height:0;margin:0 0 18px}
+html.rd .dq-simb .id-simbolo{width:56px;height:56px}
+@media (min-width:700px){html.rd .dq-simb .id-simbolo{width:64px;height:64px}}
+html.rd .dq-topic-tag{color:var(--rd-gold-ink)!important}
+[data-theme=dark] .dq-topic-tag{color:var(--rd-gold)!important}
+html.rd .eu-leg-dot{border-radius:0}

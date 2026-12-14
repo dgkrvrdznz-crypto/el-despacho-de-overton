@@ -1635,7 +1635,7 @@ footer{border-top:3px solid var(--gold)}
     <div class="eu-map-in">
       <div class="sec-head">
         <div>
-          <div class="sec-title">🗺️ La UE <em>en el mapa</em></div>
+          <div class="sec-title">La UE <em>en el mapa</em></div>
           <div class="sec-bar"></div>
         </div>
         <span style="font-size:.82rem;color:var(--muted)">27 países. Las mismas reglas. Haz clic para explorar.</span>
@@ -1643,171 +1643,49 @@ footer{border-top:3px solid var(--gold)}
       <div class="eu-map-layout">
         <!-- SVG MAP -->
         <div class="eu-map-wrap">
-          <svg id="euMapSvg" viewBox="175 15 580 555" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ocean -->
-            <rect class="eu-ocean" x="0" y="0" width="900" height="700"/>
-            <!-- ─── CONTEXT: non-EU countries ─── -->
-            <!-- UK -->
-            <path class="eu-context" d="M265,319 L322,315 L335,268 L308,193 L285,193 L264,230 L262,272Z"/>
-            <!-- Norway -->
-            <path class="eu-context" d="M400,246 L400,190 L420,130 L452,80 L508,47 L480,35 L440,62 L400,120 L384,183Z"/>
-            <!-- Iceland -->
-            <path class="eu-context" d="M190,165 L230,158 L240,178 L218,190 L192,182Z"/>
-            <!-- Switzerland -->
-            <path class="eu-context" d="M389,348 L435,348 L435,370 L389,370Z"/>
-            <!-- Serbia -->
-            <path class="eu-context" d="M519,400 L560,400 L558,435 L519,435Z"/>
-            <!-- Bosnia -->
-            <path class="eu-context" d="M492,390 L521,390 L522,428 L492,428Z"/>
-            <!-- Albania -->
-            <path class="eu-context" d="M525,435 L543,435 L543,478 L525,478Z"/>
-            <!-- North Macedonia -->
-            <path class="eu-context" d="M543,435 L562,435 L562,450 L543,450Z"/>
-            <!-- Montenegro -->
-            <path class="eu-context" d="M516,428 L522,428 L522,448 L516,448Z"/>
-            <!-- Moldova -->
-            <path class="eu-context" d="M591,334 L622,334 L622,384 L591,384Z"/>
-            <!-- Ukraine (partial) -->
-            <path class="eu-context" d="M570,262 L730,262 L742,320 L680,413 L590,413 L570,350Z"/>
-            <!-- Belarus -->
-            <path class="eu-context" d="M545,247 L652,247 L652,291 L545,291Z"/>
-            <!-- Russia (western fringe) -->
-            <path class="eu-context" d="M572,0 L775,0 L775,247 L650,247 L572,220Z" opacity=".65"/>
-            <!-- Turkey European -->
-            <path class="eu-context" d="M590,435 L662,435 L662,450 L590,450Z"/>
-            <!-- Tunisia/Morocco context -->
-            <path class="eu-context" d="M220,568 L480,568 L480,590 L220,590Z" opacity=".3"/>
-
-            <!-- ─── EU 27 COUNTRIES ─── -->
-            <!-- Draw large countries first so smaller ones appear on top -->
-
-            <!-- Sweden -->
-            <path class="eu-country" id="c-SE" data-cc="SE"
-              d="M440,232 L462,239 L521,210 L573,87 L509,47 L440,116Z"
-              onmouseenter="euHover(event,'SE')" onmouseleave="euLeave()" onclick="euClick('SE')"/>
-            <!-- Finland -->
-            <path class="eu-country" id="c-FI" data-cc="FI"
-              d="M530,174 L602,174 L625,100 L601,29 L570,100 L530,100Z"
-              onmouseenter="euHover(event,'FI')" onmouseleave="euLeave()" onclick="euClick('FI')"/>
-            <!-- France -->
-            <path class="eu-country" id="c-FR" data-cc="FR"
-              d="M278,324 L350,304 L360,307 L391,313 L394,326 L408,340 L400,385 L406,408 L362,430 L308,415 L280,368Z"
-              onmouseenter="euHover(event,'FR')" onmouseleave="euLeave()" onclick="euClick('FR')"/>
-            <!-- Germany -->
-            <path class="eu-country" id="c-DE" data-cc="DE"
-              d="M400,246 L478,254 L480,304 L465,354 L410,354 L394,326 L391,304 L391,268Z"
-              onmouseenter="euHover(event,'DE')" onmouseleave="euLeave()" onclick="euClick('DE')"/>
-            <!-- Poland -->
-            <path class="eu-country" id="c-PL" data-cc="PL"
-              d="M471,249 L572,249 L572,333 L471,333Z"
-              onmouseenter="euHover(event,'PL')" onmouseleave="euLeave()" onclick="euClick('PL')"/>
-            <!-- Romania -->
-            <path class="eu-country" id="c-RO" data-cc="RO"
-              d="M532,347 L630,347 L621,413 L532,413Z"
-              onmouseenter="euHover(event,'RO')" onmouseleave="euLeave()" onclick="euClick('RO')"/>
-            <!-- Spain (iberica minus Portugal zone) -->
-            <path class="eu-country" id="c-ES" data-cc="ES"
-              d="M225,406 L300,413 L363,427 L346,470 L311,522 L270,522 L226,507 L255,500 L262,435 L225,435Z"
-              onmouseenter="euHover(event,'ES')" onmouseleave="euLeave()" onclick="euClick('ES')"/>
-            <!-- Portugal -->
-            <path class="eu-country" id="c-PT" data-cc="PT"
-              d="M225,435 L262,435 L255,500 L240,507 L225,498Z"
-              onmouseenter="euHover(event,'PT')" onmouseleave="euLeave()" onclick="euClick('PT')"/>
-            <!-- Italy (boot) -->
-            <path class="eu-country" id="c-IT" data-cc="IT"
-              d="M396,406 L468,378 L477,430 L508,460 L489,496 L460,522 L449,490 L461,450 L431,415Z"
-              onmouseenter="euHover(event,'IT')" onmouseleave="euLeave()" onclick="euClick('IT')"/>
-            <!-- Greece -->
-            <path class="eu-country" id="c-GR" data-cc="GR"
-              d="M528,435 L612,435 L597,485 L562,522 L542,502 L524,460Z"
-              onmouseenter="euHover(event,'GR')" onmouseleave="euLeave()" onclick="euClick('GR')"/>
-            <!-- Bulgaria -->
-            <path class="eu-country" id="c-BG" data-cc="BG"
-              d="M550,404 L617,404 L617,448 L550,448Z"
-              onmouseenter="euHover(event,'BG')" onmouseleave="euLeave()" onclick="euClick('BG')"/>
-            <!-- Hungary -->
-            <path class="eu-country" id="c-HU" data-cc="HU"
-              d="M490,340 L559,340 L559,380 L490,380Z"
-              onmouseenter="euHover(event,'HU')" onmouseleave="euLeave()" onclick="euClick('HU')"/>
-            <!-- Austria -->
-            <path class="eu-country" id="c-AT" data-cc="AT"
-              d="M445,336 L522,336 L522,370 L445,370Z"
-              onmouseenter="euHover(event,'AT')" onmouseleave="euLeave()" onclick="euClick('AT')"/>
-            <!-- Czech Republic -->
-            <path class="eu-country" id="c-CZ" data-cc="CZ"
-              d="M451,304 L519,304 L519,339 L451,339Z"
-              onmouseenter="euHover(event,'CZ')" onmouseleave="euLeave()" onclick="euClick('CZ')"/>
-            <!-- Slovakia -->
-            <path class="eu-country" id="c-SK" data-cc="SK"
-              d="M498,326 L556,326 L556,354 L498,354Z"
-              onmouseenter="euHover(event,'SK')" onmouseleave="euLeave()" onclick="euClick('SK')"/>
-            <!-- Lithuania -->
-            <path class="eu-country" id="c-LT" data-cc="LT"
-              d="M539,232 L598,232 L598,262 L539,262Z"
-              onmouseenter="euHover(event,'LT')" onmouseleave="euLeave()" onclick="euClick('LT')"/>
-            <!-- Latvia -->
-            <path class="eu-country" id="c-LV" data-cc="LV"
-              d="M540,210 L610,210 L610,232 L540,232Z"
-              onmouseenter="euHover(event,'LV')" onmouseleave="euLeave()" onclick="euClick('LV')"/>
-            <!-- Estonia -->
-            <path class="eu-country" id="c-EE" data-cc="EE"
-              d="M545,178 L612,178 L612,210 L545,210Z"
-              onmouseenter="euHover(event,'EE')" onmouseleave="euLeave()" onclick="euClick('EE')"/>
-            <!-- Denmark -->
-            <path class="eu-country" id="c-DK" data-cc="DK"
-              d="M410,246 L457,246 L457,204 L432,196 L410,210Z"
-              onmouseenter="euHover(event,'DK')" onmouseleave="euLeave()" onclick="euClick('DK')"/>
-            <!-- Netherlands -->
-            <path class="eu-country" id="c-NL" data-cc="NL"
-              d="M362,261 L400,261 L400,304 L355,304 L355,284 L362,276Z"
-              onmouseenter="euHover(event,'NL')" onmouseleave="euLeave()" onclick="euClick('NL')"/>
-            <!-- Belgium -->
-            <path class="eu-country" id="c-BE" data-cc="BE"
-              d="M355,304 L391,304 L394,326 L355,326Z"
-              onmouseenter="euHover(event,'BE')" onmouseleave="euLeave()" onclick="euClick('BE')"/>
-            <!-- Ireland -->
-            <path class="eu-country" id="c-IE" data-cc="IE"
-              d="M228,254 L265,247 L272,289 L255,304 L232,290 L230,265Z"
-              onmouseenter="euHover(event,'IE')" onmouseleave="euLeave()" onclick="euClick('IE')"/>
-            <!-- Croatia -->
-            <path class="eu-country" id="c-HR" data-cc="HR"
-              d="M464,377 L519,369 L524,398 L516,428 L473,428 L460,400 L460,384Z"
-              onmouseenter="euHover(event,'HR')" onmouseleave="euLeave()" onclick="euClick('HR')"/>
-            <!-- Slovenia -->
-            <path class="eu-country" id="c-SI" data-cc="SI"
-              d="M464,363 L491,363 L491,384 L464,384Z"
-              onmouseenter="euHover(event,'SI')" onmouseleave="euLeave()" onclick="euClick('SI')"/>
-            <!-- Luxembourg -->
-            <path class="eu-country" id="c-LU" data-cc="LU"
-              d="M385,322 L396,322 L396,338 L385,338Z"
-              onmouseenter="euHover(event,'LU')" onmouseleave="euLeave()" onclick="euClick('LU')"/>
-            <!-- Cyprus (island) -->
-            <path class="eu-country" id="c-CY" data-cc="CY"
-              d="M668,520 L701,520 L701,545 L668,545Z"
-              onmouseenter="euHover(event,'CY')" onmouseleave="euLeave()" onclick="euClick('CY')"/>
-            <!-- Malta (island) — slightly enlarged for click area -->
-            <path class="eu-country" id="c-MT" data-cc="MT"
-              d="M462,516 L480,516 L480,534 L462,534Z"
-              onmouseenter="euHover(event,'MT')" onmouseleave="euLeave()" onclick="euClick('MT')"/>
-
-            <!-- Decorative text -->
-            <text x="193" y="33" font-size="10" fill="#C9A227" opacity=".65" font-family="sans-serif">★ ★ ★ ★ ★ ★</text>
-            <text x="193" y="46" font-size="7" fill="#5B9FD8" opacity=".7" font-family="sans-serif" font-weight="700" letter-spacing="2">UNIÓN EUROPEA</text>
-          </svg>
+          <!-- Cartograma: cada Estado es una casilla del mismo tamaño, colocada más o menos donde está en el mapa (identidad gráfica, fase 3) -->
+          <div id="euMapSvg" class="eu-carto" role="group" aria-label="Estados miembros de la UE">
+            <button type="button" class="eu-country" id="c-SE" data-cc="SE" style="grid-column:6;grid-row:1" onmouseenter="euHover(event,'SE')" onmouseleave="euLeave()" onfocus="euHover(event,'SE')" onblur="euLeave()" onclick="euClick('SE')">SE</button>
+            <button type="button" class="eu-country" id="c-FI" data-cc="FI" style="grid-column:7;grid-row:1" onmouseenter="euHover(event,'FI')" onmouseleave="euLeave()" onfocus="euHover(event,'FI')" onblur="euLeave()" onclick="euClick('FI')">FI</button>
+            <button type="button" class="eu-country" id="c-EE" data-cc="EE" style="grid-column:8;grid-row:1" onmouseenter="euHover(event,'EE')" onmouseleave="euLeave()" onfocus="euHover(event,'EE')" onblur="euLeave()" onclick="euClick('EE')">EE</button>
+            <button type="button" class="eu-country" id="c-IE" data-cc="IE" style="grid-column:2;grid-row:2" onmouseenter="euHover(event,'IE')" onmouseleave="euLeave()" onfocus="euHover(event,'IE')" onblur="euLeave()" onclick="euClick('IE')">IE</button>
+            <button type="button" class="eu-country" id="c-NL" data-cc="NL" style="grid-column:4;grid-row:2" onmouseenter="euHover(event,'NL')" onmouseleave="euLeave()" onfocus="euHover(event,'NL')" onblur="euLeave()" onclick="euClick('NL')">NL</button>
+            <button type="button" class="eu-country" id="c-DK" data-cc="DK" style="grid-column:5;grid-row:2" onmouseenter="euHover(event,'DK')" onmouseleave="euLeave()" onfocus="euHover(event,'DK')" onblur="euLeave()" onclick="euClick('DK')">DK</button>
+            <button type="button" class="eu-country" id="c-LV" data-cc="LV" style="grid-column:8;grid-row:2" onmouseenter="euHover(event,'LV')" onmouseleave="euLeave()" onfocus="euHover(event,'LV')" onblur="euLeave()" onclick="euClick('LV')">LV</button>
+            <button type="button" class="eu-country" id="c-BE" data-cc="BE" style="grid-column:4;grid-row:3" onmouseenter="euHover(event,'BE')" onmouseleave="euLeave()" onfocus="euHover(event,'BE')" onblur="euLeave()" onclick="euClick('BE')">BE</button>
+            <button type="button" class="eu-country" id="c-DE" data-cc="DE" style="grid-column:5;grid-row:3" onmouseenter="euHover(event,'DE')" onmouseleave="euLeave()" onfocus="euHover(event,'DE')" onblur="euLeave()" onclick="euClick('DE')">DE</button>
+            <button type="button" class="eu-country" id="c-PL" data-cc="PL" style="grid-column:6;grid-row:3" onmouseenter="euHover(event,'PL')" onmouseleave="euLeave()" onfocus="euHover(event,'PL')" onblur="euLeave()" onclick="euClick('PL')">PL</button>
+            <button type="button" class="eu-country" id="c-LT" data-cc="LT" style="grid-column:7;grid-row:3" onmouseenter="euHover(event,'LT')" onmouseleave="euLeave()" onfocus="euHover(event,'LT')" onblur="euLeave()" onclick="euClick('LT')">LT</button>
+            <button type="button" class="eu-country" id="c-FR" data-cc="FR" style="grid-column:3;grid-row:4" onmouseenter="euHover(event,'FR')" onmouseleave="euLeave()" onfocus="euHover(event,'FR')" onblur="euLeave()" onclick="euClick('FR')">FR</button>
+            <button type="button" class="eu-country" id="c-LU" data-cc="LU" style="grid-column:4;grid-row:4" onmouseenter="euHover(event,'LU')" onmouseleave="euLeave()" onfocus="euHover(event,'LU')" onblur="euLeave()" onclick="euClick('LU')">LU</button>
+            <button type="button" class="eu-country" id="c-CZ" data-cc="CZ" style="grid-column:5;grid-row:4" onmouseenter="euHover(event,'CZ')" onmouseleave="euLeave()" onfocus="euHover(event,'CZ')" onblur="euLeave()" onclick="euClick('CZ')">CZ</button>
+            <button type="button" class="eu-country" id="c-SK" data-cc="SK" style="grid-column:6;grid-row:4" onmouseenter="euHover(event,'SK')" onmouseleave="euLeave()" onfocus="euHover(event,'SK')" onblur="euLeave()" onclick="euClick('SK')">SK</button>
+            <button type="button" class="eu-country" id="c-PT" data-cc="PT" style="grid-column:1;grid-row:5" onmouseenter="euHover(event,'PT')" onmouseleave="euLeave()" onfocus="euHover(event,'PT')" onblur="euLeave()" onclick="euClick('PT')">PT</button>
+            <button type="button" class="eu-country" id="c-ES" data-cc="ES" style="grid-column:2;grid-row:5" onmouseenter="euHover(event,'ES')" onmouseleave="euLeave()" onfocus="euHover(event,'ES')" onblur="euLeave()" onclick="euClick('ES')">ES</button>
+            <button type="button" class="eu-country" id="c-AT" data-cc="AT" style="grid-column:5;grid-row:5" onmouseenter="euHover(event,'AT')" onmouseleave="euLeave()" onfocus="euHover(event,'AT')" onblur="euLeave()" onclick="euClick('AT')">AT</button>
+            <button type="button" class="eu-country" id="c-HU" data-cc="HU" style="grid-column:6;grid-row:5" onmouseenter="euHover(event,'HU')" onmouseleave="euLeave()" onfocus="euHover(event,'HU')" onblur="euLeave()" onclick="euClick('HU')">HU</button>
+            <button type="button" class="eu-country" id="c-RO" data-cc="RO" style="grid-column:7;grid-row:5" onmouseenter="euHover(event,'RO')" onmouseleave="euLeave()" onfocus="euHover(event,'RO')" onblur="euLeave()" onclick="euClick('RO')">RO</button>
+            <button type="button" class="eu-country" id="c-IT" data-cc="IT" style="grid-column:4;grid-row:6" onmouseenter="euHover(event,'IT')" onmouseleave="euLeave()" onfocus="euHover(event,'IT')" onblur="euLeave()" onclick="euClick('IT')">IT</button>
+            <button type="button" class="eu-country" id="c-SI" data-cc="SI" style="grid-column:5;grid-row:6" onmouseenter="euHover(event,'SI')" onmouseleave="euLeave()" onfocus="euHover(event,'SI')" onblur="euLeave()" onclick="euClick('SI')">SI</button>
+            <button type="button" class="eu-country" id="c-HR" data-cc="HR" style="grid-column:6;grid-row:6" onmouseenter="euHover(event,'HR')" onmouseleave="euLeave()" onfocus="euHover(event,'HR')" onblur="euLeave()" onclick="euClick('HR')">HR</button>
+            <button type="button" class="eu-country" id="c-BG" data-cc="BG" style="grid-column:7;grid-row:6" onmouseenter="euHover(event,'BG')" onmouseleave="euLeave()" onfocus="euHover(event,'BG')" onblur="euLeave()" onclick="euClick('BG')">BG</button>
+            <button type="button" class="eu-country" id="c-MT" data-cc="MT" style="grid-column:4;grid-row:7" onmouseenter="euHover(event,'MT')" onmouseleave="euLeave()" onfocus="euHover(event,'MT')" onblur="euLeave()" onclick="euClick('MT')">MT</button>
+            <button type="button" class="eu-country" id="c-GR" data-cc="GR" style="grid-column:7;grid-row:7" onmouseenter="euHover(event,'GR')" onmouseleave="euLeave()" onfocus="euHover(event,'GR')" onblur="euLeave()" onclick="euClick('GR')">GR</button>
+            <button type="button" class="eu-country" id="c-CY" data-cc="CY" style="grid-column:8;grid-row:7" onmouseenter="euHover(event,'CY')" onmouseleave="euLeave()" onfocus="euHover(event,'CY')" onblur="euLeave()" onclick="euClick('CY')">CY</button>
+          </div>
           <div id="euTooltip" class="eu-tooltip"></div>
         </div>
         <!-- INFO PANEL -->
         <div id="euPanel" class="eu-panel">
           <div class="eu-panel-ph">
             <div class="eu-panel-ph-ico">🗺️</div>
-            <p>Haz clic en un país del mapa para ver qué órganos de la UE tiene y cuántas directivas tiene pendientes de transponer.</p>
+            <p>Elige un país del mapa para ver qué órganos de la UE tiene y cuántas directivas tiene pendientes de transponer.</p>
           </div>
         </div>
       </div>
       <!-- Legend -->
       <div class="eu-legend">
         <div class="eu-leg-item"><div class="eu-leg-dot" style="background:var(--blue)"></div>Estado miembro UE</div>
-        <div class="eu-leg-item"><div class="eu-leg-dot" style="background:#8DA5C0;opacity:.7"></div>País no miembro</div>
         <div class="eu-leg-item"><div class="eu-leg-dot" style="background:var(--gold)"></div>País seleccionado</div>
       </div>
     </div>
@@ -2973,6 +2851,7 @@ function goView(name){
   CURRENT_VIEW = name;
   if(currentArtId!==null) closeArtUI(); // BUG-008: navegar cierra el análisis abierto
   ALL_VIEWS.forEach(id => document.getElementById(id).classList.add('hide'));
+  if(window.IDT) IDT.seccion(name);
   const secSubline = document.getElementById('secSubline');
   if(name==='home'){
     document.getElementById('view-home').classList.remove('hide');
@@ -3282,7 +3161,7 @@ function renderGrid(){
     }
     return;
   }
-  const typeLabel={sentencia:'⚖️ Sentencia',directiva:'📜 Legislación',medioambiente:'🌿 Medio Ambiente',opinion:'✍️ Opinión',otro:'📁 Otro'};
+  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro'};
   const stripeClass={sentencia:'cs-s',directiva:'cs-d',medioambiente:'cs-ma',opinion:'cs-op',otro:'cs-o'};
   const badgeClass={sentencia:'b-s',directiva:'b-d',medioambiente:'b-ma',opinion:'b-op',otro:'b-o'};
   grid.innerHTML=filtered.map((a,i)=>{
@@ -4222,7 +4101,7 @@ function renderSaved(){
   const arts=getArts();
   const el=document.getElementById('savedList');
   if(!arts.length){ el.innerHTML='<p style="font-size:.83rem;color:var(--faint);text-align:center;padding:20px 0">Aún no hay artículos publicados.</p>'; return; }
-  const typeLabel={sentencia:'⚖️ Sentencia',directiva:'📜 Legislación',medioambiente:'🌿 Medio Ambiente',opinion:'✍️ Opinión',otro:'📁 Otro'};
+  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro'};
   const statusBadge={draft:'<span style="font-size:.65rem;background:rgba(251,191,36,.15);color:#f59e0b;border:1px solid rgba(251,191,36,.3);border-radius:4px;padding:1px 6px;margin-left:6px">Borrador</span>',published:''};
   el.innerHTML=arts.map(a=>`
     <div class="saved-item">
@@ -4762,11 +4641,13 @@ const EU_SRC = (window.OVERTON_LANG==='en')
 function euHover(e, cc){
   const d = EU_DATA[cc]; if(!d) return;
   const tip = document.getElementById('euTooltip');
-  tip.textContent = d.flag + ' ' + d.name;
+  tip.textContent = d.name;
   tip.classList.add('show');
   const rect = document.getElementById('euMapSvg').parentElement.getBoundingClientRect();
-  tip.style.left = (e.clientX - rect.left + 14) + 'px';
-  tip.style.top  = (e.clientY - rect.top  - 12) + 'px';
+  // con teclado no hay puntero: la etiqueta se pone sobre la casilla
+  const t = e.clientX ? {x:e.clientX, y:e.clientY} : (b => ({x:b.left + b.width/2, y:b.top}))(e.target.getBoundingClientRect());
+  tip.style.left = (t.x - rect.left + 14) + 'px';
+  tip.style.top  = (t.y - rect.top  - 12) + 'px';
 }
 function euLeave(){
   document.getElementById('euTooltip').classList.remove('show');
@@ -4779,19 +4660,17 @@ function euClick(cc){
   // Build panel
   const organsHtml = d.organs.map(o => `
     <div class="eu-organ">
-      <span style="font-size:1.1rem;flex-shrink:0">${o.ico}</span>
       <div><strong>${o.name}</strong><br><span style="font-size:.72rem;opacity:.8">${o.role}</span></div>
     </div>`).join('');
   document.getElementById('euPanel').innerHTML = `
-    <div class="eu-flag">${d.flag}</div>
+    <span class="id-filete id-filete--${cc.toLowerCase()} eu-filete" aria-hidden="true"></span>
     <div class="eu-cname">${d.name}</div>
-    <div class="eu-ccap">📍 ${d.capital}</div>
+    <div class="eu-ccap">${d.capital}</div>
     <div class="eu-statbox">
       <div>
         <div class="eu-statnum">${d.overdue}</div>
         <div class="eu-statlbl">Directivas del mercado único con transposición pendiente</div>
       </div>
-      <div style="font-size:1.5rem">📜</div>
     </div>
     <div class="eu-statnote"><span>De un total de</span> ${EU_SRC.total} <span>directivas. Déficit medio de la UE:</span> ${EU_SRC.avg}. <span>Datos a</span> ${EU_SRC.date}.</div>
     <div class="eu-organs-hd">Órganos e instituciones de la UE</div>
@@ -4879,6 +4758,7 @@ function renderGlossary(){
           <span class="glos-cat-badge">${esc(g.category||'')}</span>
         </div>
         <div class="glos-card-simple">
+          ${window.IDT?IDT.concepto(g.term):''}
           <p class="glos-def">${esc(g.definition||'')}</p>
           ${srcUrl?`<div class="glos-src-row">Fuente: <a href="${srcUrl}" target="_blank" rel="noopener">${esc(g.source)}</a></div>`:''}
         </div>
@@ -4892,6 +4772,7 @@ function renderGlossary(){
         <span class="glos-expand-ico">▾</span>
       </div>
       <div class="glos-card-body">
+        ${window.IDT?IDT.concepto(g.term):''}
         <p class="glos-def">${esc(g.definition||'')}</p>
         <div class="glos-trio">
           ${g.simple_explanation?`<div class="glos-block"><div class="glos-block-lbl">En palabras simples</div><div class="glos-block-txt">${esc(g.simple_explanation)}</div></div>`:''}

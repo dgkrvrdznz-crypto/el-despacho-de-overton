@@ -34,6 +34,12 @@
 .id-filete--bg{background:linear-gradient(90deg,#FFFFFF 0.00% 33.33%,#00966E 33.33% 66.67%,#D62612 66.67% 100.00%)}
 .id-filete--ro{background:linear-gradient(90deg,#002B7F 0.00% 33.33%,#FCD116 33.33% 66.67%,#CE1126 66.67% 100.00%)}
 .id-filete--cz{background:linear-gradient(90deg,#FFFFFF 0.00% 33.33%,#11457E 33.33% 66.67%,#D7141A 66.67% 100.00%)}
+.id-filete--pt{background:linear-gradient(90deg,#006600 0.00% 33.33%,#FF0000 33.33% 66.67%,#FF0000 66.67% 100.00%)}
+.id-filete--sk{background:linear-gradient(90deg,#FFFFFF 0.00% 33.33%,#0B4EA2 33.33% 66.67%,#EE1C25 66.67% 100.00%)}
+.id-filete--si{background:linear-gradient(90deg,#FFFFFF 0.00% 33.33%,#005DA4 33.33% 66.67%,#ED1C24 66.67% 100.00%)}
+.id-filete--hr{background:linear-gradient(90deg,#FF0000 0.00% 33.33%,#FFFFFF 33.33% 66.67%,#171796 66.67% 100.00%)}
+.id-filete--mt{background:linear-gradient(90deg,#FFFFFF 0.00% 50.00%,#CF142B 50.00% 100.00%)}
+.id-filete--cy{background:linear-gradient(90deg,#FFFFFF 0.00% 33.33%,#D57800 33.33% 66.67%,#FFFFFF 66.67% 100.00%)}
 
 /* Fondos: solo en cabeceras de sección, nunca detrás de texto largo */
 .id-fondo--trama{background-image:url(/identidad/fondos/trama-claro.svg)}
