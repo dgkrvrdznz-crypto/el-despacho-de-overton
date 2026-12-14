@@ -78,3 +78,11 @@ footer.legal-f .sep{display:none}
   header.legal-h .logo{font-size:1.2rem}
   h2{margin-top:36px}
 }
+
+/* Evolución (prueba): el azul de la casa en acentos y el doble filete de prensa */
+header.legal-h{border-top:3px solid var(--blue)}
+header.legal-h .logo em{color:#2A43A0}
+.legal-pill{color:var(--blue)}
+.legal-date{border-bottom:0;background:linear-gradient(var(--blue),var(--blue)) bottom 4px left/100% 2px no-repeat,linear-gradient(var(--blue),var(--blue)) bottom/100% 1px no-repeat}
+h3{color:var(--blue)}
+a:hover{color:#2A43A0}

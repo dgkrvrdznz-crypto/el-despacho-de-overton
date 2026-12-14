@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=15"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
+    document.write('<script src="/i18n/en.js?v=16"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -1420,7 +1420,7 @@ footer{border-top:3px solid var(--gold)}
   .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
-<link rel="stylesheet" href="/css/diseno.css?v=1"/>
+<link rel="stylesheet" href="/css/diseno.css?v=2"/>
 </head>
 <body>
 
@@ -1583,8 +1583,8 @@ footer{border-top:3px solid var(--gold)}
       <div class="hero-content">
         <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="72" height="72"/>
         <p class="rd-label rd-hi">Europa explicada. Sin filtros.</p>
-        <h1 id="heroTitle">Las leyes europeas te afectan.<br/><em>Aquí las entenderás.</em></h1>
-        <p class="hero-p" id="heroDesc">Sentencias del Tribunal de Justicia y normas de la UE que afectan a tus datos, tu trabajo y tus derechos, explicadas sin tecnicismos.</p>
+        <h1 id="heroTitle">Europa escribe las reglas.<br/><em>¿Conoces las consecuencias?</em></h1>
+        <p class="hero-p" id="heroDesc">La legislación europea está presente en tu trabajo, tus derechos y tu vida cotidiana. Aquí analizamos las normas, las sentencias y las decisiones que están transformando Europa.</p>
         <div class="hero-btns">
           <button class="btn-gold" onclick="scrollToGrid()">Empezar a leer →</button>
           <button class="btn-ghost" onclick="goView('comunidad')">Unirme al debate</button>
@@ -1608,9 +1608,9 @@ footer{border-top:3px solid var(--gold)}
   </section>
 
   <!-- la frase de la casa, fija en pantalla y encendida palabra a palabra al bajar -->
-  <section class="rd-stage" id="rdStage" aria-label="Aquí no hace falta que seas experto. Hace falta que tengas criterio.">
+  <section class="rd-stage" id="rdStage" aria-label="Comprender las reglas es el primer paso para cuestionarlas.">
     <div class="rd-stage-in">
-      <p class="rd-statement" id="rdStatement">Aquí no hace falta que seas experto. Hace falta que tengas <em>criterio.</em></p>
+      <p class="rd-statement" id="rdStatement">Comprender las reglas es el primer paso para <em>cuestionarlas.</em></p>
     </div>
   </section>
 
@@ -5757,6 +5757,6 @@ if(window.OVERTON_LANG==='en'){
   [300,1000,2500].forEach(t=>setTimeout(clean,t));
 })();
 </script>
-<script src="/js/diseno.js?v=1"></script>
+<script src="/js/diseno.js?v=2"></script>
 </body>
 </html>

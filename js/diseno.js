@@ -57,6 +57,9 @@
   /* ── la frase de la casa, palabra a palabra ── */
   var st=$('#rdStatement'), stage=$('#rdStage'), words=[];
   if(st){
+    // en inglés la frase llega en dos trozos (texto + cursiva) que el diccionario no reconoce: se traduce entera
+    var full=st.textContent.replace(/\s+/g,' ').trim();
+    if(window.OVERTON_T){ var tt=window.OVERTON_T(full); if(tt&&tt!==full){ var ix=tt.lastIndexOf(' '); if(tt.length-ix<7) ix=tt.lastIndexOf(' ',ix-1); st.textContent=''; st.appendChild(document.createTextNode(tt.slice(0,ix+1))); var em=document.createElement('em'); em.textContent=tt.slice(ix+1); st.appendChild(em); } }
     (function split(node){
       Array.prototype.slice.call(node.childNodes).forEach(function(c){
         if(c.nodeType===3){ var f=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { var sp=document.createElement('span'); sp.className='w'; sp.textContent=t; f.appendChild(sp); words.push(sp);} }); node.replaceChild(f,c); }
@@ -115,11 +118,11 @@
   addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; });
 
   /* ── portada: de papel a noche azul al llegar al debate ── */
-  var DAY=[[0xEC,0xE7,0xDC],[0x0D,0x14,0x24],[0x5E,0x64,0x70]], NIGHT=[[0x0B,0x18,0x38],[0xEC,0xE7,0xDC],[0x9A,0xA3,0xB8]], lastT=-1;
+  var DAY=[[0xEC,0xE7,0xDC],[0x0D,0x14,0x24],[0x5E,0x64,0x70],[0x14,0x28,0x6B],[0x2A,0x43,0xA0]], NIGHT=[[0x0B,0x18,0x38],[0xEC,0xE7,0xDC],[0x9A,0xA3,0xB8],[0xFF,0xFF,0xFF],[0xEC,0xE7,0xDC]], TV=['--rd-bg','--rd-fg','--rd-muted','--rd-acc','--rd-acc2'], lastT=-1;
   function theme(t){
     if(Math.abs(t-lastT)<.002) return; lastT=t;
-    if(t<=0){ ['--rd-bg','--rd-fg','--rd-muted'].forEach(function(k){root.style.removeProperty(k)}); return; }
-    ['--rd-bg','--rd-fg','--rd-muted'].forEach(function(k,i){ root.style.setProperty(k,'rgb('+DAY[i].map(function(v,j){return Math.round(v+(NIGHT[i][j]-v)*t)}).join(',')+')'); });
+    if(t<=0){ TV.forEach(function(k){root.style.removeProperty(k)}); return; }
+    TV.forEach(function(k,i){ root.style.setProperty(k,'rgb('+DAY[i].map(function(v,j){return Math.round(v+(NIGHT[i][j]-v)*t)}).join(',')+')'); });
   }
   var ss=function(a,b,x){ var t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
 
