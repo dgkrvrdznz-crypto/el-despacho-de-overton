@@ -7,6 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Tema y país por palabras clave: el mismo archivo que usa la página
+new Function(fs.readFileSync(path.join(process.cwd(), 'js', 'noticias-temas.js'), 'utf8'))();
+const { tema, pais } = globalThis.NT_TEMAS;
+
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'noticias.json');
 const DAYS = 30;          // antigüedad máxima de un titular
@@ -94,7 +98,8 @@ const items = [...fresh, ...(prev.items || [])]
   .filter(i => { const k = i.url.replace(/[?#].*$/, ''); if (seen.has(k)) return false; seen.add(k); return true; })
   .filter(i => now - new Date(i.date).getTime() < DAYS * 864e5 && new Date(i.date).getTime() <= now + 864e5)
   .sort((a, b) => b.date.localeCompare(a.date))
-  .slice(0, MAX_ITEMS);
+  .slice(0, MAX_ITEMS)
+  .map(i => { const o = { t: i.t, url: i.url, date: i.date, src: i.src }; const te = tema(i.t), pa = pais(i.t); if (te) o.tema = te; if (pa) o.pais = pa; return o; });
 
 const out = {
   updated: new Date(now).toISOString(),

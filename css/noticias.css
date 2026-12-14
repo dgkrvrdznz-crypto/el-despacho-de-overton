@@ -31,3 +31,18 @@
   .nt-chip{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){.nt-t,.nt-go{transition:none}}
+/* Identidad gráfica · fase 4: lámina del tema (solo si el titular lo deja claro) y filete del país.
+   Las etiquetas suben a 12 px y la de «Oficial» deja de ser una píldora. */
+.nt-item a{grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px auto;align-items:center}
+.nt-src{display:inline-flex;align-items:center;gap:8px;font-size:.75rem}
+.nt-day,.nt-upd{font-size:.75rem}
+.nt-tag{font-size:.75rem;border:0;border-radius:0;padding:0;color:var(--rd-acc,#14286B)}
+.nt-pais{width:18px;height:6px;flex:0 0 auto}
+.nt-lam{width:96px;height:54px;display:block;color:var(--rd-fg,#0D1424)}
+.nt-lam--vacia{visibility:hidden}
+@media (max-width:700px){
+  .nt-item a{grid-template-columns:minmax(0,1fr) 72px;gap:8px 14px}
+  .nt-lam{width:72px;height:40px;grid-row:2;grid-column:2}
+  .nt-lam--vacia{display:none}
+  .nt-go{display:none}
+}
