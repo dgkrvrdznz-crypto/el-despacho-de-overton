@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El RGPD: por qué todas las webs te piden permiso y qué puedes exigir con tus datos — El Despacho de Overton</title>
+<meta name="description" content="El Reglamento General de Protección de Datos decide qué pueden hacer empresas y administraciones con tu información personal y qué derechos tienes tú. Se aplica igual en los 27 Estados y a cualquier empresa del mundo que te ofrezca servicios en la UE."/>
+<link rel="canonical" href="https://eldespachodeoverton.es/analisis/11-el-rgpd/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="El RGPD: por qué todas las webs te piden permiso y qué puedes exigir con tus datos — El Despacho de Overton"/>
+<meta property="og:description" content="El Reglamento General de Protección de Datos decide qué pueden hacer empresas y administraciones con tu información personal y qué derechos tienes tú. Se aplica igual en los 27 Estados y a cualquier empresa del mundo que te ofrezca servicios en la UE."/>
+<meta property="og:url" content="https://eldespachodeoverton.es/analisis/11-el-rgpd/"/>
+<meta property="og:image" content="https://eldespachodeoverton.es/og-default.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="es_ES"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/logo.png"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"El RGPD: por qué todas las webs te piden permiso y qué puedes exigir con tus datos","description":"El Reglamento General de Protección de Datos decide qué pueden hacer empresas y administraciones con tu información personal y qué derechos tienes tú. Se aplica igual en los 27 Estados y a cualquier empresa del mundo que te ofrezca servicios en la UE.","url":"https://eldespachodeoverton.es/analisis/11-el-rgpd/","image":"https://eldespachodeoverton.es/og-default.png","datePublished":"2026-12-14","inLanguage":"es","author":{"@type":"Person","name":"Esteban Sánchez García","url":"https://eldespachodeoverton.es/about/"},"publisher":{"@type":"Organization","name":"El Despacho de Overton","url":"https://eldespachodeoverton.es/"},"mainEntityOfPage":"https://eldespachodeoverton.es/analisis/11-el-rgpd/"}</script>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
+:root{--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--blue:#14286B;--night:#0B1838;--gold:#C9A227;--line:rgba(13,20,36,.16);--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--blue:#9DB2F0;--line:rgba(236,231,220,.18)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+header{border-bottom:1px solid var(--line);padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.4rem/1 var(--serif);letter-spacing:-.02em}.logo img{height:30px;border-radius:50%}.logo em{font-style:italic}
+header nav a{color:var(--ink);text-decoration:none;font:500 .6875rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-left:18px}
+header nav a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:clamp(40px,8vh,80px) 18px 80px}
+.crumb,.meta,.lbl,.ref,.by{font:500 .6875rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.crumb{margin-bottom:22px}.crumb a{text-decoration:none}
+.meta{color:var(--gold);margin-bottom:12px}
+h1{font:400 clamp(2.2rem,6vw,3.8rem)/1 var(--serif);letter-spacing:-.025em;color:var(--ink);margin-bottom:18px}
+.by{margin-bottom:6px}.ref{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.lbl{margin-bottom:10px}
+.exec,.imp{border-left:2px solid var(--gold);padding:2px 0 2px 20px;margin-bottom:26px}
+.exec p{font:400 1.3rem/1.45 var(--serif);color:var(--ink)}
+h2{font:400 clamp(1.5rem,3vw,2rem)/1.15 var(--serif);letter-spacing:-.015em;color:var(--ink);margin:40px 0 12px}
+p,li{font-size:1.02rem;margin-bottom:12px}ul{margin:0 0 14px 20px}li::marker{color:var(--gold)}
+.ficha{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:.9rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:-8px 0 26px}.ficha dt{font:500 .6875rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.ficha dd{overflow-wrap:anywhere}
+.cta{margin-top:48px;padding:26px 0;border-top:1px solid var(--ink);font:400 1.25rem/1.4 var(--serif)}
+footer{background:var(--night);color:rgba(236,231,220,.75);font:500 .6875rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:28px clamp(18px,4vw,48px) 36px}
+footer a{color:rgba(236,231,220,.9);text-decoration:none}
+/* evolución: azul de la casa en acentos (blanco en oscuro), oro secundario, doble filete de prensa */
+:root{--acc:#14286B;--acc2:#2A43A0}@media (prefers-color-scheme:dark){:root{--acc:#FFFFFF;--acc2:#ECE7DC}}
+header{border-top:3px solid var(--acc)}.logo em{color:var(--acc2)}header nav a:hover{color:var(--acc)}
+.crumb,.lbl{color:var(--acc)}h2{color:var(--acc)}h2::before{content:"§ ";content:"§ "/"";color:var(--gold)}
+.ref{border-bottom:0;background:linear-gradient(var(--acc),var(--acc)) bottom 4px left/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) bottom/100% 1px no-repeat}
+.cta{border-top:2px solid var(--acc)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><img src="/logo.png" alt=""/><span>El Despacho de <em>Overton</em></span></a>
+<nav><a href="/">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
+<main>
+<div class="crumb"><a href="/">Inicio</a> › Análisis</div>
+<div class="meta">Legislación UE · Datos y Derecho digital</div>
+<h1>El RGPD: por qué todas las webs te piden permiso y qué puedes exigir con tus datos</h1>
+<p class="by">Por <a href="/about/">Esteban Sánchez García</a></p>
+<p class="ref">Reglamento (UE) 2016/679 · aplicable desde el 25 may 2018 · Publicado el 14 dic 2026</p>
+<dl class="ficha"><dt>Texto oficial</dt><dd><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" rel="noopener">eur-lex.europa.eu ↗</a></dd></dl>
+<div class="exec"><div class="lbl">En pocas palabras</div><p>Desde mayo de 2018, cualquier tratamiento de datos personales necesita una base legal, como tu consentimiento, un contrato o una obligación legal, y debe limitarse a lo necesario. Tú puedes saber qué datos tienen sobre ti, corregirlos, pedir que se borren o llevártelos a otro servicio. Quien incumple se arriesga a multas de hasta 20 millones de euros o el 4 % de su facturación mundial.</p></div>
+<div class="imp"><div class="lbl">Cómo te afecta</div><ul><li>Puedes pedir a cualquier empresa una copia de los datos que tiene sobre ti, y debe responderte en un mes como regla general.</li><li>Puedes retirar tu consentimiento en cualquier momento, y debe ser tan fácil como darlo.</li><li>Si no te hacen caso, puedes reclamar gratis ante la Agencia Española de Protección de Datos.</li></ul></div>
+<h2>EL CONTEXTO</h2>
+<p>Hasta 2018 regía una directiva de 1995, pensada antes de las redes sociales y los teléfonos inteligentes. Cada Estado la había aplicado a su manera. El Reglamento la sustituyó por una sola norma, directamente aplicable en toda la Unión.</p>
+<h2>QUÉ DICE LA NORMA</h2>
+<p>1. Principios: los datos deben tratarse de forma lícita, leal y transparente, con fines concretos, limitados a lo necesario, exactos y guardados solo el tiempo imprescindible.</p>
+<p>2. Bases legales: hace falta una de las seis que prevé el Reglamento, entre ellas el consentimiento, que debe ser libre, informado e inequívoco.</p>
+<p>3. Derechos: acceso, rectificación, supresión (el «derecho al olvido» de Google Spain), limitación, portabilidad y oposición, y no quedar sometido a decisiones totalmente automatizadas con efectos importantes.</p>
+<p>4. Obligaciones de las empresas: proteger los datos desde el diseño, avisar de las brechas de seguridad y, en ciertos casos, nombrar un delegado de protección de datos.</p>
+<p>5. Alcance: se aplica a empresas de fuera de la UE que ofrecen bienes o servicios a personas en la Unión.</p>
+<p>6. Sanciones: hasta 20 millones de euros o el 4 % del volumen de negocio mundial, la cifra que sea mayor.</p>
+<h2>POR QUÉ ES TAN IMPORTANTE</h2>
+<p>Se ha convertido en un modelo internacional: muchos países han aprobado leyes inspiradas en él. Y el Tribunal de Justicia lo ha usado para anular acuerdos de transferencia de datos, como en Schrems II.</p>
+<h2>Y EN ESPAÑA</h2>
+<p>La Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, completa el Reglamento. La Agencia Española de Protección de Datos vigila su cumplimiento y atiende las reclamaciones de los ciudadanos.</p>
+<h2>FUENTES</h2>
+<ul><li>Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, Reglamento General de Protección de Datos (<a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">EUR-Lex</a>).</li><li>Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales.</li></ul>
+<h2>NOTA DE TRANSPARENCIA</h2>
+<p>La información de este análisis se ha recopilado con ayuda de inteligencia artificial a partir de las fuentes oficiales enlazadas. El texto ha sido revisado, corregido y firmado por su autor, que responde de su contenido.</p>
+<div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=11">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
+</main>
+<footer>El Despacho de Overton · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+</body>
+</html>
