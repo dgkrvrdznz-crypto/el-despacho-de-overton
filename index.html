@@ -1576,6 +1576,7 @@ footer{border-top:3px solid var(--gold)}
 <!-- Aviso de página inexistente (BUG-040): 404.html redirige a /?_404=1 -->
 <div class="nf-notice hide" id="notFoundNotice" role="status">
   <div class="nf-in">
+    <svg class="nf-simb" viewBox="0 0 40 40" aria-hidden="true"><use href="/identidad/simbolos.svg#id-por-verificar"/></svg>
     <p><strong>Esa página no existe o ha cambiado de dirección.</strong> Puedes empezar por los <a href="/" onclick="closeNotFound();scrollToGrid();return false;">últimos análisis</a> o por el <a href="/glosario/" onclick="closeNotFound();goView('glosario');return false;">glosario</a>.</p>
     <button type="button" class="nf-close" onclick="closeNotFound()" aria-label="Cerrar aviso">✕</button>
   </div>
@@ -1750,7 +1751,7 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
     <div class="team-grid" id="teamGrid">
-      <div class="empty"><div class="empty-ico">👥</div><p>El equipo aún no ha sido configurado.<br>Accede al panel de administración para añadir miembros.</p></div>
+      <div class="empty"><p>El equipo aún no ha sido configurado.<br>Accede al panel de administración para añadir miembros.</p></div>
     </div>
   </div>
 </div>
@@ -2696,7 +2697,7 @@ async function loadArts() {
   if (error) {
     console.error('Error cargando artículos:', error.message);
     const grid=document.getElementById('grid');
-    if(grid) grid.innerHTML=`<div class="empty"><div class="empty-ico">⚠️</div><p>No se pudieron cargar los artículos.<br><small style="color:var(--faint)">${error.message}</small></p></div>`;
+    if(grid) grid.innerHTML=`<div class="empty">${window.IDT?IDT.ico('por-verificar','id-ico empty-simb'):''}<p>No se pudieron cargar los artículos.<br><small style="color:var(--faint)">${error.message}</small></p></div>`;
     return;
   }
   ARTS = (data || []).map(a => ({
@@ -3165,11 +3166,11 @@ function renderGrid(){
     if(!ARTS_LOADED){
       grid.innerHTML=`<div class="empty"><p>Cargando análisis…</p></div>`;
     } else if(q || activeCat!=='all'){
-      grid.innerHTML=`<div class="empty"><div class="empty-ico">🔍</div><p>No se encontraron artículos.<br>Prueba con otro filtro o búsqueda.</p></div>`;
+      grid.innerHTML=`<div class="empty">${window.IDT?IDT.ico('biblioteca','id-ico empty-simb'):''}<p>No se encontraron artículos.<br>Prueba con otro filtro o búsqueda.</p></div>`;
     } else if(activeTab!=='all'){
-      grid.innerHTML=`<div class="empty"><div class="empty-ico">📂</div><p>Todavía no hay análisis en esta sección.</p><button class="btn-gold empty-btn" onclick="goView('home');setTimeout(scrollToGrid,260)">Ver los últimos análisis</button></div>`;
+      grid.innerHTML=`<div class="empty">${window.IDT?IDT.ico('biblioteca','id-ico empty-simb'):''}<p>Todavía no hay análisis en esta sección.</p><button class="btn-gold empty-btn" onclick="goView('home');setTimeout(scrollToGrid,260)">Ver los últimos análisis</button></div>`;
     } else {
-      grid.innerHTML=`<div class="empty"><div class="empty-ico">📂</div><p>Todavía no hay análisis publicados.</p></div>`;
+      grid.innerHTML=`<div class="empty">${window.IDT?IDT.ico('biblioteca','id-ico empty-simb'):''}<p>Todavía no hay análisis publicados.</p></div>`;
     }
     return;
   }
@@ -4369,7 +4370,7 @@ function renderTeamPublic(){
   const el=document.getElementById('teamGrid');
   if(!el) return;
   if(!members.length){
-    el.innerHTML='<div class="empty"><div class="empty-ico">👥</div><p>El equipo aún no ha sido configurado.<br>Accede al panel de administración para añadir miembros.</p></div>';
+    el.innerHTML='<div class="empty"><p>El equipo aún no ha sido configurado.<br>Accede al panel de administración para añadir miembros.</p></div>';
     return;
   }
   el.innerHTML=members.map(m=>`

@@ -63,11 +63,13 @@ const AUTHOR = 'Esteban Sánchez García'; // BUG-003: firma de los análisis (i
 
 function page(a) {
   const dir = artDir(a), url = `${SITE}/analisis/${dir}/`;
+  // Imagen para compartir propia (scripts/og-analisis.mjs) o la general
+  const og = fs.existsSync(path.join(ROOT, 'og', `${a.id}.png`)) ? `${SITE}/og/${a.id}.png` : `${SITE}/og-default.png`;
   const title = `${a.title} — El Despacho de Overton`;
   const desc = String(a.summary || a.exec || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const iso = (a.created_at || '').slice(0, 10);
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, url,
-    image: `${SITE}/og-default.png`, datePublished: iso || undefined, dateModified: a.updated_at ? a.updated_at.slice(0, 10) : undefined, inLanguage: 'es',
+    image: og, datePublished: iso || undefined, dateModified: a.updated_at ? a.updated_at.slice(0, 10) : undefined, inLanguage: 'es',
     author: { '@type': 'Person', name: AUTHOR, url: SITE + '/about/' },
     publisher: { '@type': 'Organization', name: 'El Despacho de Overton', url: SITE + '/' },
     mainEntityOfPage: url };
@@ -90,11 +92,12 @@ ${cronologia(a.cronologia)}`;
 <meta property="og:title" content="${esc(title)}"/>
 <meta property="og:description" content="${esc(desc)}"/>
 <meta property="og:url" content="${url}"/>
-<meta property="og:image" content="${SITE}/og-default.png"/>
+<meta property="og:image" content="${og}"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta property="og:locale" content="es_ES"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="${og}"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>

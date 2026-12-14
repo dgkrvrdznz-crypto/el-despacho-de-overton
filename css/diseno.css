@@ -425,6 +425,7 @@ html.rd .eu-panel .eu-statnote{font-size:.8rem;color:rgba(236,231,220,.6)!import
 /* Sin resultados: frase en serifa, sin caja ni icono */
 html.rd .grid .empty{text-align:left;padding:clamp(40px,8vh,80px) 0;color:var(--rd-muted);background:none!important;border:0!important}
 html.rd .grid .empty-ico{display:none}
+html.rd .nf-close{margin-left:auto}
 html.rd .grid .empty p{font:400 clamp(1.6rem,2.6vw,2.4rem)/1.15 var(--rd-serif);color:var(--rd-fg);letter-spacing:-.015em}
 html.rd .empty-glos{justify-content:flex-start;font:500 .6875rem/1.4 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted)}
 html.rd .empty-glos button,html.rd .empty-glos a{border-radius:999px!important}
@@ -776,3 +777,13 @@ html.rd .dq-simb .id-simbolo{width:56px;height:56px}
 html.rd .dq-topic-tag{color:var(--rd-gold-ink)!important}
 [data-theme=dark] .dq-topic-tag{color:var(--rd-gold)!important}
 html.rd .eu-leg-dot{border-radius:0}
+
+/* ── Identidad gráfica · fase 6: página inexistente y estados vacíos ──
+   Un símbolo por estado, en gris de texto secundario: Por verificar (no existe), Biblioteca (sin
+   resultados), Tipo debate (foro vacío), Hemeroteca (sin titulares). */
+.empty-simb{display:block;width:48px;height:48px;margin:0 auto 14px;color:var(--rd-muted,#5E6470)}
+html.rd .grid .empty{text-align:center}
+.foro-empty .empty-simb{margin:0 auto 12px}
+.nt-empty .empty-simb{margin:0 0 12px}
+html.rd .nf-in{display:flex;align-items:center;gap:16px}
+html.rd .nf-simb{width:32px;height:32px;flex:0 0 auto}

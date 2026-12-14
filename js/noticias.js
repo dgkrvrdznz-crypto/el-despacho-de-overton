@@ -36,7 +36,7 @@ function render(){
   var upd = document.getElementById('ntUpd');
   if(upd) upd.textContent = data.updated ? L.updated + ' · ' + new Date(data.updated).toLocaleDateString(LOC, { day:'numeric', month:'short' }) : '';
   chips();
-  if(!items.length){ list.innerHTML = '<li class="nt-empty">'+L.empty+'</li>'; return; }
+  if(!items.length){ list.innerHTML = '<li class="nt-empty">'+(window.IDT?IDT.ico('hemeroteca','id-ico empty-simb'):'')+L.empty+'</li>'; return; }
   var out = [], last = '';
   items.forEach(function(i){
     var d = new Date(i.date), k = dayKey(d), s = src[i.src] || { name: host(i.url), tipo: 'medio' };

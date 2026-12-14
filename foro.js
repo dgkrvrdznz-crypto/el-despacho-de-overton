@@ -307,7 +307,7 @@ function renderList(){
   var list = $('foroList'); if(!list) return;
   $('foroMore').classList.toggle('foro-hide', !F.hasMore);
   if(!F.threads.length){
-    list.innerHTML = '<div class="foro-empty"><strong>'+(F.topic==='all'?'Todavía no hay debates':'Todavía no hay debates en este tema')+'</strong>'+
+    list.innerHTML = '<div class="foro-empty">'+ico('tipo-debate','id-ico empty-simb')+'<strong>'+(F.topic==='all'?'Todavía no hay debates':'Todavía no hay debates en este tema')+'</strong>'+
       (writingOpen() ? 'Abre el primero: una sentencia que te haya sorprendido, una norma que no entiendas o una pregunta que el derecho no responde bien.'
                      : '<span>'+MSG_LECTURA+'</span> <span>Mientras tanto, puedes escribirnos a</span> <a href="mailto:despachodeoverton@gmail.com">despachodeoverton@gmail.com</a>.')+'</div>';
     return;
