@@ -35,9 +35,10 @@ jobs:
           node scripts/build-secciones.mjs
       - name: Guardar cambios
         run: |
-          git add analisis sitemap.xml sentencias directivas medioambiente opinion otros glosario comunidad about pregunta debate-del-dia
+          git add analisis sitemap.xml sentencias directivas medioambiente opinion otros glosario comunidad about pregunta noticias foro debate-del-dia
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Páginas de análisis actualizadas"
+          git pull --rebase origin main
           git push

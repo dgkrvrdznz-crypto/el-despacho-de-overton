@@ -58,9 +58,9 @@ function errMsg(error){
   return 'No se pudo guardar. Inténtalo de nuevo.';
 }
 function setUrl(hilo, push){
-  var url = '/comunidad/' + (hilo ? '?hilo='+hilo : '');
+  var url = '/foro/' + (hilo ? '?hilo='+hilo : '');
   if(location.pathname+location.search === url) return;
-  try{ history[push?'pushState':'replaceState']({view:'comunidad', hilo:hilo||null}, '', url); }catch(e){}
+  try{ history[push?'pushState':'replaceState']({view:'foro', hilo:hilo||null}, '', url); }catch(e){}
 }
 
 /* ── sesión ─────────────────────────────────────────────────── */
@@ -92,7 +92,7 @@ function runPending(){
   var p = null; try{ p = JSON.parse(lsGet('foro_after_login')||'null'); }catch(e){}
   lsSet('foro_after_login', null);
   if(!p) return;
-  if(window.goView) goView('comunidad');
+  if(window.goView) goView('foro');
   if(p.type==='new') openComposer(p.ctx||{});
   else if(p.type==='thread' && p.id) openThread(p.id, false);
 }
@@ -172,16 +172,38 @@ function renderMe(){
   var dc = $('foroDebateCta'); if(dc) dc.classList.toggle('foro-hide', !writingOpen());
 }
 
-/* Llamada desde goView('comunidad') */
+/* Llamada desde goView('foro') */
+/* Columna lateral del foro: últimos análisis para debatir */
+function renderSideArts(){
+  var ul = $('fvArts'); if(!ul) return;
+  var arts = [];
+  try{ var now = Date.now(); arts = (getArts()||[]).filter(function(a){ return (a.status||'published')==='published' && (!a.publish_at || new Date(a.publish_at).getTime() <= now); }).slice(0, 6); }catch(e){}
+  if(!arts.length){ ul.innerHTML = '<li class="fv-arts-empty">'+T('Todavía no hay análisis publicados.')+'</li>'; return; }
+  ul.innerHTML = arts.map(function(a){
+    return '<li><button type="button" class="fv-art" data-art="'+esc(String(a.id))+'">'+
+      '<span class="fv-art-ref">'+esc(a.ref||'')+'</span>'+
+      '<span class="fv-art-t" data-no-i18n>'+esc(a.title||'')+'</span></button></li>';
+  }).join('');
+  ul.onclick = function(e){
+    var b = e.target.closest('[data-art]'); if(!b) return;
+    try{ openArt(Number(b.dataset.art)); }catch(err){}
+  };
+}
+
+/* Llamada desde goView('comunidad'): monta el foro (botón del debate y ventanas) sin mostrarlo */
+window.foroMount = function(){ mount(); };
+
 window.foroShow = function(){
   mount();
+  renderSideArts();
+  if(!F.sideRetry){ F.sideRetry = setTimeout(renderSideArts, 2500); }
   if(F.pendingHilo){ var h = F.pendingHilo; F.pendingHilo = null; openThread(h, false); }
   else showList();
 };
 
 window.addEventListener('popstate', function(e){
   var h = (e.state && e.state.hilo) || null;
-  if(!h && /^\/comunidad\/?$/.test(location.pathname)){
+  if(!h && /^\/(foro|comunidad)\/?$/.test(location.pathname)){
     try{ h = new URLSearchParams(location.search).get('hilo'); }catch(err){}
   }
   F.pendingHilo = h;
@@ -345,7 +367,7 @@ async function onAction(e){
   var b = e.target.closest('[data-act]'); if(!b) return;
   var act = b.dataset.act, kind = b.dataset.kind, id = b.dataset.id;
   if(act==='share'){
-    var url = location.origin+'/comunidad/?hilo='+F.current.thread.id;
+    var url = location.origin+'/foro/?hilo='+F.current.thread.id;
     try{ await navigator.clipboard.writeText(url); toast('Enlace copiado ✓'); }
     catch(err){ window.prompt(T('Copia este enlace:'), url); }
     return;
@@ -421,13 +443,13 @@ async function submitNew(){
   if(r.error && r.error.code==='23505' && row.article_id){
     var ex = await db.from('forum_threads').select('id').eq('article_id', row.article_id).maybeSingle();
     $('foroNewOv').classList.remove('open');
-    if(ex.data){ toast('Ya hay un debate sobre este artículo. Te llevo a él.'); goView('comunidad'); openThread(ex.data.id, true); }
+    if(ex.data){ toast('Ya hay un debate sobre este artículo. Te llevo a él.'); goView('foro'); openThread(ex.data.id, true); }
     return;
   }
   if(r.error){ err.textContent = T(errMsg(r.error)); return; }
   $('foroNewOv').classList.remove('open');
   if(window.closeArt) try{ closeArt(); }catch(e){}
-  goView('comunidad');
+  goView('foro');
   openThread(r.data.id, true);
   toast('Debate publicado ✓');
 }
@@ -508,7 +530,7 @@ async function sendLink(){
   if(!$('foroTerms').checked){ err.textContent = T('Para participar tienes que aceptar los términos y la política de privacidad.'); return; }
   var b = $('foroAuthSend'); b.disabled = true; err.textContent = '';
   var hilo = F.current ? F.current.thread.id : null;
-  var r = await db.auth.signInWithOtp({email:email, options:{emailRedirectTo: location.origin+'/comunidad/'+(hilo?'?hilo='+hilo:'')}});
+  var r = await db.auth.signInWithOtp({email:email, options:{emailRedirectTo: location.origin+'/foro/'+(hilo?'?hilo='+hilo:'')}});
   b.disabled = false;
   if(r.error){
     err.textContent = T(/rate|seconds/i.test(r.error.message) ? 'Has pedido varios enlaces seguidos. Espera un minuto y vuelve a intentarlo.' : 'No se pudo enviar el enlace. Inténtalo de nuevo en un momento.');
@@ -567,7 +589,7 @@ window.foroArticleBlock = async function(artId){
   }
   box.querySelector('.foro-art-box').innerHTML = html;
   var go = $('artForoGo');
-  if(go) go.onclick = function(){ try{ closeArt(); }catch(e){} goView('comunidad'); openThread(t.id, true); };
+  if(go) go.onclick = function(){ try{ closeArt(); }catch(e){} goView('foro'); openThread(t.id, true); };
   var nw = $('artForoNew');
   if(nw) nw.onclick = function(){
     var a = artById(artId) || {};
@@ -588,7 +610,7 @@ function mountDebateCta(){
     var q = (($('comDebateQ')||{}).textContent||'').trim();
     if(q.length < 8 || /Cargando/.test(q)) return;
     var r = await db.from('forum_threads').select('id').eq('topic','debate').eq('title', q.slice(0,140)).eq('hidden', false).limit(1);
-    if(r.data && r.data.length) openThread(r.data[0].id, true);
+    if(r.data && r.data.length){ goView('foro'); openThread(r.data[0].id, true); }
     else openComposer({topic:'debate', title:q.slice(0,140)});
   };
   box.appendChild(b);
@@ -639,7 +661,7 @@ window.foroRenderAdmin = async function(){
   list.onclick = async function(e){
     var b = e.target.closest('[data-adm]'); if(!b) return;
     var k = b.dataset.k, id = b.dataset.id, tbl = k==='thread'?'forum_threads':'forum_replies', r;
-    if(b.dataset.adm==='open'){ goView('comunidad'); openThread(b.dataset.t, true); return; }
+    if(b.dataset.adm==='open'){ goView('foro'); openThread(b.dataset.t, true); return; }
     if(b.dataset.adm==='hide') r = await db.from(tbl).update({hidden: b.dataset.h!=='1'}).eq('id', id);
     if(b.dataset.adm==='del'){ if(!confirm('¿Eliminar definitivamente?')) return; r = await db.from(tbl).delete().eq('id', id); }
     if(b.dataset.adm==='ok') r = await db.from('forum_reports').update({resolved:true}).eq('kind', k).eq('target_id', id);
