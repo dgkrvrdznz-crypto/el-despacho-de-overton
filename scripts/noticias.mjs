@@ -46,7 +46,8 @@ function parseFeed(xml) {
   const items = [];
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
   for (const b of blocks) {
-    const title = tag(b, 'title');
+    // Quita prefijos de tipo «Press release - » o «Comunicado de prensa - »
+    const title = tag(b, 'title').replace(/^(press release|comunicado de prensa|nota de prensa)\s*[-–:]\s*/i, '');
     let link = tag(b, 'link');
     if (!/^https?:\/\//.test(link)) {
       const href = b.match(/<link[^>]*href="([^"]+)"/i);

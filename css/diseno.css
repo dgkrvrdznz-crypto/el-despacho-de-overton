@@ -634,12 +634,12 @@ html.rd .dq-opt-bar-fill{background:var(--rd-acc)!important}
 html.rd .glos-chip:hover{border-color:var(--rd-acc);color:var(--rd-acc)}
 
 /* ── segunda pasada: llamada a colaborar del foro, con el sistema de la casa en vez del bloque azul antiguo ── */
-html.rd #foroRoot~.js-contrib{background:var(--rd-dbl)!important;border-radius:0!important;padding:30px 0 0!important;margin-top:clamp(40px,6vh,64px)!important;text-align:left!important}
-html.rd #foroRoot~.js-contrib>div:first-child{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:var(--rd-acc)!important;font:500 .6875rem/1.25 var(--rd-mono)!important;letter-spacing:.08em!important}
-html.rd #foroRoot~.js-contrib>div:nth-child(2){font:400 clamp(2rem,3.6vw,3.2rem)/1 var(--rd-serif)!important;letter-spacing:-.02em;color:var(--rd-fg)!important;margin:4px 0 12px!important}
-html.rd #foroRoot~.js-contrib>p{color:var(--rd-muted)!important;margin:0 0 22px!important;font-size:1rem!important;max-width:34em!important}
-html.rd #foroRoot~.js-contrib>a{background:var(--rd-gold)!important;color:var(--rd-ink)!important;border-radius:999px!important;font:500 .95rem/1 var(--rd-sans)!important;padding:1.05em 1.5em!important;transition:transform .6s var(--rd-expo)}
-html.rd #foroRoot~.js-contrib>a:hover{transform:scale(1.04)}
+html.rd .com-wrap .js-contrib{background:var(--rd-dbl)!important;border-radius:0!important;padding:30px 0 0!important;margin-top:clamp(40px,6vh,64px)!important;text-align:left!important}
+html.rd .com-wrap .js-contrib>div:first-child{background:none!important;border:0!important;padding:0!important;border-radius:0!important;color:var(--rd-acc)!important;font:500 .6875rem/1.25 var(--rd-mono)!important;letter-spacing:.08em!important}
+html.rd .com-wrap .js-contrib>div:nth-child(2){font:400 clamp(2rem,3.6vw,3.2rem)/1 var(--rd-serif)!important;letter-spacing:-.02em;color:var(--rd-fg)!important;margin:4px 0 12px!important}
+html.rd .com-wrap .js-contrib>p{color:var(--rd-muted)!important;margin:0 0 22px!important;font-size:1rem!important;max-width:34em!important}
+html.rd .com-wrap .js-contrib>a{background:var(--rd-gold)!important;color:var(--rd-ink)!important;border-radius:999px!important;font:500 .95rem/1 var(--rd-sans)!important;padding:1.05em 1.5em!important;transition:transform .6s var(--rd-expo)}
+html.rd .com-wrap .js-contrib>a:hover{transform:scale(1.04)}
 html.rd .com-section-title{color:var(--rd-fg)}
 /* pie: los títulos de columna ya van en azul; el nombre grande se apoya en un doble filete */
 html.rd .rd-footname{background:var(--rd-dbl);background-origin:content-box;background-clip:content-box;padding-top:18px}

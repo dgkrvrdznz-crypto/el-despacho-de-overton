@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=17"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
+    document.write('<script src="/i18n/en.js?v=18"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -44,7 +44,7 @@ function setLang(l){
   try{ localStorage.setItem('overton_lang',l); }catch(e){}
   /* Recarga en la misma sección (p. ej. /glosario/) pero sin pasar por la página estática */
   var v=location.pathname.replace(/^\/|\/$/g,'')||(location.hash||'').replace('#','');
-  var views=['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta'];
+  var views=['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro'];
   try{ if(views.indexOf(v)!==-1) sessionStorage.setItem('__overton_view__',v); }catch(e){}
   location.replace('/');
 }
@@ -1420,7 +1420,7 @@ footer{border-top:3px solid var(--gold)}
   .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
-<link rel="stylesheet" href="/css/diseno.css?v=2"/>
+<link rel="stylesheet" href="/css/diseno.css?v=3"/>
 <link rel="stylesheet" href="/css/noticias.css?v=1"/>
 </head>
 <body>
@@ -1518,7 +1518,7 @@ footer{border-top:3px solid var(--gold)}
       <a class="nl"    data-v="noticias"  href="/noticias/"  onclick="goView('noticias');return false;">Noticias</a>
       <a class="nl"    data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');return false;">Debates</a>
       <a class="nl"    data-v="glosario"  href="/glosario/"  onclick="goView('glosario');return false;">Glosario</a>
-      <a class="nl"    data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
+      <a class="nl"    data-v="foro"      href="/foro/"      onclick="goView('foro');return false;">Foro</a>
       <a class="nl"    data-v="about"     href="/about/"     onclick="goView('about');return false;">Sobre nosotros</a>
     </nav>
     <div class="nav-r">
@@ -1559,6 +1559,7 @@ footer{border-top:3px solid var(--gold)}
     <a class="mnl" data-v="noticias"  href="/noticias/"  onclick="goView('noticias');closeMobileMenu();return false;">Noticias</a>
     <a class="mnl" data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');closeMobileMenu();return false;">Debates</a>
     <a class="mnl" data-v="glosario"  href="/glosario/"  onclick="goView('glosario');closeMobileMenu();return false;">Glosario</a>
+    <a class="mnl" data-v="foro"      href="/foro/"      onclick="goView('foro');closeMobileMenu();return false;">Foro</a>
     <a class="mnl" data-v="comunidad" href="/comunidad/" onclick="goView('comunidad');closeMobileMenu();return false;">Comunidad</a>
     <a class="mnl" data-v="about"     href="/about/"     onclick="goView('about');closeMobileMenu();return false;">Sobre nosotros</a>
     <div class="mnl mnl-lang" data-no-i18n><span>🌐 Idioma · Language</span><button type="button" class="lang-sw" role="switch" aria-checked="false" onclick="toggleLang()" id="langMnl" title="Idioma / Language" aria-label="English" data-no-i18n><span class="lang-sw-knob" aria-hidden="true"></span><span class="lang-sw-opt lang-sw-opt-es" lang="es">ES</span><span class="lang-sw-opt lang-sw-opt-en" lang="en">EN</span></button></div>
@@ -2413,6 +2414,38 @@ footer{border-top:3px solid var(--gold)}
   </div>
 </div>
 
+<!-- ════════════════════ FORO (foro.js · css/foro-v3.css) ════════════════════ -->
+<div id="view-foro" class="hide">
+  <div class="fv-wrap">
+    <header class="fv-mast">
+      <div class="fv-kick">Foro del Despacho</div>
+      <h2 class="fv-h" id="foro">Aquí se <em>debate.</em></h2>
+      <p class="fv-lede">Sentencias, directivas y normas de la UE discutidas con argumentos. Leer es libre y no hace falta ser jurista.</p>
+    </header>
+    <div class="fv-grid">
+      <div class="fv-main">
+        <div id="foroRoot" class="foro"><div class="foro-empty">Cargando…</div></div>
+      </div>
+      <aside class="fv-side" aria-label="Sobre el foro">
+        <section class="fv-box">
+          <h3 class="fv-box-h">Normas de la casa</h3>
+          <ol class="fv-rules">
+            <li>Argumentos, no ataques personales.</li>
+            <li>Cita la sentencia o la norma cuando puedas.</li>
+            <li>Nada de datos personales de terceros ni publicidad.</li>
+            <li>Lo que incumpla las normas se retira.</li>
+          </ol>
+          <a class="fv-more" href="/terminos-condiciones.html" onclick="cookieConsent.openLegal('terminos');return false">Términos y condiciones</a>
+        </section>
+        <section class="fv-box">
+          <h3 class="fv-box-h">Debatir un análisis</h3>
+          <ul class="fv-arts" id="fvArts"><li class="fv-arts-empty">Cargando…</li></ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+
 <!-- ════════════════════ COMUNIDAD ════════════════════ -->
 <div id="view-comunidad" class="hide">
   <div class="com-wrap">
@@ -2448,9 +2481,12 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
 
-    <!-- ── FORO (foro.js) ── -->
-    <div class="com-section-title">💬 Foro de debate</div>
-    <div id="foroRoot" class="foro"><div class="foro-empty">Cargando…</div></div>
+    <!-- ── FORO: ahora tiene su propio apartado (/foro/) ── -->
+    <a class="com-foro-go" href="/foro/" onclick="goView('foro');return false;">
+      <span class="com-foro-k">Foro del Despacho</span>
+      <span class="com-foro-t">Los debates tienen ahora su propio espacio.</span>
+      <span class="com-foro-b">Ir al foro →</span>
+    </a>
 
     <!-- ── ¿QUIERES PUBLICAR CON NOSOTROS? ── (BUG-035: solo a partir de CONTRIB_MIN_ARTS análisis) -->
     <div class="js-contrib hide" style="background:linear-gradient(135deg,#0C2D5C,#1A4F8C);border-radius:var(--r);padding:28px 30px;margin-top:20px;text-align:center">
@@ -2596,6 +2632,7 @@ footer{border-top:3px solid var(--gold)}
         <a class="foot-lnk" href="/noticias/" onclick="goView('noticias');return false;">Noticias</a>
         <a class="foot-lnk" href="/pregunta/" onclick="goView('pregunta');return false;">Debates</a>
         <a class="foot-lnk" href="/glosario/" onclick="goView('glosario');return false;">Glosario</a>
+        <a class="foot-lnk" href="/foro/" onclick="goView('foro');return false;">Foro</a>
         <a class="foot-lnk" href="/comunidad/" onclick="goView('comunidad');return false;">Comunidad</a>
       </div>
 
@@ -2717,7 +2754,8 @@ footer{border-top:3px solid var(--gold)}
 <!-- ════════════════════ JS ════════════════════ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/foro.css?v=1"/>
-<script src="/foro.js?v=4"></script>
+<link rel="stylesheet" href="/css/foro-v3.css?v=1"/>
+<script src="/foro.js?v=5"></script>
 <script>
 /* ── SUPABASE CONFIG — Rellena tus credenciales después de crear el proyecto ── */
 const SUPA_URL = 'https://dlqnrlenosemcsfyhltc.supabase.co';
@@ -2733,7 +2771,7 @@ const db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 let _routerPush = true; // false cuando goView viene de popstate o init (usa replaceState)
 let CURRENT_VIEW = 'home';
 let PENDING_ART = null; // id de análisis pedido por URL, se abre al cargar los datos
-const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias'];
+const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro'];
 
 /* ── STATE ── */
 let loggedIn     = false;
@@ -2922,7 +2960,7 @@ function syncThemeUI(){
 }
 
 /* ── VIEWS ── */
-const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta','view-noticias'];
+const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta','view-noticias','view-foro'];
 function goView(name){
   CURRENT_VIEW = name;
   if(currentArtId!==null) closeArtUI(); // BUG-008: navegar cierra el análisis abierto
@@ -2972,10 +3010,15 @@ function goView(name){
     document.getElementById('view-glosario').classList.remove('hide');
     if(GLOSSARY.length) renderGlossary();
     else loadGlossary(); // carga datos y llama renderGlossary() al terminar
+  } else if(name==='foro'){
+    document.getElementById('view-foro').classList.remove('hide');
+    if(window.foroShow) foroShow();
   } else if(name==='comunidad'){
+    // Los enlaces antiguos a un hilo (/comunidad/?hilo=N) siguen funcionando: llevan al foro
+    if(/[?&]hilo=\d+/.test(location.search)) return goView('foro');
     document.getElementById('view-comunidad').classList.remove('hide');
     syncDebateInline();
-    if(window.foroShow) foroShow();
+    if(window.foroMount) foroMount();
   } else if(name==='noticias'){
     document.getElementById('view-noticias').classList.remove('hide');
     if(window.noticiasShow) noticiasShow();
@@ -3035,6 +3078,7 @@ const SEO_META={
   comunidad:{title:'Comunidad — Debate sobre Derecho Europeo | El Despacho de Overton',           desc:'Foro para debatir sobre sentencias y normas de la UE con otros lectores. No hace falta ser jurista. Leer es libre; para escribir basta con tu email.'},
   about:{    title:'Sobre El Despacho de Overton',                               desc:'Qué es El Despacho de Overton y por qué existe: el Derecho de la Unión Europea explicado para quien no es jurista.'},
   otros:{    title:'Documentos y Análisis de Derecho Europeo — El Despacho de Overton',           desc:'Análisis, documentos e informes sobre derecho europeo en diversas materias.'},
+  foro:{     title:'Foro — Debate sobre Derecho Europeo | El Despacho de Overton',                 desc:'El foro de El Despacho de Overton: hilos sobre sentencias del TJUE, directivas y normas de la UE. Leer es libre y no hace falta ser jurista.'},
   noticias:{ title:'Noticias de la UE — El Despacho de Overton',                                  desc:'Los titulares del día sobre la Unión Europea: notas oficiales del Tribunal de Justicia y del Parlamento Europeo y medios de referencia, con enlace a la fuente original.'},
   pregunta:{ title:'Pregunta del Día — Debate Jurídico Europeo | El Despacho de Overton',          desc:'Una pregunta nueva cada día sobre Derecho de la UE: Bruselas I, Roma I y II, protección del consumidor y más. Vota y compara tu respuesta.'},
 };
