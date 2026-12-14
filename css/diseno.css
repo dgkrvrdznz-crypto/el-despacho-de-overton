@@ -759,24 +759,12 @@ html.rd .glos-card-simple::after,html.rd .glos-card-body::after{content:"";displ
 html.rd .glos-cat-badge{color:var(--rd-gold-ink)!important}
 [data-theme=dark] .glos-cat-badge{color:var(--rd-gold)!important}
 /* Cartograma de la UE: 27 casillas iguales con las siglas en texto; la elegida en oro */
-html.rd .eu-carto{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:clamp(4px,.7vw,8px);max-width:600px;padding:8px 0}
-html.rd .eu-carto .eu-country{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:var(--rd-blue);color:#ECE7DC;font:500 clamp(.75rem,1.1vw,.875rem)/1 var(--rd-mono);letter-spacing:.06em;cursor:pointer;transition:background .3s var(--rd-expo),transform .4s var(--rd-expo);fill:none;stroke:none}
-html.rd .eu-carto .eu-country:hover{background:#2A43A0;transform:translateY(-2px)}
-html.rd .eu-carto .eu-country:focus-visible{outline:2px solid var(--rd-gold);outline-offset:2px}
-html.rd .eu-carto .eu-country.eu-active{background:var(--rd-gold)!important;color:#0B1838}
-html.rd[data-theme=dark] .eu-carto .eu-country{background:#3D5BC9;color:#FFFFFF}
-html.rd[data-theme=dark] .eu-carto .eu-country:hover{background:#5A77DD}
-html.rd .eu-panel .eu-filete{width:44px;height:14px;display:block;margin:0 0 14px;box-shadow:0 0 0 1px rgba(236,231,220,.35)}
-html.rd .eu-panel .eu-ccap{font:500 .75rem/1.4 var(--rd-mono);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
-html.rd .eu-panel .eu-organ{border-left-width:3px!important;border-left-color:#8EA2EC!important}
-@media (max-width:700px){html.rd .eu-carto{max-width:none}}
-/* Debates: el símbolo Voto encabeza la pregunta del día; el tema, en oro de tinta para que se lea */
+@media (max-width:700px){/* Debates: el símbolo Voto encabeza la pregunta del día; el tema, en oro de tinta para que se lea */
 html.rd .dq-simb{line-height:0;margin:0 0 18px}
 html.rd .dq-simb .id-simbolo{width:56px;height:56px}
 @media (min-width:700px){html.rd .dq-simb .id-simbolo{width:64px;height:64px}}
 html.rd .dq-topic-tag{color:var(--rd-gold-ink)!important}
 [data-theme=dark] .dq-topic-tag{color:var(--rd-gold)!important}
-html.rd .eu-leg-dot{border-radius:0}
 
 /* ── Identidad gráfica · fase 6: página inexistente y estados vacíos ──
    Un símbolo por estado, en gris de texto secundario: Por verificar (no existe), Biblioteca (sin
