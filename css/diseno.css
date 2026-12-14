@@ -500,7 +500,7 @@ html.rd .foro-back::after{content:"";display:block;height:1px;background:var(--r
 html.rd .foro-thread{background:none!important;border:0!important;border-top:1px solid var(--rd-fg)!important;border-radius:0!important;padding:24px 0 0!important}
 html.rd .foro-thread h3{font:400 clamp(1.9rem,3.4vw,3rem)/1.05 var(--rd-serif)!important;letter-spacing:-.02em;color:var(--rd-fg)!important}
 html.rd .foro-author b{color:var(--rd-fg)!important}
-html.rd .foro-av{border-radius:50%;font-family:var(--rd-mono)}
+html.rd .foro-av{border-radius:0}
 html.rd .foro-body{font:400 1.02rem/1.65 var(--rd-sans)!important;color:var(--rd-fg)!important;max-width:46em}
 html.rd .foro-artlink{border-radius:0!important;border:0!important;border-left:2px solid var(--rd-gold)!important;padding:4px 0 4px 12px!important;color:var(--rd-fg)!important;background:none!important}
 html.rd .foro-act{border-radius:999px!important;border:1px solid var(--hair)!important;background:transparent!important;color:var(--rd-fg)!important;font:500 .6875rem/1 var(--rd-mono)!important;text-transform:uppercase;letter-spacing:.06em;padding:.7em 1em!important}

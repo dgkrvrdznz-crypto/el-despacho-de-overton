@@ -1827,6 +1827,18 @@ footer{border-top:3px solid var(--gold)}
             <input class="fin" id="fSourceUrl" type="url" placeholder="https://eur-lex.europa.eu/…"/>
           </div>
           <div class="fgrp">
+            <label class="flbl">Ventana de Overton (opcional)</label>
+            <select class="fin" id="fOverton">
+              <option value="">Sin indicador</option>
+              <option value="1">1 · Impensable</option><option value="2">2 · Radical</option><option value="3">3 · Aceptable</option>
+              <option value="4">4 · Sensata</option><option value="5">5 · Popular</option><option value="6">6 · Política</option>
+            </select>
+          </div>
+          <div class="fgrp">
+            <label class="flbl">Cronología (opcional) · una línea por hecho: <code>fecha | qué pasó</code></label>
+            <textarea class="fin" id="fCrono" rows="4" placeholder="Diciembre de 1962 | Italia nacionaliza la electricidad&#10;15 de julio de 1964 | Sentencia del Tribunal de Justicia"></textarea>
+          </div>
+          <div class="fgrp">
             <label class="flbl">Minutos de lectura <span id="fMinsAuto" style="font-size:.72rem;color:var(--faint);font-style:italic"></span></label>
             <input class="fin" id="fMins" type="number" min="1" max="60" value="5"/>
           </div>
@@ -2638,9 +2650,9 @@ footer{border-top:3px solid var(--gold)}
 <!-- ════════════════════ JS ════════════════════ -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/foro.css?v=1"/>
-<link rel="stylesheet" href="/css/foro-v3.css?v=1"/>
+<link rel="stylesheet" href="/css/foro-v3.css?v=2"/>
 <script src="/js/identidad.js?v=1"></script>
-<script src="/foro.js?v=7"></script>
+<script src="/foro.js?v=8"></script>
 <script>
 /* ── SUPABASE CONFIG — Rellena tus credenciales después de crear el proyecto ── */
 const SUPA_URL = 'https://dlqnrlenosemcsfyhltc.supabase.co';
@@ -3973,7 +3985,7 @@ function resetForm(){
   document.getElementById('editId').value='';
   document.getElementById('formTitle').textContent='Nuevo artículo';
   ['fType','fCat'].forEach(id=>{ document.getElementById(id).selectedIndex=0; });
-  ['fRef','fEcli','fSourceUrl','fTitle','fSummary','fExec','fDetail','fImpShort','fOpinionContent'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['fRef','fEcli','fSourceUrl','fOverton','fCrono','fTitle','fSummary','fExec','fDetail','fImpShort','fOpinionContent'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   document.getElementById('fMins').value='5';
   if(document.getElementById('fStatus')) document.getElementById('fStatus').value='published';
   if(document.getElementById('fPublishAt')) document.getElementById('fPublishAt').value='';
@@ -4003,6 +4015,8 @@ function loadEdit(id){
   document.getElementById('fRef').value=a.ref||'';
   document.getElementById('fEcli').value=a.ecli||'';
   document.getElementById('fSourceUrl').value=a.sourceUrl||'';
+  document.getElementById('fOverton').value=a.overton||'';
+  document.getElementById('fCrono').value=(a.cronologia||[]).map(c=>(c.fecha||'')+' | '+(c.texto||'')).join('\n');
   document.getElementById('fMins').value=a.mins||5;
   if(document.getElementById('fStatus')) document.getElementById('fStatus').value=a.status||'published';
   if(document.getElementById('fPublishAt')) document.getElementById('fPublishAt').value=a.publish_at?a.publish_at.slice(0,16):'';
@@ -4055,6 +4069,15 @@ async function publishPost(){
   if(sourceUrl && !/^https:\/\//.test(sourceUrl)){ toast('⚠️ El enlace al texto oficial debe empezar por https://','red'); return; }
   let record = {type, cat, ref, mins, title, photo, date: dateStr, status, publish_at: publishAt||null, ecli, source_url: sourceUrl};
   if(editingId) record.updated_at = new Date().toISOString(); // BUG-022: «Actualizado el …»
+  // Identidad (fase 2): solo se envían si se rellenan o si ya tenían valor, para que el panel funcione
+  // aunque aún no existan las columnas (supabase_identidad.sql)
+  const ovt = document.getElementById('fOverton').value;
+  const cronoTxt = document.getElementById('fCrono').value.trim();
+  const prevArt = editingId ? getArts().find(x=>x.id===editingId) : null;
+  if(ovt || (prevArt && prevArt.overton)) record.overton = ovt ? +ovt : null;
+  if(cronoTxt || (prevArt && prevArt.cronologia && prevArt.cronologia.length)){
+    record.cronologia = cronoTxt ? cronoTxt.split('\n').map(l=>l.split('|')).filter(p=>p.length>=2 && p[0].trim() && p.slice(1).join('|').trim()).map(p=>({fecha:p[0].trim(), texto:p.slice(1).join('|').trim()})) : null;
+  }
 
   if(isOpinion){
     const opinionContent = document.getElementById('fOpinionContent').value.trim();

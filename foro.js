@@ -29,11 +29,13 @@ var ART_TOPIC = {sentencia:'sentencias', directiva:'directivas', medioambiente:'
 var ROLES = ['Estudiante de Derecho','Abogado/a','Académico / Investigador','Funcionario/a','Periodista','Ciudadano interesado','Otro'];
 var SELECT_THREAD = 'id,title,body,topic,article_id,reply_count,score,hidden,created_at,last_activity_at,author_id,author:profiles(alias,bio_role)';
 var SELECT_REPLY  = 'id,thread_id,body,score,hidden,created_at,author_id,author:profiles(alias,bio_role)';
+var SELECT_REPLY_EXT = SELECT_REPLY + ',tipo,cambio_opinion'; // columnas opcionales (identidad, fase 5)
 
 var F = {
   user:null, profile:null, isAdmin:false, votes:{},
   topic:'all', sort:'active', offset:0, threads:[], hasMore:false,
-  current:null, pendingHilo:null, mounted:false
+  current:null, pendingHilo:null, mounted:false,
+  rangos:null, ext:null   // ext: true si forum_replies tiene tipo y cambio_opinion
 };
 try{ F.pendingHilo = new URLSearchParams(location.search).get('hilo'); }catch(e){}
 
@@ -44,7 +46,69 @@ function toast(m,t){ if(window.showToast) showToast(T(m),t); }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
 function alias(row){ return (row && row.author && row.author.alias) || 'Miembro'; }
-function av(name){ return '<span class="foro-av" style="background:'+getAvatarColor(name)+'">'+esc(name[0].toUpperCase())+'</span>'; }
+/* ── identidad gráfica (fase 5) ─────────────────────────────────
+   Avatar generativo: cada alias da siempre la misma ventana (cinco barras de alturas propias y un marco
+   sobre tres de ellas) en un campo de la paleta. Sin letras dentro del dibujo; el alias va al lado. */
+var AV_CAMPOS = ['#15286C','#2F5D50','#6E2233','#3B4A63','#8C4430','#3D5BC9'];
+function hash(s){ var h = 2166136261; s = String(s||''); for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function av(name){
+  var h = hash(name), campo = AV_CAMPOS[h % AV_CAMPOS.length], p = (h >> 3) % 3, bars = '';
+  for(var i=0;i<5;i++){
+    var hgt = 10 + ((h >> (5 + i*3)) & 7) * 1.5, x = 5 + i*5, dentro = i >= p && i < p+3;
+    bars += '<rect x="'+x+'" y="'+(25-hgt)+'" width="3" height="'+hgt+'" fill="#ECE7DC"'+(dentro?'':' fill-opacity=".45"')+'/>';
+  }
+  return '<svg class="foro-av" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" fill="'+campo+'"/>'+bars+
+    '<rect x="'+(3.5+p*5)+'" y="5.5" width="15" height="21" fill="none" stroke="#ECE7DC" stroke-width="1.5"/></svg>';
+}
+function ico(id, cls){ return window.IDT ? IDT.ico(id, cls||'id-ico id-ico--16') : ''; }
+/* Rangos: vista foro_rangos (mensajes publicados e insignia puesta a mano). Si no existe, no se muestran. */
+var INSIGNIAS = {
+  'oyente':['insignia-oyente','Oyente'], 'interviniente':['insignia-interviniente','Interviniente'],
+  'ponente':['insignia-ponente','Ponente'], 'relator':['insignia-relator','Relator'],
+  'firma-invitada':['insignia-firma-invitada','Firma invitada'], 'presidencia':['insignia-presidencia','Presidencia']
+};
+function rango(uid){
+  var r = F.rangos && F.rangos[uid]; if(!r) return null;
+  if(r.manual && INSIGNIAS[r.manual]) return r.manual;
+  return r.n >= 40 ? 'relator' : r.n >= 10 ? 'ponente' : r.n >= 1 ? 'interviniente' : 'oyente';
+}
+function insignia(uid){
+  var k = rango(uid); if(!k) return '';
+  return '<span class="foro-ins" title="'+esc(T(INSIGNIAS[k][1]))+'">'+ico(INSIGNIAS[k][0], 'id-ico id-ico--16')+'<span class="foro-ins-t">'+esc(T(INSIGNIAS[k][1]))+'</span></span>';
+}
+async function loadRangos(){
+  if(F.rangos !== null) return;
+  F.rangos = {};
+  try{
+    var r = await db.from('foro_rangos').select('author_id,mensajes,insignia_manual');
+    if(r.error) return;
+    (r.data||[]).forEach(function(x){ F.rangos[x.author_id] = {n:x.mensajes||0, manual:x.insignia_manual||null}; });
+  }catch(e){}
+}
+/* Marcas de argumento: qué hace cada respuesta. Columna forum_replies.tipo (opcional). */
+var TIPOS = [
+  ['conforme','argumento-conforme','De acuerdo'], ['disiente','argumento-disiente','En desacuerdo'],
+  ['matiza','argumento-matiza','Matiza'], ['pregunta','argumento-pregunta','Pregunta'],
+  ['fuente','argumento-fuente','Aporta una fuente'], ['dato','argumento-dato','Aporta un dato']
+];
+var TIPO = {}; TIPOS.forEach(function(t){ TIPO[t[0]] = t; });
+function marca(tipo){ var t = TIPO[tipo]; return t ? '<span class="foro-marca foro-marca--'+t[0]+'">'+ico(t[1], 'id-ico id-ico--16')+'<span>'+esc(T(t[2]))+'</span></span>' : ''; }
+function consenso(reps){
+  var c = {conforme:0, matiza:0, disiente:0}, n = 0;
+  reps.forEach(function(r){ if(c[r.tipo] !== undefined){ c[r.tipo]++; n++; } });
+  if(n < 3) return '';
+  var seg = function(k, lbl){ return c[k] ? '<span class="foro-cons-s foro-cons-s--'+k+'" style="flex:'+c[k]+'"></span>' : ''; };
+  return '<div class="foro-cons"><div class="foro-cons-h">'+T('Cómo va el debate')+'</div>'+
+    '<div class="foro-cons-bar" aria-hidden="true">'+seg('conforme')+seg('matiza')+seg('disiente')+'</div>'+
+    '<div class="foro-cons-l"><span><i class="foro-cons-k foro-cons-k--conforme"></i>'+T('De acuerdo')+' '+c.conforme+'</span><span><i class="foro-cons-k foro-cons-k--matiza"></i>'+T('Matizan')+' '+c.matiza+'</span><span><i class="foro-cons-k foro-cons-k--disiente"></i>'+T('En desacuerdo')+' '+c.disiente+'</span></div></div>';
+}
+function distintivos(r){
+  var h = '';
+  var rr = F.rangos && F.rangos[r.author_id];
+  if(rr && rr.n === 1) h += '<span class="foro-dist">'+ico('distintivo-primera','id-ico id-ico--16')+'<span>'+T('Primera intervención')+'</span></span>';
+  if(r.cambio_opinion) h += '<span class="foro-dist">'+ico('distintivo-cambie-de-opinion','id-ico id-ico--16')+'<span>'+T('Ha cambiado de opinión')+'</span></span>';
+  return h ? '<div class="foro-dists">'+h+'</div>' : '';
+}
 function ago(d){ return window.timeAgo ? timeAgo(d) : ''; }
 function isInt(n){ return /^\d+$/.test(String(n)); }
 function artById(id){ try{ return (getArts()||[]).find(function(a){ return String(a.id)===String(id); }); }catch(e){ return null; } }
@@ -260,11 +324,11 @@ function card(t){
     '<div class="foro-card-score"><b>'+(t.score||0)+'</b>▲</div>'+
     '<div class="foro-card-main">'+
       '<span class="foro-tag">'+esc(TOPIC_LABEL[t.topic]||t.topic)+'</span>'+
-      (a ? '<span class="foro-tag art">📄 Artículo</span>' : '')+
+      (a ? '<span class="foro-tag art">'+T('Sobre un análisis')+'</span>' : '')+
       '<div class="foro-card-title" data-no-i18n>'+esc(t.title)+'</div>'+
       '<div class="foro-card-ex" data-no-i18n>'+esc(t.body)+'</div>'+
       '<div class="foro-meta"><span><b data-no-i18n>'+esc(alias(t))+'</b></span>'+
-        '<span>💬 '+(t.reply_count||0)+' '+(t.reply_count===1?'respuesta':'respuestas')+'</span>'+
+        '<span>'+(t.reply_count||0)+' '+(t.reply_count===1?'respuesta':'respuestas')+'</span>'+
         '<span>'+esc(ago(t.last_activity_at))+'</span></div>'+
     '</div></button>';
 }
@@ -285,7 +349,13 @@ async function openThread(id, push){
     setUrl(null, false);
     return;
   }
-  var rr = await db.from('forum_replies').select(SELECT_REPLY).eq('thread_id', id).order('created_at', {ascending:true}).limit(500);
+  var rr = null;
+  if(F.ext !== false){
+    rr = await db.from('forum_replies').select(SELECT_REPLY_EXT).eq('thread_id', id).order('created_at', {ascending:true}).limit(500);
+    if(rr.error){ F.ext = false; rr = null; } else F.ext = true;
+  }
+  if(!rr) rr = await db.from('forum_replies').select(SELECT_REPLY).eq('thread_id', id).order('created_at', {ascending:true}).limit(500);
+  await loadRangos();
   F.current = {thread:r.data, replies:rr.data||[]};
   setUrl(id, push);
   renderThread();
@@ -297,8 +367,8 @@ function actions(kind, row){
   var key = kind+':'+row.id, voted = !!F.votes[key];
   var mine = F.user && row.author_id === F.user.id;
   var h = '<button class="foro-act'+(voted?' on':'')+'" data-act="vote" data-kind="'+kind+'" data-id="'+row.id+'">▲ '+(row.score||0)+'</button>';
-  if(kind==='thread') h += '<button class="foro-act" data-act="share">🔗 Copiar enlace</button>';
-  if(!mine) h += '<button class="foro-act warn" data-act="report" data-kind="'+kind+'" data-id="'+row.id+'">⚑ Reportar</button>';
+  if(kind==='thread') h += '<button class="foro-act" data-act="share">'+ico('accion-citar')+'<span>Copiar enlace</span></button>';
+  if(!mine) h += '<button class="foro-act warn" data-act="report" data-kind="'+kind+'" data-id="'+row.id+'">'+ico('accion-denunciar')+'<span>Reportar</span></button>';
   if(mine || F.isAdmin) h += '<button class="foro-act warn" data-act="del" data-kind="'+kind+'" data-id="'+row.id+'">Eliminar</button>';
   if(F.isAdmin) h += '<button class="foro-act" data-act="hide" data-kind="'+kind+'" data-id="'+row.id+'" data-hidden="'+(row.hidden?1:0)+'">'+(row.hidden?'Mostrar':'Ocultar')+'</button>';
   return '<div class="foro-actions">'+h+'</div>';
@@ -306,7 +376,7 @@ function actions(kind, row){
 
 function authorLine(row){
   var n = alias(row), role = row.author && row.author.bio_role;
-  return '<div class="foro-author">'+av(n)+'<span><b data-no-i18n>'+esc(n)+'</b>'+(role?' <span class="foro-role">· '+esc(role)+'</span>':'')+
+  return '<div class="foro-author">'+av(n)+'<span><b data-no-i18n>'+esc(n)+'</b>'+insignia(row.author_id)+(role?' <span class="foro-role">· '+esc(role)+'</span>':'')+
     ' · '+esc(ago(row.created_at))+(row.hidden?'<span class="foro-hidden-note">Oculto</span>':'')+'</span></div>';
 }
 
@@ -320,15 +390,17 @@ function renderThread(){
       '<h3 data-no-i18n>'+esc(t.title)+'</h3>'+
       authorLine(t)+
       '<div class="foro-body" data-no-i18n>'+esc(t.body)+'</div>'+
-      (a ? '<button class="foro-artlink" id="foroArtLink">📄 Leer el artículo: <span data-no-i18n>'+esc(a.title)+'</span></button>' : '')+
+      (a ? '<button class="foro-artlink" id="foroArtLink">'+ico('tipo-analisis')+'<span>Leer el análisis: <span data-no-i18n>'+esc(a.title)+'</span></span></button>' : '')+
       actions('thread', t)+
+      consenso(reps)+
       '<div class="foro-replies-h">'+reps.length+' '+(reps.length===1?'respuesta':'respuestas')+'</div>'+
       '<div id="foroReplies">'+(reps.length ? reps.map(function(r){
         var n = alias(r);
         return '<div class="foro-reply">'+av(n)+'<div class="foro-reply-main">'+
-          '<div class="foro-author"><span><b data-no-i18n>'+esc(n)+'</b>'+(r.author&&r.author.bio_role?' <span class="foro-role">· '+esc(r.author.bio_role)+'</span>':'')+
+          '<div class="foro-author"><span><b data-no-i18n>'+esc(n)+'</b>'+insignia(r.author_id)+(r.author&&r.author.bio_role?' <span class="foro-role">· '+esc(r.author.bio_role)+'</span>':'')+
           ' · '+esc(ago(r.created_at))+(r.hidden?'<span class="foro-hidden-note">Oculto</span>':'')+'</span></div>'+
-          '<div class="foro-body" data-no-i18n>'+esc(r.body)+'</div>'+actions('reply', r)+'</div></div>';
+          marca(r.tipo)+
+          '<div class="foro-body" data-no-i18n>'+esc(r.body)+'</div>'+distintivos(r)+actions('reply', r)+'</div></div>';
       }).join('') : '<p class="foro-hint">Nadie ha respondido todavía. Aporta el primer argumento.</p>')+'</div>'+
       composerHtml()+
     '</article>';
@@ -344,7 +416,10 @@ function renderThread(){
 function composerHtml(){
   if(!writingOpen()) return '<div class="foro-login-cta">'+MSG_LECTURA+'</div>';
   if(canPost()){
-    return '<div class="foro-composer"><textarea class="foro-ta" id="foroReplyTa" maxlength="4000" placeholder="Tu argumento. Cita la norma o la sentencia si puedes."></textarea>'+
+    var tipos = F.ext ? '<fieldset class="foro-tipos"><legend>'+T('Tu respuesta')+'</legend>'+TIPOS.map(function(t){
+        return '<label class="foro-tipo"><input type="radio" name="foroTipo" value="'+t[0]+'"/>'+ico(t[1])+'<span>'+esc(T(t[2]))+'</span></label>';
+      }).join('')+'<label class="foro-cambio"><input type="checkbox" id="foroCambio"/><span>'+T('Este debate me ha hecho cambiar de opinión')+'</span></label></fieldset>' : '';
+    return '<div class="foro-composer">'+tipos+'<textarea class="foro-ta" id="foroReplyTa" maxlength="4000" placeholder="Tu argumento. Cita la norma o la sentencia si puedes."></textarea>'+
       '<div class="foro-row"><span class="foro-hint" id="foroReplyCount">0 / 4000</span><button class="btn-gold" id="foroReplySend" style="font-size:.82rem;padding:9px 22px">Responder →</button></div></div>';
   }
   return '<div class="foro-login-cta">Para responder necesitas entrar con tu email. Sin contraseñas: te enviamos un enlace.<br><button class="btn-blue" id="foroReplyLogin">Entrar para responder</button></div>';
@@ -354,13 +429,20 @@ async function postReply(){
   var ta = $('foroReplyTa'), body = (ta.value||'').trim();
   if(body.length < 2){ toast('Escribe tu respuesta','error'); return; }
   var b = $('foroReplySend'); b.disabled = true;
-  var r = await db.from('forum_replies').insert([{thread_id:F.current.thread.id, author_id:F.user.id, body:body}]).select(SELECT_REPLY).single();
+  var row = {thread_id:F.current.thread.id, author_id:F.user.id, body:body};
+  if(F.ext){
+    var tp = document.querySelector('input[name="foroTipo"]:checked'), cb = $('foroCambio');
+    if(tp) row.tipo = tp.value;
+    if(cb && cb.checked) row.cambio_opinion = true;
+  }
+  var r = await db.from('forum_replies').insert([row]).select(F.ext ? SELECT_REPLY_EXT : SELECT_REPLY).single();
   b.disabled = false;
   if(r.error){ toast(errMsg(r.error),'error'); return; }
   F.current.replies.push(r.data);
+  if(F.rangos && F.user){ var me = F.rangos[F.user.id] || (F.rangos[F.user.id] = {n:0, manual:null}); me.n++; }
   F.current.thread.reply_count = (F.current.thread.reply_count||0)+1;
   renderThread();
-  toast('Respuesta publicada ✓');
+  toast('Respuesta publicada');
 }
 
 async function onAction(e){
@@ -368,7 +450,7 @@ async function onAction(e){
   var act = b.dataset.act, kind = b.dataset.kind, id = b.dataset.id;
   if(act==='share'){
     var url = location.origin+'/foro/?hilo='+F.current.thread.id;
-    try{ await navigator.clipboard.writeText(url); toast('Enlace copiado ✓'); }
+    try{ await navigator.clipboard.writeText(url); toast('Enlace copiado'); }
     catch(err){ window.prompt(T('Copia este enlace:'), url); }
     return;
   }
@@ -423,7 +505,7 @@ function openComposer(ctx){
   $('foroNewBody').value = '';
   $('foroNewErr').textContent = '';
   var a = ctx.article_id ? artById(ctx.article_id) : null;
-  $('foroNewArt').innerHTML = a ? '📄 Sobre el artículo: <b data-no-i18n>'+esc(a.title)+'</b>' : '';
+  $('foroNewArt').innerHTML = a ? 'Sobre el análisis: <b data-no-i18n>'+esc(a.title)+'</b>' : '';
   $('foroNewOv').dataset.article = a ? a.id : '';
   $('foroNewOv').classList.add('open');
   setTimeout(function(){ (ctx.title?$('foroNewBody'):$('foroNewTitle')).focus(); }, 60);
@@ -451,7 +533,7 @@ async function submitNew(){
   if(window.closeArt) try{ closeArt(); }catch(e){}
   goView('foro');
   openThread(r.data.id, true);
-  toast('Debate publicado ✓');
+  toast('Debate publicado');
 }
 
 /* ── modales ────────────────────────────────────────────────── */
@@ -572,7 +654,7 @@ async function saveAlias(){
 window.foroArticleBlock = async function(artId){
   var box = $('artForo'); if(!box) return;
   if(!isInt(artId)){ box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="foro-art-h">💬 Debate sobre este artículo</div><div class="foro-art-box"><p>Cargando…</p></div>';
+  box.innerHTML = '<div class="foro-art-h">'+ico('tipo-debate')+'<span>Debate sobre este artículo</span></div><div class="foro-art-box"><p>Cargando…</p></div>';
   var r = await db.from('forum_threads').select('id,reply_count').eq('article_id', artId).eq('hidden', false).maybeSingle();
   if(typeof currentArtId !== 'undefined' && String(currentArtId) !== String(artId)) return; // se cerró o cambió de artículo
   var t = r.data, html = '';
@@ -604,7 +686,7 @@ function mountDebateCta(){
   var box = $('comDebateInline'); if(!box || $('foroDebateCta')) return;
   var b = document.createElement('button');
   b.className = 'foro-debate-cta'; b.id = 'foroDebateCta';
-  b.textContent = '💬 Argumenta tu voto en el foro';
+  b.textContent = 'Argumenta tu voto en el foro';
   if(!writingOpen()) b.classList.add('foro-hide');
   b.onclick = async function(){
     var q = (($('comDebateQ')||{}).textContent||'').trim();
