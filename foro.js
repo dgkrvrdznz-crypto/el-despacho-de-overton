@@ -16,7 +16,7 @@
    (falta configurar el SMTP y la URL de redirección en Supabase), el foro es
    de solo lectura para el público; los administradores sí pueden escribir.
    Cambia a true cuando el enlace de acceso llegue bien al correo. */
-var FORO_ESCRITURA = false;
+var FORO_ESCRITURA = true;
 var MSG_LECTURA = 'El foro está en modo lectura mientras terminamos de configurar el acceso por email.';
 
 var PAGE = 20;
