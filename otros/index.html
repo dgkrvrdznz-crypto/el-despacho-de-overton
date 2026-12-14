@@ -36,7 +36,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=18"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
+    document.write('<script src="/i18n/en.js?v=19"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -1424,7 +1424,7 @@ footer{border-top:3px solid var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="/css/identidad.css?v=1"/>
-<link rel="stylesheet" href="/css/diseno.css?v=4"/>
+<link rel="stylesheet" href="/css/diseno.css?v=5"/>
 <link rel="stylesheet" href="/css/noticias.css?v=2"/>
 </head>
 <body>
@@ -1626,9 +1626,9 @@ footer{border-top:3px solid var(--gold)}
   <!-- QUÉ HAY AQUÍ (BUG-002: sin cifras hasta que haya volumen) -->
   <div class="stats-bar">
     <div class="stats-in props-in">
-      <a class="prop" href="/" onclick="scrollToGrid();return false;"><span class="prop-ico" aria-hidden="true">⚖</span><span>Sentencias y normas de la UE explicadas con sus fuentes</span></a>
-      <a class="prop" href="/glosario/" onclick="goView('glosario');return false;"><span class="prop-ico" aria-hidden="true">§</span><span>Glosario de Derecho de la UE para consultar</span></a>
-      <a class="prop" href="#debateSection" onclick="document.getElementById('debateSection').scrollIntoView({behavior:'smooth'});return false;"><span class="prop-ico" aria-hidden="true">?</span><span>Debate de la semana abierto a todos</span></a>
+      <a class="prop" href="/" onclick="scrollToGrid();return false;"><svg class="prop-ico prop-simb" aria-hidden="true"><use href="/identidad/simbolos.svg#id-sala-de-vistas"/></svg><span>Sentencias y normas de la UE explicadas con sus fuentes</span></a>
+      <a class="prop" href="/glosario/" onclick="goView('glosario');return false;"><svg class="prop-ico prop-simb" aria-hidden="true"><use href="/identidad/simbolos.svg#id-texto-glosado"/></svg><span>Glosario de Derecho de la UE para consultar</span></a>
+      <a class="prop" href="#debateSection" onclick="document.getElementById('debateSection').scrollIntoView({behavior:'smooth'});return false;"><svg class="prop-ico prop-simb" aria-hidden="true"><use href="/identidad/simbolos.svg#id-voto"/></svg><span>Debate de la semana abierto a todos</span></a>
     </div>
   </div>
 
@@ -1716,7 +1716,7 @@ footer{border-top:3px solid var(--gold)}
     <div class="about-in">
       <div class="about-photo-wrap" id="aboutPhotoWrap">
         <img id="aboutPhotoImg" src="" alt="Foto" style="display:none"/>
-        <div class="about-photo-placeholder" id="aboutPhotoPlaceholder">⚖️</div>
+        <div class="about-photo-placeholder" id="aboutPhotoPlaceholder"><svg class="about-simb" viewBox="0 0 120 120" aria-hidden="true"><use href="/identidad/simbolos.svg#id-el-marco"/></svg></div>
       </div>
       <div>
         <div class="about-kicker" id="aboutKicker">Sobre el proyecto</div>
@@ -2384,7 +2384,7 @@ footer{border-top:3px solid var(--gold)}
 
     <!-- ── ¿QUIERES PUBLICAR CON NOSOTROS? ── (BUG-035: solo a partir de CONTRIB_MIN_ARTS análisis) -->
     <div class="js-contrib hide" style="background:linear-gradient(135deg,#0C2D5C,#1A4F8C);border-radius:var(--r);padding:28px 30px;margin-top:20px;text-align:center">
-      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.4);color:var(--gold-lt);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px">✍️ Colabora con nosotros</div>
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.4);color:var(--gold-lt);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px">Colabora con nosotros</div>
       <div style="font-family:var(--fh);font-size:clamp(1rem,2.5vw,1.3rem);font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px">¿Quieres publicar con nosotros?</div>
       <p style="color:rgba(255,255,255,.7);font-size:.87rem;max-width:480px;margin:0 auto 20px">Si eres jurista, académico o simplemente apasionado del derecho europeo, escríbenos. Publicamos análisis rigurosos y accesibles.</p>
       <a href="mailto:despachodeoverton@gmail.com?subject=Propuesta%20de%20colaboraci%C3%B3n" style="display:inline-block;background:var(--gold);color:#0c1929;font-weight:700;font-size:.84rem;padding:11px 26px;border-radius:8px;text-decoration:none">Enviar propuesta</a>
@@ -2483,7 +2483,7 @@ footer{border-top:3px solid var(--gold)}
 
     <!-- Analysis card (shown after vote) -->
     <div class="dq-analysis hide" id="dqAnalysis">
-      <div class="dq-analysis-label">⚖ Análisis jurídico</div>
+      <div class="dq-analysis-label">Análisis jurídico</div>
       <p class="dq-analysis-text" id="dqAnalysisText"></p>
       <p class="dq-analysis-cite" id="dqAnalysisCite"></p>
     </div>
