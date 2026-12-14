@@ -653,3 +653,62 @@ html.rd .logo-img.logo-marco{width:30px;height:30px;max-height:none;padding:0;bo
 html.rd .logo:hover .logo-marco{transform:none}
 html.rd .rd-hero .rd-label.rd-hi{height:auto}
 @media (max-width:640px){html.rd .logo-img.logo-marco{width:28px;height:28px}}
+
+/* ── Identidad gráfica · fase 2: páginas de análisis ──
+   Un símbolo por bloque (el de la sección, en la apertura), color de sección solo en filetes,
+   capitular sin marco, numeración marginal como en las sentencias, firma de cierre y separador «ventana». */
+html.rd .modal{--sec:var(--id-azul)}
+html.rd .modal[data-sec=sentencias]{--sec:var(--id-sec-sentencias)}
+html.rd .modal[data-sec=directivas]{--sec:var(--id-sec-directivas)}
+html.rd .modal[data-sec=medioambiente]{--sec:var(--id-sec-medioambiente)}
+html.rd .modal[data-sec=opinion]{--sec:var(--id-sec-opinion)}
+html.rd .modal[data-sec=otros]{--sec:var(--id-sec-otros)}
+html.rd .m-simb{grid-column:1/13;line-height:0;margin-bottom:6px}
+html.rd .m-simb:empty{display:none}
+html.rd .m-simb .id-simbolo{width:56px;height:56px}
+@media (min-width:700px){html.rd .m-simb .id-simbolo{width:64px;height:64px}}
+html.rd .m-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html.rd .m-meta::before{content:"";width:22px;height:3px;background:var(--sec);flex:0 0 auto;margin-right:4px}
+/* Ficha: la fuente primaria lleva su sello */
+html.rd .m-ficha dd{display:flex;align-items:center;gap:8px}
+html.rd .m-fuente{color:var(--rd-fg);flex:0 0 auto}
+/* Capitular: tres líneas, serif de la casa, sin marco ni color de fondo */
+html.rd .det-txt>p:first-of-type::first-letter{float:left;font:400 4.6em/.82 var(--rd-serif);margin:.06em .1em 0 0;color:var(--rd-acc)}
+/* Numeración marginal: cada párrafo lleva su número, como los apartados de una sentencia */
+html.rd .det-txt{counter-reset:par}
+html.rd .det-txt>p{counter-increment:par;position:relative}
+@media (min-width:1000px){
+  html.rd .det-txt>p::before{content:counter(par);position:absolute;left:-56px;top:.42em;width:36px;text-align:right;font:500 .75rem/1 var(--rd-mono);color:var(--rd-muted);letter-spacing:.04em}
+}
+/* Listas numeradas del texto: número colgado en la serif, nada de puntos sueltos */
+html.rd .det-txt .det-ol{list-style:none;counter-reset:ol;margin:0 0 1.2em;padding:0}
+html.rd .det-txt .det-ol li{counter-increment:ol;position:relative;padding:0 0 0 2.4em;margin:0 0 .7em}
+html.rd .det-txt .det-ol li::before{content:counter(ol);position:absolute;left:0;top:-.08em;font:400 1.6em/1 var(--rd-serif);color:var(--rd-acc)}
+/* Cita en esquinas: dos escuadras en lugar de comillas gigantes */
+html.rd .det-cita{position:relative;margin:2em 0;padding:1.1em 1.4em}
+html.rd .det-cita::before,html.rd .det-cita::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--rd-acc)}
+html.rd .det-cita::before{left:0;top:0;border-left-width:2px;border-top-width:2px}
+html.rd .det-cita::after{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}
+html.rd .det-cita p{font:400 1.45rem/1.4 var(--rd-serif);margin:0}
+/* Firma de cierre al final del último párrafo */
+html.rd .id-firma{width:.95em;height:.95em;display:inline-block;vertical-align:-.12em;margin-left:.35em}
+/* Separador «ventana»: filete fino con el símbolo reducido en el centro */
+html.rd .id-sep{height:30px;margin:44px 0 8px;background:linear-gradient(var(--hair),var(--hair)) left center/calc(50% - 30px) 1px no-repeat,linear-gradient(var(--hair),var(--hair)) right center/calc(50% - 30px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.5' y='10' width='2.5' height='12' fill='%238A8E98'/%3E%3Crect x='9.5' y='10' width='3' height='12' fill='%238A8E98'/%3E%3Crect x='14.5' y='10' width='3' height='12' fill='%238A8E98'/%3E%3Crect x='19.5' y='10' width='3' height='12' fill='%238A8E98'/%3E%3Crect x='28' y='10' width='2.5' height='12' fill='%238A8E98'/%3E%3Crect x='6.5' y='7' width='19' height='18' fill='none' stroke='%238A8E98' stroke-width='2'/%3E%3C/svg%3E") center/26px 26px no-repeat}
+/* Ventana de Overton: eje con seis grados en texto, marco azul sobre el grado y sus vecinos, punto en el grado */
+.id-ovt{--w:calc(100% / 6);padding:6px 0 2px}
+.id-ovt-eje{position:relative;height:30px}
+.id-ovt-eje::before{content:"";position:absolute;left:calc(var(--w) / 2);right:calc(var(--w) / 2);top:50%;height:1px;background:var(--id-gris)}
+.id-ovt-marco{position:absolute;top:2px;bottom:2px;left:calc(var(--w) * (var(--a) - 1) + 4px);width:calc(var(--w) * 3 - 8px);border:3px solid var(--id-azul)}
+.id-ovt-punto{position:absolute;top:50%;left:calc(var(--w) * (var(--n) - .5));width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--id-oro)}
+.id-ovt-grados{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;margin:8px 0 0;padding:0}
+.id-ovt-grados li{text-align:center;font:500 .75rem/1.3 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.04em;color:var(--rd-muted,#5E6470)}
+.id-ovt-grados li[aria-current]{color:var(--rd-fg,#0D1424)}
+@media (max-width:520px){.id-ovt-grados li{font-size:0;letter-spacing:0}.id-ovt-grados li[aria-current]{font-size:.8125rem;grid-column:1/-1;grid-row:1;text-align:left}}
+/* Cronología: fecha en mono, hecho en texto, una línea de tiempo con cuadrados (no círculos) */
+.id-crono{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--id-gris)}
+html.rd #mCronoBox{margin-top:8px}
+.id-crono li{position:relative;padding:0 0 18px}
+.id-crono li::before{content:"";position:absolute;left:-27px;top:.45em;width:9px;height:9px;background:var(--id-tinta)}
+.id-crono li:last-child::before{background:var(--id-azul)}
+.id-crono-f{display:block;font:500 .75rem/1.4 var(--rd-mono,ui-monospace);letter-spacing:.06em;color:var(--rd-muted,#5E6470)}
+.id-crono-t{display:block;font-size:1.0625rem;line-height:1.55}

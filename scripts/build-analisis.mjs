@@ -21,14 +21,33 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const fechaEs = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
 const TYPE = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Documento' };
 
+// Identidad gráfica (fase 2): símbolo de sección en la apertura, ventana de Overton y cronología.
+const TIPO = { sentencia: ['sala-de-vistas', 'sentencias'], directiva: ['diario-oficial', 'directivas'], medioambiente: ['tratado', 'medioambiente'], opinion: ['ponderacion', 'opinion'], otro: ['biblioteca', 'otros'] };
+const ico = (id, cls, label) => `<svg class="${cls}"${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}><use href="/identidad/simbolos.svg#id-${id}"/></svg>`;
+const GRADOS = ['Impensable', 'Radical', 'Aceptable', 'Sensata', 'Popular', 'Política'];
+function indicador(n) {
+  n = parseInt(n, 10); if (!(n >= 1 && n <= 6)) return '';
+  const a = Math.max(1, Math.min(4, n - 1));
+  return `<div class="ovt"><div class="lbl">Ventana de Overton</div><div class="id-ovt" style="--a:${a};--n:${n}"><div class="id-ovt-eje" aria-hidden="true"><span class="id-ovt-marco"></span><span class="id-ovt-punto"></span></div><ol class="id-ovt-grados">${GRADOS.map((g, i) => `<li${i + 1 === n ? ' aria-current="true"' : ''}>${g}</li>`).join('')}</ol></div></div>`;
+}
+const cronologia = c => Array.isArray(c) && c.length
+  ? `<div class="crono"><div class="lbl">Cronología</div><ol class="id-crono">${c.map(it => `<li><span class="id-crono-f">${esc(it.fecha)}</span><span class="id-crono-t">${esc(it.texto)}</span></li>`).join('')}</ol></div>` : '';
+
 // El cuerpo lo escribe el editor desde el panel (puede llevar enlaces <a>); se respeta igual que en la web.
+// Mismas reglas que formatArtBody() de index.html: epígrafes, listas, listas numeradas, citas «> » y firma de cierre.
 function body(text) {
-  const out = []; let list = null;
-  const flush = () => { if (list) { out.push('<ul>' + list.join('') + '</ul>'); list = null; } };
+  const out = []; let list = null, ol = null, quote = null;
+  const flush = () => {
+    if (list) { out.push('<ul>' + list.join('') + '</ul>'); list = null; }
+    if (ol) { out.push('<ol class="det-ol">' + ol.join('') + '</ol>'); ol = null; }
+    if (quote) { out.push('<blockquote class="det-cita"><p>' + quote.join(' ') + '</p></blockquote>'); quote = null; }
+  };
   for (const raw of String(text || '').split('\n')) {
     const l = raw.trim();
     if (!l) { flush(); continue; }
-    if (/^[-•]\s+/.test(l)) { (list ||= []).push('<li>' + l.replace(/^[-•]\s+/, '') + '</li>'); continue; }
+    if (/^[-•]\s+/.test(l)) { if (ol || quote) flush(); (list ||= []).push('<li>' + l.replace(/^[-•]\s+/, '') + '</li>'); continue; }
+    if (/^\d{1,2}[.)]\s+/.test(l)) { if (list || quote) flush(); (ol ||= []).push('<li>' + l.replace(/^\d{1,2}[.)]\s+/, '') + '</li>'); continue; }
+    if (/^>\s?/.test(l)) { if (list || ol) flush(); (quote ||= []).push(l.replace(/^>\s?/, '')); continue; }
     flush();
     const letters = l.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
     if (letters.length >= 4 && letters === letters.toUpperCase() && l.length < 80) {
@@ -36,7 +55,8 @@ function body(text) {
     } else out.push('<p>' + l + '</p>');
   }
   flush();
-  return out.join('\n');
+  for (let i = out.length - 1; i >= 0; i--) if (out[i].startsWith('<p>')) { out[i] = out[i].replace(/<\/p>$/, ico('firma-cierre', 'firma') + '</p>'); break; }
+  return '<div class="det">' + out.join('\n') + '</div>';
 }
 
 const AUTHOR = 'Esteban Sánchez García'; // BUG-003: firma de los análisis (igual que SITE_AUTHOR en index.html)
@@ -56,7 +76,8 @@ function page(a) {
     ? body(a.opinion_content)
     : `${a.exec ? `<div class="exec"><div class="lbl">En pocas palabras</div><p>${esc(a.exec)}</p></div>` : ''}
 ${impacts.length ? `<div class="imp"><div class="lbl">Cómo te afecta</div><ul>${impacts.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
-${body(a.detail)}`;
+${body(a.detail)}
+${cronologia(a.cronologia)}`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -115,19 +136,46 @@ header{border-top:3px solid var(--acc)}.logo em{color:var(--acc2)}header nav a:h
 .crumb,.lbl{color:var(--acc)}h2{color:var(--acc)}h2::before{content:"§ ";content:"§ "/"";color:var(--gold)}
 .ref{border-bottom:0;background:linear-gradient(var(--acc),var(--acc)) bottom 4px left/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) bottom/100% 1px no-repeat}
 .cta{border-top:2px solid var(--acc)}
+/* identidad gráfica (fase 2): mismas piezas que la web */
+:root{--id-papel:#EAE7DC;--id-oro:#CAA328;--id-lacre:#A3352E;--id-pizarra:#5B6B84;--id-verde:#2F5D50;--id-terracota:#B5553A;--id-burdeos:#6E2233;--id-azul-inst:#15286C}
+@media (prefers-color-scheme:dark){:root{--id-papel:#0B1838;--id-lacre:#D2675C;--id-pizarra:#9AA8C2;--id-verde:#6FAE96;--id-terracota:#D98666;--id-burdeos:#B8697A;--id-azul-inst:#EAE7DC}}
+main{--sec:var(--id-azul)}main[data-sec=directivas]{--sec:var(--id-pizarra)}main[data-sec=medioambiente]{--sec:var(--id-verde)}main[data-sec=opinion]{--sec:var(--id-terracota)}main[data-sec=otros]{--sec:var(--id-burdeos)}
+.simb{line-height:0;margin-bottom:22px}.id-simbolo{width:56px;height:56px}@media (min-width:700px){.id-simbolo{width:64px;height:64px}}
+.meta{display:flex;align-items:center;gap:10px}.meta::before{content:"";width:22px;height:3px;background:var(--sec)}
+.crumb,.meta,.lbl,.ref,.by,.ficha dt,header nav a,footer{font-size:.75rem!important}
+.ficha dd{display:flex;align-items:center;gap:8px}.fp{width:16px;height:16px;flex:0 0 auto}
+.det{counter-reset:par}.det>p{counter-increment:par;position:relative}
+.det>p:first-of-type::first-letter{float:left;font:400 4.4em/.82 var(--serif);margin:.06em .1em 0 0;color:var(--acc)}
+@media (min-width:980px){.det>p::before{content:counter(par);position:absolute;left:-52px;top:.42em;width:34px;text-align:right;font:500 .75rem/1 var(--mono);color:var(--muted)}}
+.det-ol{list-style:none;margin:0 0 16px;padding:0;counter-reset:ol}.det-ol li{counter-increment:ol;position:relative;padding-left:2.4em}.det-ol li::before{content:counter(ol);position:absolute;left:0;top:-.08em;font:400 1.6em/1 var(--serif);color:var(--acc)}
+.det-cita{position:relative;margin:30px 0;padding:18px 22px}.det-cita::before,.det-cita::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--acc)}.det-cita::before{left:0;top:0;border-left-width:2px;border-top-width:2px}.det-cita::after{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}.det-cita p{font:400 1.4rem/1.4 var(--serif);margin:0}
+.firma{width:.95em;height:.95em;display:inline-block;vertical-align:-.12em;margin-left:.35em}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{margin-left:0!important}
+.ovt,.crono{margin:0 0 30px}.crono{margin-top:36px}.meta{color:var(--acc)!important}
+.id-ovt{--w:calc(100% / 6);padding:6px 0 2px}.id-ovt-eje{position:relative;height:30px}.id-ovt-eje::before{content:"";position:absolute;left:calc(var(--w) / 2);right:calc(var(--w) / 2);top:50%;height:1px;background:var(--id-gris)}
+.id-ovt-marco{position:absolute;top:2px;bottom:2px;left:calc(var(--w) * (var(--a) - 1) + 4px);width:calc(var(--w) * 3 - 8px);border:3px solid var(--id-azul)}
+.id-ovt-punto{position:absolute;top:50%;left:calc(var(--w) * (var(--n) - .5));width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--id-oro)}
+.id-ovt-grados{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;margin:8px 0 0;padding:0}.id-ovt-grados li{text-align:center;font:500 .75rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}.id-ovt-grados li[aria-current]{color:var(--ink)}
+@media (max-width:520px){.id-ovt-grados li{font-size:0}.id-ovt-grados li[aria-current]{font-size:.8125rem;grid-column:1/-1;grid-row:1;text-align:left}}
+.id-crono{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--id-gris)}.id-crono li{position:relative;padding:0 0 16px;margin:0}.id-crono li::before{content:"";position:absolute;left:-27px;top:.45em;width:9px;height:9px;background:var(--id-tinta)}.id-crono li:last-child::before{background:var(--id-azul)}.id-crono-f{display:block;font:500 .75rem/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}.id-crono-t{display:block}
+.id-sep{height:30px;margin:48px 0 0;background:linear-gradient(var(--line),var(--line)) left center/calc(50% - 30px) 1px no-repeat,linear-gradient(var(--line),var(--line)) right center/calc(50% - 30px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%238A8E98'%3E%3Crect x='1.5' y='10' width='2.5' height='12'/%3E%3Crect x='9.5' y='10' width='3' height='12'/%3E%3Crect x='14.5' y='10' width='3' height='12'/%3E%3Crect x='19.5' y='10' width='3' height='12'/%3E%3Crect x='28' y='10' width='2.5' height='12'/%3E%3C/g%3E%3Crect x='6.5' y='7' width='19' height='18' fill='none' stroke='%238A8E98' stroke-width='2'/%3E%3C/svg%3E") center/26px 26px no-repeat}
+.cta{margin-top:8px}
 </style>
 </head>
 <body>
 <header><a class="logo" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--id-azul)" stroke-width="2"/></svg><span>El Despacho <em>de Overton</em></span></a>
 <nav><a href="/">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
-<main>
+<main data-sec="${(TIPO[a.type] || TIPO.otro)[1]}">
+<div class="simb">${ico((TIPO[a.type] || TIPO.otro)[0], 'id-simbolo')}</div>
 <div class="crumb"><a href="/">Inicio</a> › Análisis</div>
 <div class="meta">${esc(TYPE[a.type] || 'Análisis')}${a.cat ? ' · ' + esc(a.cat) : ''}</div>
 <h1>${esc(a.title)}</h1>
 <p class="by">Por <a href="/about/">${esc(AUTHOR)}</a></p>
 <p class="ref">${esc(a.ref || '')}${a.date ? ' · Publicado el ' + esc(a.date) : ''}${a.updated_at ? ' · Actualizado el ' + esc(fechaEs(a.updated_at)) : ''}</p>
-${(a.ecli || /^https:\/\//.test(a.source_url || '')) ? `<dl class="ficha">${a.ecli ? `<dt>ECLI</dt><dd>${esc(a.ecli)}</dd>` : ''}${/^https:\/\//.test(a.source_url || '') ? `<dt>Texto oficial</dt><dd><a href="${esc(a.source_url)}" rel="noopener">${esc(new URL(a.source_url).hostname.replace(/^www\./, ''))} ↗</a></dd>` : ''}</dl>` : ''}
+${(a.ecli || /^https:\/\//.test(a.source_url || '')) ? `<dl class="ficha">${a.ecli ? `<dt>ECLI</dt><dd>${esc(a.ecli)}</dd>` : ''}${/^https:\/\//.test(a.source_url || '') ? `<dt>Texto oficial</dt><dd>${ico('fuente-primaria', 'fp', 'Fuente primaria')}<a href="${esc(a.source_url)}" rel="noopener">${esc(new URL(a.source_url).hostname.replace(/^www\./, ''))} ↗</a></dd>` : ''}</dl>` : ''}
+${indicador(a.overton)}
 ${main}
+<div class="id-sep" aria-hidden="true"></div>
 <div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
 </main>
 <footer>El Despacho de Overton · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>

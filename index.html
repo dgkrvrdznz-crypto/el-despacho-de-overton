@@ -2686,6 +2686,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="modal">
     <button class="m-close" onclick="closeArt()">✕</button>
     <div class="m-hd">
+      <div class="m-simb" id="mSimb"></div>
       <div class="m-meta">
         <span class="m-type" id="mType"></span>
         <span class="m-sep">·</span>
@@ -2696,9 +2697,9 @@ footer{border-top:3px solid var(--gold)}
       <div class="m-byline" id="mByline"></div>
       <!-- REACTIONS -->
       <div class="reactions-bar">
-        <button class="react-btn" id="r-interesting" onclick="react('interesting')">🧠 Interesante <span class="react-count" id="rc-interesting"></span></button>
-        <button class="react-btn" id="r-important"   onclick="react('important')">⚖️ Importante <span class="react-count" id="rc-important"></span></button>
-        <button class="react-btn" id="r-debatable"   onclick="react('debatable')">💬 Discutible <span class="react-count" id="rc-debatable"></span></button>
+        <button class="react-btn" id="r-interesting" onclick="react('interesting')">Interesante <span class="react-count" id="rc-interesting"></span></button>
+        <button class="react-btn" id="r-important"   onclick="react('important')">Importante <span class="react-count" id="rc-important"></span></button>
+        <button class="react-btn" id="r-debatable"   onclick="react('debatable')">Discutible <span class="react-count" id="rc-debatable"></span></button>
       </div>
       <!-- SHARE -->
       <div class="share-bar">
@@ -2719,11 +2720,14 @@ footer{border-top:3px solid var(--gold)}
     </div>
     <div class="m-body">
       <div class="m-ficha hide" id="mFicha"></div>
+      <div class="mb hide" id="mOvtBox"><div class="mb-lbl">Ventana de Overton</div><div id="mOvt"></div></div>
       <div class="mb"><div class="mb-lbl">Resumen ejecutivo</div><div class="exec-box" id="mExec"></div></div>
       <div class="mb"><div class="mb-lbl">Explicación detallada</div><div class="det-txt" id="mDetail"></div></div>
+      <div class="mb hide" id="mCronoBox"><div class="mb-lbl">Cronología</div><div id="mCrono"></div></div>
       <div class="mb"><div class="mb-lbl">Impacto en tu día a día</div><div class="imp-list" id="mImps"></div></div>
       <div class="mb m-cite"><div class="mb-lbl">Cómo citar este análisis</div><p class="m-cite-txt" id="mCite"></p></div>
 
+      <div class="id-sep" aria-hidden="true"></div>
       <!-- DEBATE DEL ARTÍCULO (foro.js) -->
       <div class="foro-art" id="artForo"></div>
       </div>
@@ -2756,6 +2760,7 @@ footer{border-top:3px solid var(--gold)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/foro.css?v=1"/>
 <link rel="stylesheet" href="/css/foro-v3.css?v=1"/>
+<script src="/js/identidad.js?v=1"></script>
 <script src="/foro.js?v=7"></script>
 <script>
 /* ── SUPABASE CONFIG — Rellena tus credenciales después de crear el proyecto ── */
@@ -2824,7 +2829,9 @@ async function loadArts() {
     impacts:        a.impacts        || [],
     opinionContent: a.opinion_content|| '',
     photo:          a.photo          || '',
-    mins:           a.mins           || 5
+    mins:           a.mins           || 5,
+    overton:        a.overton        || null,   // 1-6, columna opcional (identidad, fase 2)
+    cronologia:     Array.isArray(a.cronologia) ? a.cronologia : []
   }));
 }
 
@@ -3330,18 +3337,28 @@ function setArtMeta(a,path){
 /* BUG-022: el cuerpo lo escribe el editor (puede llevar enlaces <a>); se respeta como HTML, igual que antes,
    pero las líneas en mayúsculas pasan a epígrafes y las que empiezan por «- » a listas. */
 function formatArtBody(text){
-  const out=[]; let list=null;
-  const flush=()=>{ if(list){ out.push('<ul>'+list.join('')+'</ul>'); list=null; } };
+  // Párrafos, epígrafes en mayúsculas, listas con guion, listas numeradas («1. …») y citas («> …»).
+  const out=[]; let list=null, ol=null, quote=null;
+  const flush=()=>{
+    if(list){ out.push('<ul>'+list.join('')+'</ul>'); list=null; }
+    if(ol){ out.push('<ol class="det-ol">'+ol.join('')+'</ol>'); ol=null; }
+    if(quote){ out.push('<blockquote class="det-cita"><p>'+quote.join(' ')+'</p></blockquote>'); quote=null; }
+  };
   String(text||'').split('\n').forEach(raw=>{
     const l=raw.trim();
     if(!l){ flush(); return; }
-    if(/^[-•]\s+/.test(l)){ (list||(list=[])).push('<li>'+l.replace(/^[-•]\s+/,'')+'</li>'); return; }
+    if(/^[-•]\s+/.test(l)){ if(ol||quote) flush(); (list||(list=[])).push('<li>'+l.replace(/^[-•]\s+/,'')+'</li>'); return; }
+    if(/^\d{1,2}[.)]\s+/.test(l)){ if(list||quote) flush(); (ol||(ol=[])).push('<li>'+l.replace(/^\d{1,2}[.)]\s+/,'')+'</li>'); return; }
+    if(/^>\s?/.test(l)){ if(list||ol) flush(); (quote||(quote=[])).push(l.replace(/^>\s?/,'')); return; }
     flush();
     const letters=l.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'');
     if(letters.length>=4 && letters===letters.toUpperCase() && l.length<80) out.push('<h3 class="det-h">'+l+'</h3>');
     else out.push('<p>'+l+'</p>');
   });
   flush();
+  // Firma de cierre: al final del último párrafo, como el cuadrado que cierra una pieza en prensa
+  const firma=window.IDT?IDT.ico('firma-cierre','id-firma'):'';
+  for(let i=out.length-1;i>=0;i--){ if(/^<p>/.test(out[i])){ out[i]=out[i].replace(/<\/p>$/,firma+'</p>'); break; } }
   return out.join('');
 }
 function fmtDateEs(iso){ try{ return new Date(iso).toLocaleDateString(window.OVERTON_LANG==='en'?'en-GB':'es-ES',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
@@ -3351,7 +3368,7 @@ function renderFicha(a,path){
   if(a.ecli) rows.push(['ECLI',esc(a.ecli)]);
   if(a.sourceUrl && /^https:\/\//.test(a.sourceUrl)){
     let host=''; try{ host=new URL(a.sourceUrl).hostname.replace(/^www\./,''); }catch(e){}
-    rows.push(['Texto oficial',`<a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">${esc(host||'Abrir')} ↗</a>`]);
+    rows.push(['Texto oficial',`${window.IDT?IDT.ico('fuente-primaria','id-ico id-ico--16 m-fuente','Fuente primaria'):''}<a href="${esc(a.sourceUrl)}" target="_blank" rel="noopener">${esc(host||'Abrir')} ↗</a>`]);
   }
   if(a.date) rows.push(['Publicado',esc(a.date)]);
   if(a.updatedAt) rows.push(['Actualizado',esc(fmtDateEs(a.updatedAt))]);
@@ -3373,6 +3390,19 @@ function openArt(id,opts){
   }
   setArtMeta(raw,path);
   renderFicha(a,path);
+  // Identidad: símbolo de la sección en la apertura, color de sección, ventana de Overton y cronología
+  const modal=document.querySelector('#artOverlay .modal');
+  if(window.IDT){
+    const t=IDT.tipo(a.type);
+    modal.dataset.sec=t.sec;
+    document.getElementById('mSimb').innerHTML=IDT.ico(t.simbolo,'id-simbolo');
+    const ovt=IDT.indicador(raw.overton);
+    document.getElementById('mOvt').innerHTML=ovt;
+    document.getElementById('mOvtBox').classList.toggle('hide',!ovt);
+    const cr=IDT.cronologia(raw.cronologia,esc);
+    document.getElementById('mCrono').innerHTML=cr;
+    document.getElementById('mCronoBox').classList.toggle('hide',!cr||a.type==='opinion');
+  }
   const typeLabel={sentencia:'Sentencia TJUE',directiva:'Legislación UE',medioambiente:'Medio Ambiente UE',opinion:'Artículo de Opinión',otro:'Documento'};
   document.getElementById('mType').textContent=typeLabel[a.type]||a.type;
   document.getElementById('mCat').textContent=a.cat;
@@ -3393,6 +3423,7 @@ function openArt(id,opts){
     document.getElementById('mExec').textContent=a.exec||a.summary;
     document.getElementById('mDetail').innerHTML=formatArtBody(a.detail);
     document.getElementById('mImps').innerHTML=(a.impacts||[]).map(p=>`<div class="imp-row"><div class="imp-dot"></div><span>${p}</span></div>`).join('');
+    document.getElementById('mImps').closest('.mb').style.display=(a.impacts||[]).length?'':'none';
   }
   // Share links
   const url = encodeURIComponent('https://eldespachodeoverton.es'+path);
