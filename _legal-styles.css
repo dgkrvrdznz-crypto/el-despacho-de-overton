@@ -86,3 +86,6 @@ header.legal-h .logo em{color:#2A43A0}
 .legal-date{border-bottom:0;background:linear-gradient(var(--blue),var(--blue)) bottom 4px left/100% 2px no-repeat,linear-gradient(var(--blue),var(--blue)) bottom/100% 1px no-repeat}
 h3{color:var(--blue)}
 a:hover{color:#2A43A0}
+/* identidad gráfica: el símbolo reducido delante del nombre */
+header.legal-h .logo{display:inline-block}
+header.legal-h .logo svg{display:inline-block;vertical-align:-6px;margin-right:10px}

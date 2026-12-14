@@ -106,7 +106,9 @@ function enContent(kind,row){
 <!-- ══════════════════════════════════════════════
      FAVICON
 ══════════════════════════════════════════════ -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D1424'/><text x='16' y='23' text-anchor='middle' font-size='20' fill='%23C9A227'>⚖</text></svg>"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/manifest.json"/>
 <meta name="theme-color" content="#ECE7DC" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0B1838" media="(prefers-color-scheme: dark)"/>
@@ -143,9 +145,9 @@ function enContent(kind,row){
       "url": "https://eldespachodeoverton.es/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://eldespachodeoverton.es/og-default.png",
-        "width": 1200,
-        "height": 630
+        "url": "https://eldespachodeoverton.es/icon-512.png",
+        "width": 512,
+        "height": 512
       },
       "description": "Publicación digital especializada en análisis de derecho de la Unión Europea.",
       "email": "despachodeoverton@gmail.com",
@@ -1421,7 +1423,8 @@ footer{border-top:3px solid var(--gold)}
   .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
-<link rel="stylesheet" href="/css/diseno.css?v=3"/>
+<link rel="stylesheet" href="/css/identidad.css?v=1"/>
+<link rel="stylesheet" href="/css/diseno.css?v=4"/>
 <link rel="stylesheet" href="/css/noticias.css?v=1"/>
 </head>
 <body>
@@ -1506,7 +1509,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="nav">
     <a class="logo" href="/" onclick="goView('home');return false;" aria-label="El Despacho de Overton — Inicio">
       <div class="logo-img-wrap">
-        <img class="logo-img" src="/logo.png" alt="Logo El Despacho de Overton" width="120" height="38" loading="eager"/>
+        <svg class="logo-img logo-marco" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--id-azul)" stroke-width="2"/></svg>
       </div>
       <div>
         <div class="logo-name">El Despacho <em>de Overton</em></div>
@@ -1586,7 +1589,6 @@ footer{border-top:3px solid var(--gold)}
     <div class="rd-mast"><span class="rd-mask"><span class="rd-fit" id="rdMast" aria-hidden="true">El Despacho <em>de Overton</em></span></span></div>
     <div class="rd-hero-grid">
       <div class="hero-content">
-        <img class="hero-emblem" src="/logo.png" alt="Emblema de El Despacho de Overton" width="72" height="72"/>
         <p class="rd-label rd-hi">Europa explicada. Sin filtros.</p>
         <h1 id="heroTitle">Europa escribe las reglas.<br/><em>¿Conoces las consecuencias?</em></h1>
         <p class="hero-p" id="heroDesc">La legislación europea está presente en tu trabajo, tus derechos y tu vida cotidiana. Aquí analizamos las normas, las sentencias y las decisiones que están transformando Europa.</p>
@@ -2617,7 +2619,6 @@ footer{border-top:3px solid var(--gold)}
     <div class="foot-grid">
       <!-- Col 1: Brand -->
       <div class="foot-col foot-col-brand">
-        <div><img class="foot-logo-img" src="/logo.png" alt="El Despacho de Overton" loading="lazy"/></div>
         <div class="foot-logo-new">El Despacho <em>de Overton</em></div>
         <p class="foot-brand-txt">Derecho de la Unión Europea explicado para quien no es jurista: qué deciden las sentencias y las normas, a quién afectan y dónde leer el texto oficial.</p>
       </div>

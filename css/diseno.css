@@ -645,3 +645,11 @@ html.rd .com-section-title{color:var(--rd-fg)}
 html.rd .rd-footname{background:var(--rd-dbl);background-origin:content-box;background-clip:content-box;padding-top:18px}
 html.rd .mobile-nav{border-top:3px solid var(--rd-acc)}
 html.rd .mnl:hover{color:var(--rd-acc)}
+
+/* ── Identidad gráfica · fase 1: marca ──
+   El símbolo «El marco» en su versión reducida sustituye al sello circular. Va dibujado en la propia
+   página (colores de css/identidad.css), sin aro ni sombra: se lee igual en claro y en oscuro. */
+html.rd .logo-img.logo-marco{width:30px;height:30px;max-height:none;padding:0;border-radius:0;background:none;box-shadow:none!important;opacity:1;transform:none;flex:0 0 auto}
+html.rd .logo:hover .logo-marco{transform:none}
+html.rd .rd-hero .rd-label.rd-hi{height:auto}
+@media (max-width:640px){html.rd .logo-img.logo-marco{width:28px;height:28px}}

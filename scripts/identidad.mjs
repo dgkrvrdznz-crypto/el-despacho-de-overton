@@ -91,7 +91,7 @@ write(join(ROOT, 'css', 'identidad.css'), css);
 const FAM = { marca: 'Marca', derecho: 'Derecho y justicia', instituciones: 'Instituciones y política', europa: 'Europa e internacional', cultura: 'Conocimiento y cultura', instrumentos: 'Instrumentos editoriales', editorial: 'Editorial', noticias: 'Láminas de Noticias', foro: 'Foro', abstracta: 'Geometría abstracta' };
 let md = `# Universo gráfico de El Despacho de Overton
 
-Biblioteca de piezas de la identidad visual. Todo se genera con \`node scripts/identidad.mjs\` a partir de \`identidad/fuente/piezas.mjs\`: para cambiar una pieza se edita la fuente y se vuelve a generar.
+Biblioteca de piezas de la identidad visual. Todo se genera con \`node scripts/identidad.mjs\` a partir de \`identidad/fuente/piezas.mjs\`: para cambiar una pieza se edita la fuente y se vuelve a generar. Los archivos de marca de la raíz (favicon, iconos de la app y og-default.png) salen del símbolo reducido con \`node scripts/marca.mjs\`.
 
 ## Reglas
 - Ninguna letra dentro de un dibujo. Siglas, cifras y etiquetas van como texto de la página (el generador falla si encuentra texto).

@@ -74,7 +74,9 @@ ${body(a.detail)}`;
 <meta property="og:image:height" content="630"/>
 <meta property="og:locale" content="es_ES"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="icon" href="/logo.png"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
@@ -83,13 +85,13 @@ ${body(a.detail)}`;
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
-:root{--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--blue:#14286B;--night:#0B1838;--gold:#C9A227;--line:rgba(13,20,36,.16);--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--blue:#9DB2F0;--line:rgba(236,231,220,.18)}}
+:root{--id-tinta:#0B1838;--id-gris:#8A8E98;--id-azul:#3D5BC9;--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--blue:#14286B;--night:#0B1838;--gold:#C9A227;--line:rgba(13,20,36,.16);--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--id-tinta:#EAE7DC;--id-gris:#5D6A88;--id-azul:#8EA2EC;--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--blue:#9DB2F0;--line:rgba(236,231,220,.18)}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 header{border-bottom:1px solid var(--line);padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.4rem/1 var(--serif);letter-spacing:-.02em}.logo img{height:30px;border-radius:50%}.logo em{font-style:italic}
+.logo{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.4rem/1 var(--serif);letter-spacing:-.02em}.logo svg{width:30px;height:30px;flex:0 0 auto}.logo em{font-style:italic}
 header nav a{color:var(--ink);text-decoration:none;font:500 .6875rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-left:18px}
 header nav a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
 main{max-width:760px;margin:0 auto;padding:clamp(40px,8vh,80px) 18px 80px}
@@ -116,7 +118,7 @@ header{border-top:3px solid var(--acc)}.logo em{color:var(--acc2)}header nav a:h
 </style>
 </head>
 <body>
-<header><a class="logo" href="/"><img src="/logo.png" alt=""/><span>El Despacho de <em>Overton</em></span></a>
+<header><a class="logo" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--id-azul)" stroke-width="2"/></svg><span>El Despacho <em>de Overton</em></span></a>
 <nav><a href="/">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
 <main>
 <div class="crumb"><a href="/">Inicio</a> › Análisis</div>

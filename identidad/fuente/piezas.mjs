@@ -51,7 +51,8 @@ function hemi(cx, cy, radii, dot, blocs) {
 // ---------- símbolo ----------
 const BARS = [5, 21, 37, 53, 69, 85, 101];
 const marco = () => BARS.map((x, i) => (i >= 3 && i <= 5) ? R(x, 36, 6, 48, F('i')) : R(x + .75, 36.75, 4.5, 46.5, W(1.5))).join('') + R(48, 28, 48, 64, S('b', 4));
-const marcoReducido = () => R(3, 10, 2.5, 12, F('m')) + R(11, 10, 3, 12, F('i')) + R(16, 10, 3, 12, F('i')) + R(21, 10, 3, 12, F('i')) + R(27.5, 10, 2.5, 12, F('m')) + R(8.25, 5.25, 18.5, 21.5, S('b', 2.5));
+// Simétrica sobre x=16: tres barras macizas dentro, una gris a cada lado, separación de 1,5 con el canto exterior del marco.
+const marcoReducido = () => R(1.5, 10, 2.5, 12, F('m')) + R(9.5, 10, 3, 12, F('i')) + R(14.5, 10, 3, 12, F('i')) + R(19.5, 10, 3, 12, F('i')) + R(28, 10, 2.5, 12, F('m')) + R(6.5, 7, 19, 18, S('b', 2));
 
 const EU = [['SE',5,0],['FI',6,0],['EE',7,0],['IE',1,1],['NL',3,1],['DK',4,1],['LV',7,1],['BE',3,2],['DE',4,2],['PL',5,2],['LT',6,2],['FR',2,3],['LU',3,3],['CZ',4,3],['SK',5,3],['PT',0,4],['ES',1,4],['AT',4,4],['HU',5,4],['RO',6,4],['IT',3,5],['SI',4,5],['HR',5,5],['BG',6,5],['MT',3,6],['GR',6,6],['CY',7,6]];
 export const CARTOGRAMA = EU; // posiciones (columna, fila) para poner las siglas como texto HTML
