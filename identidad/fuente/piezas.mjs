@@ -51,7 +51,8 @@ function hemi(cx, cy, radii, dot, blocs) {
 // ---------- símbolo ----------
 const BARS = [5, 21, 37, 53, 69, 85, 101];
 const marco = () => BARS.map((x, i) => (i >= 3 && i <= 5) ? R(x, 36, 6, 48, F('i')) : R(x + .75, 36.75, 4.5, 46.5, W(1.5))).join('') + R(48, 28, 48, 64, S('b', 4));
-const marcoReducido = () => R(3, 10, 2.5, 12, F('m')) + R(11, 10, 3, 12, F('i')) + R(16, 10, 3, 12, F('i')) + R(21, 10, 3, 12, F('i')) + R(27.5, 10, 2.5, 12, F('m')) + R(8.25, 5.25, 18.5, 21.5, S('b', 2.5));
+// Simétrica sobre x=16: tres barras macizas dentro, una gris a cada lado, separación de 1,5 con el canto exterior del marco.
+const marcoReducido = () => R(1.5, 10, 2.5, 12, F('m')) + R(9.5, 10, 3, 12, F('i')) + R(14.5, 10, 3, 12, F('i')) + R(19.5, 10, 3, 12, F('i')) + R(28, 10, 2.5, 12, F('m')) + R(6.5, 7, 19, 18, S('b', 2));
 
 const EU = [['SE',5,0],['FI',6,0],['EE',7,0],['IE',1,1],['NL',3,1],['DK',4,1],['LV',7,1],['BE',3,2],['DE',4,2],['PL',5,2],['LT',6,2],['FR',2,3],['LU',3,3],['CZ',4,3],['SK',5,3],['PT',0,4],['ES',1,4],['AT',4,4],['HU',5,4],['RO',6,4],['IT',3,5],['SI',4,5],['HR',5,5],['BG',6,5],['MT',3,6],['GR',6,6],['CY',7,6]];
 export const CARTOGRAMA = EU; // posiciones (columna, fila) para poner las siglas como texto HTML
@@ -65,7 +66,7 @@ export const PIEZAS = [
   // MARCA
   { fam: 'marca', id: 'el-marco', t: 'El marco', vb: V, d: marco, uso: 'Símbolo principal. Tamaños de 48 px en adelante.', icono: false },
   { fam: 'marca', id: 'el-marco-reducido', t: 'El marco (reducido)', vb: '0 0 32 32', sw: 1, d: marcoReducido, uso: 'Favicon, cabecera y cualquier uso por debajo de 48 px.', icono: true },
-  { fam: 'marca', id: 'firma-cierre', t: 'Firma de cierre', vb: V, d: () => R(44, 36, 32, 48, S('b', 4)) + R(56, 46, 8, 28, F('i')), uso: 'Final del último párrafo de cada análisis.', icono: true },
+  { fam: 'marca', id: 'firma-cierre', t: 'Firma de cierre', vb: V, d: () => R(38,26,44,68,S('b',10)) + R(53,42,14,36,F('i')), uso: 'Final del último párrafo de cada análisis. Trazo grueso para que se lea al tamaño del texto.', icono: true },
 
   // DERECHO
   { fam: 'derecho', id: 'ponderacion', t: 'Ponderación', vb: V, d: () => `<g transform="rotate(6.5 60 61)">${L(14,61,106,61,W(2.5))+R(20,35,26,26)+R(86,47,14,14,F('b'))}</g>`+P('M60 61 L49 84 H71 Z')+L(38,90,82,90,W(1.2)), uso: 'Conflictos de derechos, sentencias constitucionales. Opinión y debates.' },
@@ -73,7 +74,7 @@ export const PIEZAS = [
   { fam: 'derecho', id: 'esfera-protegida', t: 'Esfera protegida', vb: V, d: () => R(34,34,52,52,W(2.5))+C(60,60,7,F('lac'))+L(60,8,60,24)+P('M55 19 L60 25 L65 19')+L(8,60,24,60)+P('M19 55 L25 60 L19 65')+L(112,60,96,60)+P('M101 55 L95 60 L101 65'), uso: 'Derechos fundamentales.' },
   { fam: 'derecho', id: 'dialogo-prejudicial', t: 'Diálogo prejudicial', vb: V, d: () => L(8,96,112,96,S('m',1))+R(14,72,24,24)+R(80,48,30,48)+rng(3,i=>L(88+i*7,58,88+i*7,86,W(1.4)))+P('M27 68 Q58 8 92 44',`stroke-dasharray="4 3" ${W(1.6)}`)+P('M86 38 L92 44 L84 46',W(1.6))+P('M92 102 Q60 120 27 102',S('g',2.2))+P('M34 98 L27 102 L33 108',S('g',2.2)), uso: 'Cuestiones prejudiciales, Derecho europeo.' },
   { fam: 'derecho', id: 'instancias', t: 'Instancias', vb: V, d: () => P('M16 96 H44 V74 H72 V52 H100 V96 Z',W(2))+R(26,84,8,8,W(1.4))+R(54,62,8,8,W(1.4))+R(82,40,10,10,F('g')), uso: 'Recorrido de un caso, recursos.' },
-  { fam: 'derecho', id: 'sala-de-vistas', t: 'Sala de vistas', vb: V, d: () => P('M28 30 Q60 52 92 30',W(6))+R(56,24,8,8,F('g'))+R(26,66,22,10)+R(72,66,22,10)+L(60,50,60,104,`${S('m',1)} stroke-dasharray="3 3"`)+C(60,90,3.5), uso: 'Símbolo de la sección Sentencias.' },
+  { fam: 'derecho', id: 'sala-de-vistas', t: 'Sala de vistas', vb: V, d: () => R(18,28,84,10,F('i'))+R(46,18,28,10,F('b'))+R(24,70,22,12,W(2.5))+R(74,70,22,12,W(2.5))+L(60,46,60,90,`${S('m',1.5)} stroke-dasharray="4 4"`)+L(12,100,108,100,S('m',1.5)), uso: 'Símbolo de la sección Sentencias: planta de una sala, con el estrado del tribunal arriba y las dos partes abajo.' },
   { fam: 'derecho', id: 'diario-oficial', t: 'Diario oficial', vb: V, d: () => P('M30 18 H78 L92 32 V102 H30 Z',W(1.6))+P('M78 18 V32 H92',W(1.2))+L(40,34,66,34,W(3))+rng(6,i=>L(40,46+i*6,i===5?62:82,46+i*6,W(1.2)))+`<g transform="rotate(-12 82 90)">${C(82,90,15,S('lac',2))+C(82,90,11,S('lac',1))+L(74,90,90,90,S('lac',1.5))}</g>`, uso: 'Símbolo de la sección Directivas; publicación en BOE o DOUE.' },
 
   // INSTITUCIONES
@@ -89,7 +90,7 @@ export const PIEZAS = [
   { fam: 'europa', id: 'tratado', t: 'Tratado', vb: V, d: () => R(32,16,56,74,F('p'))+R(32,16,56,74,W(1.4))+R(26,22,56,74,F('p'))+R(26,22,56,74,W(1.8))+rng(5,i=>L(34,34+i*7,i===4?58:74,34+i*7,W(1.2)))+L(68,78,58,108,S('lac',3))+L(74,78,84,108,S('lac',3))+C(70,78,12,F('lac'))+C(70,78,7.5,S('p',1.2)), uso: 'Símbolo de Medio ambiente (acuerdos); tratados internacionales.' },
 
   // CULTURA
-  { fam: 'cultura', id: 'texto-glosado', t: 'Texto glosado', vb: V, d: () => rng(11,i=>L(44,42+i*4,76,42+i*4,W(1.8)))+R(44,40,6,6,F('lac'))+rng(7,i=>L(18,16+i*3,102,16+i*3,W(.8)))+rng(7,i=>L(18,90+i*3,102,90+i*3,W(.8)))+rng(14,i=>L(18,40+i*3,38,40+i*3,W(.8))+L(82,40+i*3,102,40+i*3,W(.8))), uso: 'Símbolo del Glosario; historia del derecho.' },
+  { fam: 'cultura', id: 'texto-glosado', t: 'Texto glosado', vb: V, d: () => R(40,22,40,76,W(1.6))+R(48,32,6,6,F('lac'))+rng(7,i=>L(48,44+i*7,i===6?64:72,44+i*7,W(2.2)))+rng(3,i=>L(16,30+i*7,i===2?26:32,30+i*7,W(1.4)))+rng(3,i=>L(88,66+i*7,i===2?98:104,66+i*7,W(1.4))), uso: 'Símbolo del Glosario: un texto en el centro con sus glosas en los márgenes.' },
   { fam: 'cultura', id: 'biblioteca', t: 'Biblioteca', vb: V, d: () => { let x = 16, s = ''; books.forEach((b, i) => { s += R(x,100-b[1],b[0],b[1],i===4?F('bur'):W(1.4)); if(i===1) s += R(x,100-b[1]+10,b[0],4,F('g')); if(i===3||i===6) s += L(x,100-b[1]+8,x+b[0],100-b[1]+8,W(1))+L(x,100-b[1]+12,x+b[0],100-b[1]+12,W(1)); x += b[0]+2; }); return s+`<g transform="rotate(-16 ${x} 100)">${R(x,30,10,70,W(1.4))}</g>`+L(10,100,110,100,W(1.6)); }, uso: 'Símbolo de Otros; lecturas y bibliografía.' },
   { fam: 'cultura', id: 'hemeroteca', t: 'Hemeroteca', vb: V, d: () => R(18,18,84,84,W(1.6))+L(28,30,92,30,W(4))+L(28,36,92,36,W(.8))+L(28,38.5,92,38.5,W(.8))+L(28,46,80,46,W(3))+R(76,52,16,14,F('t'))+rng(11,i=>L(28,54+i*4,48,54+i*4,W(1))+L(52,54+i*4,72,54+i*4,W(1)))+rng(7,i=>L(76,70+i*4,92,70+i*4,W(1))), uso: 'Lámina neutra de Noticias cuando no se reconoce el tema.' },
 
@@ -187,6 +188,9 @@ export const FILETES = {
   fi:['#FFFFFF','#002F6C','#FFFFFF'], gr:['#0D5EAF','#FFFFFF','#0D5EAF'], lu:['#EF3340','#FFFFFF','#00A3E0'], ee:['#0072CE','#000000','#FFFFFF'],
   lv:['#9E3039','#FFFFFF','#9E3039'], lt:['#FDB913','#006A44','#C1272D'], hu:['#CE2939','#FFFFFF','#477050'], bg:['#FFFFFF','#00966E','#D62612'],
   ro:['#002B7F','#FCD116','#CE1126'], cz:['#FFFFFF','#11457E','#D7141A'],
+  // simplificados: solo los colores de la bandera, sin escudo
+  pt:['#006600','#FF0000','#FF0000'], sk:['#FFFFFF','#0B4EA2','#EE1C25'], si:['#FFFFFF','#005DA4','#ED1C24'], hr:['#FF0000','#FFFFFF','#171796'],
+  mt:['#FFFFFF','#CF142B'], cy:['#FFFFFF','#D57800','#FFFFFF'],
 };
 
 // ---------- fondos (teselas para background-image) ----------

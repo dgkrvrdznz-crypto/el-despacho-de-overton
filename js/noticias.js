@@ -36,14 +36,17 @@ function render(){
   var upd = document.getElementById('ntUpd');
   if(upd) upd.textContent = data.updated ? L.updated + ' · ' + new Date(data.updated).toLocaleDateString(LOC, { day:'numeric', month:'short' }) : '';
   chips();
-  if(!items.length){ list.innerHTML = '<li class="nt-empty">'+L.empty+'</li>'; return; }
+  if(!items.length){ list.innerHTML = '<li class="nt-empty">'+(window.IDT?IDT.ico('hemeroteca','id-ico empty-simb'):'')+L.empty+'</li>'; return; }
   var out = [], last = '';
   items.forEach(function(i){
     var d = new Date(i.date), k = dayKey(d), s = src[i.src] || { name: host(i.url), tipo: 'medio' };
     if(k !== last){ out.push('<li class="nt-day"><span>'+esc(dayLabel(d))+'</span></li>'); last = k; }
-    out.push('<li class="nt-item"><a href="'+esc(i.url)+'" target="_blank" rel="noopener" aria-label="'+esc(i.t)+' — '+esc(s.name)+' ('+L.open+')">' +
-      '<span class="nt-meta"><span class="nt-src">'+esc(s.name)+'</span>'+(s.tipo==='oficial'?'<span class="nt-tag">'+L.official+'</span>':'')+'</span>' +
+    // Identidad (fase 4): lámina del tema y filete del país, solo cuando el titular los deja claros
+    var T = window.NT_TEMAS, tema = i.tema || (T && T.tema(i.t)), pais = i.pais || (T && T.pais(i.t));
+    out.push('<li class="nt-item'+(tema?' nt-con-lam':'')+'"><a href="'+esc(i.url)+'" target="_blank" rel="noopener" aria-label="'+esc(i.t)+' — '+esc(s.name)+' ('+L.open+')">' +
+      '<span class="nt-meta"><span class="nt-src">'+(pais?'<span class="id-filete id-filete--'+esc(pais)+' nt-pais" aria-hidden="true"></span>':'')+esc(s.name)+'</span>'+(s.tipo==='oficial'?'<span class="nt-tag">'+L.official+'</span>':'')+'</span>' +
       '<span class="nt-t">'+esc(i.t)+'</span>' +
+      (tema?'<svg class="nt-lam" viewBox="0 0 320 180" aria-hidden="true" focusable="false"><use href="/identidad/laminas.svg#id-'+esc(tema)+'"/></svg>':'<span class="nt-lam nt-lam--vacia" aria-hidden="true"></span>') +
       '<span class="nt-go" aria-hidden="true">↗</span></a></li>');
   });
   list.innerHTML = out.join('');

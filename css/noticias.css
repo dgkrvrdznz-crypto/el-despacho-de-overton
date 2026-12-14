@@ -3,18 +3,18 @@
 .nt-lede{font:400 clamp(1.05rem,1.4vw,1.25rem)/1.45 var(--rd-sans,system-ui);color:var(--rd-fg,var(--text));max-width:34em;margin:0 0 26px}
 .nt-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--hair,var(--border));border-bottom:1px solid var(--hair,var(--border));margin-bottom:8px}
 .nt-chips{display:flex;gap:8px;flex-wrap:wrap}
-.nt-chip{font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg,var(--text));background:transparent;border:1px solid var(--hair,var(--border));border-radius:999px;padding:9px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.nt-chip{font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg,var(--text));background:transparent;border:1px solid var(--hair,var(--border));border-radius:999px;padding:9px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .nt-chip:hover{border-color:var(--rd-fg,var(--text))}
 .nt-chip.on{background:var(--rd-acc,var(--rd-blue,#14286B));border-color:var(--rd-acc,var(--rd-blue,#14286B));color:#fff}
 [data-theme=dark] .nt-chip.on{color:var(--rd-ink,#0D1424);background:var(--rd-acc,#ECE7DC);border-color:var(--rd-acc,#ECE7DC)}
-.nt-upd{font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,var(--muted))}
+.nt-upd{font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,var(--muted))}
 .nt-list{list-style:none;margin:0;padding:0}
-.nt-day{font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-gold-ink,#8A6A0C);padding:26px 0 8px}
-[data-theme=dark] .nt-day{color:var(--rd-gold,#C9A227)}
+.nt-day{font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-gold-ink,#8A6A0C);padding:26px 0 8px}
+[data-theme=dark] .nt-day{color:#E2B458}
 .nt-day span::before{content:'§ ';color:var(--rd-gold,#C9A227)}
 .nt-item a{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair,var(--border));color:var(--rd-fg,var(--text));text-decoration:none}
 .nt-meta{display:flex;flex-direction:column;gap:6px}
-.nt-src{font:500 .6875rem/1.3 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,var(--muted))}
+.nt-src{font:500 .75rem/1.3 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,var(--muted))}
 .nt-tag{align-self:flex-start;font:500 .6rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--rd-blue,#14286B));border:1px solid currentColor;border-radius:999px;padding:4px 7px}
 .nt-t{font:400 clamp(1.2rem,1.9vw,1.55rem)/1.18 var(--rd-serif,Georgia,serif);letter-spacing:-.01em;text-wrap:pretty;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}
 .nt-item a:hover .nt-t,.nt-item a:focus-visible .nt-t{background-size:100% 1px}
@@ -31,3 +31,18 @@
   .nt-chip{white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){.nt-t,.nt-go{transition:none}}
+/* Identidad gráfica · fase 4: lámina del tema (solo si el titular lo deja claro) y filete del país.
+   Las etiquetas suben a 12 px y la de «Oficial» deja de ser una píldora. */
+.nt-item a{grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px auto;align-items:center}
+.nt-src{display:inline-flex;align-items:center;gap:8px;font-size:.75rem}
+.nt-day,.nt-upd{font-size:.75rem}
+.nt-tag{font-size:.75rem;border:0;border-radius:0;padding:0;color:var(--rd-acc,#14286B)}
+.nt-pais{width:18px;height:6px;flex:0 0 auto}
+.nt-lam{width:96px;height:54px;display:block;color:var(--rd-fg,#0D1424)}
+.nt-lam--vacia{visibility:hidden}
+@media (max-width:700px){
+  .nt-item a{grid-template-columns:minmax(0,1fr) 72px;gap:8px 14px}
+  .nt-lam{width:72px;height:40px;grid-row:2;grid-column:2}
+  .nt-lam--vacia{display:none}
+  .nt-go{display:none}
+}

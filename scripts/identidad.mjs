@@ -4,7 +4,8 @@
 //   identidad/svg/<familia>/<pieza>.svg   SVG sueltos (claro por defecto, oscuro si el sistema lo pide)
 //   identidad/svg/europa/banderas/<pais>.svg
 //   identidad/fondos/<fondo>-claro.svg y -oscuro.svg
-//   identidad/simbolos.svg                sprite de iconos para <use href="/identidad/simbolos.svg#id-...">
+//   identidad/simbolos.svg                sprite para <use href="/identidad/simbolos.svg#id-...">
+//   identidad/laminas.svg                 sprite de las láminas de Noticias y piezas pesadas
 //   css/identidad.css                      colores, tamaños de icono, filetes y fondos
 //   identidad/LEEME.md                     ficha de cada pieza
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -54,11 +55,18 @@ for (const f of FONDOS) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${f.w}" height="${f.h}" viewBox="0 0 ${f.w} ${f.h}">${f.d(FONDO_COLOR[i])}</svg>\n`));
 }
 
-// ---------- sprite ----------
-const iconos = PIEZAS.filter(p => p.icono);
-const sprite = `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n` + iconos.map(p =>
+// ---------- sprites ----------
+// Las piezas van en sprites para que sigan el tema elegido en la web (claro u oscuro), cosa que un <img> no puede.
+//   simbolos.svg  marca, derecho, cultura, instrumentos, editorial, foro, abstracta, europa ligera
+//   laminas.svg   láminas de Noticias y piezas pesadas de instituciones (solo las cargan las páginas que las usan)
+const PESADAS = new Set(['hemiciclo', 'doble-mayoria', 'unanimidad', 'cartograma']);
+const enLaminas = p => p.fam === 'noticias' || PESADAS.has(p.id);
+const spriteDe = ps => `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n` + ps.map(p =>
   `<symbol id="id-${p.id}" viewBox="${p.vb}" fill="none" stroke="var(--id-tinta, #0B1838)" stroke-width="${p.sw || 2}">${pub(p.d(), true)}</symbol>`).join('\n') + `\n</svg>\n`;
+const iconos = PIEZAS.filter(p => !enLaminas(p));
+const sprite = spriteDe(iconos), laminas = spriteDe(PIEZAS.filter(enLaminas));
 write(join(OUT, 'simbolos.svg'), sprite);
+write(join(OUT, 'laminas.svg'), laminas);
 
 // ---------- CSS ----------
 const SECCIONES = { sentencias: 'b', directivas: 'piz', medioambiente: 'ver', opinion: 'ter', otros: 'bur', glosario: 'a', pregunta: 'ocr', noticias: 'a', foro: 'ter' };
@@ -91,7 +99,7 @@ write(join(ROOT, 'css', 'identidad.css'), css);
 const FAM = { marca: 'Marca', derecho: 'Derecho y justicia', instituciones: 'Instituciones y política', europa: 'Europa e internacional', cultura: 'Conocimiento y cultura', instrumentos: 'Instrumentos editoriales', editorial: 'Editorial', noticias: 'Láminas de Noticias', foro: 'Foro', abstracta: 'Geometría abstracta' };
 let md = `# Universo gráfico de El Despacho de Overton
 
-Biblioteca de piezas de la identidad visual. Todo se genera con \`node scripts/identidad.mjs\` a partir de \`identidad/fuente/piezas.mjs\`: para cambiar una pieza se edita la fuente y se vuelve a generar.
+Biblioteca de piezas de la identidad visual. Todo se genera con \`node scripts/identidad.mjs\` a partir de \`identidad/fuente/piezas.mjs\`: para cambiar una pieza se edita la fuente y se vuelve a generar. Los archivos de marca de la raíz (favicon, iconos de la app y og-default.png) salen del símbolo reducido con \`node scripts/marca.mjs\`.
 
 ## Reglas
 - Ninguna letra dentro de un dibujo. Siglas, cifras y etiquetas van como texto de la página (el generador falla si encuentra texto).
@@ -117,10 +125,10 @@ ${Object.values(COLORES).map(c => `| ${c[0]} | \`--id-${c[0]}\` | ${c[1]} | ${c[
 for (const [fam, title] of Object.entries(FAM)) {
   const ps = ficha.filter(p => p.fam === fam);
   md += `## ${title}\n| Pieza | Archivo | Medidas | Colores | Peso | Uso |\n|---|---|---|---|---|---|\n`;
-  md += ps.map(p => `| ${p.t} | \`svg/${p.fam}/${p.id}.svg\`${p.icono ? ` · sprite \`#id-${p.id}\`` : ''} | ${p.w} × ${p.h} | ${p.keys.map(k => COLORES[k][0]).join(', ')} | ${(p.bytes / 1024).toFixed(1)} KB | ${p.uso} |`).join('\n') + '\n\n';
+  md += ps.map(p => `| ${p.t} | \`svg/${p.fam}/${p.id}.svg\`${` · \`${enLaminas(p) ? 'laminas' : 'simbolos'}.svg#id-${p.id}\``} | ${p.w} × ${p.h} | ${p.keys.map(k => COLORES[k][0]).join(', ')} | ${(p.bytes / 1024).toFixed(1)} KB | ${p.uso} |`).join('\n') + '\n\n';
 }
 md += `## Banderas\nEn \`svg/europa/banderas/\`, con proporciones y colores oficiales: ${Object.values(BANDERAS).map(b => b.n).join(', ')}. Las banderas con escudo (Portugal, Croacia, Eslovaquia, Eslovenia, Chipre, Malta y la oficial de España) se añadirán desde el vector oficial de cada país.\n\n`;
 md += `## Fondos\n${FONDOS.map(f => `- **${f.t}** (\`fondos/${f.id}-claro.svg\`, \`-oscuro.svg\`): ${f.uso}`).join('\n')}\n`;
 write(join(OUT, 'LEEME.md'), md);
 
-console.log(`${ficha.length} piezas, ${Object.keys(BANDERAS).length} banderas, ${FONDOS.length} fondos, ${iconos.length} iconos en el sprite (${(Buffer.byteLength(sprite) / 1024).toFixed(1)} KB)`);
+console.log(`${ficha.length} piezas, ${Object.keys(BANDERAS).length} banderas, ${FONDOS.length} fondos, ${iconos.length} símbolos (${(Buffer.byteLength(sprite) / 1024).toFixed(1)} KB) y ${PIEZAS.length - iconos.length} láminas (${(Buffer.byteLength(laminas) / 1024).toFixed(1)} KB)`);

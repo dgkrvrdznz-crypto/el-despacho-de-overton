@@ -1,7 +1,7 @@
 /* Foro con apartado propio (/foro/) — se apoya en foro.css y en el bloque «Etapa 6» de css/diseno.css */
 .fv-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3.4vw,44px) clamp(56px,9vh,110px)}
 .fv-mast{padding:clamp(30px,6vh,64px) 0 clamp(18px,3vh,28px);border-bottom:1px solid var(--hair,var(--border))}
-.fv-kick{display:flex;align-items:center;gap:10px;font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue))}
+.fv-kick{display:flex;align-items:center;gap:10px;font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue))}
 .fv-kick::before{content:"";width:28px;height:1px;background:var(--rd-gold,#C9A227)}
 .fv-h{font:400 clamp(3rem,8.5vw,7.2rem)/.88 var(--rd-serif,Georgia,serif);letter-spacing:-.035em;color:var(--rd-fg,var(--text));margin:14px 0 16px}
 .fv-h em{font-style:italic;color:var(--rd-em,var(--rd-acc,var(--blue)))}
@@ -9,12 +9,12 @@
 .fv-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);padding-top:clamp(22px,3vh,32px)}
 .fv-side{display:flex;flex-direction:column;gap:22px;position:sticky;top:84px;align-self:start}
 .fv-box{border-top:2px solid var(--rd-acc,var(--blue));padding-top:14px}
-.fv-box-h{font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue));margin:0 0 12px}
+.fv-box-h{font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue));margin:0 0 12px}
 .fv-rules{margin:0;padding:0;list-style:none;counter-reset:r}
 .fv-rules li{counter-increment:r;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--hair,var(--border));font-size:.9rem;line-height:1.45;color:var(--rd-fg,var(--text))}
 .fv-rules li::before{content:counter(r);font:400 1.1rem/1.2 var(--rd-serif,Georgia,serif);color:var(--rd-gold-ink,#8A6A0C)}
 [data-theme=dark] .fv-rules li::before{color:var(--rd-gold,#C9A227)}
-.fv-more{display:inline-block;margin-top:12px;font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg,var(--text));text-decoration:none;border-bottom:1px solid var(--rd-gold,#C9A227);padding-bottom:3px}
+.fv-more{display:inline-block;margin-top:12px;font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-fg,var(--text));text-decoration:none;border-bottom:1px solid var(--rd-gold,#C9A227);padding-bottom:3px}
 .fv-arts{list-style:none;margin:0;padding:0}
 .fv-art{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--hair,var(--border));padding:11px 0;cursor:pointer;color:var(--rd-fg,var(--text))}
 .fv-art-ref{font:500 .625rem/1.3 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,var(--muted))}
@@ -29,7 +29,7 @@
   #view-foro #foroListV{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:clamp(24px,3vw,44px);align-items:start}
   #view-foro #foroListV>*{grid-column:2}
   #view-foro #foroListV>.foro-topics{grid-column:1;grid-row:1/span 5;flex-direction:column;overflow:visible;position:sticky;top:84px;gap:2px;padding:0}
-  #view-foro #foroListV>.foro-topics::before{content:"Temas";display:block;font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue));margin:0 0 10px}
+  #view-foro #foroListV>.foro-topics::before{content:"Temas";display:block;font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue));margin:0 0 10px}
   html.rd #view-foro .foro-chip{border:0!important;border-radius:10px!important;text-align:left;padding:10px 12px!important;font:400 1.05rem/1.1 var(--rd-serif,Georgia,serif)!important;letter-spacing:-.005em!important;text-transform:none!important}
   html.rd #view-foro .foro-chip:hover{background:var(--rd-paper2,var(--surf2))!important}
   html.rd[data-theme=dark] #view-foro .foro-chip:hover{background:rgba(236,231,220,.08)!important}
@@ -46,7 +46,40 @@
 }
 /* Comunidad: acceso al foro */
 .com-foro-go{display:grid;gap:8px;margin:clamp(28px,5vh,48px) 0 0;padding:24px 0;border-top:2px solid var(--rd-acc,var(--blue));border-bottom:1px solid var(--hair,var(--border));text-decoration:none;color:var(--rd-fg,var(--text))}
-.com-foro-k{font:500 .6875rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue))}
+.com-foro-k{font:500 .75rem/1 var(--rd-mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,var(--blue))}
 .com-foro-t{font:400 clamp(1.6rem,3vw,2.4rem)/1.05 var(--rd-serif,Georgia,serif);letter-spacing:-.015em}
 .com-foro-b{font:500 .95rem/1 var(--rd-sans,system-ui);color:var(--rd-fg,var(--text))}
 .com-foro-go:hover .com-foro-b{color:var(--rd-acc,var(--blue))}
+
+/* ── Identidad gráfica · fase 5: foro ──
+   Avatar generativo (sin letras), insignias por participación, marcas de argumento, medidor de
+   consenso y distintivos. Los secundarios de la paleta solo en barras y filetes, nunca en texto. */
+.foro-av{width:32px;height:32px;border-radius:0!important;display:inline-block;flex:0 0 auto;vertical-align:middle}
+.foro-ins{display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:-3px;color:var(--rd-fg,#0D1424)}
+.foro-ins-t{font:500 .75rem/1 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--rd-muted,#5E6470)}
+.foro-marca{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;font:500 .75rem/1 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--rd-fg,#0D1424);padding-left:8px;border-left:3px solid var(--id-gris)}
+.foro-marca--conforme{border-left-color:var(--id-verde)}
+.foro-marca--disiente{border-left-color:var(--id-lacre)}
+.foro-marca--matiza{border-left-color:var(--id-ocre)}
+.foro-marca--fuente,.foro-marca--dato{border-left-color:var(--id-azul)}
+.foro-dists{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 2px}
+.foro-dist{display:inline-flex;align-items:center;gap:6px;font:500 .75rem/1 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--rd-muted,#5E6470)}
+.foro-act{display:inline-flex;align-items:center;gap:6px}
+.foro-act .id-ico,.foro-artlink .id-ico,.foro-art-h .id-ico{flex:0 0 auto}
+.foro-artlink,.foro-art-h{display:inline-flex;align-items:center;gap:8px}
+.foro-cons{margin:22px 0 6px;padding:14px 0;border-top:1px solid var(--hair,rgba(13,20,36,.16));border-bottom:1px solid var(--hair,rgba(13,20,36,.16))}
+.foro-cons-h{font:500 .75rem/1 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-acc,#14286B);margin-bottom:10px}
+.foro-cons-bar{display:flex;height:8px;gap:2px}
+.foro-cons-s--conforme,.foro-cons-k--conforme{background:var(--id-verde)}
+.foro-cons-s--matiza,.foro-cons-k--matiza{background:var(--id-ocre)}
+.foro-cons-s--disiente,.foro-cons-k--disiente{background:var(--id-lacre)}
+.foro-cons-l{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.875rem;color:var(--rd-fg,#0D1424)}
+.foro-cons-k{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.foro-tipos{border:0;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.foro-tipos legend{font:500 .75rem/1 var(--rd-mono,ui-monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--rd-muted,#5E6470);margin-bottom:8px;padding:0}
+.foro-tipo{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--hair,rgba(13,20,36,.2));cursor:pointer;font-size:.875rem;color:var(--rd-fg,#0D1424)}
+.foro-tipo input{position:absolute;opacity:0;pointer-events:none}
+.foro-tipo:has(input:checked){border-color:var(--rd-acc,#14286B);box-shadow:inset 0 0 0 1px var(--rd-acc,#14286B)}
+.foro-tipo:has(input:focus-visible){outline:2px solid var(--rd-gold,#C9A227);outline-offset:2px}
+.foro-cambio{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--rd-fg,#0D1424);margin-top:4px}
+@media (max-width:520px){.foro-ins-t{display:none}.foro-tipo{flex:1 1 45%}}
