@@ -107,6 +107,12 @@ p,li{font-size:1.02rem;margin-bottom:12px}ul{margin:0 0 14px 20px}li::marker{col
 .cta{margin-top:48px;padding:26px 0;border-top:1px solid var(--ink);font:400 1.25rem/1.4 var(--serif)}
 footer{background:var(--night);color:rgba(236,231,220,.75);font:500 .6875rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:28px clamp(18px,4vw,48px) 36px}
 footer a{color:rgba(236,231,220,.9);text-decoration:none}
+/* evolución: azul de la casa en acentos (blanco en oscuro), oro secundario, doble filete de prensa */
+:root{--acc:#14286B;--acc2:#2A43A0}@media (prefers-color-scheme:dark){:root{--acc:#FFFFFF;--acc2:#ECE7DC}}
+header{border-top:3px solid var(--acc)}.logo em{color:var(--acc2)}header nav a:hover{color:var(--acc)}
+.crumb,.lbl{color:var(--acc)}h2{color:var(--acc)}h2::before{content:"§ ";content:"§ "/"";color:var(--gold)}
+.ref{border-bottom:0;background:linear-gradient(var(--acc),var(--acc)) bottom 4px left/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) bottom/100% 1px no-repeat}
+.cta{border-top:2px solid var(--acc)}
 </style>
 </head>
 <body>
