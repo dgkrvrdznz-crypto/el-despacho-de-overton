@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:51:28.076Z",
+ "updated": "2026-12-14T23:20:17.552Z",
  "sources": [
   {
    "id": "tjue",
@@ -24,34 +24,59 @@
  ],
  "items": [
   {
+   "t": "Securing EU budget deal will be ‘a challenge,’ says Lithuania",
+   "url": "https://www.politico.eu/article/eu-budget-talks-challenges-lithuanian-council-presidency/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-14T21:25:41.000Z",
+   "src": "politico",
+   "tema": "economia",
+   "pais": "lt"
+  },
+  {
+   "t": "World leaders warn of AI-driven catastrophe within months, possibly weeks",
+   "url": "https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-14T20:05:51.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "European Parliament agrees ‘Made in Europe’ rules",
+   "url": "https://www.rapporteur.com/news/european-parliament-agrees-made-in-europe-rules/",
+   "date": "2026-12-14T19:34:21.000Z",
+   "src": "euractiv"
+  },
+  {
    "t": "Fisheries Committee insists on future EU budget support for small-scale fishing",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261123IPR49036/",
    "date": "2026-12-14T18:53:01.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia"
   },
   {
    "t": "Made in EU: MEPs propose changes to landmark EU industry protection law",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49384/",
    "date": "2026-12-14T18:33:00.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia"
   },
   {
    "t": "Industrial Accelerator Act: quotes from key MEPs",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49398/",
    "date": "2026-12-14T18:33:00.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia"
   },
   {
    "t": "Pretty fly: Birds beat cultural icons for new euro banknotes",
    "url": "https://www.politico.eu/article/pretty-fly-birds-beat-cultural-icons-new-euro-banknotes-ecb/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T18:15:14.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "economia"
   },
   {
    "t": "French MEP Rima Hassan sanctioned over Israeli flag incident",
    "url": "https://www.rapporteur.com/news/french-mep-rima-hassan-sanctioned-over-israeli-flag-incident/",
    "date": "2026-12-14T18:11:01.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "fr"
   },
   {
    "t": "Green MEP sees sop to India in EU shipbreaking decision",
@@ -69,13 +94,15 @@
    "t": "Mercosur leaves new EU farm quotas largely underused",
    "url": "https://www.rapporteur.com/news/mercosur-leaves-new-eu-farm-quotas-largely-underused/",
    "date": "2026-12-14T17:30:47.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "comercio"
   },
   {
    "t": "ETS talks on hold pending EU budget agreement",
    "url": "https://www.rapporteur.com/news/ets-talks-on-hold-pending-eu-budget-agreement/",
    "date": "2026-12-14T17:24:46.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "energia"
   },
   {
    "t": "Sakharov Prize 2026: press conference on Tuesday at 11.15",
@@ -105,13 +132,15 @@
    "t": "Attaques hybrides : l’UE et le Royaume-Uni imposent des sanctions à la Russie",
    "url": "https://www.politico.eu/article/attaques-hybrides-lue-et-le-royaume-uni-imposent-des-sanctions-a-la-russie/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T16:57:19.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "diplomacia"
   },
   {
    "t": "Cheep, cheep: ECB unveils new euro notes",
    "url": "https://www.rapporteur.com/news/cheep-cheep-ecb-unveils-new-euro-notes/",
    "date": "2026-12-14T16:35:02.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "economia"
   },
   {
    "t": "Union avec LFI : Les Écologistes, sauvés ou enterrés ?",
@@ -123,13 +152,16 @@
    "t": "Russia summons EU envoy over frozen assets",
    "url": "https://www.rapporteur.com/news/russia-summons-eu-envoy-over-frozen-assets/",
    "date": "2026-12-14T15:28:32.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "diplomacia"
   },
   {
    "t": "Dutch PM urges Trump to fight US chip export bill",
    "url": "https://www.rapporteur.com/news/dutch-pm-urges-trump-to-fight-us-chip-export-bill/",
    "date": "2026-12-14T15:27:35.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "comercio",
+   "pais": "nl"
   },
   {
    "t": "Legal challenge hits bid to block Montenegro’s future veto",
@@ -141,19 +173,24 @@
    "t": "Dutch leader Jetten will lobby Trump to block chip export control bill",
    "url": "https://www.politico.eu/article/dutch-pm-to-ask-trump-for-help-blocking-the-match-act/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T15:14:31.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "comercio",
+   "pais": "nl"
   },
   {
    "t": "Greece heading to snap elections",
    "url": "https://www.rapporteur.com/news/greece-heading-to-snap-elections/",
    "date": "2026-12-14T14:45:20.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "elecciones",
+   "pais": "gr"
   },
   {
    "t": "Poland looks to capitalise on EU pharmaceutical reforms [Partner Content]",
    "url": "https://www.rapporteur.com/news/poland-looks-to-capitalise-on-eu-pharmaceutical-reforms/",
    "date": "2026-12-14T14:42:10.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "pl"
   },
   {
    "t": "‘Until spring’: Serbian factory blast survivors brace for long haul away from home",
@@ -165,7 +202,9 @@
    "t": "EU drops Russian tourist ban from sanctions package to Denmark’s dismay",
    "url": "https://www.politico.eu/article/italy-and-others-resist-danish-push-to-ban-russian-tourists/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T14:10:59.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "diplomacia",
+   "pais": "dk"
   },
   {
    "t": "EP TODAY",
@@ -177,31 +216,36 @@
    "t": "Burnham digs in against UAE candidate for UN secretary general",
    "url": "https://www.politico.eu/article/burnham-digs-in-against-uae-candidate-un-secretary-general-g20-summit/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T14:00:38.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "diplomacia"
   },
   {
    "t": "Commission greenlights French kids social media ban",
    "url": "https://www.rapporteur.com/news/commission-greenlights-french-kids-social-media-ban/",
    "date": "2026-12-14T13:50:55.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "fr"
   },
   {
    "t": "Trump hosts G20, Kremlin says Putin’s virtual attendance ‘positive’",
    "url": "https://www.rapporteur.com/news/trump-hosts-g20-kremlin-says-putins-virtual-attendance-positive/",
    "date": "2026-12-14T13:43:01.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "diplomacia"
   },
   {
    "t": "EU, UK sanction Russia over hybrid attacks",
    "url": "https://www.politico.eu/article/eu-uk-sanction-russia-hybrid-attacks/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T13:03:31.000Z",
-   "src": "politico"
+   "src": "politico",
+   "tema": "diplomacia"
   },
   {
    "t": "Spanish far right pushes for ‘new Europe’",
    "url": "https://www.rapporteur.com/news/spanish-far-right-pushes-for-new-europe/",
    "date": "2026-12-14T13:03:19.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "es"
   },
   {
    "t": "Europe’s greatest breakthroughs are still ahead of us [Promoted Content]",
@@ -213,13 +257,15 @@
    "t": "Brussels says France can press ahead with under-15 social media ban proposal",
    "url": "https://www.politico.eu/article/brussels-says-france-can-press-ahead-with-under-15-social-media-bill/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
    "date": "2026-12-14T12:43:15.000Z",
-   "src": "politico"
+   "src": "politico",
+   "pais": "fr"
   },
   {
    "t": "Why critics oppose Germany’s new organ donation law",
    "url": "https://www.rapporteur.com/news/why-critics-oppose-germanys-new-organ-donation-law/",
    "date": "2026-12-14T12:28:35.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "de"
   },
   {
    "t": "Kubilius outlines ‘ambitious’ 2027 EU defence and space agenda",
@@ -231,13 +277,15 @@
    "t": "Italy rejects Danish demand for EU ban on Russian tourists",
    "url": "https://www.rapporteur.com/news/italy-rejects-danish-demand-for-eu-ban-on-russian-tourists/",
    "date": "2026-12-14T12:20:12.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "pais": "it"
   },
   {
    "t": "EU sanctions Iran over supermarket cyberattacks",
    "url": "https://www.rapporteur.com/news/eu-sanctions-iran-over-supermarket-cyberattacks/",
    "date": "2026-12-14T11:08:58.000Z",
-   "src": "euractiv"
+   "src": "euractiv",
+   "tema": "diplomacia"
   },
   {
    "t": "Press briefing on this week’s plenary session",
@@ -255,13 +303,15 @@
    "t": "178/2026 : 10 diciembre 2026 - Sentencias del Tribunal de Justicia en los asuntos",
    "url": "https://curia.europa.eu/site/jcms/p1_1000090555",
    "date": "2026-12-10T08:44:28.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "177/2026 : 10 diciembre 2026 - Sentencias del Tribunal de Justicia en los asuntos",
    "url": "https://curia.europa.eu/site/jcms/p1_1000090556",
    "date": "2026-12-10T08:44:28.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "Deal to secure military mobility in the EU",
@@ -273,13 +323,15 @@
    "t": "Digital euro deal: innovation to secure sovereignty, privacy and stability",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/",
    "date": "2026-12-10T02:33:01.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia"
   },
   {
    "t": "176/2026 : 9 diciembre 2026 - Sentencia del Tribunal General en el asunto T-8/24",
    "url": "https://curia.europa.eu/site/jcms/p1_1000090476",
    "date": "2026-12-09T08:47:58.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "Notas de prensa - Los europeos quieren que la UE invierta más en autonomía estratégica",
@@ -297,25 +349,30 @@
    "t": "Economics Committee backs EU-level supervision for, and integration of, financial markets",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49246/",
    "date": "2026-12-07T18:43:02.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia"
   },
   {
    "t": "MEPs reshape Commission plan for EU carbon market after 2030",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49239/",
    "date": "2026-12-07T18:33:02.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "energia"
   },
   {
    "t": "ECB president: Spain’s Pablo Hernández de Cos endorsed by Economic and Monetary Affairs Committee",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49243/",
    "date": "2026-12-07T18:33:02.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "economia",
+   "pais": "es"
   },
   {
    "t": "Home Affairs MEPs back updates to EU rules on migrant smuggling",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261207IPR49268/",
    "date": "2026-12-07T18:03:00.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "migracion"
   },
   {
    "t": "2026 Sakharov Prize: seminar and interviews with laureates and finalists",
@@ -327,7 +384,8 @@
    "t": "New Eurobarometer survey: media briefing on Tuesday at 10.30",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261125IPR49093/",
    "date": "2026-12-03T10:43:00.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "datos"
   },
   {
    "t": "Road safety: deal to revise the technical inspections rules for vehicles",
@@ -339,49 +397,57 @@
    "t": "175/2026 : 2 diciembre 2026 - Sentencia del Tribunal General en el asunto T-180/25",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089957",
    "date": "2026-12-02T08:46:31.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "Deal on new EU energy infrastructure rules to lower energy prices",
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49177/",
    "date": "2026-12-02T01:03:01.000Z",
-   "src": "pe"
+   "src": "pe",
+   "tema": "energia"
   },
   {
    "t": "174/2026 : 26 noviembre 2026 - Ceremonia de compromiso solemne en el Tribunal de Justicia de la Unión Europea",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089776",
    "date": "2026-11-26T10:53:32.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "173/2026 : 26 noviembre 2026 - Conclusiones de la Abogada General ante el Tribunal de Justicia Laila Medina en los asuntos",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089715",
    "date": "2026-11-26T09:01:28.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "172/2026 : 26 noviembre 2026 - Sentencia del Tribunal de Justicia en los asuntos acumulados",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089708",
    "date": "2026-11-26T08:51:10.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "171/2026 : 25 noviembre 2026 - Sentencia del Tribunal General en el asunto T-151/24",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089616",
    "date": "2026-11-25T08:47:53.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "170/2026 : 19 noviembre 2026 - Audiencia solemne del Tribunal de Justicia",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089415",
    "date": "2026-11-19T11:38:30.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   },
   {
    "t": "169/2026 : 19 noviembre 2026 - Conclusiones de la Abogada General del Tribunal de Justicia Laila Medina en el asunto C-643/25",
    "url": "https://curia.europa.eu/site/jcms/p1_1000089356",
    "date": "2026-11-19T09:06:19.000Z",
-   "src": "tjue"
+   "src": "tjue",
+   "tema": "sentencia"
   }
  ]
 }
