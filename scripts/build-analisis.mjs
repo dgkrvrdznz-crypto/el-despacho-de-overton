@@ -60,6 +60,9 @@ function body(text) {
 }
 
 const AUTHOR = 'Esteban Sánchez García'; // BUG-003: firma de los análisis (igual que SITE_AUTHOR en index.html)
+const IG = 'https://www.instagram.com/eldespachodeoverton/'; // plan de crecimiento 16-12: la web enlaza a Instagram
+// Reel de cada análisis (id del análisis → enlace del Reel). Lo rellena el bucle de Reels al publicar.
+const REELS = fs.existsSync(path.join(ROOT, 'ig', 'reels.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'ig', 'reels.json'), 'utf8')) : {};
 
 function page(a) {
   const dir = artDir(a), url = `${SITE}/analisis/${dir}/`;
@@ -71,7 +74,7 @@ function page(a) {
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, url,
     image: og, datePublished: iso || undefined, dateModified: a.updated_at ? a.updated_at.slice(0, 10) : undefined, inLanguage: 'es',
     author: { '@type': 'Person', name: AUTHOR, url: SITE + '/about/' },
-    publisher: { '@type': 'Organization', name: 'El Despacho de Overton', url: SITE + '/' },
+    publisher: { '@type': 'Organization', name: 'El Despacho de Overton', url: SITE + '/', sameAs: [IG] },
     mainEntityOfPage: url };
   const impacts = Array.isArray(a.impacts) ? a.impacts : [];
   const main = a.type === 'opinion'
@@ -163,6 +166,7 @@ header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{margin-left:0!impor
 .id-crono{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--id-gris)}.id-crono li{position:relative;padding:0 0 16px;margin:0}.id-crono li::before{content:"";position:absolute;left:-27px;top:.45em;width:9px;height:9px;background:var(--id-tinta)}.id-crono li:last-child::before{background:var(--id-azul)}.id-crono-f{display:block;font:500 .75rem/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}.id-crono-t{display:block}
 .id-sep{height:30px;margin:48px 0 0;background:linear-gradient(var(--line),var(--line)) left center/calc(50% - 30px) 1px no-repeat,linear-gradient(var(--line),var(--line)) right center/calc(50% - 30px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%238A8E98'%3E%3Crect x='1.5' y='10' width='2.5' height='12'/%3E%3Crect x='9.5' y='10' width='3' height='12'/%3E%3Crect x='14.5' y='10' width='3' height='12'/%3E%3Crect x='19.5' y='10' width='3' height='12'/%3E%3Crect x='28' y='10' width='2.5' height='12'/%3E%3C/g%3E%3Crect x='6.5' y='7' width='19' height='18' fill='none' stroke='%238A8E98' stroke-width='2'/%3E%3C/svg%3E") center/26px 26px no-repeat}
 .cta{margin-top:8px}
+.ig{margin-top:14px;font:500 .8125rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -180,8 +184,9 @@ ${indicador(a.overton)}
 ${main}
 <div class="id-sep" aria-hidden="true"></div>
 <div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
+<p class="ig">${REELS[a.id] ? `<a href="${esc(REELS[a.id])}" rel="noopener">Míralo en 45 segundos en Instagram ↗</a>` : `Cada análisis, también en vídeo: <a href="${IG}" rel="noopener">síguenos en Instagram ↗</a>`}</p>
 </main>
-<footer>El Despacho de Overton · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
 </body>
 </html>
 `;
@@ -233,3 +238,64 @@ for (const [es, en] of LEGAL) {
 sm += '</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 console.log(`Páginas de análisis: ${arts.length} (${[...keep].join(', ')})`);
+
+// Plan de crecimiento (16-12): /ig/ es la página del enlace del perfil de Instagram.
+// Se rehace en cada ejecución con los últimos análisis, así que siempre apunta a lo más nuevo.
+const recientes = [...arts].sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || '')) || y.id - x.id).slice(0, 6);
+const btn = (href, txt, sub = '', cls = '') =>
+  `<a class="b${cls ? ' ' + cls : ''}" href="${esc(href)}"${/^https:/.test(href) ? ' rel="noopener"' : ''}><span class="t">${esc(txt)}</span>${sub ? `<span class="s">${esc(sub)}</span>` : ''}</a>`;
+const ig = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Despacho de Overton · Enlaces</title>
+<meta name="description" content="Los análisis más recientes, el foro, las noticias y la newsletter de El Despacho de Overton."/>
+<meta name="robots" content="noindex, follow"/>
+<link rel="canonical" href="${SITE}/ig/"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
+:root{--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--acc:#14286B;--azul:#3D5BC9;--gris:#8A8E98;--gold:#C9A227;--line:rgba(13,20,36,.16);--card:#F5F2EA}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--acc:#FFFFFF;--azul:#8EA2EC;--gris:#5D6A88;--line:rgba(236,231,220,.18);--card:#12224A}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Geist",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;border-top:3px solid var(--acc)}
+main{max-width:520px;margin:0 auto;padding:40px 18px 56px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:400 1.7rem/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}.logo em{font-style:italic;color:var(--acc)}.logo svg{width:40px;height:40px}
+.lema{margin:14px 0 30px;font-size:1.0625rem;line-height:1.5;color:var(--muted)}
+h2{font:500 .75rem/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin:28px 0 10px}
+.b{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--azul);padding:15px 16px;margin-bottom:10px;min-height:48px}
+.b:hover,.b:focus-visible{border-color:var(--acc)}.b .t{display:block;font-size:1.0625rem;line-height:1.35}.b .s{display:block;margin-top:4px;font:500 .8125rem/1.4 "Geist Mono",ui-monospace,monospace;color:var(--muted)}
+.b.prim{background:var(--acc);border-color:var(--acc);color:var(--bg)}.b.prim .s{color:var(--bg);opacity:.8}
+.b.vid{border-left-color:var(--gold)}
+footer{margin-top:36px;font:500 .75rem/1.6 "Geist Mono",ui-monospace,monospace;color:var(--muted)}footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--ink)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--ink)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--ink)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--azul)" stroke-width="2"/></svg><span>El Despacho <em>de Overton</em></span></a>
+<p class="lema">Sentencias y leyes de la UE explicadas con sus fuentes y sin tecnicismos.</p>
+${recientes.length ? btn(`/analisis/${artDir(recientes[0])}/`, recientes[0].title, 'Último análisis · léelo completo', 'prim') : ''}
+${recientes[0] && REELS[recientes[0].id] ? btn(REELS[recientes[0].id], 'Ver el vídeo de este análisis', 'Instagram · 45 segundos', 'vid') : ''}
+<h2>Más análisis</h2>
+${recientes.slice(1).map(a => btn(`/analisis/${artDir(a)}/`, a.title, REELS[a.id] ? `${TYPE[a.type] || 'Análisis'} · tiene vídeo` : (TYPE[a.type] || 'Análisis'))).join('\n')}
+${btn('/', 'Todos los análisis', 'Sentencias, directivas y reglamentos')}
+<h2>Participa</h2>
+${btn('/foro/', 'Foro', 'Debate cada caso con otros lectores')}
+${btn('/pregunta/', 'Pregunta del día', 'Vota y mira qué opina el resto')}
+${btn('/#newsletter', 'Newsletter', 'Un correo a la semana, sin spam')}
+<h2>Al día</h2>
+${btn('/noticias/', 'Noticias de la UE', 'Titulares de fuentes oficiales y medios especializados')}
+${btn('/glosario/', 'Glosario', 'Los términos del derecho europeo, en claro')}
+<footer>eldespachodeoverton.es · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a></footer>
+</main>
+</body>
+</html>
+`;
+fs.mkdirSync(path.join(ROOT, 'ig'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'ig', 'index.html'), ig);
+console.log(`Página /ig/: ${recientes.length} análisis recientes`);
