@@ -1,3 +1,4 @@
-Duración: 44.1 s · motor: google
-Palabras: 130 · diferencias detectadas: 1
-  guion «saltarse lo» → se oye «saltárselo»
+Duración: 43.1 s · motor: google
+Palabras: 114 · diferencias detectadas: 2
+  guion «glosario» → se oye «glossario»
+  guion «Entra en eldespachodeoverton.es» → se oye «Entran el despacho de Overton .es»
