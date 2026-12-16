@@ -1,4 +1,4 @@
-Duración: 43.1 s · motor: google
+Duración: 42.0 s · motor: google
 Palabras: 114 · diferencias detectadas: 2
   guion «glosario» → se oye «glossario»
-  guion «Entra en eldespachodeoverton.es» → se oye «Entran el despacho de Overton .es»
+  guion «eldespachodeoverton.es» → se oye «el despacho de Overton .es.»
