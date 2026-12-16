@@ -41,3 +41,24 @@ jobs:
             reels/public/${{ env.CASO }}/voz.wav
             reels/public/${{ env.CASO }}/palabras.json
             reels/public/${{ env.CASO }}/informe-voz.txt
+
+  # Guarda las voces en reels/voces/ de la misma rama de trabajo (claude/…) para bajarlas con git.
+  # Autorizado por Bitan el 16-12-2026. Nunca escribe en main.
+  guardar:
+    needs: voz
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: reels/voces/ultima }
+      - name: Guardar en la rama de trabajo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reels/voces/ultima
+          git commit -qm "Voces generadas (ejecución ${{ github.run_id }})"
+          git pull --rebase -q origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
