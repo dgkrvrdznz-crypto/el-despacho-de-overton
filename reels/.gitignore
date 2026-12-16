@@ -1,0 +1,6 @@
+node_modules/
+salida/
+public/*/tmp/
+public/sonidos/
+public/2-*/
+public/[0-9]*/

@@ -1,0 +1,40 @@
+name: Voz de un Reel
+
+# Locuta el guion de un caso con Google (Chirp 3 HD y Gemini-TTS) y deja el audio como artefacto
+# para escucharlo. Necesita el secreto GOOGLE_TTS_KEY (GitHub → Settings → Secrets → Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      caso: { description: 'Carpeta del caso en reels/casos', required: true, default: '2-costa-contra-enel' }
+      voz: { description: 'Nombre de voz (vacío = Kore)', required: false, default: '' }
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        motor: [google, gemini]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper
+      - name: Locutar y comprobar pronunciación
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: |
+          cd reels
+          ARGS="${{ inputs.caso }} --motor ${{ matrix.motor }}"
+          if [ -n "${{ inputs.voz }}" ]; then ARGS="$ARGS --voz ${{ inputs.voz }}"; fi
+          python3 pipeline/voz.py $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz-${{ matrix.motor }}
+          path: |
+            reels/public/${{ inputs.caso }}/voz.wav
+            reels/public/${{ inputs.caso }}/palabras.json
+            reels/public/${{ inputs.caso }}/informe-voz.txt
