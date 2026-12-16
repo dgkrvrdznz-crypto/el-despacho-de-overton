@@ -2,7 +2,7 @@ name: Instagram · publicar Reel
 
 # Publica un Reel en @eldespachodeoverton. Se lanza SOLO cuando se sube a una rama claude/… un archivo
 # reels/publicar/<id>.json, que se crea únicamente con el visto bueno explícito de Bitan para ese vídeo.
-# El vídeo debe estar en reels/publicar/<id>.mp4 (el repo es público: Instagram lo descarga de raw.githubusercontent.com).
+# El vídeo debe estar en reels/publicar/<id>.mp4; se sube directamente a Instagram (subida reanudable).
 # El pie de foto sale de reels/casos/<id>/caso.json → "pie".
 on:
   push:
@@ -37,14 +37,18 @@ jobs:
             ID=$(basename "$P" .json)
             test -f "reels/publicar/$ID.mp4" || { echo "Falta reels/publicar/$ID.mp4"; exit 1; }
             PIE=$(jq -r '.pie' "reels/casos/$ID/caso.json")
-            URL="https://raw.githubusercontent.com/$REPO/$SHA/reels/publicar/$ID.mp4"
-            echo "== $ID · $URL"
-            curl -sfI "$URL" | head -1
+            VID="reels/publicar/$ID.mp4"; TAM=$(stat -c %s "$VID")
+            echo "== $ID · $TAM bytes"
+            # Subida directa (reanudable) a Instagram: no depende de que una URL pública sirva bien el vídeo
             R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
-                  --data-urlencode "media_type=REELS" --data-urlencode "video_url=$URL" \
+                  --data-urlencode "media_type=REELS" --data-urlencode "upload_type=resumable" \
                   --data-urlencode "caption=$PIE" --data-urlencode "share_to_feed=true" \
                   --data-urlencode "access_token=$IG_TOKEN")
             C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error al crear el contenedor: $R"; exit 1; }
+            U=$(curl -s -X POST "https://rupload.facebook.com/ig-api-upload/$V/$C" \
+                  -H "Authorization: OAuth $IG_TOKEN" -H "offset: 0" -H "file_size: $TAM" --data-binary "@$VID")
+            echo "Subida: $U"
+            echo "$U" | jq -e '.success == true' >/dev/null || { echo "La subida del vídeo falló"; exit 1; }
             echo "Contenedor $C creado; esperando a que Instagram procese el vídeo…"
             for i in $(seq 1 60); do
               E=$(curl -s "https://$HOST/$V/$C?fields=status_code,status&access_token=$IG_TOKEN")
