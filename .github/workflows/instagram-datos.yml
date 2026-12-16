@@ -1,0 +1,31 @@
+name: Instagram · estadísticas semanales
+
+# Plan de crecimiento (16-12): cada lunes descarga las estadísticas de @eldespachodeoverton y las deja como
+# artefacto «datos-instagram» (90 días). Claude las lee para el informe semanal que recibe Bitan en el hilo.
+# Solo lee: no publica nada ni escribe en el repositorio.
+on:
+  schedule:
+    - cron: '30 6 * * 1'   # lunes, 7:30 en Madrid (invierno)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Descargar estadísticas
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/instagram-datos.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datos-instagram
+          path: datos-instagram.json
+          retention-days: 90
