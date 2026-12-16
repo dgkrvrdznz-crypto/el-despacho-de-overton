@@ -322,10 +322,6 @@ const Pregunta: React.FC<RecursoProps> = ({ p, tema }) => {
           <div key={o} style={{ flex: 1, height: 190, borderRadius: 30, border: `6px solid ${tema.papel}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 110, color: i ? tema.fondo : tema.papel, background: i ? tema.papel : 'transparent', opacity: ease(f, 8 + i * 4, 14 + i * 4) }}>{o}</div>
         ))}
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1060, textAlign: 'center', color: tema.papel, opacity: ease(f, 20, 30) * 0.85 }}>
-        <span style={{ fontFamily: 'Outfit', fontWeight: 500, fontSize: 30, letterSpacing: '0.24em', textTransform: 'uppercase' }}>El Despacho de </span>
-        <span style={{ fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 64, color: '#CAA328' }}>Overton</span>
-      </div>
     </Oscuro>
   );
 };

@@ -65,7 +65,8 @@ Receta:
 - [R] El primer fotograma sirve de portada: protagonista u objeto central + titular grande («La factura que cambió Europa»).
 - [R] Variedad: no repetir el mismo recurso más de dos veces; el mismo personaje, como máximo dos apariciones con gestos distintos.
 - [R] Lo que se ve ilustra lo que se oye en ese momento (Italia se representa con Italia, no con un edificio).
-- [R] Sin caras reales ni logos; personajes como siluetas ilustradas.
+- [R] Sin caras reales ni logos ajenos; personajes como siluetas ilustradas.
+- [R] Marca de agua (regla de Bitan, 16-12): símbolo «El marco» pequeño arriba a la derecha durante todo el vídeo y, en los 3 últimos segundos, el símbolo con «eldespachodeoverton.es». Lo pone `MarcaDeAgua` en `src/Reel.tsx` en todos los vídeos.
 - [E] Estética «noticiario» para casos de los años 60: sepia, grano, papel. Cada caso nuevo elige su estética en `estilos/temas.ts`.
 
 ## 5. Montaje
@@ -110,7 +111,7 @@ Receta:
 5. Hoja de fotogramas cada 0,5 s revisada: ningún texto cortado por los bordes, ninguno por debajo de 44 px, ningún plano quieto de más de 3 s.
 6. Cada texto en pantalla se puede leer entero en el tiempo que dura.
 7. Sonoridad entre -17 y -15 LUFS; música por debajo de la voz.
-8. Último fotograma: pregunta + firma; sin cola muerta.
+8. Último fotograma: pregunta + símbolo y «eldespachodeoverton.es»; marca de agua visible durante el vídeo; sin cola muerta.
 9. Pie de foto escrito y revisado.
 10. Auditoría con puntuaciones de 1 a 10 en los 15 apartados; todo lo que quede por debajo de 8 se rehace si es viable, y lo que no, se explica.
 

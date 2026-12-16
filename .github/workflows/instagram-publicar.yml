@@ -1,0 +1,61 @@
+name: Instagram · publicar Reel
+
+# Publica un Reel en @eldespachodeoverton. Se lanza SOLO cuando se sube a una rama claude/… un archivo
+# reels/publicar/<id>.json, que se crea únicamente con el visto bueno explícito de Bitan para ese vídeo.
+# El vídeo debe estar en reels/publicar/<id>.mp4 (el repo es público: Instagram lo descarga de raw.githubusercontent.com).
+# El pie de foto sale de reels/casos/<id>/caso.json → "pie".
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/publicar/*.json']
+
+permissions:
+  contents: read
+
+concurrency: { group: instagram-publicar, cancel-in-progress: false }
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Publicar los Reels pedidos en este push
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          RAMA: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          HOST=graph.facebook.com; V=v23.0   # el token es de inicio de sesión de Facebook (EAA…), comprobado el 16-12-2026
+          PEDIDOS=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'reels/publicar/*.json' || true)
+          [ -z "$PEDIDOS" ] && { echo "No hay pedidos nuevos de publicación."; exit 0; }
+          for P in $PEDIDOS; do
+            ID=$(basename "$P" .json)
+            test -f "reels/publicar/$ID.mp4" || { echo "Falta reels/publicar/$ID.mp4"; exit 1; }
+            PIE=$(jq -r '.pie' "reels/casos/$ID/caso.json")
+            URL="https://raw.githubusercontent.com/$REPO/$SHA/reels/publicar/$ID.mp4"
+            echo "== $ID · $URL"
+            curl -sfI "$URL" | head -1
+            R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
+                  --data-urlencode "media_type=REELS" --data-urlencode "video_url=$URL" \
+                  --data-urlencode "caption=$PIE" --data-urlencode "share_to_feed=true" \
+                  --data-urlencode "access_token=$IG_TOKEN")
+            C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error al crear el contenedor: $R"; exit 1; }
+            echo "Contenedor $C creado; esperando a que Instagram procese el vídeo…"
+            for i in $(seq 1 60); do
+              E=$(curl -s "https://$HOST/$V/$C?fields=status_code,status&access_token=$IG_TOKEN")
+              S=$(echo "$E" | jq -r '.status_code'); echo "  $i: $S"
+              [ "$S" = FINISHED ] && break
+              [ "$S" = ERROR ] || [ "$S" = EXPIRED ] && { echo "Instagram rechazó el vídeo: $E"; exit 1; }
+              sleep 10
+            done
+            [ "$S" = FINISHED ] || { echo "Tiempo agotado esperando al vídeo"; exit 1; }
+            M=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$C" --data-urlencode "access_token=$IG_TOKEN")
+            MID=$(echo "$M" | jq -r '.id // empty'); [ -z "$MID" ] && { echo "Error al publicar: $M"; exit 1; }
+            curl -s "https://$HOST/$V/$MID?fields=permalink,timestamp&access_token=$IG_TOKEN"; echo
+            echo "Publicado: $ID"
+          done

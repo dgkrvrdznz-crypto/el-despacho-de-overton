@@ -51,6 +51,28 @@ const Sello: React.FC<{ tema: Tema }> = ({ tema }) => {
   );
 };
 
+// Marca de agua (regla fija de Bitan): símbolo «El marco» durante todo el vídeo y la web al final
+const Marco: React.FC<{ tam: number; tinta?: string; azul?: string }> = ({ tam, tinta = '#EAE7DC', azul = '#8EA2EC' }) => (
+  <svg viewBox="0 0 120 120" width={tam} height={tam} fill="none" stroke={tinta} strokeWidth={2}>
+    {[5.75, 21.75, 37.75, 101.75].map((x) => <rect key={x} x={x} y={36.75} width={4.5} height={46.5} strokeWidth={1.5} />)}
+    {[53, 69, 85].map((x) => <rect key={x} x={x} y={36} width={6} height={48} fill={tinta} stroke="none" />)}
+    <rect x={48} y={28} width={48} height={64} stroke={azul} strokeWidth={4} />
+  </svg>
+);
+const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
+  const f = useCurrentFrame(); const finIni = (total - 3) * FPS;
+  const web = ease(f, finIni, finIni + 10);
+  return (
+    <>
+      <div style={{ position: 'absolute', right: 150, top: 150, opacity: 0.75 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={96} /></div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}>
+        <Marco tam={84} />
+        <span style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: '#EAE7DC', letterSpacing: '0.01em', textShadow: '0 3px 12px rgba(0,0,0,.7)' }}>eldespachodeoverton.es</span>
+      </div>
+    </>
+  );
+};
+
 export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
   const tema = TEMAS[caso.estetica];
   const t0 = tiempos(caso.planos, palabras.palabras);
@@ -76,6 +98,7 @@ export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
         })}
         </AbsoluteFill>
       </Pelicula>
+      <MarcaDeAgua total={total} />
       <Subtitulos palabras={palabras.palabras} resaltar={caso.resaltar} />
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
       <Audio src={staticFile(caso.musica ? `${caso.id}/musica.wav` : 'sonidos/musica.wav')} volume={(f) => interpolate(f, [0, 6, total * FPS - 12, total * FPS], [0, caso.musica ? 0.5 : 0.16, caso.musica ? 0.5 : 0.16, 0], clamp)} />
