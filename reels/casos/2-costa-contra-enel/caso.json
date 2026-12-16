@@ -1,255 +1,330 @@
 {
-  "id": "2-costa-contra-enel",
-  "estetica": "noticiario",
-  "ficha": {
-    "protagonista": "Flaminio Costa, abogado milanés y accionista de Edison Volta",
-    "rival": "El Estado italiano (y su Tribunal Constitucional, sentencia de marzo de 1964)",
-    "conflicto": "Italia nacionaliza la electricidad en diciembre de 1962 (ENEL). Costa cree que la ley vulnera el Tratado CEE y se niega a pagar una factura para llegar a un juez.",
-    "dato_sorprendente": "Un caso de una sola factura de la luz fijó la regla más importante del Derecho europeo.",
-    "argumento_rival": "Una ley nacional posterior al Tratado prevalece sobre él (Tratado = ley ordinaria).",
-    "decision": "TJ, 15-07-1964, asunto 6/64: el Tratado creó un ordenamiento jurídico propio integrado en el de los Estados; los Estados limitaron su soberanía; ninguna norma interna, cualquiera que sea, puede oponerse al Derecho nacido del Tratado. Primacía.",
-    "giro": "En el fondo, Costa no logró frenar la nacionalización (la mayoría de artículos no daban derechos directos; decidía el juez de Milán).",
-    "consecuencia": "Los derechos que da el Derecho europeo no pueden recortarse con una ley nacional; el juez debe dejar sin aplicar la ley contraria (Simmenthal, 1978).",
-    "simplificaciones": [
-      "«Llega a Luxemburgo»: fue una cuestión prejudicial del juez de paz de Milán, no un recurso de Costa.",
-      "«Una ley española no puede quitarte los derechos que te da Europa»: vale para normas europeas con efecto directo; si no lo tienen, el juez interpreta conforme."
-    ],
-    "fuentes": [
-      "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:61964CJ0006",
-      "analisis/2-costa-contra-enel/"
+ "id": "2-costa-contra-enel",
+ "estetica": "noticiario",
+ "ficha": {
+  "protagonista": "Flaminio Costa, abogado milanés y accionista de Edison Volta",
+  "rival": "El Estado italiano (y su Tribunal Constitucional, sentencia de marzo de 1964)",
+  "conflicto": "Italia nacionaliza la electricidad en diciembre de 1962 (ENEL). Costa cree que la ley vulnera el Tratado CEE y se niega a pagar una factura para llegar a un juez.",
+  "dato_sorprendente": "Un caso de una sola factura de la luz fijó la regla más importante del Derecho europeo.",
+  "argumento_rival": "Una ley nacional posterior al Tratado prevalece sobre él (Tratado = ley ordinaria).",
+  "decision": "TJ, 15-07-1964, asunto 6/64: el Tratado creó un ordenamiento jurídico propio integrado en el de los Estados; los Estados limitaron su soberanía; ninguna norma interna, cualquiera que sea, puede oponerse al Derecho nacido del Tratado. Primacía.",
+  "giro": "En el fondo, Costa no logró frenar la nacionalización (la mayoría de artículos no daban derechos directos; decidía el juez de Milán).",
+  "consecuencia": "Si una ley nacional choca con una norma europea, prevalece la europea (primacía). Que cualquier juez deba dejar sin aplicar la ley contraria lo concretó después Simmenthal (1978).",
+  "simplificaciones": [
+   "«Llega a Luxemburgo»: fue una cuestión prejudicial del juez de paz de Milán, no un recurso de Costa.",
+   "«Si chocan, gana la europea»: es la primacía de aplicación; la ley nacional no se anula, se deja sin aplicar al caso.",
+   "Las fichas de las sentencias son resúmenes y lo dicen en pantalla («En resumen»), no citas literales."
+  ],
+  "fuentes": [
+   "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:61964CJ0006",
+   "analisis/2-costa-contra-enel/"
+  ]
+ },
+ "ganchos": [
+  "Este señor no pagó una factura de la luz. Y cambió Europa.",
+  "La regla más importante de la Unión Europea nació de una factura de la luz sin pagar.",
+  "¿Cuánto cuesta cambiar Europa? Una factura de la luz."
+ ],
+ "voz": {
+  "instrucciones": "Narrador cómplice y con chispa. Más lento en remates y datos clave («Y cambió Europa», «Así que gano yo», «ni hablar»), pausa dramática antes y después del giro de Luxemburgo.",
+  "texto": "Este señor no pagó una factura de la luz. Y cambió Europa. Italia, 1962: el Gobierno nacionaliza la electricidad. Flaminio Costa, abogado y accionista de una eléctrica, tiene un plan: no pagar, y obligar a un juez a mirar esa ley. Italia responde: la ley es mía, y es más nueva que el Tratado. Así que gano yo. Y su Constitucional le da la razón. Pero el caso llega a Luxemburgo. Y el Tribunal de Justicia dice: ni hablar. Si una ley nueva bastara para saltarse el Tratado, el Tratado no valdría nada. Así nace la primacía: si chocan, gana el Derecho europeo. ¿Y Costa? La nacionalización siguió. Pero por su factura, hoy, si una ley española choca con una europea, gana la europea. ¿Debería un Parlamento poder saltarse lo pactado en Europa?",
+  "frases": [
+   {
+    "t": "Este señor no pagó una factura de la luz.",
+    "vel": 1.1,
+    "pausa": 0.15
+   },
+   {
+    "t": "Y cambió Europa.",
+    "vel": 1.0,
+    "pausa": 0.5
+   },
+   {
+    "t": "Italia, 1962: el Gobierno nacionaliza la electricidad.",
+    "vel": 1.15,
+    "pausa": 0.25
+   },
+   {
+    "t": "Flaminio Costa, abogado y accionista de una eléctrica, tiene un plan: no pagar, y obligar a un juez a mirar esa ley.",
+    "vel": 1.15,
+    "pausa": 0.4
+   },
+   {
+    "t": "Italia responde: la ley es mía, y es más nueva que el Tratado.",
+    "vel": 1.15,
+    "pausa": 0.35
+   },
+   {
+    "t": "Así que gano yo.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Y su Constitucional le da la razón.",
+    "vel": 1.15,
+    "pausa": 0.6
+   },
+   {
+    "t": "Pero el caso llega a Luxemburgo.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y el Tribunal de Justicia dice: ni hablar.",
+    "vel": 1.05,
+    "pausa": 0.7
+   },
+   {
+    "t": "Si una ley nueva bastara para saltarse el Tratado, el Tratado no valdría nada.",
+    "vel": 1.15,
+    "pausa": 0.25
+   },
+   {
+    "t": "Así nace la primacía: si chocan, gana el Derecho europeo.",
+    "vel": 1.1,
+    "pausa": 0.5
+   },
+   {
+    "t": "¿Y Costa?",
+    "vel": 1.0,
+    "pausa": 0.2
+   },
+   {
+    "t": "La nacionalización siguió.",
+    "vel": 1.1,
+    "pausa": 0.35
+   },
+   {
+    "t": "Pero por su factura, hoy, si una ley española choca con una europea, gana la europea.",
+    "vel": 1.15,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Debería un Parlamento poder saltarse lo pactado en Europa?",
+    "vel": 1.1,
+    "pausa": 0.0
+   }
+  ]
+ },
+ "resaltar": [
+  "luz",
+  "Europa",
+  "1962",
+  "no pagar",
+  "juez",
+  "gano yo",
+  "Luxemburgo",
+  "ni hablar",
+  "nada",
+  "primacía",
+  "gana",
+  "siguió",
+  "europea",
+  "Parlamento"
+ ],
+ "planos": [
+  {
+   "en": "Este señor",
+   "recurso": "gancho",
+   "props": {
+    "titulo": "La factura que cambió Europa"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "no pagó",
+   "recurso": "factura",
+   "props": {
+    "fase": "sello",
+    "texto": "IMPAGADA",
+    "importe": "L. 1.925"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Y cambió",
+   "recurso": "mapa",
+   "props": {
+    "modo": "fundadores"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Italia 1962",
+   "recurso": "mapa",
+   "props": {
+    "modo": "italia",
+    "rotulo": "1962"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "el Gobierno",
+   "recurso": "torres",
+   "props": {
+    "texto": "Ley de 6 de diciembre de 1962"
+   }
+  },
+  {
+   "en": "Flaminio Costa",
+   "recurso": "personaje",
+   "props": {
+    "animo": "serio",
+    "nombre": "Flaminio Costa",
+    "rol": "Abogado · accionista"
+   }
+  },
+  {
+   "en": "no pagar",
+   "recurso": "factura",
+   "props": {
+    "fase": "rota"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "y obligar",
+   "recurso": "juzgado",
+   "props": {
+    "texto": "Juez de paz · Milán"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Italia responde",
+   "recurso": "duelo",
+   "props": {
+    "izq": "Costa",
+    "der": "Italia"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "la ley es",
+   "recurso": "linea",
+   "props": {
+    "hitos": [
+     [
+      "1957",
+      "Tratado europeo"
+     ],
+     [
+      "1962",
+      "Ley italiana"
+     ]
     ]
+   },
+   "sonido": "whoosh"
   },
-  "ganchos": [
-    "Este señor no pagó una factura de la luz. Y cambió Europa para siempre.",
-    "La regla más importante de la Unión Europea nació de una factura de la luz sin pagar.",
-    "¿Cuánto cuesta cambiar Europa? Una factura de la luz."
-  ],
-  "voz": {
-    "instrucciones": "Narradora cómplice y con chispa, como quien cuenta una historia increíble a un amigo. Irónica en el gancho y en «así que gano yo», firme en «ni hablar», con una pausa antes del giro final y una pregunta final sonriente.",
-    "texto": "Este señor no pagó una factura de la luz. Y cambió Europa para siempre. Milán, 1964. Italia acaba de nacionalizar la electricidad. Flaminio Costa, accionista de una eléctrica, está furioso. Su plan: no pagar, y obligar a un juez a mirar esa ley. Italia responde: la ley es mía, y es más nueva que el Tratado europeo. Así que gano yo. Hasta su Tribunal Constitucional le da la razón. Pero el caso llega a Luxemburgo. Y el Tribunal de Justicia dice: ni hablar. Si cada país pudiera saltarse Europa con una ley nueva, Europa no existiría. Así nace la primacía: el Derecho europeo va primero. ¿El final? Costa no frenó la nacionalización. Pero gracias a su factura, ninguna ley española puede quitarte tus derechos europeos. ¿Tú habrías pagado?"
+  {
+   "en": "Así que gano",
+   "recurso": "sello",
+   "props": {
+    "texto": "GANA ITALIA"
+   },
+   "sonido": "sello"
   },
-  "resaltar": [
-    "luz",
-    "Europa",
-    "1964",
-    "furioso",
-    "no pagar",
-    "juez",
-    "gano yo",
-    "Luxemburgo",
-    "ni hablar",
-    "no existiría",
-    "primacía",
-    "primero",
-    "final",
-    "derechos",
-    "pagado"
-  ],
-  "planos": [
-    {
-      "en": "Este señor",
-      "recurso": "factura",
-      "props": {
-        "fase": "entra"
-      },
-      "sonido": "papel"
-    },
-    {
-      "en": "no pagó",
-      "recurso": "factura",
-      "props": {
-        "fase": "sello",
-        "texto": "IMPAGADA"
-      },
-      "sonido": "sello"
-    },
-    {
-      "en": "Y cambió Europa",
-      "recurso": "mapa",
-      "props": {
-        "modo": "fundadores"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "en": "Milán",
-      "recurso": "rotulo",
-      "props": {
-        "titulo": "Milán",
-        "sub": "1964"
-      },
-      "sonido": "proyector"
-    },
-    {
-      "en": "Italia acaba",
-      "recurso": "titular",
-      "props": {
-        "cabecera": "LA CRÓNICA",
-        "titular": "Italia nacionaliza la electricidad",
-        "fecha": "Diciembre de 1962"
-      },
-      "sonido": "maquina"
-    },
-    {
-      "en": "la electricidad",
-      "recurso": "fichas",
-      "props": {
-        "n": 6
-      },
-      "sonido": "golpes"
-    },
-    {
-      "en": "Flaminio Costa",
-      "recurso": "personaje",
-      "props": {
-        "nombre": "Flaminio Costa",
-        "rol": "Abogado · accionista de Edison Volta",
-        "animo": "serio"
-      },
-      "sonido": "maquina"
-    },
-    {
-      "en": "está furioso",
-      "recurso": "personaje",
-      "props": {
-        "nombre": "",
-        "rol": "",
-        "animo": "furioso"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "en": "Su plan",
-      "recurso": "factura",
-      "props": {
-        "fase": "rota"
-      },
-      "sonido": "papel"
-    },
-    {
-      "en": "y obligar",
-      "recurso": "juzgado",
-      "props": {
-        "texto": "Juez de paz de Milán"
-      },
-      "sonido": "mazo"
-    },
-    {
-      "en": "Italia responde",
-      "recurso": "duelo",
-      "props": {
-        "izq": "Costa",
-        "der": "Italia"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "en": "la ley es",
-      "recurso": "linea",
-      "props": {
-        "hitos": [
-          [
-            "1957",
-            "Tratado CEE"
-          ],
-          [
-            "1962",
-            "Ley italiana"
-          ]
-        ]
-      },
-      "sonido": "whoosh"
-    },
-    {
-      "en": "Así que gano",
-      "recurso": "sello",
-      "props": {
-        "texto": "GANA LA LEY"
-      },
-      "sonido": "sello"
-    },
-    {
-      "en": "Hasta su Tribunal",
-      "recurso": "documento",
-      "props": {
-        "cabecera": "Corte Costituzionale",
-        "fecha": "Marzo de 1964",
-        "texto": "El Tratado tiene rango de ley ordinaria: una ley posterior puede dejarlo sin efecto.",
-        "subrayar": "una ley posterior puede dejarlo sin efecto"
-      },
-      "sonido": "maquina"
-    },
-    {
-      "en": "Pero el caso",
-      "recurso": "mapa",
-      "props": {
-        "modo": "ruta",
-        "desde": "Milán",
-        "hasta": "Luxemburgo"
-      },
-      "sonido": "whoosh"
-    },
-    {
-      "en": "Y el Tribunal",
-      "recurso": "mazo",
-      "props": {},
-      "sonido": "mazo"
-    },
-    {
-      "en": "ni hablar",
-      "recurso": "documento",
-      "props": {
-        "cabecera": "Tribunal de Justicia",
-        "fecha": "15 de julio de 1964 · asunto 6/64",
-        "texto": "Ninguna norma interna, cualquiera que sea, puede oponerse al Derecho nacido del Tratado.",
-        "subrayar": "cualquiera que sea"
-      },
-      "sonido": "maquina"
-    },
-    {
-      "en": "Si cada país",
-      "recurso": "puzle",
-      "props": {},
-      "sonido": "piezas"
-    },
-    {
-      "en": "Así nace",
-      "recurso": "bloques",
-      "props": {
-        "arriba": "Derecho europeo",
-        "abajo": "Ley nacional"
-      },
-      "sonido": "golpe"
-    },
-    {
-      "en": "El final",
-      "recurso": "personaje",
-      "props": {
-        "nombre": "",
-        "rol": "",
-        "animo": "resignado"
-      },
-      "sonido": "triste"
-    },
-    {
-      "en": "Pero gracias",
-      "recurso": "mapa",
-      "props": {
-        "modo": "espana"
-      },
-      "sonido": "acorde"
-    },
-    {
-      "en": "Tú habrías",
-      "recurso": "pregunta",
-      "props": {
-        "opciones": [
-          "Sí",
-          "No"
-        ]
-      },
-      "sonido": "corte"
-    }
-  ],
-  "pie": "Este señor no pagó una factura de la luz… y cambió Europa. Costa contra ENEL (1964), la sentencia que puso el Derecho europeo por encima de las leyes nacionales. ¿Tú habrías pagado?\n\nAnálisis completo en la web (enlace en el perfil).\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #HistoriaDelDerecho"
+  {
+   "en": "Y su Constitucional",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Corte Costituzionale · Roma",
+    "fecha": "Sentencia 14/1964 · 7 de marzo de 1964",
+    "etiqueta": "En resumen",
+    "texto": "El Tratado vale lo que una ley. Una ley posterior puede imponerse.",
+    "subrayar": "posterior"
+   }
+  },
+  {
+   "en": "Pero el caso",
+   "recurso": "mapa",
+   "props": {
+    "modo": "ruta",
+    "desde": "Milán",
+    "hasta": "Luxemburgo"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y el Tribunal",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "Tribunal de Justicia",
+    "sub": "Luxemburgo",
+    "tam": 150
+   }
+  },
+  {
+   "en": "ni hablar",
+   "recurso": "sello",
+   "props": {
+    "texto": "NI HABLAR"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Si una ley",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Tribunal de Justicia · Luxemburgo",
+    "fecha": "Asunto 6/64 · 15 de julio de 1964",
+    "etiqueta": "En resumen",
+    "texto": "Ninguna norma nacional, sea cual sea, puede imponerse al Derecho nacido del Tratado.",
+    "subrayar": "sea cual sea"
+   }
+  },
+  {
+   "en": "Así nace",
+   "recurso": "bloques",
+   "props": {
+    "arriba": "Derecho europeo",
+    "abajo": "Ley nacional"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y Costa",
+   "recurso": "personaje",
+   "props": {
+    "animo": "resignado"
+   },
+   "sonido": "triste"
+  },
+  {
+   "en": "Pero por su",
+   "recurso": "factura",
+   "props": {
+    "fase": "entra",
+    "importe": "L. 1.925"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "si una ley",
+   "recurso": "balanza",
+   "props": {
+    "izq": "Ley española",
+    "der": "Norma europea"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Debería",
+   "recurso": "pregunta",
+   "props": {
+    "opciones": [
+     "Sí",
+     "No"
+    ]
+   },
+   "sonido": "corte"
+  }
+ ],
+ "pie": "Este señor no pagó una factura de la luz… y cambió Europa. Costa contra ENEL (1964): la sentencia que dice que, si una ley nacional choca con el Derecho europeo, gana el europeo.\n\n¿Debería un Parlamento poder saltarse lo pactado en Europa? Te leemos.\n\nAnálisis completo en la web (enlace en el perfil). Las fichas de sentencias del vídeo son resúmenes, no citas literales.\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #HistoriaDelDerecho",
+ "musica": {
+  "giro": "Pero el caso",
+  "golpe": "ni hablar",
+  "calma": "Y Costa",
+  "final": "Debería"
+ }
 }

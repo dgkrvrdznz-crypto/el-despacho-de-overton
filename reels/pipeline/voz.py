@@ -31,19 +31,26 @@ def para_voz(t):
         t = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', v, t)
     return t
 
-frases = [f.strip() for f in re.findall(r'[^.!?]+[.!?]+', caso['voz']['texto'])]
+# Dirección de voz: si el caso trae voz.frases, cada frase lleva su velocidad (vel) y su pausa posterior (pausa, s).
+if caso['voz'].get('frases'):
+    frases = [x['t'] for x in caso['voz']['frases']]
+    direccion = [(x.get('vel'), x.get('pausa')) for x in caso['voz']['frases']]
+    caso['voz']['texto'] = ' '.join(frases)
+else:
+    frases = [f.strip() for f in re.findall(r'[^.!?]+[.!?]+', caso['voz']['texto'])]
+    direccion = [(None, None)] * len(frases)
 
 def piper(texto, f):
     modelo = a.voz or str(RAIZ.parent / 'videos/voz/es_ES-sharvard-medium.onnx')
     subprocess.run(['piper', '--model', modelo, '--output_file', str(f), '--length_scale', '0.88'], input=texto.encode(), check=True, capture_output=True)
 
-def google(texto, f, gemini=False):
+def google(texto, f, gemini=False, vel=None):
     clave = os.environ.get('GOOGLE_TTS_KEY')  # sin clave: la añade el entorno como cabecera X-Goog-Api-Key
     voz = {'languageCode': 'es-ES', 'name': a.voz or ('Fenrir' if gemini else 'es-ES-Chirp3-HD-Fenrir')}
     entrada = {'text': texto}
     if gemini:
         voz['modelName'] = 'gemini-2.5-flash-tts'; entrada['prompt'] = caso['voz']['instrucciones']
-    cuerpo = {'input': entrada, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': a.velocidad}}
+    cuerpo = {'input': entrada, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': vel or a.velocidad}}
     cab = {'Content-Type': 'application/json', **({'X-Goog-Api-Key': clave} if clave else {})}
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=120))['audioContent']))
@@ -53,9 +60,10 @@ partes = []
 for i, fr in enumerate(frases):
     f = tmp / f'f{i:02d}.wav'
     if a.motor == 'piper': piper(para_voz(fr), f)
-    else: google(para_voz(fr), f, gemini=a.motor == 'gemini')
+    else: google(para_voz(fr), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
     g = tmp / f'g{i:02d}.wav'
-    pausa = a.pausa * (1.8 if fr.endswith('?') else 1)
+    pausa = direccion[i][1] if direccion[i][1] is not None else a.pausa * (1.8 if fr.endswith('?') else 1)
+    pausa = max(pausa, 0.01)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa}',
                     '-ar', str(SR), '-ac', '1', str(g)], check=True)
     partes.append(g)
