@@ -9,6 +9,19 @@ Cada regla lleva su tipo:
 - **[E] Preferencia estética**: gusto de la casa; se puede variar por caso.
 - **[X] Mejora experimental**: se prueba y se conserva o se quita según el resultado.
 
+## 0. Vídeo de referencia aprobado por Bitan
+
+[R] El 16-12-2026 Bitan aprobó «Costa contra ENEL, versión reconstruida» (44,3 s; project-files videos/costa-contra-enel-reconstruido.mp4) con un «me encanta». Es el modelo para todos los Reels de análisis. Su receta completa está en `casos/2-costa-contra-enel/caso.json` y se copia como plantilla para cada caso nuevo.
+
+Receta:
+1. **Guion** de unas 130 palabras en 15 frases, en `voz.frases`, cada una con `vel` y `pausa`: gancho provocador con dato (0-4 s); caso con protagonista, rival y su plan (4-14 s); el rival en primera persona y con ironía, con remate lento («Así que gano yo»); giro con pausa de 0,5-0,7 s antes y después («Pero el caso llega a Luxemburgo... ni hablar»); la regla en una frase sencilla; paradoja final corta («¿Y Costa? La nacionalización siguió»); consecuencia actual precisa; pregunta de debate sobre el fondo.
+2. **Voz**: Fenrir (Chirp 3 HD). Gancho y remates a 0,95-1,05; transiciones a 1,10-1,15. Whisper con 0-1 diferencias inofensivas.
+3. **Planos** (unos 25, de 0,8 a 3 s), en este orden de funciones: portada con protagonista, objeto y titular → objeto con sello → mapa de contexto → mapa que se acerca al lugar con la fecha → imagen del hecho (torres eléctricas) → personaje con nombre y rol → rótulo «El plan» → objeto roto → juzgado con rótulo grande → duelo con siluetas reales de los países → línea temporal grande → sello del rival → ficha «En resumen» del primer tribunal → mapa con ruta → rótulo del tribunal decisivo → sello del remate → ficha «En resumen» de la sentencia (número y fecha reales) → mapa que se rompe → bloques de la regla → personaje resignado → objeto del principio (bucle) → balanza → hemiciclo con Sí/No y firma pequeña.
+4. **Encuadre**: imagen en el 9-63% del alto (capa escalada 1,12 y bajada 90 px), subtítulos de 3 palabras en el 68-80%, palabra activa en amarillo y palabras clave con fondo rojo.
+5. **Música**: `pipeline/musica.py` con anclas `musica` {giro, golpe, calma, final}: pizzicato en el caso, trémolo y redoble desde el giro, silencio y golpe orquestal en la palabra clave, piano en la calma, acorde abierto en la pregunta; atenuada 5 dB bajo la voz.
+6. **Cierre**: corte a 0,5 s del final de la voz, sin cola de marca. Sonoridad cerca de -17/-16 LUFS.
+7. **Pie de foto**: gancho, una línea de contexto, la pregunta, aviso de que las fichas son resúmenes, enlace en el perfil y 4-6 etiquetas.
+
 ## 1. Errores que nunca deben repetirse
 
 | Error | Ejemplo real (piloto de Costa, primera versión) | Regla |
@@ -106,4 +119,4 @@ Cada regla lleva su tipo:
 | Fecha | Vídeo | Resultado |
 | --- | --- | --- |
 | 16-12-2026 | Costa contra ENEL, primera versión con Fenrir (41,7 s) | 4 defectos críticos, 7 importantes, 6 moderados y 4 menores. Rehecho. |
-| 16-12-2026 | Costa contra ENEL, versión reconstruida | Ver puntuaciones en la auditoría del 16-12. |
+| 16-12-2026 | Costa contra ENEL, versión reconstruida (44,3 s) | Aprobado por Bitan («me encanta»). Vídeo de referencia. |
