@@ -1,12 +1,14 @@
 name: Voz de un Reel
 
-# Locuta el guion de un caso con Google (Chirp 3 HD y Gemini-TTS) y deja el audio como artefacto
+# Locuta el guion de un caso con Google Chirp 3 HD (tramo gratis; Gemini-TTS solo a mano y con permiso de Bitan) y deja el audio como artefacto
 # para escucharlo. Necesita el secreto GOOGLE_TTS_KEY (GitHub → Settings → Secrets → Actions).
 on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/casos/**', 'reels/pipeline/voz.py', 'reels/pronunciacion.json', '.github/workflows/reel-voz.yml']
   workflow_dispatch:
     inputs:
       caso: { description: 'Carpeta del caso en reels/casos', required: true, default: '2-costa-contra-enel' }
-      voz: { description: 'Nombre de voz (vacío = Kore)', required: false, default: '' }
 
 permissions:
   contents: read
@@ -16,8 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
+      fail-fast: false
       matrix:
-        motor: [google, gemini]
+        voz: [Kore, Aoede, Leda]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,13 +31,13 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: |
           cd reels
-          ARGS="${{ inputs.caso }} --motor ${{ matrix.motor }}"
-          if [ -n "${{ inputs.voz }}" ]; then ARGS="$ARGS --voz ${{ inputs.voz }}"; fi
-          python3 pipeline/voz.py $ARGS
+          CASO="${{ inputs.caso || '2-costa-contra-enel' }}"
+          python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+          echo "CASO=$CASO" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: voz-${{ matrix.motor }}
+          name: voz-${{ matrix.voz }}
           path: |
-            reels/public/${{ inputs.caso }}/voz.wav
-            reels/public/${{ inputs.caso }}/palabras.json
-            reels/public/${{ inputs.caso }}/informe-voz.txt
+            reels/public/${{ env.CASO }}/voz.wav
+            reels/public/${{ env.CASO }}/palabras.json
+            reels/public/${{ env.CASO }}/informe-voz.txt
