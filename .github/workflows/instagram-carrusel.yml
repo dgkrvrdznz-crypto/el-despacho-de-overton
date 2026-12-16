@@ -1,0 +1,65 @@
+name: Instagram · publicar carrusel
+
+# Publica un carrusel en @eldespachodeoverton (plan de crecimiento, 16-12). Se lanza SOLO cuando se sube a
+# una rama claude/… un archivo carruseles/publicar/<id>.json, que se crea únicamente con el visto bueno
+# explícito de Bitan para ese carrusel (tarjeta en el hilo). Las imágenes deben estar ya generadas en
+# carruseles/salida/<id>/01.jpg… (node carruseles/render.mjs <id>); el pie y los textos alternativos salen
+# de carruseles/casos/<id>.json. Instagram descarga cada imagen de su URL pública en el repositorio.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['carruseles/publicar/*.json']
+
+permissions:
+  contents: read
+
+concurrency: { group: instagram-publicar, cancel-in-progress: false }
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Publicar los carruseles pedidos en este push
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          HOST=graph.facebook.com; V=v23.0
+          PEDIDOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'carruseles/publicar/*.json' || true)
+          [ -z "$PEDIDOS" ] && { echo "No hay pedidos nuevos de publicación."; exit 0; }
+          for P in $PEDIDOS; do
+            ID=$(basename "$P" .json); CASO="carruseles/casos/$ID.json"; DIR="carruseles/salida/$ID"
+            test -f "$CASO" || { echo "Falta $CASO"; exit 1; }
+            N=$(jq '.diapositivas | length' "$CASO")
+            HIJOS=""
+            for i in $(seq 1 "$N"); do
+              F=$(printf "%s/%02d.jpg" "$DIR" "$i"); test -f "$F" || { echo "Falta $F"; exit 1; }
+              ALT=$(jq -r --argjson k "$((i-1))" '.diapositivas[$k] | "\(.etiqueta // "") \(.titulo). \(.texto)"' "$CASO")
+              R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
+                    --data-urlencode "image_url=https://raw.githubusercontent.com/$REPO/$SHA/$F" \
+                    --data-urlencode "is_carousel_item=true" --data-urlencode "alt_text=$ALT" \
+                    --data-urlencode "access_token=$IG_TOKEN")
+              C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error con la imagen $i: $R"; exit 1; }
+              HIJOS="${HIJOS:+$HIJOS,}$C"; echo "  imagen $i → $C"
+            done
+            PIE=$(jq -r '.pie' "$CASO")
+            R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" --data-urlencode "media_type=CAROUSEL" \
+                  --data-urlencode "children=$HIJOS" --data-urlencode "caption=$PIE" --data-urlencode "access_token=$IG_TOKEN")
+            C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error al crear el carrusel: $R"; exit 1; }
+            for i in $(seq 1 30); do
+              S=$(curl -s "https://$HOST/$V/$C?fields=status_code&access_token=$IG_TOKEN" | jq -r '.status_code')
+              echo "  $i: $S"; [ "$S" = FINISHED ] && break
+              [ "$S" = ERROR ] || [ "$S" = EXPIRED ] && { echo "Instagram rechazó el carrusel"; exit 1; }
+              sleep 5
+            done
+            M=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$C" --data-urlencode "access_token=$IG_TOKEN")
+            MID=$(echo "$M" | jq -r '.id // empty'); [ -z "$MID" ] && { echo "Error al publicar: $M"; exit 1; }
+            curl -s "https://$HOST/$V/$MID?fields=permalink,timestamp&access_token=$IG_TOKEN"; echo
+            echo "Publicado: $ID"
+          done
