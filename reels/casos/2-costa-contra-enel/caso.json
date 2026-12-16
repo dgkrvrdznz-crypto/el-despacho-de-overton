@@ -175,6 +175,16 @@
    }
   },
   {
+   "en": "tiene un plan",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "El plan",
+    "sub": "de Costa",
+    "tam": 220
+   },
+   "sonido": "golpe"
+  },
+  {
    "en": "no pagar",
    "recurso": "factura",
    "props": {
