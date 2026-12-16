@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from 'remotion';
-import { RecursoProps } from '../Reel';
+import { RecursoProps, Marco } from '../Reel';
+import { Img, staticFile } from 'remotion';
 import { Papel, Oscuro, Temblor, Abogado, Estrellas, useEscrito } from './base';
 import { Mapa, Silueta } from './Mapa';
 import { ease, clamp, rnd } from '../util';
@@ -309,7 +310,7 @@ const Balanza: React.FC<RecursoProps> = ({ p, tema, dur }) => {
 
 // Pregunta final: hemiciclo de un Parlamento, dos opciones y la firma pequeña
 const Pregunta: React.FC<RecursoProps> = ({ p, tema }) => {
-  const f = useCurrentFrame(); const ops = p.opciones as string[];
+  const f = useCurrentFrame(); const ops = (p.opciones as string[]) || [];
   const asientos: [number, number, number][] = [];
   [200, 260, 320, 380].forEach((rad, fila) => { const n = 9 + fila * 3; for (let k = 0; k < n; k++) { const an = Math.PI + (k / (n - 1)) * Math.PI; asientos.push([540 + Math.cos(an) * rad * 1.15, 700 + Math.sin(an) * rad, fila * 20 + k]); } });
   return (
@@ -317,6 +318,7 @@ const Pregunta: React.FC<RecursoProps> = ({ p, tema }) => {
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>
         {asientos.map(([x, y, o], i) => <circle key={i} cx={x} cy={y} r={15} fill={i % 2 ? tema.acento : tema.papel} opacity={ease(f, o * 0.12, o * 0.12 + 5)} />)}
       </svg>
+      {(p.texto as string) && <div style={{ position: 'absolute', left: 60, right: 60, top: 790, textAlign: 'center', fontFamily: tema.titulares, fontSize: 120, lineHeight: 1, color: tema.papel, opacity: ease(f, 10, 18) }}>{p.texto as string}</div>}
       <div style={{ position: 'absolute', left: 110, right: 110, top: 800, display: 'flex', gap: 60 }}>
         {ops.map((o, i) => (
           <div key={o} style={{ flex: 1, height: 190, borderRadius: 30, border: `6px solid ${tema.papel}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 110, color: i ? tema.fondo : tema.papel, background: i ? tema.papel : 'transparent', opacity: ease(f, 8 + i * 4, 14 + i * 4) }}>{o}</div>
@@ -326,9 +328,45 @@ const Pregunta: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// Captura real de la web en una tarjeta que se desplaza (promocional)
+const Web: React.FC<RecursoProps> = ({ p, tema, dur, i }) => {
+  const f = useCurrentFrame(); const dir = (p.dir as number) ?? (i % 2 ? -1 : 1);
+  const y = interpolate(f, [4, dur], [0, (p.recorrido as number) ?? 700], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const ent = interpolate(f, [0, 8], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 90, top: 130, width: 900, height: 950, borderRadius: 34, overflow: 'hidden', boxShadow: '0 40px 90px rgba(0,0,0,.55)', border: `3px solid ${tema.suave}`,
+        transform: `perspective(1800px) rotateY(${dir * (1 - ent) * 25 + dir * 3}deg) translateY(${(1 - ent) * 120}px)`, opacity: ent }}>
+        <Img src={staticFile(`${p.carpeta || '0-promo/web'}/${p.img}.jpg`)} style={{ width: 900, transform: `translateY(${-y}px)` }} />
+      </div>
+      {(p.cifra as string) && (
+        <div style={{ position: 'absolute', right: 60, top: 760, background: '#CAA328', color: tema.tinta, borderRadius: 26, padding: '18px 34px', transform: `scale(${ease(f, 8, 14, 0.6, 1)}) rotate(-4deg)`, opacity: ease(f, 8, 12), boxShadow: '0 20px 40px rgba(0,0,0,.4)' }}>
+          <div style={{ fontFamily: tema.titulares, fontSize: 150, lineHeight: 0.9 }}>{p.cifra as string}</div>
+          <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 40 }}>{p.etiqueta as string}</div>
+        </div>
+      )}
+    </Oscuro>
+  );
+};
+
+// Presentación de la marca: el símbolo «El marco» se construye y aparece el nombre
+const Marca: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame();
+  return (
+    <Oscuro tema={tema}>
+      <AbsoluteFill style={{ alignItems: 'center', top: 210 }}>
+        <div style={{ transform: `scale(${ease(f, 0, 12, 0.6, 1)})`, opacity: ease(f, 0, 6) }}><Marco tam={330} /></div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 500, fontSize: 44, letterSpacing: '0.24em', textTransform: 'uppercase', color: tema.papel, marginTop: 30, opacity: ease(f, 6, 12) }}>El Despacho de</div>
+        <div style={{ fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 190, lineHeight: 1, color: '#CAA328', opacity: ease(f, 8, 14), transform: `translateY(${ease(f, 8, 16, 30, 0)}px)` }}>Overton</div>
+        {(p.lema as string) && <div style={{ fontFamily: tema.maquina, fontSize: 46, letterSpacing: '0.12em', color: tema.suave, marginTop: 30, opacity: ease(f, 14, 20), textTransform: 'uppercase' }}>{p.lema as string}</div>}
+      </AbsoluteFill>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
   puzle: (props) => <Mapa {...props} p={{ ...props.p, modo: 'puzle' }} />, bloques: Bloques, pregunta: Pregunta,
-  gancho: Gancho, torres: Torres, balanza: Balanza,
+  gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca,
 };

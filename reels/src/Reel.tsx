@@ -52,7 +52,7 @@ const Sello: React.FC<{ tema: Tema }> = ({ tema }) => {
 };
 
 // Marca de agua (regla fija de Bitan): símbolo «El marco» durante todo el vídeo y la web al final
-const Marco: React.FC<{ tam: number; tinta?: string; azul?: string }> = ({ tam, tinta = '#EAE7DC', azul = '#8EA2EC' }) => (
+export const Marco: React.FC<{ tam: number; tinta?: string; azul?: string }> = ({ tam, tinta = '#EAE7DC', azul = '#8EA2EC' }) => (
   <svg viewBox="0 0 120 120" width={tam} height={tam} fill="none" stroke={tinta} strokeWidth={2}>
     {[5.75, 21.75, 37.75, 101.75].map((x) => <rect key={x} x={x} y={36.75} width={4.5} height={46.5} strokeWidth={1.5} />)}
     {[53, 69, 85].map((x) => <rect key={x} x={x} y={36} width={6} height={48} fill={tinta} stroke="none" />)}
@@ -99,7 +99,7 @@ export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
         </AbsoluteFill>
       </Pelicula>
       <MarcaDeAgua total={total} />
-      <Subtitulos palabras={palabras.palabras} resaltar={caso.resaltar} />
+      <Subtitulos palabras={palabras.palabras} resaltar={caso.resaltar} acento={tema.acento} />
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
       <Audio src={staticFile(caso.musica ? `${caso.id}/musica.wav` : 'sonidos/musica.wav')} volume={(f) => interpolate(f, [0, 6, total * FPS - 12, total * FPS], [0, caso.musica ? 0.5 : 0.16, caso.musica ? 0.5 : 0.16, 0], clamp)} />
       {caso.planos.map((pl, k) => pl.sonido && (

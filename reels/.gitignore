@@ -4,3 +4,6 @@ public/*/tmp/
 public/sonidos/
 public/2-*/
 public/[0-9]*/
+!public/0-promo/
+public/0-promo/*
+!public/0-promo/web/

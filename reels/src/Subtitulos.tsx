@@ -16,7 +16,7 @@ const grupos = (ps: Palabra[]) => {
   return g;
 };
 
-export const Subtitulos: React.FC<{ palabras: Palabra[]; resaltar: string[] }> = ({ palabras, resaltar }) => {
+export const Subtitulos: React.FC<{ palabras: Palabra[]; resaltar: string[]; acento?: string }> = ({ palabras, resaltar, acento = '#b3261e' }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
   const gs = React.useMemo(() => grupos(palabras), [palabras]);
   const clave = React.useMemo(() => new Set(resaltar.flatMap((r) => norm(r).split(' '))), [resaltar]);
@@ -34,7 +34,7 @@ export const Subtitulos: React.FC<{ palabras: Palabra[]; resaltar: string[] }> =
           <span key={k} style={{
             fontFamily: 'Outfit', fontWeight: 700, fontSize: 92, lineHeight: 1.1, color: ahora && !esClave ? '#F2C14E' : '#fff',
             opacity: activa ? 1 : 0.6, display: 'inline-block',
-            padding: esClave ? '0 14px' : 0, borderRadius: 14, background: esClave && activa ? '#b3261e' : 'transparent',
+            padding: esClave ? '0 14px' : 0, borderRadius: 14, background: esClave && activa ? acento : 'transparent',
             textShadow: '0 4px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.6)', WebkitTextStroke: '2px rgba(0,0,0,.35)',
           }}>{p.w.replace(/[.,:;]$/, '')}</span>
         );

@@ -2,11 +2,17 @@
 export type Tema = {
   nombre: string; fondo: string; papel: string; tinta: string; acento: string; suave: string;
   titulares: string; texto: string; maquina: string; filtro: string; grano: number; vineta: number; parpadeo: number;
+  centro?: string; tierra?: string; rayas?: boolean;
 };
 export const TEMAS: Record<string, Tema> = {
   noticiario: {
     nombre: 'Noticiario italiano, años 60', fondo: '#17140f', papel: '#e9e0cb', tinta: '#1d1a15', acento: '#b3261e', suave: '#8f8572',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
-    filtro: 'sepia(0.35) contrast(1.08) saturate(0.85)', grano: 0.16, vineta: 0.75, parpadeo: 0.04,
+    filtro: 'sepia(0.35) contrast(1.08) saturate(0.85)', grano: 0.16, vineta: 0.75, parpadeo: 0.04, rayas: true,
+  },
+  institucional: {
+    nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.45, parpadeo: 0, centro: '#1B2B57', tierra: '#22325e',
   },
 };

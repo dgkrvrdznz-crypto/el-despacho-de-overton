@@ -11,7 +11,7 @@ export const Papel: React.FC<{ tema: Tema; children?: React.ReactNode; tono?: st
 );
 
 export const Oscuro: React.FC<{ tema: Tema; children?: React.ReactNode }> = ({ tema, children }) => (
-  <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 35%, #2c271f, ${tema.fondo} 70%)` }}>{children}</AbsoluteFill>
+  <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 35%, ${tema.centro || '#2c271f'}, ${tema.fondo} 70%)` }}>{children}</AbsoluteFill>
 );
 
 // Escribe un texto letra a letra entre los fotogramas a y b

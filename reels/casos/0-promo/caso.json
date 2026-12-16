@@ -1,0 +1,260 @@
+{
+ "id": "0-promo",
+ "estetica": "institucional",
+ "ficha": {
+  "tipo": "promocional del propio medio",
+  "datos_comprobados": [
+   "13 análisis publicados (análisis/2 a 14 en la web)",
+   "Noticias cada 3 días de CURIA, Parlamento Europeo, Politico y Euractiv, con enlace a la fuente",
+   "Glosario: 158 términos (la web muestra «158 de 158 términos»)",
+   "Pregunta del día (debate-del-dia)",
+   "Foro: «Leer es libre. Para escribir...» y «no hace falta ser jurista»",
+   "Lema de la web: «Europa explicada. Sin filtros.»"
+  ],
+  "futuro": "Ideas de Bitan (08-12): entrevistas escritas con representantes españoles en organismos internacionales y colaboradores jóvenes con ficha de autor."
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano y con energía, sin tono publicitario. Pausa tras la pregunta del gancho y antes de la marca.",
+  "frases": [
+   {
+    "t": "Cada día, Europa decide cosas que te afectan.",
+    "vel": 1.05,
+    "pausa": 0.2
+   },
+   {
+    "t": "¿Y quién te lo explica?",
+    "vel": 1.0,
+    "pausa": 0.5
+   },
+   {
+    "t": "Esto es El Despacho de Overton.",
+    "vel": 1.0,
+    "pausa": 0.45
+   },
+   {
+    "t": "Cogemos las sentencias que cambiaron Europa y te las contamos como una historia.",
+    "vel": 1.12,
+    "pausa": 0.2
+   },
+   {
+    "t": "Como la del futbolista que tumbó las reglas de los fichajes.",
+    "vel": 1.1,
+    "pausa": 0.15
+   },
+   {
+    "t": "O la del austriaco que le ganó a Facebook.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Las leyes nuevas, como la de inteligencia artificial, sin jerga.",
+    "vel": 1.1,
+    "pausa": 0.25
+   },
+   {
+    "t": "Noticias de Bruselas, Luxemburgo y Estrasburgo, siempre con su fuente.",
+    "vel": 1.12,
+    "pausa": 0.25
+   },
+   {
+    "t": "Un glosario con 158 términos. Y una pregunta jurídica cada día.",
+    "vel": 1.1,
+    "pausa": 0.25
+   },
+   {
+    "t": "Y un foro para debatir. No hace falta ser jurista.",
+    "vel": 1.08,
+    "pausa": 0.5
+   },
+   {
+    "t": "¿Lo próximo? Entrevistas con representantes españoles en las instituciones internacionales, y nuevas firmas jóvenes.",
+    "vel": 1.1,
+    "pausa": 0.45
+   },
+   {
+    "t": "Europa explicada. Sin filtros.",
+    "vel": 0.95,
+    "pausa": 0.35
+   },
+   {
+    "t": "Entra en eldespachodeoverton.es",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Cada día, Europa decide cosas que te afectan. ¿Y quién te lo explica? Esto es El Despacho de Overton. Cogemos las sentencias que cambiaron Europa y te las contamos como una historia. Como la del futbolista que tumbó las reglas de los fichajes. O la del austriaco que le ganó a Facebook. Las leyes nuevas, como la de inteligencia artificial, sin jerga. Noticias de Bruselas, Luxemburgo y Estrasburgo, siempre con su fuente. Un glosario con 158 términos. Y una pregunta jurídica cada día. Y un foro para debatir. No hace falta ser jurista. ¿Lo próximo? Entrevistas con representantes españoles en las instituciones internacionales, y nuevas firmas jóvenes. Europa explicada. Sin filtros. Entra en eldespachodeoverton.es"
+ },
+ "resaltar": [
+  "Europa",
+  "explica",
+  "Overton",
+  "sentencias",
+  "historia",
+  "futbolista",
+  "Facebook",
+  "inteligencia",
+  "fuente",
+  "158",
+  "pregunta",
+  "foro",
+  "jurista",
+  "Entrevistas",
+  "jóvenes",
+  "filtros"
+ ],
+ "musica": {
+  "giro": "Cada día",
+  "golpe": "Esto es",
+  "calma": "Lo próximo",
+  "final": "Europa explicada"
+ },
+ "planos": [
+  {
+   "en": "Cada día",
+   "recurso": "mapa",
+   "props": {
+    "modo": "ue"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y quién",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "¿Y quién te lo explica?",
+    "tam": 140
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Esto es",
+   "recurso": "marca",
+   "props": {}
+  },
+  {
+   "en": "Cogemos",
+   "recurso": "web",
+   "props": {
+    "img": "costa",
+    "dir": 1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Como la",
+   "recurso": "web",
+   "props": {
+    "img": "bosman",
+    "dir": -1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "O la del",
+   "recurso": "web",
+   "props": {
+    "img": "schrems",
+    "dir": 1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Las leyes nuevas",
+   "recurso": "web",
+   "props": {
+    "img": "ia",
+    "dir": -1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Noticias de",
+   "recurso": "web",
+   "props": {
+    "img": "noticias",
+    "dir": 1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Un glosario",
+   "recurso": "web",
+   "props": {
+    "img": "glosario",
+    "dir": -1,
+    "cifra": "158",
+    "etiqueta": "términos"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "una pregunta",
+   "recurso": "web",
+   "props": {
+    "img": "debate",
+    "dir": 1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y un foro",
+   "recurso": "web",
+   "props": {
+    "img": "foro",
+    "dir": -1
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "No hace falta",
+   "recurso": "sello",
+   "props": {
+    "texto": "SIN SER JURISTA"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Lo próximo",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "Lo próximo",
+    "tam": 200
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Entrevistas",
+   "recurso": "pregunta",
+   "props": {
+    "texto": "Entrevistas"
+   }
+  },
+  {
+   "en": "y nuevas firmas",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "Firmas jóvenes",
+    "tam": 170
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Europa explicada",
+   "recurso": "marca",
+   "props": {
+    "lema": "Europa explicada. Sin filtros."
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Entra en",
+   "recurso": "web",
+   "props": {
+    "img": "inicio",
+    "dir": 1,
+    "recorrido": 300
+   }
+  }
+ ],
+ "pie": "Europa decide cada día cosas que te afectan. En El Despacho de Overton te lo contamos sin jerga: sentencias que cambiaron Europa, leyes nuevas, noticias con su fuente, un glosario, una pregunta diaria y un foro abierto.\n\nEuropa explicada. Sin filtros. eldespachodeoverton.es (enlace en el perfil)\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #Europa"
+}

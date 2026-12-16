@@ -23,6 +23,7 @@ jobs:
         voz: [Fenrir]  # voz oficial elegida por Bitan (16-12-2026)
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper
@@ -31,7 +32,11 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: |
           cd reels
-          CASO="${{ inputs.caso || '2-costa-contra-enel' }}"
+          CASO="${{ inputs.caso }}"
+          # en un push: el caso cuyo caso.json ha cambiado en el último commit
+          [ -z "$CASO" ] && CASO=$(git diff --name-only HEAD~1 HEAD -- casos | sed -n 's#^reels/casos/\([^/]*\)/.*#\1#p' | head -1)
+          [ -z "$CASO" ] && CASO=2-costa-contra-enel
+          echo "Caso: $CASO"
           python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
           echo "CASO=$CASO" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4

@@ -10,6 +10,7 @@ import { interpolate } from 'remotion';
 
 export const PAISES = (feature(mundo as any, (mundo as any).objects.countries) as any).features as any[];
 const FUND = ['056', '276', '250', '380', '442', '528'];
+const UE27 = ['040', '056', '100', '191', '196', '203', '208', '233', '246', '250', '276', '300', '348', '372', '380', '428', '440', '442', '470', '528', '616', '620', '642', '703', '705', '724', '752'];
 const CIUDAD: Record<string, [number, number]> = { 'Milán': [9.19, 45.46], 'Luxemburgo': [6.13, 49.61], 'Madrid': [-3.7, 40.42] };
 const caja = (lon0: number, lat0: number, lon1: number, lat1: number) => ({ type: 'MultiPoint', coordinates: [[lon0, lat0], [lon1, lat0], [lon1, lat1], [lon0, lat1], [(lon0 + lon1) / 2, lat0], [(lon0 + lon1) / 2, lat1]] });
 
@@ -19,7 +20,7 @@ export const Mapa: React.FC<RecursoProps> = ({ p, tema }) => {
   // modo italia: acercamiento progresivo de Europa a Italia
   const zi = modo === 'italia' ? ease(f, 0, 70) : 0;
   const mix = (a: number, b: number) => a + (b - a) * zi;
-  const vista = modo === 'ruta' ? caja(1, 42.5, 16, 52.5) : modo === 'espana' ? caja(-11, 34.5, 6, 45.5) : modo === 'italia' ? caja(mix(-10, 5), mix(36, 36.5), mix(22, 19.5), mix(57, 47.5)) : caja(-10, 36, 22, 57);
+  const vista = modo === 'ue' ? caja(-11, 35, 30, 66) : modo === 'ruta' ? caja(1, 42.5, 16, 52.5) : modo === 'espana' ? caja(-11, 34.5, 6, 45.5) : modo === 'italia' ? caja(mix(-10, 5), mix(36, 36.5), mix(22, 19.5), mix(57, 47.5)) : caja(-10, 36, 22, 57);
   const proj = geoConicConformal().rotate([-10, 0]).parallels([40, 55]).fitExtent([[60, 180], [1020, 1100]], vista as any);
   const path = geoPath(proj);
   const ruta = () => {
@@ -45,8 +46,8 @@ export const Mapa: React.FC<RecursoProps> = ({ p, tema }) => {
       <svg width={1080} height={1920}>
         {PAISES.map((c, i) => {
           const fund = FUND.includes(c.id); const idx = FUND.indexOf(c.id);
-          let fill = '#3a342a', op = 1, tr = '';
-          if (modo === 'fundadores' && fund) { const k = ease(f, 4 + idx * 4, 10 + idx * 4); fill = k > 0.5 ? tema.papel : '#3a342a'; op = 0.6 + 0.4 * k; }
+          let fill = tema.tierra || '#3a342a', op = 1, tr = '';
+          if (modo === 'fundadores' && fund) { const k = ease(f, 4 + idx * 4, 10 + idx * 4); fill = k > 0.5 ? tema.papel : (tema.tierra || '#3a342a'); op = 0.6 + 0.4 * k; }
           if (modo === 'puzle') {
             if (!fund) { op = 0.25; } else {
               const [cx, cy] = proj(geoCentroid(c))!; const k = ease(f, 2, 30);
@@ -55,8 +56,9 @@ export const Mapa: React.FC<RecursoProps> = ({ p, tema }) => {
             }
           }
           if (modo === 'espana' && c.id === '724') fill = tema.acento;
+          if (modo === 'ue' && UE27.includes(c.id)) { const k = ease(f, 2 + (UE27.indexOf(c.id) % 9) * 2, 8 + (UE27.indexOf(c.id) % 9) * 2); fill = k > 0.5 ? tema.papel : (tema.tierra || '#3a342a'); op = 0.55 + 0.45 * k; }
           if (modo === 'italia' && c.id === '380') fill = interpolate(f, [8, 18], [0, 1], clamp) > 0.5 ? tema.acento : tema.papel;
-          return <path key={i} d={path(c) || ''} fill={fill} opacity={op} stroke={tema.fondo} strokeWidth={2} transform={tr} />;
+          return <path key={i} d={path(c) || ''} fill={fill} opacity={op} stroke={tema.fondo} strokeWidth={modo === 'ue' ? 1.5 : 2} transform={tr} />;
         })}
         {modo === 'ruta' && ruta()}
         {modo === 'italia' && (() => { const pt = proj(CIUDAD['Milán'])!; return (

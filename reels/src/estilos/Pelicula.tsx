@@ -8,7 +8,7 @@ export const Pelicula: React.FC<{ tema: Tema; children: React.ReactNode }> = ({ 
   const f = useCurrentFrame();
   const dx = (rnd(f) - 0.5) * 2.2, dy = (rnd(f + 99) - 0.5) * 2.2;
   const brillo = 1 - rnd(f * 3) * tema.parpadeo;
-  const raya = rnd(Math.floor(f / 3)) > 0.72 ? rnd(Math.floor(f / 3) + 5) * 1080 : -10;
+  const raya = tema.rayas && rnd(Math.floor(f / 3)) > 0.72 ? rnd(Math.floor(f / 3) + 5) * 1080 : -10;
   return (
     <AbsoluteFill style={{ backgroundColor: tema.fondo }}>
       <AbsoluteFill style={{ transform: `translate(${dx}px,${dy}px)`, filter: `${tema.filtro} brightness(${brillo})` }}>{children}</AbsoluteFill>
