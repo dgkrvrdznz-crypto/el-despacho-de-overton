@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voz: [Charon, Fenrir, Orus, Puck]
+        voz: [Fenrir]  # voz oficial elegida por Bitan (16-12-2026)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

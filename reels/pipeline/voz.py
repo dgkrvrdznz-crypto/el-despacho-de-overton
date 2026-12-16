@@ -12,7 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
-ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'piper'))
+ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'google'))
 ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.15)
 ap.add_argument('--velocidad', type=float, default=float(os.environ.get('VOZ_VELOCIDAD', '1.15')))
 a = ap.parse_args()
@@ -39,7 +39,7 @@ def piper(texto, f):
 
 def google(texto, f, gemini=False):
     clave = os.environ.get('GOOGLE_TTS_KEY')  # sin clave: la añade el entorno como cabecera X-Goog-Api-Key
-    voz = {'languageCode': 'es-ES', 'name': a.voz or ('Kore' if gemini else 'es-ES-Chirp3-HD-Kore')}
+    voz = {'languageCode': 'es-ES', 'name': a.voz or ('Fenrir' if gemini else 'es-ES-Chirp3-HD-Fenrir')}
     entrada = {'text': texto}
     if gemini:
         voz['modelName'] = 'gemini-2.5-flash-tts'; entrada['prompt'] = caso['voz']['instrucciones']
