@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:20:17.552Z",
+ "updated": "2026-12-16T17:25:37.476Z",
  "sources": [
   {
    "id": "tjue",
@@ -23,6 +23,300 @@
   }
  ],
  "items": [
+  {
+   "t": "A meatless EU summit",
+   "url": "https://www.rapporteur.com/news/a-meatless-eu-summit/",
+   "date": "2026-12-16T17:00:02.000Z",
+   "src": "euractiv",
+   "tema": "diplomacia"
+  },
+  {
+   "t": "EU seeks closer naval ties with India and Japan",
+   "url": "https://www.rapporteur.com/news/eu-seeks-closer-naval-ties-with-india-and-japan/",
+   "date": "2026-12-16T16:46:09.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "EU and India sign landmark trade deal",
+   "url": "https://www.politico.eu/article/eu-india-sign-landmark-trade-deal/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T16:10:29.000Z",
+   "src": "politico",
+   "tema": "comercio"
+  },
+  {
+   "t": "MEPs want ‘book and claim’ system for green jet fuel",
+   "url": "https://www.rapporteur.com/news/meps-want-book-and-claim-system-for-green-jet-fuel/",
+   "date": "2026-12-16T15:37:11.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Macron urges allies to rush missile interceptors to Ukraine",
+   "url": "https://www.rapporteur.com/news/macron-urges-allies-to-rush-missile-interceptors-to-ukraine/",
+   "date": "2026-12-16T15:25:28.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "How David Lisnard used social media to barge into the French presidential race",
+   "url": "https://www.politico.eu/article/how-david-lisnard-used-social-media-to-barge-into-the-french-presidential-race/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T15:11:08.000Z",
+   "src": "politico",
+   "pais": "fr"
+  },
+  {
+   "t": "Belgium, Canada join western missile shield project as Putin looms",
+   "url": "https://www.politico.eu/article/belgium-canada-join-multinational-missile-shield-project/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T15:07:20.000Z",
+   "src": "politico",
+   "pais": "be"
+  },
+  {
+   "t": "Freyja coalition seals funding deal as Belgium, Canada join",
+   "url": "https://www.rapporteur.com/news/freyja-coalition-seals-funding-deal-as-belgium-canada-join/",
+   "date": "2026-12-16T14:36:56.000Z",
+   "src": "euractiv",
+   "pais": "be"
+  },
+  {
+   "t": "How is ITER powering Europe’s fusion industry with know-how? F4E’s Marc Lachaise explains [Partner Content]",
+   "url": "https://www.rapporteur.com/interview/how-is-iter-powering-europes-fusion-industry-with-know-how-f4es-marc-lachaise-explains/",
+   "date": "2026-12-16T14:30:10.000Z",
+   "src": "euractiv",
+   "tema": "economia"
+  },
+  {
+   "t": "Ukraine and Russia swap more than 1,000 prisoners as Kushner and Witkoff look on",
+   "url": "https://www.politico.eu/article/ukraine-russia-swap-thousands-of-prisoners-as-steve-kushner-jared-witkoff-look-on/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T13:51:41.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Macron urged to block Italian push for biofuel-powered cars",
+   "url": "https://www.rapporteur.com/news/macron-urged-to-block-italian-push-for-biofuel-powered-cars/",
+   "date": "2026-12-16T13:51:36.000Z",
+   "src": "euractiv",
+   "pais": "it"
+  },
+  {
+   "t": "EU institutions may get slammed by AI cyberattacks over holidays, cyber unit warns",
+   "url": "https://www.politico.eu/article/eu-institutions-may-get-slammed-by-ai-cyberattacks-over-holidays-cyber-unit-warns/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T13:45:21.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Projekt Selbstverharmlosung",
+   "url": "https://www.politico.eu/podcast/inside-afd/projekt-selbstverharmlosung/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T13:35:38.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Parliament backs Indonesia trade deal amid halal, fisheries concerns",
+   "url": "https://www.rapporteur.com/news/parliament-backs-indonesia-trade-deal-amid-halal-fisheries-concerns/",
+   "date": "2026-12-16T13:30:46.000Z",
+   "src": "euractiv",
+   "tema": "comercio"
+  },
+  {
+   "t": "Pharma scandal involving 1,300 doctors rocks Greece",
+   "url": "https://www.rapporteur.com/news/pharma-scandal-involving-1300-doctors-rocks-greece/",
+   "date": "2026-12-16T13:27:15.000Z",
+   "src": "euractiv",
+   "pais": "gr"
+  },
+  {
+   "t": "Europe’s energy sovereignty: Farmers as part of the solution",
+   "url": "https://www.rapporteur.com/video/europes-energy-sovereignty-farmers-as-part-of-the-solution/",
+   "date": "2026-12-16T13:13:13.000Z",
+   "src": "euractiv",
+   "tema": "energia"
+  },
+  {
+   "t": "Study shows gap in renewable fuels replacing diesel and kerosene [Promoted Content]",
+   "url": "https://www.rapporteur.com/opinion/study-shows-gap-in-renewable-fuels-replacing-diesel-and-kerosene/",
+   "date": "2026-12-16T13:00:19.000Z",
+   "src": "euractiv",
+   "tema": "energia"
+  },
+  {
+   "t": "Europe can identify COPD earlier. How do we turn that opportunity into diagnosis and care? [Partner Content]",
+   "url": "https://www.rapporteur.com/news/europe-can-identify-copd-earlier-how-do-we-turn-that-opportunity-into-diagnosis-and-care/",
+   "date": "2026-12-16T13:00:18.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Commission accepts AliExpress’ pledges to tackle illegal products",
+   "url": "https://www.rapporteur.com/news/commission-accepts-aliexpress-pledges-to-tackle-illegal-products/",
+   "date": "2026-12-16T12:57:31.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Russia a growing threat to the West: Danish military intelligence",
+   "url": "https://www.rapporteur.com/news/russia-a-growing-threat-to-the-west-danish-military-intelligence/",
+   "date": "2026-12-16T12:54:19.000Z",
+   "src": "euractiv",
+   "pais": "dk"
+  },
+  {
+   "t": "EU allows scrap metal exports to India, Egypt after review",
+   "url": "https://www.rapporteur.com/news/eu-allows-scrap-metal-exports-to-india-egypt-after-review/",
+   "date": "2026-12-16T12:33:21.000Z",
+   "src": "euractiv",
+   "tema": "comercio"
+  },
+  {
+   "t": "Spaniard to head EU medicines agency",
+   "url": "https://www.rapporteur.com/news/spaniard-to-head-eu-medicines-agency/",
+   "date": "2026-12-16T12:27:19.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Spain’s candidate nominated to lead EU medicines agency",
+   "url": "https://www.politico.eu/article/spains-candidate-elected-to-lead-eu-medicines-agency/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T12:13:44.000Z",
+   "src": "politico",
+   "pais": "es"
+  },
+  {
+   "t": "EU medical devices reform heads to trilogue talks",
+   "url": "https://www.rapporteur.com/news/eu-medical-devices-reform-heads-to-trilogue-talks/",
+   "date": "2026-12-16T11:43:41.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "More trade with Indonesia, less dependence on China",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49335/",
+   "date": "2026-12-16T11:20:50.000Z",
+   "src": "pe",
+   "tema": "comercio"
+  },
+  {
+   "t": "New euro banknotes trigger French culture war",
+   "url": "https://www.rapporteur.com/news/new-euro-banknotes-trigger-french-culture-war/",
+   "date": "2026-12-16T11:13:20.000Z",
+   "src": "euractiv",
+   "tema": "economia",
+   "pais": "fr"
+  },
+  {
+   "t": "EU Tech Commissioner slams ‘unilateral’ and ultimatum-like US chips bills",
+   "url": "https://www.rapporteur.com/news/eu-tech-commissioner-slams-unilateral-and-ultimatum-like-us-chips-bills/",
+   "date": "2026-12-16T11:04:59.000Z",
+   "src": "euractiv",
+   "tema": "economia"
+  },
+  {
+   "t": "Burnham opts for household levy to rescue troubled BBC",
+   "url": "https://www.politico.eu/article/andy-burnham-household-levy-rescue-bbc/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T11:02:45.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Stakes are high: Amazon urges EU to review current rules before adding new ones [Partner Content]",
+   "url": "https://www.rapporteur.com/news/stakes-are-high-amazon-urges-eu-to-review-current-rules-before-adding-new-ones/",
+   "date": "2026-12-16T11:00:20.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Burnham’s BBC gamble: Every household must pay",
+   "url": "https://www.politico.eu/podcast/politics-at-sam-and-annes/burnhams-bbc-gamble-every-household-must-pay/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T10:09:39.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "US-Kongress bremst MATCH Act",
+   "url": "https://www.politico.eu/article/us-kongress-bremst-match-act/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-16T09:21:11.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Corporate cars and vans: increasing the share of clean vehicles",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49329/",
+   "date": "2026-12-16T09:03:06.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "182/2026 : 16 diciembre 2026 - Sentencia del Tribunal General en el asunto T-15/25",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091167",
+   "date": "2026-12-16T08:39:01.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "EP TODAY",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49323/",
+   "date": "2026-12-16T07:33:00.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "180/2026 : 15 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-337/24 P",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091054",
+   "date": "2026-12-15T15:57:55.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "Hungary: MEPs no longer see a clear risk of a serious breach of EU values",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49333/",
+   "date": "2026-12-15T13:33:16.000Z",
+   "src": "pe",
+   "pais": "hu"
+  },
+  {
+   "t": "Simplifying obligations on packaging waste management for small producers",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49334/",
+   "date": "2026-12-15T13:03:01.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Notas de prensa - Objetivos de CO₂ revisados y más incentivos para vehículos menos contaminantes",
+   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49328/",
+   "date": "2026-12-15T12:36:22.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Notas de prensa - El Premio Sájarov 2026 distingue a la Corte Penal Internacional y sus miembros",
+   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49327/",
+   "date": "2026-12-15T12:33:18.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Notas de prensa - Nuevas normas sobre servicios de pago para atajar el fraude y las tasas ocultas",
+   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49330/",
+   "date": "2026-12-15T12:03:02.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Notas de prensa - El PE aprueba una nueva ley para combatir el abuso sexual a menores",
+   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49331/",
+   "date": "2026-12-15T11:53:02.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Notas de prensa - El Parlamento respalda el nombramiento de Pablo Hernández de Cos como presidente del BCE",
+   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49332/",
+   "date": "2026-12-15T11:53:00.000Z",
+   "src": "pe",
+   "tema": "economia"
+  },
+  {
+   "t": "181/2026 : 15 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-553/24",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000090886",
+   "date": "2026-12-15T08:50:36.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "179/2026 : 15 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-799/23",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000090887",
+   "date": "2026-12-15T08:50:36.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "EP TODAY",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49322/",
+   "date": "2026-12-15T07:33:00.000Z",
+   "src": "pe"
+  },
   {
    "t": "Securing EU budget deal will be ‘a challenge,’ says Lithuania",
    "url": "https://www.politico.eu/article/eu-budget-talks-challenges-lithuanian-council-presidency/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
@@ -259,195 +553,6 @@
    "date": "2026-12-14T12:43:15.000Z",
    "src": "politico",
    "pais": "fr"
-  },
-  {
-   "t": "Why critics oppose Germany’s new organ donation law",
-   "url": "https://www.rapporteur.com/news/why-critics-oppose-germanys-new-organ-donation-law/",
-   "date": "2026-12-14T12:28:35.000Z",
-   "src": "euractiv",
-   "pais": "de"
-  },
-  {
-   "t": "Kubilius outlines ‘ambitious’ 2027 EU defence and space agenda",
-   "url": "https://www.rapporteur.com/news/kubilius-outlines-ambitious-2027-eu-defence-and-space-agenda/",
-   "date": "2026-12-14T12:28:33.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Italy rejects Danish demand for EU ban on Russian tourists",
-   "url": "https://www.rapporteur.com/news/italy-rejects-danish-demand-for-eu-ban-on-russian-tourists/",
-   "date": "2026-12-14T12:20:12.000Z",
-   "src": "euractiv",
-   "pais": "it"
-  },
-  {
-   "t": "EU sanctions Iran over supermarket cyberattacks",
-   "url": "https://www.rapporteur.com/news/eu-sanctions-iran-over-supermarket-cyberattacks/",
-   "date": "2026-12-14T11:08:58.000Z",
-   "src": "euractiv",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "Press briefing on this week’s plenary session",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49320/",
-   "date": "2026-12-14T10:03:36.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Press briefing on next week’s plenary session",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49319/",
-   "date": "2026-12-10T14:03:01.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "178/2026 : 10 diciembre 2026 - Sentencias del Tribunal de Justicia en los asuntos",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000090555",
-   "date": "2026-12-10T08:44:28.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "177/2026 : 10 diciembre 2026 - Sentencias del Tribunal de Justicia en los asuntos",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000090556",
-   "date": "2026-12-10T08:44:28.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "Deal to secure military mobility in the EU",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49241/",
-   "date": "2026-12-10T03:23:01.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Digital euro deal: innovation to secure sovereignty, privacy and stability",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/",
-   "date": "2026-12-10T02:33:01.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "176/2026 : 9 diciembre 2026 - Sentencia del Tribunal General en el asunto T-8/24",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000090476",
-   "date": "2026-12-09T08:47:58.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "Notas de prensa - Los europeos quieren que la UE invierta más en autonomía estratégica",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261204IPR49247/",
-   "date": "2026-12-09T06:03:06.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "High-level political dialogue to mark International Human Rights Day",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261208IPR49301/",
-   "date": "2026-12-08T16:33:48.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Economics Committee backs EU-level supervision for, and integration of, financial markets",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49246/",
-   "date": "2026-12-07T18:43:02.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "MEPs reshape Commission plan for EU carbon market after 2030",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49239/",
-   "date": "2026-12-07T18:33:02.000Z",
-   "src": "pe",
-   "tema": "energia"
-  },
-  {
-   "t": "ECB president: Spain’s Pablo Hernández de Cos endorsed by Economic and Monetary Affairs Committee",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49243/",
-   "date": "2026-12-07T18:33:02.000Z",
-   "src": "pe",
-   "tema": "economia",
-   "pais": "es"
-  },
-  {
-   "t": "Home Affairs MEPs back updates to EU rules on migrant smuggling",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261207IPR49268/",
-   "date": "2026-12-07T18:03:00.000Z",
-   "src": "pe",
-   "tema": "migracion"
-  },
-  {
-   "t": "2026 Sakharov Prize: seminar and interviews with laureates and finalists",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261126IPR49120/",
-   "date": "2026-12-04T10:03:00.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "New Eurobarometer survey: media briefing on Tuesday at 10.30",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261125IPR49093/",
-   "date": "2026-12-03T10:43:00.000Z",
-   "src": "pe",
-   "tema": "datos"
-  },
-  {
-   "t": "Road safety: deal to revise the technical inspections rules for vehicles",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49185/",
-   "date": "2026-12-02T22:33:01.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "175/2026 : 2 diciembre 2026 - Sentencia del Tribunal General en el asunto T-180/25",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089957",
-   "date": "2026-12-02T08:46:31.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "Deal on new EU energy infrastructure rules to lower energy prices",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261130IPR49177/",
-   "date": "2026-12-02T01:03:01.000Z",
-   "src": "pe",
-   "tema": "energia"
-  },
-  {
-   "t": "174/2026 : 26 noviembre 2026 - Ceremonia de compromiso solemne en el Tribunal de Justicia de la Unión Europea",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089776",
-   "date": "2026-11-26T10:53:32.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "173/2026 : 26 noviembre 2026 - Conclusiones de la Abogada General ante el Tribunal de Justicia Laila Medina en los asuntos",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089715",
-   "date": "2026-11-26T09:01:28.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "172/2026 : 26 noviembre 2026 - Sentencia del Tribunal de Justicia en los asuntos acumulados",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089708",
-   "date": "2026-11-26T08:51:10.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "171/2026 : 25 noviembre 2026 - Sentencia del Tribunal General en el asunto T-151/24",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089616",
-   "date": "2026-11-25T08:47:53.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "170/2026 : 19 noviembre 2026 - Audiencia solemne del Tribunal de Justicia",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089415",
-   "date": "2026-11-19T11:38:30.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "169/2026 : 19 noviembre 2026 - Conclusiones de la Abogada General del Tribunal de Justicia Laila Medina en el asunto C-643/25",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000089356",
-   "date": "2026-11-19T09:06:19.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
   }
  ]
 }
