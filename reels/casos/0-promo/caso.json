@@ -218,7 +218,7 @@
    "recurso": "rotulo",
    "props": {
     "titulo": "Lo próximo",
-    "tam": 200
+    "tam": 170
    },
    "sonido": "golpe"
   },
@@ -234,7 +234,7 @@
    "recurso": "rotulo",
    "props": {
     "titulo": "Firmas jóvenes",
-    "tam": 170
+    "tam": 140
    },
    "sonido": "whoosh"
   },
@@ -245,15 +245,6 @@
     "lema": "Europa explicada. Sin filtros."
    },
    "sonido": "acorde"
-  },
-  {
-   "en": "Entra en",
-   "recurso": "web",
-   "props": {
-    "img": "inicio",
-    "dir": 1,
-    "recorrido": 300
-   }
   }
  ],
  "pie": "Europa decide cada día cosas que te afectan. En El Despacho de Overton te lo contamos sin jerga: sentencias que cambiaron Europa, leyes nuevas, noticias con su fuente, un glosario, una pregunta diaria y un foro abierto.\n\nEuropa explicada. Sin filtros. eldespachodeoverton.es (enlace en el perfil)\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #Europa"

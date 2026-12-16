@@ -102,6 +102,9 @@ Receta:
 - [R] No se predicen visualizaciones ni alcance. Tras publicar, se apuntan los datos reales (retención media, repeticiones, comentarios) en este estándar.
 - [D] Nada se publica en Instagram sin el visto bueno explícito de Bitan hasta que él diga lo contrario.
 
+- [D] Vídeos promocionales del propio medio: tema `institucional`, capturas reales de la web (recurso `web`) y presentación con el símbolo (recurso `marca`). Solo se anuncian planes de futuro que Bitan haya dicho.
+- [R] Las palabras largas (dominios) se muestran más pequeñas en los subtítulos para que no se salgan.
+
 ## 10. Checklist antes de entregar
 
 1. Fechas, nombres y números de la voz y la pantalla coinciden con la ficha.
@@ -120,4 +123,5 @@ Receta:
 | Fecha | Vídeo | Resultado |
 | --- | --- | --- |
 | 16-12-2026 | Costa contra ENEL, primera versión con Fenrir (41,7 s) | 4 defectos críticos, 7 importantes, 6 moderados y 4 menores. Rehecho. |
-| 16-12-2026 | Costa contra ENEL, versión reconstruida (44,3 s) | Aprobado por Bitan («me encanta»). Vídeo de referencia. |
+| 16-12-2026 | Costa contra ENEL, versión reconstruida (44,3 s) | Aprobado por Bitan («me encanta»). Vídeo de referencia. Publicado en Instagram el 16-12. |
+| 16-12-2026 | Reel promocional del medio (43,6 s, `casos/0-promo`) | Tema «institucional» con los colores de la web y capturas reales. Auditoría: textos que se salían (dominio en subtítulos, lema, rótulos) corregidos; cierre con la marca en vez de captura para que la web no se solape. Pendiente de visto bueno. |

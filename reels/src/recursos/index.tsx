@@ -358,7 +358,7 @@ const Marca: React.FC<RecursoProps> = ({ p, tema }) => {
         <div style={{ transform: `scale(${ease(f, 0, 12, 0.6, 1)})`, opacity: ease(f, 0, 6) }}><Marco tam={330} /></div>
         <div style={{ fontFamily: 'Outfit', fontWeight: 500, fontSize: 44, letterSpacing: '0.24em', textTransform: 'uppercase', color: tema.papel, marginTop: 30, opacity: ease(f, 6, 12) }}>El Despacho de</div>
         <div style={{ fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 190, lineHeight: 1, color: '#CAA328', opacity: ease(f, 8, 14), transform: `translateY(${ease(f, 8, 16, 30, 0)}px)` }}>Overton</div>
-        {(p.lema as string) && <div style={{ fontFamily: tema.maquina, fontSize: 46, letterSpacing: '0.12em', color: tema.suave, marginTop: 30, opacity: ease(f, 14, 20), textTransform: 'uppercase' }}>{p.lema as string}</div>}
+        {(p.lema as string) && <div style={{ fontFamily: tema.maquina, fontSize: 36, letterSpacing: '0.06em', color: tema.suave, marginTop: 30, opacity: ease(f, 14, 20), textTransform: 'uppercase' }}>{p.lema as string}</div>}
       </AbsoluteFill>
     </Oscuro>
   );
