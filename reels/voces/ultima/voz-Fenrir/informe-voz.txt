@@ -1,4 +1,3 @@
-Duración: 44.0 s · motor: google
-Palabras: 132 · diferencias detectadas: 2
-  guion «juez» → se oye «jueza»
+Duración: 43.8 s · motor: google
+Palabras: 130 · diferencias detectadas: 1
   guion «saltarse lo» → se oye «saltárselo»
