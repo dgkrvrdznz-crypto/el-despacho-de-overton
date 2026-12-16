@@ -1,7 +1,7 @@
 // Genera el Reel de un análisis: node scripts/video.mjs <id> [--sin-voz]
 // Lee videos/guiones/<id>.json, dibuja cada fotograma con videos/plantilla.html (Playwright)
 // y monta el MP4 con ffmpeg en videos/salida/<id>.mp4.
-// Voz gratuita: si existe el modelo de Piper (PIPER_MODEL, por defecto videos/voz/es_ES.onnx) y el
+// Voz gratuita: si existe el modelo de Piper (PIPER_MODEL, por defecto videos/voz/es_ES-davefx-medium.onnx) y el
 // programa `piper`, cada frase se locuta y la escena dura lo que dure su voz (+0,5 s).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -24,7 +24,7 @@ const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: ['pipe', '
 const duracion = f => parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
 
 // 1. Voz
-const modelo = process.env.PIPER_MODEL || path.join(RAIZ, 'videos/voz/es_ES.onnx');
+const modelo = process.env.PIPER_MODEL || path.join(RAIZ, 'videos/voz/es_ES-davefx-medium.onnx');
 let hayVoz = false;
 if (!sinVoz && existsSync(modelo)) {
   try { sh('piper', ['--help']); hayVoz = true; } catch { console.warn('Piper no está instalado: vídeo sin voz.'); }
@@ -33,7 +33,7 @@ const pistas = [];
 guion.escenas.forEach((e, i) => {
   if (hayVoz && e.voz) {
     const wav = path.join(tmp, `voz-${i}.wav`);
-    sh('piper', ['--model', modelo, '--output_file', wav, '--length_scale', process.env.PIPER_VELOCIDAD || '1.0'], { input: e.voz });
+    sh('piper', ['--model', modelo, '--output_file', wav, '--length_scale', process.env.PIPER_VELOCIDAD || '0.95', '--sentence-silence', '0.15'], { input: e.voz });
     e.dur = Math.max(e.dur, duracion(wav) + 0.5);
     pistas.push(wav);
   } else if (e.voz) {
