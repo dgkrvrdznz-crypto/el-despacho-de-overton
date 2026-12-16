@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voz: [Kore, Aoede, Leda]
+        voz: [Charon, Fenrir, Orus, Puck]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

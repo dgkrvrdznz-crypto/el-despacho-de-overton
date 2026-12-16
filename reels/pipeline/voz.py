@@ -13,7 +13,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'piper'))
-ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.2)
+ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.15)
+ap.add_argument('--velocidad', type=float, default=float(os.environ.get('VOZ_VELOCIDAD', '1.15')))
 a = ap.parse_args()
 caso = json.loads((RAIZ / 'casos' / a.id / 'caso.json').read_text())
 dic = {k: v for k, v in json.loads((RAIZ / 'pronunciacion.json').read_text()).items() if not k.startswith('_')}
@@ -42,7 +43,7 @@ def google(texto, f, gemini=False):
     entrada = {'text': texto}
     if gemini:
         voz['modelName'] = 'gemini-2.5-flash-tts'; entrada['prompt'] = caso['voz']['instrucciones']
-    cuerpo = {'input': entrada, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR}}
+    cuerpo = {'input': entrada, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': a.velocidad}}
     cab = {'Content-Type': 'application/json', **({'X-Goog-Api-Key': clave} if clave else {})}
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=120))['audioContent']))
