@@ -1,0 +1,58 @@
+{
+  "id": "2-costa-contra-enel",
+  "titulo": "Costa contra <i>ENEL</i>",
+  "cierre": "¿Quién debería tener la última palabra: Luxemburgo o tu Tribunal Constitucional?",
+  "url": "Te leemos en comentarios · análisis completo en la web",
+  "pie": "¿Cambiar Europa por no pagar la luz? Costa contra ENEL (1964), la sentencia que puso el Derecho europeo por encima de las leyes nacionales. ¿Quién debería tener la última palabra? Te leemos.\n\nAnálisis completo en la web (enlace en el perfil).\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #EstudiantesDeDerecho",
+  "escenas": [
+    {
+      "fase": "gancho",
+      "escena": "despacho",
+      "dur": 4,
+      "frase": "¿Cambiar Europa por no pagar la <b>luz</b>?",
+      "voz": "¿Cambiar Europa por no pagar la luz? Un abogado italiano lo hizo."
+    },
+    {
+      "fase": "caso",
+      "escena": "central",
+      "dur": 5,
+      "frase": "Italia nacionaliza la <b>electricidad</b>",
+      "voz": "Milán, mil novecientos sesenta y cuatro. Italia nacionaliza la electricidad y Flaminio Costa cree que choca con el Tratado europeo. Su plan: no pagar la factura y llegar a un juez."
+    },
+    {
+      "fase": "explicacion",
+      "escena": "gobierno",
+      "dur": 5,
+      "frase": "Roma: la ley más <b>nueva</b> manda",
+      "voz": "Roma lo tenía claro: la ley es posterior al Tratado, así que manda la ley."
+    },
+    {
+      "fase": "explicacion",
+      "escena": "tribunal",
+      "dur": 5,
+      "frase": "Luxemburgo dijo <b>no</b>",
+      "voz": "Luxemburgo dijo que no. Al firmar el Tratado, los Estados limitaron su soberanía."
+    },
+    {
+      "fase": "explicacion",
+      "escena": "primacia",
+      "dur": 5,
+      "frase": "El Derecho europeo va <b>primero</b>",
+      "voz": "Ninguna ley nacional, por nueva que sea, pasa por encima del Derecho europeo. Es la primacía."
+    },
+    {
+      "fase": "cierre",
+      "escena": "hoy",
+      "dur": 5,
+      "frase": "Hoy el juez <b>aparta</b> la ley que choca",
+      "voz": "¿Y Costa? No frenó la nacionalización. Pero hoy, gracias a él, un juez debe apartar la ley que choque con Europa."
+    },
+    {
+      "fase": "cierre",
+      "escena": "fin",
+      "dur": 3,
+      "frase": "",
+      "voz": "¿Quién debería tener la última palabra: Luxemburgo o tu Constitucional?"
+    }
+  ]
+}
