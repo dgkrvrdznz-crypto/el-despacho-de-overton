@@ -25,8 +25,8 @@ export const Subtitulos: React.FC<{ palabras: Palabra[]; resaltar: string[] }> =
   const entra = interpolate(t, [g[0].s - 0.05, g[0].s + 0.08], [0.85, 1], clamp);
   return (
     <>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1080, height: 520, background: 'linear-gradient(transparent, rgba(10,8,6,.62) 30%, rgba(10,8,6,.62) 70%, transparent)' }} />
-    <div style={{ position: 'absolute', left: 70, right: 150, top: 1180, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 22px', transform: `scale(${entra})` }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1210, height: 460, background: 'linear-gradient(transparent, rgba(10,8,6,.62) 30%, rgba(10,8,6,.62) 70%, transparent)' }} />
+    <div style={{ position: 'absolute', left: 70, right: 150, top: 1300, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 22px', transform: `scale(${entra})` }}>
       {g.map((p, k) => {
         const activa = t >= p.s - 0.03; const ahora = t >= p.s - 0.03 && t < p.e;
         const esClave = clave.has(norm(p.w));

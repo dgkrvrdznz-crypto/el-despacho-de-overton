@@ -8,10 +8,10 @@ import { norm, ease, clamp } from './util';
 import { Fuentes } from './Fuentes';
 
 export const FPS = 30;
-export const COLA = 1.4; // segundos de cierre tras la voz
+export const COLA = 0.5; // segundos de cierre tras la voz (corto, para que el bucle enlace)
 export type Palabra = { w: string; s: number; e: number };
 export type Plano = { en: string; recurso: string; props: Record<string, unknown>; sonido?: string };
-export type Caso = { id: string; estetica: string; resaltar: string[]; planos: Plano[] };
+export type Caso = { id: string; estetica: string; resaltar: string[]; planos: Plano[]; musica?: Record<string, string> };
 export type ReelProps = { caso: Caso; palabras: { duracion: number; palabras: Palabra[] } };
 export type RecursoProps = { p: Record<string, unknown>; tema: Tema; dur: number; i: number };
 
@@ -56,11 +56,13 @@ export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
   const t0 = tiempos(caso.planos, palabras.palabras);
   const total = palabras.duracion + COLA;
   const ini = (k: number) => Math.round((k === 0 ? 0 : t0[k]) * FPS);
-  const fin = (k: number) => Math.round((k + 1 < t0.length ? t0[k + 1] : palabras.duracion + 0.3) * FPS);
+  const fin = (k: number) => Math.round((k + 1 < t0.length ? t0[k + 1] : total) * FPS);
   return (
     <AbsoluteFill style={{ backgroundColor: tema.fondo }}>
       <Fuentes />
       <Pelicula tema={tema}>
+        {/* Encuadre: la imagen ocupa del 9% al 63% del alto; debajo van los subtítulos y la interfaz de Instagram */}
+        <AbsoluteFill style={{ transform: 'translateY(90px) scale(1.12)' }}>
         {caso.planos.map((pl, k) => {
           const R = RECURSOS[pl.recurso];
           if (!R) throw new Error('Recurso desconocido: ' + pl.recurso);
@@ -72,14 +74,14 @@ export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
             </Sequence>
           );
         })}
+        </AbsoluteFill>
       </Pelicula>
       <Subtitulos palabras={palabras.palabras} resaltar={caso.resaltar} />
-      <Sequence from={Math.round((palabras.duracion + 0.25) * FPS)}><Sello tema={tema} /></Sequence>
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
-      <Audio src={staticFile('sonidos/musica.wav')} volume={(f) => interpolate(f, [0, 15, total * FPS - 30, total * FPS], [0, 0.16, 0.16, 0], clamp)} />
+      <Audio src={staticFile(caso.musica ? `${caso.id}/musica.wav` : 'sonidos/musica.wav')} volume={(f) => interpolate(f, [0, 6, total * FPS - 12, total * FPS], [0, caso.musica ? 0.5 : 0.16, caso.musica ? 0.5 : 0.16, 0], clamp)} />
       {caso.planos.map((pl, k) => pl.sonido && (
         <Sequence key={'s' + k} from={Math.max(0, ini(k) - 2)} durationInFrames={FPS * 2}>
-          <Audio src={staticFile(`sonidos/${pl.sonido}.wav`)} volume={0.55} />
+          <Audio src={staticFile(`sonidos/${pl.sonido}.wav`)} volume={0.4} />
         </Sequence>
       ))}
     </AbsoluteFill>

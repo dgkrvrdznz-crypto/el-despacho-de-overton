@@ -27,17 +27,17 @@
  ],
  "voz": {
   "instrucciones": "Narrador cómplice y con chispa. Más lento en remates y datos clave («Y cambió Europa», «Así que gano yo», «ni hablar»), pausa dramática antes y después del giro de Luxemburgo.",
-  "texto": "Este señor no pagó una factura de la luz. Y cambió Europa. Italia, 1962: el Gobierno nacionaliza la electricidad. Flaminio Costa, abogado y accionista de una eléctrica, tiene un plan: no pagar, y obligar a un juez a mirar esa ley. Italia responde: la ley es mía, y es más nueva que el Tratado. Así que gano yo. Y su Constitucional le da la razón. Pero el caso llega a Luxemburgo. Y el Tribunal de Justicia dice: ni hablar. Si una ley nueva bastara para saltarse el Tratado, el Tratado no valdría nada. Así nace la primacía: si chocan, gana el Derecho europeo. ¿Y Costa? La nacionalización siguió. Pero por su factura, hoy, si una ley española choca con una europea, gana la europea. ¿Debería un Parlamento poder saltarse lo pactado en Europa?",
+  "texto": "Este señor no pagó una factura de la luz. Y cambió Europa. Italia, 1962: el Gobierno nacionaliza la electricidad. Flaminio Costa, abogado y accionista de una eléctrica, tiene un plan: no pagar, y obligar a un juez a mirar esa ley. Italia responde: la ley es mía, y es más nueva que el Tratado. Así que gano yo. Y su Constitucional le da la razón. Pero el caso llega a Luxemburgo. Y el Tribunal de Justicia dice: ni hablar. Si una ley nueva bastara para saltarse el Tratado, el Tratado no valdría nada. Así nace la primacía: si chocan, gana el Derecho europeo. ¿Y Costa? La nacionalización siguió. Pero por su factura, si una ley española choca con una europea, gana la europea. ¿Debería un Parlamento poder saltarse lo pactado en Europa?",
   "frases": [
    {
     "t": "Este señor no pagó una factura de la luz.",
-    "vel": 1.1,
+    "vel": 1.0,
     "pausa": 0.15
    },
    {
     "t": "Y cambió Europa.",
     "vel": 1.0,
-    "pausa": 0.5
+    "pausa": 0.4
    },
    {
     "t": "Italia, 1962: el Gobierno nacionaliza la electricidad.",
@@ -46,7 +46,7 @@
    },
    {
     "t": "Flaminio Costa, abogado y accionista de una eléctrica, tiene un plan: no pagar, y obligar a un juez a mirar esa ley.",
-    "vel": 1.15,
+    "vel": 1.05,
     "pausa": 0.4
    },
    {
@@ -56,13 +56,13 @@
    },
    {
     "t": "Así que gano yo.",
-    "vel": 1.0,
+    "vel": 0.95,
     "pausa": 0.35
    },
    {
     "t": "Y su Constitucional le da la razón.",
     "vel": 1.15,
-    "pausa": 0.6
+    "pausa": 0.45
    },
    {
     "t": "Pero el caso llega a Luxemburgo.",
@@ -82,7 +82,7 @@
    {
     "t": "Así nace la primacía: si chocan, gana el Derecho europeo.",
     "vel": 1.1,
-    "pausa": 0.5
+    "pausa": 0.35
    },
    {
     "t": "¿Y Costa?",
@@ -95,7 +95,7 @@
     "pausa": 0.35
    },
    {
-    "t": "Pero por su factura, hoy, si una ley española choca con una europea, gana la europea.",
+    "t": "Pero por su factura, si una ley española choca con una europea, gana la europea.",
     "vel": 1.15,
     "pausa": 0.4
    },
@@ -272,6 +272,12 @@
     "texto": "Ninguna norma nacional, sea cual sea, puede imponerse al Derecho nacido del Tratado.",
     "subrayar": "sea cual sea"
    }
+  },
+  {
+   "en": "no valdría",
+   "recurso": "puzle",
+   "props": {},
+   "sonido": "piezas"
   },
   {
    "en": "Así nace",
