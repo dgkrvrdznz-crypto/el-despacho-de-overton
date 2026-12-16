@@ -1,0 +1,43 @@
+name: Instagram · prueba de conexión
+
+# Solo LEE datos de la cuenta (no publica nada). Comprueba qué host de la API corresponde al token,
+# que el token funciona y cuántas publicaciones quedan en la ventana de 24 h.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/instagram-prueba.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comprobar token y cuenta
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -u
+          if [ -z "$IG_TOKEN" ] || [ -z "$IG_USER_ID" ]; then echo "Faltan los secretos IG_TOKEN o IG_USER_ID"; exit 1; fi
+          case "$IG_TOKEN" in
+            IGAA*) HOST=graph.instagram.com; echo "Tipo de token: inicio de sesión de Instagram (IGAA…) → $HOST";;
+            EAA*)  HOST=graph.facebook.com;  echo "Tipo de token: inicio de sesión de Facebook (EAA…) → $HOST";;
+            *)     HOST=graph.instagram.com; echo "Prefijo de token desconocido; se prueba $HOST";;
+          esac
+          echo "Longitud del token: ${#IG_TOKEN} caracteres"
+          V=v23.0
+          if [ "$HOST" = graph.instagram.com ]; then
+            echo "--- /me"
+            curl -s "https://$HOST/$V/me?fields=user_id,username,account_type,media_count" -H "Authorization: Bearer $IG_TOKEN" | tee me.json; echo
+          else
+            echo "--- /{ig-user-id}"
+            curl -s "https://$HOST/$V/$IG_USER_ID?fields=id,username,media_count&access_token=$IG_TOKEN" | tee me.json; echo
+          fi
+          echo "--- límite de publicación (24 h)"
+          curl -s "https://$HOST/$V/$IG_USER_ID/content_publishing_limit?fields=config,quota_usage&access_token=$IG_TOKEN"; echo
+          if grep -q '"error"' me.json; then echo "El token NO funciona en $HOST"; exit 1; fi
+          echo "Conexión correcta."
