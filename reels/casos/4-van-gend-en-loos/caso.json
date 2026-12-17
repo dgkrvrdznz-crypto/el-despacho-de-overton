@@ -29,7 +29,7 @@
    {
     "t": "Y acabó dándote derechos a ti.",
     "vel": 0.95,
-    "pausa": 0.5
+    "pausa": 0.4
    },
    {
     "t": "Países Bajos, 1960. Van Gend en Loos importa un producto químico desde Alemania.",
@@ -37,7 +37,7 @@
     "pausa": 0.25
    },
    {
-    "t": "Y la aduana le sube el arancel del tres al ocho por ciento.",
+    "t": "Y la aduana le sube el arancel.",
     "vel": 1.08,
     "pausa": 0.3
    },
@@ -54,12 +54,12 @@
    {
     "t": "Hasta el Abogado General les da la razón.",
     "vel": 1.05,
-    "pausa": 0.6
+    "pausa": 0.4
    },
    {
     "t": "Pero en 1963, el Tribunal de Justicia les lleva la contraria.",
     "vel": 1.05,
-    "pausa": 0.5
+    "pausa": 0.4
    },
    {
     "t": "Europa es un nuevo ordenamiento jurídico, y sus sujetos también son las personas.",
@@ -74,20 +74,20 @@
    {
     "t": "Así nace el efecto directo.",
     "vel": 0.95,
-    "pausa": 0.5
+    "pausa": 0.4
    },
    {
-    "t": "Hoy, si una norma europea clara te da un derecho, puedes pedirlo ante un juez en España, aunque el Gobierno no haya hecho nada.",
+    "t": "Hoy puedes pedir ese derecho ante un juez en España, aunque el Gobierno no haya hecho nada.",
     "vel": 1.12,
     "pausa": 0.4
    },
    {
-    "t": "¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?",
+    "t": "¿Deberías poder exigir tus derechos europeos aunque tu Gobierno no quiera?",
     "vel": 1.05,
     "pausa": 0.0
    }
   ],
-  "texto": "Una empresa pagó un ocho por ciento en vez de un tres. Y acabó dándote derechos a ti. Países Bajos, 1960. Van Gend en Loos importa un producto químico desde Alemania. Y la aduana le sube el arancel del tres al ocho por ciento. Pero el Tratado europeo prohibía subir aranceles entre socios. Los Gobiernos responden: el Tratado es un pacto entre Estados. Una empresa no pinta nada. Hasta el Abogado General les da la razón. Pero en 1963, el Tribunal de Justicia les lleva la contraria. Europa es un nuevo ordenamiento jurídico, y sus sujetos también son las personas. Si una norma europea es clara e incondicional, cualquiera puede invocarla ante un juez. Así nace el efecto directo. Hoy, si una norma europea clara te da un derecho, puedes pedirlo ante un juez en España, aunque el Gobierno no haya hecho nada. ¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?"
+  "texto": "Una empresa pagó un ocho por ciento en vez de un tres. Y acabó dándote derechos a ti. Países Bajos, 1960. Van Gend en Loos importa un producto químico desde Alemania. Y la aduana le sube el arancel. Pero el Tratado europeo prohibía subir aranceles entre socios. Los Gobiernos responden: el Tratado es un pacto entre Estados. Una empresa no pinta nada. Hasta el Abogado General les da la razón. Pero en 1963, el Tribunal de Justicia les lleva la contraria. Europa es un nuevo ordenamiento jurídico, y sus sujetos también son las personas. Si una norma europea es clara e incondicional, cualquiera puede invocarla ante un juez. Así nace el efecto directo. Hoy puedes pedir ese derecho ante un juez en España, aunque el Gobierno no haya hecho nada. ¿Deberías poder exigir tus derechos europeos aunque tu Gobierno no quiera?"
  },
  "resaltar": [
   "ocho",
@@ -111,7 +111,7 @@
   "giro": "Pero en",
   "golpe": "Así nace",
   "calma": "Hoy",
-  "final": "Debería"
+  "final": "Deberías"
  },
  "planos": [
   {
@@ -252,7 +252,7 @@
    "sonido": "golpe"
   },
   {
-   "en": "Debería",
+   "en": "Deberías",
    "recurso": "encuesta",
    "props": {
     "texto": "¿Exigir tus derechos europeos aunque tu Gobierno no quiera?"
@@ -260,5 +260,5 @@
    "sonido": "corte"
   }
  ],
- "pie": "Una empresa pagó un 8 % en vez de un 3 %... y acabó dándote derechos a ti. Van Gend en Loos (1963): la sentencia que creó el efecto directo del Derecho europeo.\n\n¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil). Las fichas del vídeo son resúmenes, no citas literales.\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #HistoriaDelDerecho"
+ "pie": "Una empresa pagó un 8 % en vez de un 3 %... y acabó dándote derechos a ti. Van Gend en Loos (1963): la sentencia que creó el efecto directo del Derecho europeo.\n\n¿Deberías poder exigir tus derechos europeos aunque tu Gobierno no quiera?\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil). Las fichas del vídeo son resúmenes, no citas literales.\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #HistoriaDelDerecho"
 }

@@ -32,20 +32,21 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
         run: |
           cd reels
-          CASO="${{ inputs.caso }}"
-          # en un push: el caso cuyo caso.json ha cambiado en el último commit
-          [ -z "$CASO" ] && CASO=$(git diff --name-only HEAD~1 HEAD -- casos | sed -n 's#^reels/casos/\([^/]*\)/.*#\1#p' | head -1)
-          [ -z "$CASO" ] && CASO=2-costa-contra-enel
-          echo "Caso: $CASO"
-          python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
-          echo "CASO=$CASO" >> "$GITHUB_ENV"
+          CASOS="${{ inputs.caso }}"
+          # en un push: TODOS los casos cuyo caso.json ha cambiado en el último commit
+          [ -z "$CASOS" ] && CASOS=$(git diff --name-only HEAD~1 HEAD -- casos | sed -n 's#^reels/casos/\([^/]*\)/.*#\1#p' | sort -u)
+          [ -z "$CASOS" ] && CASOS=2-costa-contra-enel
+          mkdir -p ../salida-voz
+          for CASO in $CASOS; do
+            echo "Caso: $CASO"
+            python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+            mkdir -p "../salida-voz/$CASO"
+            cp "public/$CASO/voz.wav" "public/$CASO/palabras.json" "public/$CASO/informe-voz.txt" "../salida-voz/$CASO/"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: voz-${{ matrix.voz }}
-          path: |
-            reels/public/${{ env.CASO }}/voz.wav
-            reels/public/${{ env.CASO }}/palabras.json
-            reels/public/${{ env.CASO }}/informe-voz.txt
+          path: salida-voz/
 
   # Guarda las voces en reels/voces/ de la misma rama de trabajo (claude/…) para bajarlas con git.
   # Autorizado por Bitan el 16-12-2026. Nunca escribe en main.
@@ -58,12 +59,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { path: reels/voces/ultima }
+        with: { path: reels/voces/casos }  # queda en reels/voces/casos/voz-<Voz>/<caso>/
       - name: Guardar en la rama de trabajo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f reels/voces/ultima
+          git add -f reels/voces/casos
           git commit -qm "Voces generadas (ejecución ${{ github.run_id }})"
-          git pull --rebase -q origin "${{ github.ref_name }}"
+          git pull --rebase -X theirs -q origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"

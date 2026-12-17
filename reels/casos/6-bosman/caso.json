@@ -1,0 +1,271 @@
+{
+ "id": "6-bosman",
+ "estetica": "estadio",
+ "tipo": "analisis",
+ "analisis": "6",
+ "ficha": {
+  "fuente": "Análisis de la web (analisis/6-bosman) y sentencia TJ 15-12-1995, Bosman, asunto C-415/93, ECLI:EU:C:1995:463",
+  "datos": [
+   "Contrato con el RC Lieja terminaba el 30-06-1990; oferta de renovación con sueldo mucho más bajo",
+   "Lista de traspasos con compensación de casi 12 millones de francos belgas",
+   "Fichaje por el US Dunkerque fallido: el RC Lieja no envió el certificado de transferencia",
+   "El Tribunal de Apelación de Lieja preguntó al TJ por las indemnizaciones de traspaso y los cupos",
+   "TJ 1995: el fútbol profesional como actividad económica está sometido a la libre circulación de trabajadores; fin de cupos de comunitarios (regla 3+2 de la UEFA de 1991)",
+   "La Liga: los jugadores de la UE no ocupan plaza de extranjero"
+  ],
+  "simplificaciones": [
+   "«Demanda al club, a la federación belga y a la UEFA»: el litigio nacional se dirigió contra ellos",
+   "«Cobrar por un jugador sin contrato que se va a otro país de la Unión»: la sentencia afecta a traspasos entre Estados miembros de jugadores al final de su contrato"
+  ]
+ },
+ "ganchos": [
+  "Un futbolista se negó a cobrar menos. Y cambió el fútbol europeo para siempre."
+ ],
+ "voz": {
+  "instrucciones": "Narrador de crónica deportiva contenida; pausa tras «sin equipo»; golpe en «le da la razón».",
+  "frases": [
+   {
+    "t": "Un futbolista se negó a cobrar menos.",
+    "vel": 1.0,
+    "pausa": 0.2
+   },
+   {
+    "t": "Y cambió el fútbol europeo para siempre.",
+    "vel": 0.95,
+    "pausa": 0.4
+   },
+   {
+    "t": "Bélgica, 1990. Jean-Marc Bosman acaba contrato con el RC Lieja.",
+    "vel": 1.12,
+    "pausa": 0.25
+   },
+   {
+    "t": "El club le ofrece seguir cobrando mucho menos. Él dice que no.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Así que el club lo pone en venta por casi doce millones de francos belgas.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Un club francés quiere ficharlo, pero el Lieja nunca envía el certificado.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y Bosman se queda sin equipo.",
+    "vel": 0.95,
+    "pausa": 0.4
+   },
+   {
+    "t": "Entonces demanda al club, a la federación belga y a la UEFA.",
+    "vel": 1.08,
+    "pausa": 0.4
+   },
+   {
+    "t": "En 1995, el Tribunal de Justicia le da la razón.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "El fútbol profesional es un trabajo, y los trabajadores europeos circulan libres.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "Se acabó pagar por un jugador sin contrato que cambia de país en la Unión.",
+    "vel": 1.1,
+    "pausa": 0.25
+   },
+   {
+    "t": "Y se acabaron los cupos de comunitarios, como el tres más dos.",
+    "vel": 1.1,
+    "pausa": 0.4
+   },
+   {
+    "t": "Hoy, en La Liga, un jugador comunitario no ocupa plaza de extranjero.",
+    "vel": 1.08,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Debería el fútbol tener reglas propias, o es un trabajo más?",
+    "vel": 1.0,
+    "pausa": 0.3
+   }
+  ],
+  "texto": "Un futbolista se negó a cobrar menos. Y cambió el fútbol europeo para siempre. Bélgica, 1990. Jean-Marc Bosman acaba contrato con el RC Lieja. El club le ofrece seguir cobrando mucho menos. Él dice que no. Así que el club lo pone en venta por casi doce millones de francos belgas. Un club francés quiere ficharlo, pero el Lieja nunca envía el certificado. Y Bosman se queda sin equipo. Entonces demanda al club, a la federación belga y a la UEFA. En 1995, el Tribunal de Justicia le da la razón. El fútbol profesional es un trabajo, y los trabajadores europeos circulan libres. Se acabó pagar por un jugador sin contrato que cambia de país en la Unión. Y se acabaron los cupos de comunitarios, como el tres más dos. Hoy, en La Liga, un jugador comunitario no ocupa plaza de extranjero. ¿Debería el fútbol tener reglas propias, o es un trabajo más?"
+ },
+ "resaltar": [
+  "cobrar menos",
+  "para siempre",
+  "1990",
+  "no",
+  "doce millones",
+  "certificado",
+  "sin equipo",
+  "1995",
+  "razón",
+  "trabajo",
+  "libres",
+  "contrato",
+  "tres más dos",
+  "extranjero",
+  "reglas"
+ ],
+ "musica": {
+  "giro": "En 1995",
+  "golpe": "El fútbol profesional",
+  "calma": "Hoy",
+  "final": "Debería"
+ },
+ "planos": [
+  {
+   "en": "Un futbolista",
+   "recurso": "camiseta",
+   "props": {
+    "num": "9",
+    "nombre": "BOSMAN",
+    "texto": "Dijo que no"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y cambió",
+   "recurso": "campo",
+   "props": {
+    "texto": "Y cambió el fútbol europeo"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Bélgica",
+   "recurso": "camiseta",
+   "props": {
+    "num": "1990",
+    "color": "#2b2b2b",
+    "texto": "Fin de contrato"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "El club le",
+   "recurso": "sueldo",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "Así que el",
+   "recurso": "traspaso",
+   "props": {
+    "jugador": "Jean-Marc Bosman",
+    "cifra": 12,
+    "prefijo": "Casi ",
+    "unidad": "millones de francos belgas"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Un club francés",
+   "recurso": "sobre",
+   "props": {
+    "desde": "RC Lieja",
+    "hasta": "US Dunkerque"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Y Bosman se",
+   "recurso": "marcador",
+   "props": {
+    "titulo": "TEMPORADA 1990-91",
+    "filas": [
+     [
+      "Bosman",
+      "SIN EQUIPO"
+     ]
+    ]
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Entonces demanda",
+   "recurso": "escudos",
+   "props": {
+    "nombres": [
+     "Su club",
+     "Federación belga",
+     "UEFA"
+    ]
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "En 1995",
+   "recurso": "tarjeta",
+   "props": {
+    "quien": "Tribunal de Justicia · 15-12-1995",
+    "texto": "Le da la razón a Bosman"
+   },
+   "sonido": "silbato"
+  },
+  {
+   "en": "El fútbol profesional",
+   "recurso": "campo",
+   "props": {
+    "texto": "Libre circulación de trabajadores"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Se acabó",
+   "recurso": "tarjeta",
+   "props": {
+    "quien": "Fin de contrato",
+    "texto": "Traspaso pagado por un jugador libre"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y se acabaron",
+   "recurso": "cupo",
+   "props": {
+    "antes": "Regla 3 + 2",
+    "despues": "Sin cupo para la UE"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Hoy",
+   "recurso": "marcador",
+   "props": {
+    "titulo": "LA LIGA HOY",
+    "filas": [
+     [
+      "Jugador de la UE",
+      "NO CUENTA"
+     ],
+     [
+      "Plaza de extranjero",
+      "SOLO NO UE"
+     ]
+    ]
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Debería",
+   "recurso": "porterias",
+   "props": {
+    "texto": "¿El fútbol, reglas propias?",
+    "opciones": [
+     "Reglas propias",
+     "Un trabajo más"
+    ]
+   },
+   "sonido": "corte"
+  }
+ ],
+ "pie": "Un futbolista se negó a cobrar menos... y cambió el fútbol europeo para siempre. Bosman (1995): la sentencia que acabó con los traspasos de jugadores sin contrato entre países de la UE y con los cupos de comunitarios.\n\n¿Debería el fútbol tener reglas propias, o es un trabajo más?\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil). Las fichas del vídeo son resúmenes, no citas literales.\n\n#DerechoEuropeo #UniónEuropea #TJUE #Fútbol #Bosman"
+}

@@ -587,10 +587,170 @@ const Encuesta: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio fútbol (17-12, Bosman) ———
+const Camisa: React.FC<{ color: string; num: string; nombre?: string; w?: number }> = ({ color, num, nombre, w = 420 }) => (
+  <svg width={w} height={w * 1.05} viewBox="0 0 400 420">
+    <path d="M120 20 L160 10 Q200 40 240 10 L280 20 L390 80 L350 160 L310 140 L310 410 L90 410 L90 140 L50 160 L10 80 Z" fill={color} stroke="rgba(0,0,0,.35)" strokeWidth={6} />
+    {nombre && <text x={200} y={150} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={44} fill="#fff" letterSpacing="4">{nombre}</text>}
+    <text x={200} y={nombre ? 320 : 290} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={170} fill="#fff">{num}</text>
+  </svg>
+);
+const Focos: React.FC<{ tema: any }> = ({ tema }) => (
+  <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+    <defs><radialGradient id="foco"><stop offset="0" stopColor="#fff" stopOpacity=".35" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient></defs>
+    <circle cx={120} cy={80} r={520} fill="url(#foco)" /><circle cx={960} cy={80} r={520} fill="url(#foco)" />
+    {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={0} y={1000 + i * 80} width={1080} height={40} fill={tema.tierra} opacity={0.5} />)}
+  </svg>
+);
+
+// Camiseta: la camiseta de espaldas que gira hacia cámara
+const Camiseta: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const r = interpolate(f, [0, 16], [90, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      <div style={{ position: 'absolute', left: 330, top: 300, transform: `perspective(1400px) rotateY(${r}deg)` }}><Camisa color={(p.color as string) || tema.acento} num={(p.num as string) || '7'} nombre={p.nombre as string} /></div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 110, color: tema.papel, opacity: ease(f, 12, 20) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Sueldo: una barra de sueldo que se desploma
+const Sueldo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const h = interpolate(f, [8, 20], [560, 150], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const n = ease(f, 20, 26);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 120, right: 120, top: 180, ...{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.papel, textAlign: 'center' } }}>Oferta de renovación</div>
+      {[['Antes', 560, tema.suave], ['Ahora', h, tema.acento]].map(([t, hh, c], i) => (
+        <div key={t as string} style={{ position: 'absolute', left: 230 + i * 360, bottom: 860, width: 260, height: hh as number, background: c as string, borderRadius: '20px 20px 0 0' }}>
+          <div style={{ position: 'absolute', bottom: -90, width: '100%', textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 56, color: tema.papel }}>{t as string}</div></div>))}
+      <div style={{ position: 'absolute', left: 560, top: 640, fontFamily: 'Outfit', fontWeight: 800, fontSize: 120, color: tema.papel, opacity: n, transform: `rotate(-8deg) scale(${ease(f, 20, 26, 1.6, 1)})` }}>NO</div>
+    </Oscuro>
+  );
+};
+
+// Traspaso: pizarra de fichajes con el precio que va subiendo
+const Traspaso: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const v = Math.round(interpolate(f, [6, 24], [0, p.cifra as number], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 80, right: 80, top: 260, background: '#111', borderRadius: 24, border: '10px solid #333', padding: 50, transform: `translateY(${ease(f, 0, 8, -900, 0)}px)` }}>
+        <div style={{ fontFamily: tema.maquina, fontSize: 46, color: '#F2C14E', letterSpacing: '0.2em' }}>LISTA DE TRASPASOS</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 96, color: '#fff', marginTop: 30 }}>{p.jugador as string}</div>
+        <div style={{ fontFamily: tema.maquina, fontSize: 150, color: '#F2C14E', marginTop: 30 }}>{(p.prefijo as string) || ''}{v.toLocaleString('es-ES')}</div>
+        <div style={{ fontFamily: 'Outfit', fontSize: 54, color: '#ccc' }}>{p.unidad as string}</div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Sobre: un sobre de «certificado» que nunca sale: el matasellos dice NO ENVIADO
+const Sobre: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const tiembla = f > 14 ? Math.sin(f * 2.2) * 6 * (1 - ease(f, 14, 26)) : 0;
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 160, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.papel }}>{p.desde as string} → {p.hasta as string}</div>
+      <div style={{ position: 'absolute', left: 140, top: 380, width: 800, height: 500, background: '#efe6cf', boxShadow: '0 30px 60px rgba(0,0,0,.5)', transform: `translateX(${tiembla}px) rotate(-3deg)` }}>
+        <svg width={800} height={500} style={{ position: 'absolute' }}><path d="M0 0 L400 260 L800 0" fill="none" stroke="#c9bb98" strokeWidth={6} /></svg>
+        <div style={{ position: 'absolute', left: 50, bottom: 50, fontFamily: tema.maquina, fontSize: 40, color: '#3a3226' }}>Certificado de transferencia</div>
+        <div style={{ position: 'absolute', right: 40, top: 60, border: `10px solid ${tema.acento}`, color: tema.acento, fontFamily: 'Outfit', fontWeight: 800, fontSize: 70, padding: '6px 24px', transform: `rotate(12deg) scale(${ease(f, 12, 18, 2, 1)})`, opacity: ease(f, 12, 15) }}>NO ENVIADO</div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Escudos: tres escudos genéricos (sin logotipos) que caen como demandados
+const Escudos: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ns = p.nombres as string[];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: tema.maquina, fontSize: 56, letterSpacing: '0.25em', color: tema.acento }}>DEMANDADOS</div>
+      {ns.map((n, i) => <div key={n} style={{ position: 'absolute', left: 60 + i * 330, top: 420, width: 300, transform: `translateY(${ease(f, i * 5, i * 5 + 10, -1000, 0)}px) rotate(${(i - 1) * 4}deg)` }}>
+        <svg width={300} height={360} viewBox="0 0 300 360"><path d="M20 20 H280 V170 Q280 300 150 350 Q20 300 20 170 Z" fill={tema.papel} stroke={tema.suave} strokeWidth={10} /><path d="M60 60 H240 V160 Q240 250 150 290 Q60 250 60 160Z" fill={[tema.acento, '#1f3a8a', '#CAA328'][i % 3]} opacity={0.85} /></svg>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 48, color: tema.papel, marginTop: 20, lineHeight: 1.05 }}>{n}</div></div>)}
+    </Oscuro>
+  );
+};
+
+// Tarjeta: un brazo de árbitro saca la tarjeta roja a algo
+const Tarjeta: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const y = interpolate(f, [0, 10], [900, 0], { ...clamp, easing: Easing.out(Easing.back(1.3)) });
+  const roja = p.color !== 'amarilla';
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: tema.maquina, fontSize: 48, color: tema.suave, letterSpacing: '0.15em' }}>{p.quien as string}</div>
+      <div style={{ position: 'absolute', left: 380, top: 300, transform: `translateY(${y}px) rotate(8deg)` }}>
+        <div style={{ width: 320, height: 450, borderRadius: 24, background: roja ? '#E5172F' : '#F5C518', boxShadow: '0 30px 60px rgba(0,0,0,.5)' }} />
+        <div style={{ width: 120, height: 400, background: '#111', margin: '-60px 0 0 100px', borderRadius: 30 }} />
+      </div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 96, lineHeight: 1.05, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Campo: vista cenital del césped; jugadores cruzan las líneas de países libremente
+const Campo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ps = (p.paises as string[]) || ['ES', 'FR', 'BE', 'DE', 'IT'];
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {Array.from({ length: 10 }).map((_, i) => <rect key={i} x={90} y={200 + i * 90} width={900} height={90} fill={i % 2 ? '#1d5a3a' : '#22663f'} />)}
+        <rect x={90} y={200} width={900} height={900} fill="none" stroke="#fff" strokeWidth={8} /><line x1={90} y1={650} x2={990} y2={650} stroke="#fff" strokeWidth={6} /><circle cx={540} cy={650} r={110} fill="none" stroke="#fff" strokeWidth={6} />
+        {ps.map((n, i) => { const k = ((f * 0.025 + i / ps.length) % 1); const x = 140 + k * 800; const y = 260 + i * 170;
+          return <g key={n}><circle cx={x} cy={y} r={42} fill={['#E5172F', '#1f3a8a', '#F5C518', '#fff', '#30A46C'][i % 5]} stroke="#111" strokeWidth={5} /><text x={x} y={y + 13} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={34} fill="#111">{n}</text></g>; })}
+      </svg>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 80, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 80, color: tema.papel, opacity: ease(f, 4, 12) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Cupo: once camisetas; solo 3 + 2 extranjeros podían jugar; luego se encienden todas
+const Cupo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const libre = ease(f, 26, 34);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 90, color: tema.papel }}>{libre > 0.5 ? (p.despues as string) : (p.antes as string)}</div>
+      {Array.from({ length: 11 }).map((_, i) => { const ext = i >= 6; const vale = i >= 6 && i < 11; const on = !ext || libre > 0.5 || i < 9;
+        return <div key={i} style={{ position: 'absolute', left: 90 + (i % 4) * 230, top: 360 + Math.floor(i / 4) * 250, opacity: ease(f, i, i + 5) * (on ? 1 : 0.2), filter: on ? 'none' : 'grayscale(1)' }}>
+          <Camisa color={ext ? '#1f3a8a' : tema.acento} num={String(i + 1)} w={180} />{vale && !on && <div style={{ position: 'absolute', left: 50, top: 50, fontSize: 90, color: '#fff' }}>✕</div>}</div>; })}
+    </Oscuro>
+  );
+};
+
+// Marcador: un marcador de estadio con dos filas
+const Marcador: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const fs = p.filas as [string, string][];
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 280, background: '#0a0a0a', border: '12px solid #2c2c2c', borderRadius: 20, padding: '40px 40px' }}>
+        <div style={{ fontFamily: tema.maquina, fontSize: 48, color: '#F2C14E', textAlign: 'center', letterSpacing: '0.2em' }}>{p.titulo as string}</div>
+        {fs.map(([a, b], i) => <div key={a} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 40, opacity: ease(f, 6 + i * 6, 12 + i * 6) }}>
+          <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 58, color: '#fff', maxWidth: 560, lineHeight: 1.05 }}>{a}</div>
+          <div style={{ fontFamily: tema.maquina, fontSize: 64, color: i ? '#30A46C' : '#E5172F' }}>{b}</div></div>)}
+      </div>
+    </Oscuro>
+  );
+};
+
+// Porterías: la pregunta final con dos porterías como respuestas
+const Porterias: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ops = p.opciones as string[]; const bx = interpolate(f, [10, 40], [540, 540 + Math.sin(f / 9) * 260], clamp);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 160, textAlign: 'center', fontFamily: tema.titulares, fontSize: 92, lineHeight: 1.05, color: tema.papel, opacity: ease(f, 0, 8) }}>{p.texto as string}</div>
+      {ops.map((o, i) => <div key={o} style={{ position: 'absolute', left: 80 + i * 480, top: 560, width: 440 }}>
+        <svg width={440} height={260}><rect x={10} y={10} width={420} height={240} fill="none" stroke="#fff" strokeWidth={14} />{Array.from({ length: 8 }).map((_, k) => <line key={k} x1={10 + k * 60} y1={10} x2={10 + k * 60} y2={250} stroke="#fff" strokeOpacity={0.3} strokeWidth={3} />)}</svg>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 56, color: tema.papel, marginTop: 20, lineHeight: 1.05 }}>{o}</div></div>)}
+      <div style={{ position: 'absolute', left: bx - 45, top: 990, width: 90, height: 90, borderRadius: 45, background: '#fff', border: '6px solid #111', opacity: ease(f, 8, 12) }} />
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
   puzle: (props) => <Mapa {...props} p={{ ...props.p, modo: 'puzle' }} />, bloques: Bloques, pregunta: Pregunta,
   gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca, movil: Movil, lista: Lista,
   contador: Contador, carnet: Carnet, aduana: Aduana, atriles: Atriles, tachado: Tachado, puerta: Puerta, invoca: Invoca, candado: Candado, encuesta: Encuesta,
+  camiseta: Camiseta, sueldo: Sueldo, traspaso: Traspaso, sobre: Sobre, escudos: Escudos, tarjeta: Tarjeta, campo: Campo, cupo: Cupo, marcador: Marcador, porterias: Porterias,
 };

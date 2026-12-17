@@ -56,3 +56,8 @@ for k in range(int(dur / beat * 2)):
 pad = sum(np.sin(2 * np.pi * f * tt + 0.3 * np.sin(2 * np.pi * 0.1 * tt)) for f in (110, 164.8, 220)) * 0.08
 guardar('musica', bajo + tic * 0.25 + pad, 0.5)
 print('ok', sorted(p.name for p in D.glob('*.wav')))
+
+# silbato de árbitro (Bosman, 17-12)
+_t = np.arange(seg(0.7)) / SR
+silbato = np.sin(2 * np.pi * (2900 + 120 * np.sin(2 * np.pi * 28 * _t)) * _t) * np.minimum(1, _t * 40) * np.minimum(1, (0.7 - _t) * 12)
+guardar('silbato', silbato, 0.35)
