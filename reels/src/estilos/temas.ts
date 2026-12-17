@@ -20,6 +20,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'none', grano: 0.06, vineta: 0.55, parpadeo: 0, centro: '#17402b', tierra: '#1f4a33',
   },
+  cumbre: {
+    nombre: 'Noche de cumbre en Bruselas: azul noche, oro y mesa redonda', fondo: '#0a1230', papel: '#F4EFE2', tinta: '#0a1230', acento: '#E8B83A', suave: '#8C9AC9',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.55, parpadeo: 0, centro: '#16224f', tierra: '#1d2c63',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

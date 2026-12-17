@@ -746,6 +746,100 @@ const Porterias: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio cumbre (17-12, despedida en el Consejo Europeo) ———
+// Mesa27: la mesa redonda vista desde arriba con 27 sillas; una se ilumina y puede vaciarse o cambiar de ocupante
+const Mesa27: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'vacia'; const sel = 8;
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <ellipse cx={540} cy={640} rx={300} ry={300} fill="#5b3b22" stroke="#8b6a3e" strokeWidth={14} />
+        <ellipse cx={540} cy={640} rx={170} ry={170} fill={tema.fondo} />
+        {Array.from({ length: 27 }).map((_, i) => { const a = (i / 27) * Math.PI * 2 - Math.PI / 2; const x = 540 + Math.cos(a) * 390, y = 640 + Math.sin(a) * 390;
+          const es = i === sel; const k = ease(f, i * 0.6, i * 0.6 + 6);
+          const ocup = modo === 'vacia' ? (es ? 1 - ease(f, 18, 26) : 1) : modo === 'cambio' && es ? 1 : 1;
+          const col = es ? (modo === 'cambio' ? (f < 20 ? tema.suave : tema.acento) : tema.acento) : tema.suave;
+          return <g key={i} opacity={k} transform={`translate(${x} ${y})`}>
+            <rect x={-30} y={-30} width={60} height={60} rx={14} fill={es ? '#2a3a7a' : tema.centro} stroke={es ? tema.acento : 'none'} strokeWidth={6} />
+            <circle r={20} fill={col} opacity={ocup} transform={modo === 'cambio' && es ? `scale(${f < 20 ? 1 - ease(f, 12, 18) : ease(f, 20, 26)})` : undefined} />
+          </g>; })}
+      </svg>
+      {p.etiqueta && <div style={{ position: 'absolute', left: 60, right: 60, top: 1100, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 62, color: tema.papel, opacity: ease(f, 10, 18) }}>{p.etiqueta as string}</div>}
+    </Oscuro>
+  );
+};
+
+// Aplauso: oleada de manos que aplauden alrededor de un foco central
+const Aplauso: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame();
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 340, top: 360, width: 400, height: 400, borderRadius: 200, background: `radial-gradient(${tema.acento}55, transparent 70%)` }} />
+      {Array.from({ length: 14 }).map((_, i) => { const a = (i / 14) * Math.PI * 2; const x = 540 + Math.cos(a) * 360 - 50, y = 560 + Math.sin(a) * 300 - 50; const c = Math.abs(Math.sin((f + i * 3) / 2.2));
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, fontSize: 96, transform: `scale(${0.85 + 0.2 * c}) rotate(${(i % 2 ? 1 : -1) * 10 * c}deg)`, opacity: ease(f, i, i + 6) }}>👏</div>; })}
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1080, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 104, color: tema.papel, opacity: ease(f, 8, 16) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Interrogante: un signo de interrogación gigante que cae y rebota
+const Interrogante: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const y = interpolate(f, [0, 12], [-700, 0], { ...clamp, easing: Easing.out(Easing.bounce) });
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: tema.titulares, fontSize: 720, lineHeight: 1, color: tema.acento, transform: `translateY(${y}px) rotate(${Math.sin(f / 6) * 4}deg)` }}>?</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 80, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Brújula: la aguja gira y se fija en «rumbo»; debajo, lo que NO hacen tachado
+const Brujula: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const g = interpolate(f, [0, 20], [-200, 18], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <circle cx={540} cy={620} r={300} fill={tema.centro} stroke={tema.acento} strokeWidth={14} />
+        {['N', 'E', 'S', 'O'].map((l, i) => <text key={l} x={540 + Math.sin(i * Math.PI / 2) * 240} y={640 - Math.cos(i * Math.PI / 2) * 240} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={56} fill={tema.papel}>{l}</text>)}
+        <g transform={`rotate(${g} 540 620)`}><path d="M540 380 L575 620 L540 860 L505 620 Z" fill={tema.acento} /><path d="M540 620 L575 620 L540 860 L505 620 Z" fill={tema.papel} /></g>
+        <circle cx={540} cy={620} r={22} fill={tema.fondo} />
+      </svg>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center' }}>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.suave, textDecoration: f > 8 ? 'line-through' : 'none', textDecorationColor: '#E5484D', textDecorationThickness: 8 }}>{p.no as string}</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 96, color: tema.acento, opacity: ease(f, 14, 22) }}>{p.si as string}</div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Cartas: tres cartas que se voltean una a una (crisis, hitos)
+const Cartas: React.FC<RecursoProps> = ({ p, tema, dur }) => {
+  const f = useCurrentFrame(); const cs = p.cartas as [string, string][]; const paso = Math.max(8, Math.floor(dur / cs.length));
+  return (
+    <Oscuro tema={tema}>
+      {cs.map(([ico, t], i) => { const r = interpolate(f, [i * paso, i * paso + 8], [180, 0], clamp);
+        return <div key={t} style={{ position: 'absolute', left: 70 + i * 320, top: 380, width: 300, height: 460, perspective: 1200 }}>
+          <div style={{ width: '100%', height: '100%', borderRadius: 26, transform: `rotateY(${r}deg)`, background: r > 90 ? tema.centro : tema.papel, border: `6px solid ${tema.acento}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 40px rgba(0,0,0,.4)' }}>
+            {r <= 90 && <><div style={{ fontSize: 130 }}>{ico}</div><div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 46, color: tema.tinta, textAlign: 'center', marginTop: 20, lineHeight: 1.05, padding: '0 14px' }}>{t}</div></>}
+          </div></div>; })}
+    </Oscuro>
+  );
+};
+
+// Pila: credenciales de cumbre que se apilan mientras sube la cuenta
+const Pila: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const n = p.cifra as number; const v = Math.round(interpolate(f, [0, 24], [0, n], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const vis = Math.min(14, Math.round(v / n * 14));
+  return (
+    <Oscuro tema={tema}>
+      {Array.from({ length: vis }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 340 + (i % 2 ? 14 : -14), top: 900 - i * 38, width: 400, height: 120, borderRadius: 16, background: i % 3 === 0 ? tema.acento : tema.papel, border: `4px solid ${tema.fondo}`, transform: `rotate(${(i % 3 - 1) * 4}deg)`, boxShadow: '0 6px 12px rgba(0,0,0,.35)' }}>
+        <div style={{ fontFamily: tema.maquina, fontSize: 30, color: tema.tinta, padding: '14px 20px' }}>CUMBRE · BRUSELAS</div></div>)}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 160, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 200, color: tema.papel }}>{(p.prefijo as string) || ''}{v}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1100, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 58, color: tema.suave }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
@@ -753,4 +847,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca, movil: Movil, lista: Lista,
   contador: Contador, carnet: Carnet, aduana: Aduana, atriles: Atriles, tachado: Tachado, puerta: Puerta, invoca: Invoca, candado: Candado, encuesta: Encuesta,
   camiseta: Camiseta, sueldo: Sueldo, traspaso: Traspaso, sobre: Sobre, escudos: Escudos, tarjeta: Tarjeta, campo: Campo, cupo: Cupo, marcador: Marcador, porterias: Porterias,
+  mesa27: Mesa27, aplauso: Aplauso, interrogante: Interrogante, brujula: Brujula, cartas: Cartas, pila: Pila,
 };

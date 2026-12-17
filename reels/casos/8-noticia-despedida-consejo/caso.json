@@ -1,0 +1,201 @@
+{
+ "id": "8-noticia-despedida-consejo",
+ "estetica": "cumbre",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "Noticias del 17-12-2026 sobre la última cumbre de Sánchez y el vídeo homenaje del Consejo Europeo (Costa: «Ha sido un placer, Pedro»); art. 15 TUE (composición y funciones del Consejo Europeo)",
+  "datos": [
+   "El Consejo Europeo lo forman los jefes de Estado o de Gobierno de los 27, su presidente y la presidenta de la Comisión (art. 15.2 TUE)",
+   "No ejerce función legislativa; da los impulsos y define las orientaciones políticas generales (art. 15.1 TUE)",
+   "Sánchez, presidente del Gobierno desde junio de 2018: ~8,5 años de cumbres",
+   "El vídeo del Consejo habla de más de 70 cumbres formales e informales y cita Brexit, COVID-19, el marco financiero y Ucrania"
+  ],
+  "simplificaciones": [
+   "«Marcan el rumbo» resume «impulsos y orientaciones políticas generales»",
+   "No se valora la gestión: enfoque neutral"
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador informativo, cercano y neutral.",
+  "frases": [
+   {
+    "t": "Veintisiete líderes. Una silla que se queda vacía.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "El Consejo Europeo acaba de despedir a Pedro Sánchez en su última cumbre, con un vídeo y un aplauso.",
+    "vel": 1.08,
+    "pausa": 0.35
+   },
+   {
+    "t": "Pero, ¿qué es exactamente ese Consejo?",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Son los jefes de Estado o de Gobierno de los veintisiete países, más su presidente y la presidenta de la Comisión.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "No aprueban leyes. Marcan el rumbo de la Unión.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Y en ocho años y medio, esa mesa lo ha tenido todo.",
+    "vel": 1.05,
+    "pausa": 0.2
+   },
+   {
+    "t": "El Brexit. La pandemia y el fondo de recuperación. La guerra de Ucrania.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Según el propio Consejo, más de setenta cumbres.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "España tiene un asiento fijo en esa mesa, gobierne quien gobierne.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Lo que cambia es quién se sienta.",
+    "vel": 0.95,
+    "pausa": 0.4
+   },
+   {
+    "t": "Mándaselo a quien crea que en Europa solo mandan los de Bruselas.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Porque en esa mesa, uno de los veintisiete es el tuyo.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Veintisiete líderes. Una silla que se queda vacía. El Consejo Europeo acaba de despedir a Pedro Sánchez en su última cumbre, con un vídeo y un aplauso. Pero, ¿qué es exactamente ese Consejo? Son los jefes de Estado o de Gobierno de los veintisiete países, más su presidente y la presidenta de la Comisión. No aprueban leyes. Marcan el rumbo de la Unión. Y en ocho años y medio, esa mesa lo ha tenido todo. El Brexit. La pandemia y el fondo de recuperación. La guerra de Ucrania. Según el propio Consejo, más de setenta cumbres. España tiene un asiento fijo en esa mesa, gobierne quien gobierne. Lo que cambia es quién se sienta. Mándaselo a quien crea que en Europa solo mandan los de Bruselas. Porque en esa mesa, uno de los veintisiete es el tuyo."
+ },
+ "resaltar": [
+  "Veintisiete",
+  "vacía",
+  "última cumbre",
+  "aplauso",
+  "jefes de Estado",
+  "leyes",
+  "rumbo",
+  "ocho años",
+  "Brexit",
+  "pandemia",
+  "Ucrania",
+  "setenta",
+  "asiento fijo",
+  "quién se sienta",
+  "tuyo"
+ ],
+ "musica": {
+  "giro": "Pero,",
+  "golpe": "El Brexit.",
+  "calma": "España",
+  "final": "Mándaselo"
+ },
+ "planos": [
+  {
+   "en": "Veintisiete",
+   "recurso": "mesa27",
+   "props": {
+    "modo": "vacia"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "El Consejo",
+   "recurso": "aplauso",
+   "props": {
+    "texto": "«Ha sido un placer, Pedro»"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Pero,",
+   "recurso": "interrogante",
+   "props": {
+    "texto": "¿Qué es el Consejo Europeo?"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Son los",
+   "recurso": "mesa27",
+   "props": {
+    "modo": "todos",
+    "etiqueta": "27 jefes de Estado o de Gobierno + presidentes del Consejo y la Comisión"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "No aprueban",
+   "recurso": "brujula",
+   "props": {
+    "no": "Aprobar leyes",
+    "si": "Marcar el rumbo"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y en ocho",
+   "recurso": "cartas",
+   "props": {
+    "cartas": [
+     [
+      "🇬🇧",
+      "Brexit"
+     ],
+     [
+      "🦠",
+      "Pandemia y fondo de recuperación"
+     ],
+     [
+      "🇺🇦",
+      "Guerra de Ucrania"
+     ]
+    ]
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Según",
+   "recurso": "pila",
+   "props": {
+    "cifra": 70,
+    "prefijo": "+",
+    "sub": "cumbres, según el vídeo del Consejo"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "España tiene",
+   "recurso": "mesa27",
+   "props": {
+    "modo": "cambio",
+    "etiqueta": "España: asiento fijo"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "mesa27",
+   "props": {
+    "modo": "todos",
+    "etiqueta": "Uno de los 27 es el tuyo"
+   },
+   "sonido": "acorde"
+  }
+ ],
+ "pie": "27 líderes. Una silla que se queda vacía. El Consejo Europeo despidió este 17 de diciembre a Pedro Sánchez en su última cumbre, con un vídeo homenaje y un aplauso.\n\n¿Qué es el Consejo Europeo? Los jefes de Estado o de Gobierno de los 27, su presidente y la presidenta de la Comisión. No aprueban leyes: marcan el rumbo de la UE (art. 15 TUE). España tiene asiento fijo, gobierne quien gobierne.\n\nMándaselo a quien crea que en Europa solo mandan «los de Bruselas».\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #ConsejoEuropeo #Bruselas #Política #Europa"
+}
