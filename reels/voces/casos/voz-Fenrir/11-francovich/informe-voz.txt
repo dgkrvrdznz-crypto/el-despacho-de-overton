@@ -1,7 +1,5 @@
-Duración: 40.5 s · motor: google
-Palabras: 122 · diferencias detectadas: 5
-  guion «FOGASA.» → se oye «F -O -G -A -S -A.»
-  guion «Francovich,» → se oye «Frankovich»
+Duración: 40.8 s · motor: google
+Palabras: 122 · diferencias detectadas: 3
+  guion «Francovich,» → se oye «Frankovic»
   guion «treinta y cuatro» → se oye «34»
-  guion «quiebra,» → se oye «quiebras»
   guion «noventa y uno.» → se oye «91.»
