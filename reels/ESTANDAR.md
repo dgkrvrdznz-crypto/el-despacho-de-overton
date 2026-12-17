@@ -1,7 +1,7 @@
 # Estándar maestro de producción audiovisual
 
 Reels de El Despacho de Overton. Versión 1 (16-12-2026), escrita tras auditar el piloto de Costa contra ENEL.
-Se consulta antes de escribir cada guion y se repasa la sección 10 antes de entregar cada vídeo. Se actualiza tras cada auditoría.
+Se consulta antes de escribir cada guion y se repasa la sección 10 antes de entregar cada vídeo. Desde el 17-12 el método de trabajo (16 fases, puertas y rúbrica de 100) es el de la sección «Manual maestro». Se actualiza tras cada auditoría.
 
 Cada regla lleva su tipo:
 - **[R] Regla permanente**: no se rompe nunca.
@@ -19,7 +19,7 @@ Receta:
 3. **Planos** (unos 25, de 0,8 a 3 s), en este orden de funciones: portada con protagonista, objeto y titular → objeto con sello → mapa de contexto → mapa que se acerca al lugar con la fecha → imagen del hecho (torres eléctricas) → personaje con nombre y rol → rótulo «El plan» → objeto roto → juzgado con rótulo grande → duelo con siluetas reales de los países → línea temporal grande → sello del rival → ficha «En resumen» del primer tribunal → mapa con ruta → rótulo del tribunal decisivo → sello del remate → ficha «En resumen» de la sentencia (número y fecha reales) → mapa que se rompe → bloques de la regla → personaje resignado → objeto del principio (bucle) → balanza → hemiciclo con Sí/No y firma pequeña.
 4. **Encuadre**: imagen en el 9-63% del alto (capa escalada 1,12 y bajada 90 px), subtítulos de 3 palabras en el 68-80%, palabra activa en amarillo y palabras clave con fondo rojo.
 5. **Música**: `pipeline/musica.py` con anclas `musica` {giro, golpe, calma, final}: pizzicato en el caso, trémolo y redoble desde el giro, silencio y golpe orquestal en la palabra clave, piano en la calma, acorde abierto en la pregunta; atenuada 5 dB bajo la voz.
-6. **Cierre**: corte a 0,5 s del final de la voz, sin cola de marca. Sonoridad cerca de -17/-16 LUFS.
+6. **Cierre**: corte a 0,5 s del final de la voz, sin cola de marca. Sonoridad entre -16 y -14 LUFS (actualizado 17-12).
 7. **Pie de foto**: gancho, una línea de contexto, la pregunta, aviso de que las fichas son resúmenes, enlace en el perfil y 4-6 etiquetas.
 
 ## 1. Errores que nunca deben repetirse
@@ -79,7 +79,7 @@ Receta:
 ## 6. Música y sonido
 
 - [D] Música generada con `pipeline/musica.py` (FluidSynth + FluidR3_GM, licencia MIT), sincronizada con anclas `caso.musica`: subida desde el giro, silencio y golpe en la palabra clave, piano en la calma, acorde abierto en la pregunta.
-- [R] Música 12-15 dB por debajo de la voz y atenuada 5 dB mientras se habla. Total del vídeo cerca de -16 LUFS.
+- [R] Música 12-15 dB por debajo de la voz y atenuada 5 dB mientras se habla. Total del vídeo entre -16 y -14 LUFS, picos ≤ -1 dBTP.
 - [R] Efectos solo donde hay acción visible (sello, golpe, papel). Volumen 0,4.
 - [X] Sustituir los efectos sintéticos por grabaciones libres cuando Wikimedia Commons deje de limitar las peticiones.
 
@@ -114,14 +114,15 @@ Receta:
 
 1. Fechas, nombres y números de la voz y la pantalla coinciden con la ficha.
 2. Ningún resumen parece cita literal; cada ficha de sentencia lleva «En resumen», fecha y número.
-3. Duración 30-45 s; las cuatro fases caen en su tramo.
+3. Duración 30-45 s; las cuatro fases caen en su tramo (tramos finos en «Manual maestro › Guion»).
 4. Informe de voz: 0-1 diferencias inofensivas; ninguna frase clave por encima de 230 palabras por minuto.
 5. Hoja de fotogramas cada 0,5 s revisada: ningún texto cortado por los bordes, ninguno por debajo de 44 px, ningún plano quieto de más de 3 s.
 6. Cada texto en pantalla se puede leer entero en el tiempo que dura.
-7. Sonoridad entre -17 y -15 LUFS; música por debajo de la voz.
+7. Sonoridad entre -16 y -14 LUFS y picos ≤ -1 dBTP (manual maestro); música por debajo de la voz.
 8. Último fotograma: pregunta + símbolo y «eldespachodeoverton.es»; marca de agua visible durante el vídeo; sin cola muerta.
 9. Pie de foto escrito y revisado.
-10. Auditoría con puntuaciones de 1 a 10 en los 15 apartados; todo lo que quede por debajo de 8 se rehace si es viable, y lo que no, se explica.
+10. Rúbrica de 100 puntos (sección «Manual maestro»): ≥85 y mínimos cumplidos, ningún bloqueo; auditoría de entretenimiento con todas las reglas ≥8; informe por gravedad con segundo exacto.
+11. Plantilla F del manual: brief y ganchos puntuados en el caso, transiciones motivadas, mezcla ≤ -1 dBTP y -16/-14 LUFS, etiqueta de IA si hay recreación realista, MP4 reimportado y revisado.
 
 ## Retención y viralidad (Bitan, 17-12: «buena información, pero aburridos»)
 Referencia: vídeo de un creador que Bitan pasó el 17-12 (52 s, animación a pantalla completa, un corte cada ~2 s, una metáfora visual por frase). Se puntúa APARTE del resto y manda sobre él: si un apartado sale <8, se rehace el guion antes de producir.
@@ -148,6 +149,118 @@ Referencia: vídeo de un creador que Bitan pasó el 17-12 (52 s, animación a pa
 | Pregunta final | pregunta Sí/No | pregunta | encuesta | porterias |
 
 Recursos sin estrenar todavía: ninguno; inventar nuevos para el siguiente. Temas usados: noticiario (2, 4), alerta (3), institucional (0), estadio (6).
+
+## Manual maestro (Bitan, 17-12): método de producción y auditoría de 100 puntos
+
+Fuente: «Manual Maestro de Vídeos Cortos con IA» (PDF de Bitan, 35 págs., 17-12-2026; copia en project-files videos/referencias/Manual_Maestro_Videos_Cortos_IA.pdf). Se integra en este estándar; donde choca con una regla anterior, manda la resolución de la tabla «Conflictos resueltos». Todo lo anterior de este documento sigue vigente salvo lo que esa tabla cambia.
+
+### Jerarquía (orden para decidir cualquier conflicto)
+[R] 1) ley, derechos, seguridad y transparencia; 2) verdad y fuentes; 3) comprensión y legibilidad; 4) promesa y estructura narrativa (aquí entra la retención de Bitan); 5) imagen, voz y sonido; 6) optimización de plataforma y experimentos. Nunca se sacrifica un nivel superior para mejorar uno inferior. Si una métrica mejora a costa de la exactitud, se rechaza el cambio.
+
+### Orden obligatorio de trabajo (16 fases con «puerta»)
+[R] No se salta del tema al render. Cada fase deja algo revisable en `casos/<id>/` y no se pasa a la siguiente con un error crítico abierto:
+1. **Brief** (`brief.md`, plantilla A): pregunta central, audiencia y lo que ya sabe, idea que debe recordarse («al terminar, la persona podrá explicar que…»), promesa, evidencia, matiz que no se puede perder, ángulo, tono visual, riesgos (exactitud, derechos, IA) y métrica que queremos mejorar. **Una sola idea**; si salen tres conclusiones, el vídeo es demasiado amplio.
+2. **Investigación**: matriz de afirmaciones en `ficha.afirmaciones` (afirmación → fuente exacta con artículo/apartado → estado confirmada/parcial/no verificada → mantener/matizar/quitar). Fuentes primarias; la prensa solo como contexto. Interpretación propia se presenta como análisis, no como hecho.
+3. **Ángulo**: contradicción, caso breve, misterio, comparación, cronología, tres pasos o zoom (elegir a conciencia).
+4. **Ganchos**: 5-8 de familias distintas (contradicción, consecuencia, pregunta concreta, caso en frío/«imagina que…», prueba visual, mito/realidad, cuenta atrás, micro-misterio, comparación, acción visual). Puntuar cada uno de 1 a 5 en especificidad, tensión, interés para quien mira, prueba visual y pago (plantilla B, /25). Guardar en `ganchos` del caso.json con su nota.
+5. **Guion** para el oído: una oración = una acción mental, verbos en vez de sustantivos, siglas después del nombre completo, números escritos como se dicen.
+6. **Revisión**: prueba de economía: «si quito esta frase, ¿se rompe la comprensión o la promesa?». Si no, fuera. Si el asunto no cabe honestamente en 45 s, se cambia el ángulo o se parte en dos vídeos.
+7. **Dirección**: micro-biblia visual de 8-12 líneas en `brief.md` (paleta, materiales, luz, encuadre, realismo, textura, tipografía, movimiento, continuidad, prohibido) y 2-4 familias de transición para ese vídeo.
+8. **Storyboard** temporizado: cada plano con locución y palabra de énfasis, propósito (captar/situar/explicar/probar/emocionar/cerrar), visual, movimiento, grafismo, sonido y transición (en `planos` del caso.json).
+9. **Recursos**: registro de origen y licencia de cada imagen o clip (plantilla D) en `recursos.md`; prompts y modelo si es IA.
+10. **Voz**: generar, transcribir con Whisper y comparar con el guion; corregir y regenerar solo lo necesario.
+11. **Motion**: widgets que expliquen relaciones reales.
+12. **Sonido**: música y efectos con derechos comprobados.
+13. **Montaje**: primero voz y estructura sin música; luego pruebas e imágenes; luego widgets; luego transiciones y música; luego subtítulos.
+14. **Auditoría (QA)**: rúbrica de 100, bloqueos críticos, checklist y auditoría de entretenimiento.
+15. **Exportación** limpia para Instagram (y versión TikTok si algún día se publica allí).
+16. **Analítica**: ficha de rendimiento (plantilla del manual) en cuanto haya estadísticas.
+
+### Puertas (no se avanza si…)
+- G1 Verdad: hay una afirmación central sin fuente, una fecha sin comprobar o una excepción omitida.
+- G2 Guion: el gancho no se paga, hay más de una idea central o no cabe con una voz natural.
+- G3 Storyboard: hay frases sin función visual o imágenes genéricas.
+- G4 Recursos: artefactos de IA, texto generado deformado o personajes inconsistentes.
+- G5 Audio: pronunciación, mezcla, entonación o sincronía fallan.
+- G6 Montaje: no se entiende sin efectos, está sobrecargado o tiene pausas accidentales.
+- G7 Publicación: etiquetado, derechos, formato, zona segura o checklist sin verificar.
+
+### Guion
+- [R] Tramos de partida para 45 s: 0-1 s gancho verbal y visual; 1-5 s qué está en juego y qué se va a descubrir; 5-30 s dos o tres «beats» que cambian la comprensión; 30-40 s giro o revelación que paga el gancho; 40-45 s conclusión recordable y bucle.
+- [R] **Prueba de pago**: el final responde a la pregunta que abrió el gancho, sin necesidad de leer el pie.
+- [R] Lista negra de aperturas: «Hola, hoy vamos a hablar de…», «Quédate hasta el final», «¿Sabías que…?» sin dato concreto, presentación de marca, contexto histórico antes de la pregunta, «esto te va a volar la cabeza» sin revelación real.
+- [R] Nada de comillas para una cita aproximada: paráfrasis identificada.
+
+### Imagen y widgets
+- [R] Correspondencia voz-imagen: la imagen representa la frase, muestra la prueba o es una metáfora inequívoca. «Relacionada con el tema» no basta.
+- [R] Alternar prueba, contexto, abstracción y consecuencia, y cambiar de escala (general → detalle → relación → impacto).
+- [R] La escena se entiende en imagen fija; el movimiento se añade después. Si solo se entiende porque todo se mueve, está sobrecargada.
+- [R] Un solo foco dominante por escena, como máximo dos niveles de texto además de los subtítulos, 3-5 colores con significado fijo.
+- [R] Widgets nuevos se diseñan así: relación que hay que aprender (comparación, jerarquía, secuencia, causa, geografía, condición, evolución) → metáfora que no necesite explicación → datos comprobados y orden de aparición → composición quieta legible en móvil → animación por etapas con la voz → ¿se recuerda mejor que con una imagen simple? Si no, se simplifica. Innovar no es complicar.
+- [E] Catálogo del manual para inventar recursos nuevos: cronología que se completa, mapa por capas, árbol de decisión, comparador A/B, cadena causa-efecto, pila normativa, dossier vivo, reloj de procedimiento, tablero de actores, marcador, balanza de factores, zoom conceptual, semáforo de condiciones, antes/después, mapa de evidencia, cascada de decisiones, interfaz del propio relato, capa de transparencia («recreación», «dato»).
+- [R] Nunca se pide texto a la IA generativa (titulares, cifras, nombres, fechas, mapas con fronteras): se compone en Remotion.
+
+### Transiciones
+- [R] El corte directo es la opción por defecto. Una transición visible tiene que estar motivada por movimiento, forma, espacio, tiempo, sonido o significado (match cut, match on action, barrido, objeto que tapa, transformación gráfica, puente sonoro, acercamiento a un detalle, pantalla partida, palabra que se revela, viaje por el mapa, paso de página).
+- [R] Se eligen 2-4 familias por vídeo, no se repite el mismo efecto dos veces seguidas y los efectos más expresivos se guardan para el giro y los cambios de fase. El montaje se revisa también sin música.
+
+### Voz y sonido
+- [R] Ficha de voz por vídeo (plantilla E) en `brief.md`: intención, ritmo, palabras con énfasis, pausas, nombres difíciles, problemas detectados.
+- [R] Errores que obligan a regenerar: palabra clave mal pronunciada, entonación que cambia el sentido de una negación o pregunta, voz que lee una lista en vez de contar, pausas que separan sujeto y verbo, nombres inconsistentes, chasquidos o cortes, voz enterrada por la música.
+- [R] `pronunciacion.json` es el diccionario fonético del proyecto; los subtítulos siempre llevan la ortografía correcta aunque la voz use un apaño.
+- [R] Mezcla: picos ≤ -1 dBTP, sonoridad integrada entre -16 y -14 LUFS (medir con `ffmpeg -af loudnorm=print_format=summary` o `ebur128`), música claramente por debajo, comprobada a volumen bajo. El silencio es una decisión, nunca un hueco.
+- [R] Escucha humana: Whisper es un control auxiliar. La escucha completa de Bitan antes de pulsar «sí» en la tarjeta es la revisión humana obligatoria; por eso la tarjeta siempre lleva el vídeo final, nunca un borrador.
+
+### Exportación y control técnico
+- [R] 1080×1920, 9:16, H.264 + AAC 48 kHz, 30 fps sin conversiones, yuv420p, faststart (ya en el flujo). Tras exportar se reimporta el MP4 y se comprueban duración, fps, audio, sincronía y que no hay fotogramas negros ni congelados.
+- [R] Probar 3-5 s de render antes del render completo cuando se estrena un recurso o una composición.
+- [R] Ninguna versión parcial se presenta como final: borrador, prueba y final se nombran así.
+
+### IA, derechos y transparencia
+- [R] Todo vídeo con recreaciones realistas generadas por IA (vídeos de personajes con Veo) lleva la etiqueta visible «Recreación con IA · personajes ficticios» en pantalla y en el pie. Instagram (02-12-2026) puede quitar de recomendaciones el contenido realista de IA sin etiquetar; si la API no permite marcar la etiqueta de IA, se avisa a Bitan para que la active a mano en la app al publicar. Base legal: art. 50 del Reglamento (UE) 2024/1689, aplicable desde el 02-08-2026; comprobar su alcance antes de cada vídeo de personajes.
+- [R] Ninguna persona real dice o hace en pantalla algo que no hizo; ningún rostro real en un contexto ficticio; nada de documentos, capturas o titulares inventados que parezcan reales.
+- [R] Manifiesto de producción por vídeo en `recursos.md`: herramientas y modelos, fecha, origen y licencia de cada recurso, voz sintética usada y decisión de etiquetado.
+
+### Rúbrica de 100 puntos (sustituye a los 15 apartados de 1 a 10)
+| Categoría | Máx. | Mínimo |
+|---|---|---|
+| Gancho y promesa | 15 | 9 |
+| Guion y narrativa | 15 | 10 |
+| Claridad y rigor | 12 | 9 |
+| Dirección visual | 12 | 8 |
+| Originalidad | 8 | |
+| Montaje y transiciones | 10 | |
+| Widgets / animación | 8 | |
+| Locución | 7 | 5 |
+| Sonido | 5 | |
+| Técnica y accesibilidad | 8 | 6 |
+
+- 85-100 con todos los mínimos: se puede proponer a Bitan. Objetivo 90+.
+- 70-84 o un mínimo incumplido: se corrige y se vuelve a puntuar.
+- Menos de 70: se reescribe o reconstruye, sin parches.
+- Cada punto va ligado a algo visible o audible con su segundo exacto. No se infla la nota para publicar.
+- **Bloqueo automático** con cualquier nota: error factual central, cifra o fuente inventada, cita manipulada; material sin derechos; deepfake o falta de etiqueta; pronunciación que cambia un nombre, una negación o una cifra; voz ininteligible o desincronizada; texto o mapa ilegible o incorrecto; artefactos de IA que dañan la credibilidad; revelación prometida y no entregada; subtítulos que tapan lo que hay que ver; exportación rota o fotogramas negros.
+- [R] **Auditoría de entretenimiento** (sección «Retención y viralidad»): se sigue puntuando aparte, cada regla de 1 a 10; cualquier regla por debajo de 8 obliga a rehacer el guion antes de producir, aunque la rúbrica dé 85.
+
+### Aprendizaje con datos
+- [R] Las métricas dicen qué pasó, no por qué. Una sola variable por experimento (no cambiar gancho, voz, música y duración a la vez), comparar vídeos parecidos, ventanas de 24 h, 7 y 28 días, mirar la mediana de varios vídeos y apuntar qué NO se puede concluir.
+- [R] Métricas que se miran en Instagram: tiempo medio de visualización, retención, compartidos (envíos), guardados, comentarios y seguidores atribuibles; nunca solo likes o visualizaciones.
+- [D] Mapa de señales: caída muy temprana → gancho; caída tras el gancho → acortar contexto; caída en un concepto → partirlo y añadir diagrama; buen tiempo y pocos envíos → frase recordable o dato útil; muchos guardados → carrusel o serie; comentarios de confusión → aclarar el matiz.
+- [R] Regla anticlon: de las referencias se extraen principios, nunca frases, estructura distintiva, recursos de identidad ni secuencias exactas de otro creador.
+
+### Conflictos resueltos (17-12)
+| Choque | Antes | Manual | Decisión (lo que da mejor vídeo) |
+|---|---|---|---|
+| Ritmo de corte | Corte o cambio fuerte cada ≤2 s (creador de retención) | Sin duración fija; cortar cuando cambia la idea | Se mantiene un cambio visible cada ≤2 s, pero **cada cambio tiene que estar motivado** (dato nuevo, cambio de escala, prueba, giro). Vale como cambio un widget que avanza una etapa, no solo un corte. Pruebas y giros pueden durar hasta 3 s si hay que leerlos. |
+| Duración | 30-45 s (regla de Bitan) | 30-60 s | Se queda 30-45 s. Si no cabe honestamente, se parte en dos vídeos. |
+| Gancho | 1 s, ejemplo de la vida real | 0-2 s, 5-8 ganchos de familias distintas puntuados | Se generan 5-8 ganchos y se puntúan; el ejemplo de la vida real («imagina que…») es siempre uno de los candidatos y gana en caso de empate. El gancho tiene que estar en pantalla y en voz en el primer segundo. |
+| Palabras | 120-135 para 40-45 s con Fenrir a 1,15 | 90-115 para 45 s | La duración se mide con la voz real (regla común). Con Fenrir rápido el techo es ~120 palabras para 45 s, y más lento en nombres, remates y giro. |
+| Llamada a enviar | «Mándaselo a…» siempre | CTA solo si no interrumpe la recompensa | Siempre hay un motivo para enviarlo, pero la llamada va en una línea, después del pago, o en el pie si en la voz estorbaría al bucle. |
+| Puntuación | 15 apartados de 1 a 10, rehacer <8 | Rúbrica de 100 con mínimos y bloqueos | Rúbrica de 100 para decidir si se propone; la auditoría de entretenimiento (<8 rehace) se mantiene aparte; el informe por gravedad con segundo exacto se mantiene. |
+| Golpes y efectos | Golpe visual solo en giros y remates | Efectos solo con función | Compatibles: se mantiene. |
+| Repertorio | Estrenar ≥4 recursos por vídeo | Innovar no es complicar | Se estrenan ≥4, pero cada uno tiene que pasar la prueba «¿se recuerda mejor que con una imagen simple?». |
+| Revisión humana | Tarjeta de aprobación de Bitan | Escucha humana obligatoria | La escucha de Bitan con el vídeo final en la tarjeta cumple ese papel. |
+| Estructura de carpetas | `casos/<id>/` | `/VIDEO_001/00_brief…09_analytics` | Se queda `casos/<id>/` con `caso.json`, `brief.md` y `recursos.md` (equivalentes, sin romper el flujo automático). |
 
 ## Registro de auditorías
 
