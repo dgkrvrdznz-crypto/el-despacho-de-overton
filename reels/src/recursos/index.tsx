@@ -433,9 +433,164 @@ const Lista: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio nuevo (17-12): un recurso distinto para cada tipo de idea ———
+const F_ = (s: React.CSSProperties = {}) => ({ fontFamily: 'Outfit', fontWeight: 700, ...s });
+
+// Contador: un número que gira de «de» a «a» (porcentajes, cifras)
+const Contador: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const de = p.de as number, a = p.a as number;
+  const v = Math.round(interpolate(f, [4, 22], [de, a], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const golpe = f >= 22 ? interpolate(f, [22, 28], [1.25, 1], clamp) : 1;
+  return (
+    <Oscuro tema={tema}>
+      <AbsoluteFill style={{ alignItems: 'center', top: 260 }}>
+        <div style={{ ...F_({ fontSize: 420, lineHeight: 1, color: v === a ? tema.acento : tema.papel }), transform: `scale(${golpe})` }}>{v}{p.sufijo as string}</div>
+        <div style={F_({ fontSize: 70, color: tema.papel, opacity: ease(f, 20, 28), marginTop: 30 })}>{p.sub as string}</div>
+      </AbsoluteFill>
+    </Oscuro>
+  );
+};
+
+// Carnet: una tarjeta de identidad europea con un derecho que se marca
+const Carnet: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const r = interpolate(f, [0, 12], [70, -4], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 120, top: 330, width: 840, height: 530, borderRadius: 40, background: 'linear-gradient(135deg,#1f3a8a,#3D5BC9)', boxShadow: '0 40px 80px rgba(0,0,0,.5)', transform: `perspective(1600px) rotateY(${r}deg)`, padding: 50, boxSizing: 'border-box', color: '#fff' }}>
+        <svg width={200} height={200} style={{ position: 'absolute', right: 40, top: 30 }}><Estrellas cx={100} cy={100} r={70} tam={13} /></svg>
+        <div style={F_({ fontSize: 40, opacity: 0.8, letterSpacing: '0.1em' })}>UNIÓN EUROPEA</div>
+        <div style={F_({ fontSize: 86, marginTop: 30 })}>{p.titulo as string}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 50, opacity: ease(f, 12, 18) }}>
+          <div style={{ width: 80, height: 80, borderRadius: 20, background: '#30A46C', display: 'flex', alignItems: 'center', justifyContent: 'center', ...F_({ fontSize: 56 }) }}>✓</div>
+          <div style={F_({ fontSize: 54, fontWeight: 600 })}>{p.derecho as string}</div>
+        </div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Aduana: barrera con una caja que llega; cartel con el arancel o con la prohibición
+const Aduana: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const x = interpolate(f, [0, 18], [-500, 120], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const prohib = p.modo === 'prohibido';
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <rect x={0} y={900} width={1080} height={12} fill={tema.suave} />
+        <rect x={700} y={560} width={40} height={340} fill={tema.papel} />
+        <g transform={`rotate(${prohib ? 0 : interpolate(f, [18, 26], [0, -2], clamp)} 720 600)`}>{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={100 + i * 75} y={590} width={75} height={30} fill={i % 2 ? '#fff' : tema.acento} />)}</g>
+        <g transform={`translate(${x} 700)`}><rect width={260} height={200} fill="#8b6a3e" stroke="#5a4326" strokeWidth={8} /><text x={130} y={115} textAnchor="middle" fontFamily="Geist Mono" fontSize={34} fill="#2a1d0e">QUÍMICO</text></g>
+      </svg>
+      <div style={{ position: 'absolute', left: 90, right: 90, top: 170, background: prohib ? tema.papel : '#F2C14E', borderRadius: 20, padding: '30px 36px', transform: `scale(${ease(f, 8, 14, 0.7, 1)})`, opacity: ease(f, 8, 12), boxShadow: '0 20px 40px rgba(0,0,0,.4)' }}>
+        <div style={F_({ fontSize: 40, color: tema.tinta, opacity: 0.7 })}>{prohib ? 'TRATADO CEE · ARTÍCULO 12' : 'ADUANA · ARANCEL'}</div>
+        <div style={F_({ fontSize: prohib ? 64 : 150, color: prohib ? tema.acento : tema.tinta, lineHeight: 1.05, marginTop: 8 })}>{p.texto as string}</div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Atriles: varios portavoces con su cartel y un bocadillo común
+const Atriles: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ps = p.paises as string[];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 80, right: 80, top: 170, background: tema.papel, borderRadius: 40, padding: '34px 40px', transform: `scale(${ease(f, 10, 16, 0.6, 1)})`, opacity: ease(f, 10, 14), transformOrigin: 'bottom center' }}>
+        <div style={{ fontFamily: tema.titulares, fontSize: 92, lineHeight: 1, color: tema.tinta, textAlign: 'center' }}>«{p.texto as string}»</div>
+      </div>
+      {ps.map((n, i) => (
+        <div key={n} style={{ position: 'absolute', left: 70 + i * 320, top: 620, width: 300, opacity: ease(f, i * 3, i * 3 + 6), transform: `translateY(${ease(f, i * 3, i * 3 + 8, 80, 0)}px)` }}>
+          <div style={{ width: 120, height: 120, borderRadius: 60, background: '#2a2119', margin: '0 auto' }} />
+          <div style={{ width: 200, height: 160, borderRadius: '60px 60px 0 0', background: '#22252e', margin: '-10px auto 0' }} />
+          <div style={{ height: 260, background: '#6b4a2e', borderTop: '14px solid #8b6a3e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={F_({ fontSize: 44, color: '#f3ecd9', textAlign: 'center', lineHeight: 1.05 })}>{n}</div></div>
+        </div>
+      ))}
+    </Oscuro>
+  );
+};
+
+// Tachado: una palabra que una línea roja tacha
+const Tachado: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const k = ease(f, 6, 14);
+  return (
+    <Oscuro tema={tema}>
+      <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', top: -300 }}>
+        <div style={{ position: 'relative' }}>
+          <div style={F_({ fontSize: 190, color: tema.papel })}>{p.texto as string}</div>
+          <div style={{ position: 'absolute', left: -30, right: -30, top: '50%', height: 26, background: tema.acento, transformOrigin: 'left', transform: `rotate(-6deg) scaleX(${k})` }} />
+        </div>
+        <div style={F_({ fontSize: 60, color: tema.suave, marginTop: 40, opacity: ease(f, 14, 20) })}>{p.sub as string}</div>
+      </AbsoluteFill>
+    </Oscuro>
+  );
+};
+
+// Puerta: las puertas de un tribunal se abren y sale luz
+const Puerta: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const k = ease(f, 4, 22);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 240, top: 300, width: 600, height: 760, background: `radial-gradient(ellipse at center, #fff6d8 ${k * 30}%, #F2C14E ${20 + k * 40}%, transparent 80%)`, opacity: k }} />
+      {[-1, 1].map((d) => <div key={d} style={{ position: 'absolute', top: 300, left: d < 0 ? 240 : 540, width: 300, height: 760, background: '#4a2e18', border: '10px solid #2a1a0e', boxSizing: 'border-box', transformOrigin: d < 0 ? 'left' : 'right', transform: `perspective(1400px) rotateY(${d * -80 * k}deg)` }}>
+        <div style={{ position: 'absolute', inset: 40, border: '6px solid #6b4a2e' }} /></div>)}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 120, color: tema.papel }}>{p.titulo as string}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1090, textAlign: 'center', fontFamily: tema.maquina, fontSize: 70, letterSpacing: '0.3em', color: '#F2C14E', opacity: ease(f, 14, 20) }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+
+// Invoca: una persona ante el estrado, con un bocadillo
+const Invoca: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame();
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 520, top: 520, width: 480, height: 300, background: '#6b4a2e', borderTop: '18px solid #8b6a3e' }}>
+        <div style={F_({ fontSize: 46, color: '#f3ecd9', textAlign: 'center', marginTop: 110 })}>{p.estrado as string}</div></div>
+      <div style={{ position: 'absolute', left: 40, top: 560, width: 460, height: 690 }}><Abogado color="#2f3a4f" gafas={false} corbata="#CAA328" /></div>
+      <div style={{ position: 'absolute', left: 80, right: 80, top: 160, background: tema.papel, borderRadius: 40, padding: '30px 40px', opacity: ease(f, 6, 10), transform: `scale(${ease(f, 6, 12, 0.6, 1)})`, transformOrigin: 'bottom left' }}>
+        <div style={F_({ fontSize: 70, color: tema.tinta, lineHeight: 1.05 })}>{p.texto as string}</div>
+      </div>
+    </Oscuro>
+  );
+};
+
+// Candado: una llave abre un candado con una etiqueta
+const Candado: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const kx = interpolate(f, [0, 10], [-400, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const gira = interpolate(f, [10, 16], [0, 90], clamp); const abre = interpolate(f, [16, 22], [0, -90], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <path d={`M400 ${560 + abre} V460 a140 140 0 0 1 280 0 V${560}`} fill="none" stroke="#CAA328" strokeWidth={50} />
+        <rect x={330} y={560} width={420} height={380} rx={40} fill="#CAA328" />
+        <circle cx={540} cy={720} r={40} fill={tema.fondo} />
+        <g transform={`translate(${kx} 0) rotate(${gira} 540 740)`}><rect x={530} y={720} width={20} height={180} fill={tema.papel} /><circle cx={540} cy={930} r={44} fill="none" stroke={tema.papel} strokeWidth={20} /></g>
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1000, textAlign: 'center', ...F_({ fontSize: 100, color: tema.papel }), opacity: ease(f, 18, 24), transform: `translateY(${ease(f, 18, 26, 30, 0)}px)` }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Encuesta: dos barras de votación al estilo de las historias
+const Encuesta: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ops = (p.opciones as string[]) || ['Sí', 'No'];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 110, right: 110, top: 300, background: tema.papel, borderRadius: 40, padding: 40, boxShadow: '0 30px 70px rgba(0,0,0,.5)', transform: `scale(${ease(f, 0, 10, 0.8, 1)})`, opacity: ease(f, 0, 6) }}>
+        <div style={F_({ fontSize: 56, color: tema.tinta, textAlign: 'center', lineHeight: 1.1 })}>{p.texto as string}</div>
+        {ops.map((o, i) => <div key={o} style={{ marginTop: 34, height: 130, borderRadius: 30, border: `5px solid ${tema.tinta}`, position: 'relative', overflow: 'hidden' }}>
+          <div style={{ position: 'absolute', inset: 0, background: i ? tema.acento : '#1f3a8a', opacity: 0.25, transformOrigin: 'left', transform: `scaleX(${ease(f, 12 + i * 4, 30 + i * 4) * (0.35 + 0.3 * Math.sin(f / 12 + i * 2) ** 2)})` }} />
+          <div style={F_({ position: 'relative', fontSize: 70, color: tema.tinta, textAlign: 'center', lineHeight: '120px' })}>{o}</div></div>)}
+        <div style={F_({ fontSize: 36, color: tema.tinta, opacity: 0.6, textAlign: 'center', marginTop: 24 })}>Responde en comentarios</div>
+      </div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
   puzle: (props) => <Mapa {...props} p={{ ...props.p, modo: 'puzle' }} />, bloques: Bloques, pregunta: Pregunta,
   gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca, movil: Movil, lista: Lista,
+  contador: Contador, carnet: Carnet, aduana: Aduana, atriles: Atriles, tachado: Tachado, puerta: Puerta, invoca: Invoca, candado: Candado, encuesta: Encuesta,
 };

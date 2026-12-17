@@ -116,21 +116,21 @@
  "planos": [
   {
    "en": "Una empresa",
-   "recurso": "rotulo",
+   "recurso": "contador",
    "props": {
-    "titulo": "8 %",
-    "sub": "en vez de 3 %",
-    "tam": 300
+    "de": 3,
+    "a": 8,
+    "sufijo": " %",
+    "sub": "en vez de un 3 %"
    },
    "sonido": "golpe"
   },
   {
    "en": "Y acabó",
-   "recurso": "personaje",
+   "recurso": "carnet",
    "props": {
-    "animo": "serio",
-    "nombre": "Tú",
-    "rol": "Ciudadano europeo"
+    "titulo": "Ciudadano europeo",
+    "derecho": "Derechos propios"
    },
    "sonido": "whoosh"
   },
@@ -146,48 +146,40 @@
   },
   {
    "en": "Y la aduana",
-   "recurso": "linea",
+   "recurso": "aduana",
    "props": {
-    "hitos": [
-     [
-      "3 %",
-      "Al entrar en vigor el Tratado"
-     ],
-     [
-      "8 %",
-      "Tras la reclasificación"
-     ]
-    ]
+    "texto": "8 %"
    },
-   "sonido": "whoosh"
+   "sonido": "sello"
   },
   {
    "en": "Pero el Tratado",
-   "recurso": "documento",
+   "recurso": "aduana",
    "props": {
-    "cabecera": "Tratado CEE · artículo 12",
-    "fecha": "Roma, 1957",
-    "etiqueta": "En resumen",
-    "texto": "Los Estados no crearán aranceles nuevos entre ellos ni subirán los que ya existen.",
-    "subrayar": "ni subirán"
+    "modo": "prohibido",
+    "texto": "Prohibido subir aranceles entre socios"
    },
-   "sonido": "maquina"
+   "sonido": "papel"
   },
   {
    "en": "Los Gobiernos",
-   "recurso": "duelo",
+   "recurso": "atriles",
    "props": {
-    "izq": "Van Gend",
-    "der": "Gobiernos",
-    "silueta": "528"
+    "paises": [
+     "Países Bajos",
+     "Bélgica",
+     "Alemania"
+    ],
+    "texto": "Es un pacto entre Estados"
    },
    "sonido": "golpe"
   },
   {
    "en": "Una empresa no",
-   "recurso": "sello",
+   "recurso": "tachado",
    "props": {
-    "texto": "NO PINTA NADA"
+    "texto": "EMPRESA",
+    "sub": "no pinta nada"
    },
    "sonido": "sello"
   },
@@ -205,11 +197,10 @@
   },
   {
    "en": "Pero en",
-   "recurso": "rotulo",
+   "recurso": "puerta",
    "props": {
     "titulo": "Tribunal de Justicia",
-    "sub": "1963",
-    "tam": 150
+    "sub": "1963"
    },
    "sonido": "golpe"
   },
@@ -227,46 +218,44 @@
   },
   {
    "en": "Si una norma",
-   "recurso": "balanza",
+   "recurso": "invoca",
    "props": {
-    "izq": "Gobierno",
-    "der": "Ciudadano"
+    "texto": "«Invoco el artículo 12»",
+    "estrado": "Juez nacional"
    },
    "sonido": "whoosh"
   },
   {
    "en": "Así nace",
-   "recurso": "sello",
+   "recurso": "candado",
    "props": {
-    "texto": "EFECTO DIRECTO"
-   },
-   "sonido": "sello"
-  },
-  {
-   "en": "Hoy",
-   "recurso": "mapa",
-   "props": {
-    "modo": "espana"
+    "texto": "Efecto directo"
    },
    "sonido": "acorde"
   },
   {
-   "en": "aunque el Gobierno",
-   "recurso": "personaje",
+   "en": "Hoy",
+   "recurso": "invoca",
    "props": {
-    "animo": "serio",
-    "nombre": "Tu derecho",
-    "rol": "Ante cualquier juez"
-   }
+    "texto": "«Tengo un derecho europeo»",
+    "estrado": "Juzgado · España"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "aunque el Gobierno",
+   "recurso": "tachado",
+   "props": {
+    "texto": "PERMISO",
+    "sub": "no hace falta el del Gobierno"
+   },
+   "sonido": "golpe"
   },
   {
    "en": "Debería",
-   "recurso": "pregunta",
+   "recurso": "encuesta",
    "props": {
-    "opciones": [
-     "Sí",
-     "No"
-    ]
+    "texto": "¿Exigir tus derechos europeos aunque tu Gobierno no quiera?"
    },
    "sonido": "corte"
   }
