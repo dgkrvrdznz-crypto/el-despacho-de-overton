@@ -1,0 +1,247 @@
+{
+ "id": "3-noticia-pagos-fraude",
+ "estetica": "alerta",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49330 «Nuevas normas sobre servicios de pago para atajar el fraude y las tasas ocultas» (pleno del 15-12-2026)",
+  "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49330/",
+  "datos": [
+   "Aprobado por el pleno del PE el martes 15-12-2026: Reglamento de servicios de pago y tercera Directiva de servicios de pago",
+   "Suplantación: el proveedor debe reembolsar el total si el cliente denuncia a la policía e informa a la entidad",
+   "Proveedores sin mecanismos adecuados de prevención responden de las pérdidas",
+   "Plataformas informadas de contenido fraudulento que no lo eliminan responden ante el proveedor que reembolsó",
+   "Todas las comisiones informadas antes del pago, incluidas conversión y cajeros",
+   "Tiendas podrán ofrecer retiradas de 100-150 € sin compra",
+   "Derecho a atención humana, no solo chatbots",
+   "Entrada en vigor 20 días tras publicación en el DO; 21 meses para trasponer la mayoría"
+  ],
+  "simplificaciones": [
+   "«El banco tendrá que devolverte todo»: en suplantación del propio banco, con denuncia a la policía y aviso a la entidad, según la nota de prensa.",
+   "«Tendrá que pagarle al banco»: la plataforma responde ante el proveedor que reembolsó, en los supuestos previstos.",
+   "«Sacar efectivo en una tienda»: las tiendas podrán ofrecerlo (100-150 €), no estarán obligadas según la nota."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador directo, tono de alerta al principio, cercano después.",
+  "frases": [
+   {
+    "t": "Te llama tu banco.",
+    "vel": 0.95,
+    "pausa": 0.3
+   },
+   {
+    "t": "Pero no es tu banco.",
+    "vel": 0.95,
+    "pausa": 0.4
+   },
+   {
+    "t": "Y te vacía la cuenta. ¿Quién paga?",
+    "vel": 1.0,
+    "pausa": 0.5
+   },
+   {
+    "t": "Este martes, el Parlamento Europeo aprobó nuevas normas de pagos.",
+    "vel": 1.12,
+    "pausa": 0.3
+   },
+   {
+    "t": "Si un estafador se hace pasar por tu banco, y lo denuncias a la policía y al banco, el banco tendrá que devolverte todo.",
+    "vel": 1.12,
+    "pausa": 0.35
+   },
+   {
+    "t": "Y si no tenía buenos sistemas contra el fraude, paga él.",
+    "vel": 1.1,
+    "pausa": 0.35
+   },
+   {
+    "t": "¿Y la red social que deja el anuncio falso colgado?",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Si sabía que era fraude y no lo quitó, tendrá que pagarle al banco.",
+    "vel": 1.1,
+    "pausa": 0.45
+   },
+   {
+    "t": "Además: verás todas las comisiones antes de pagar.",
+    "vel": 1.12,
+    "pausa": 0.2
+   },
+   {
+    "t": "Podrás sacar efectivo en una tienda sin comprar nada.",
+    "vel": 1.1,
+    "pausa": 0.2
+   },
+   {
+    "t": "Y podrás hablar con una persona, no solo con un chatbot.",
+    "vel": 1.05,
+    "pausa": 0.45
+   },
+   {
+    "t": "¿Desde cuándo? Aún no: hay unos veintiún meses para aplicar casi todo.",
+    "vel": 1.1,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Debería pagar el banco aunque fueras tú quien pulsó el botón?",
+    "vel": 1.05,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Te llama tu banco. Pero no es tu banco. Y te vacía la cuenta. ¿Quién paga? Este martes, el Parlamento Europeo aprobó nuevas normas de pagos. Si un estafador se hace pasar por tu banco, y lo denuncias a la policía y al banco, el banco tendrá que devolverte todo. Y si no tenía buenos sistemas contra el fraude, paga él. ¿Y la red social que deja el anuncio falso colgado? Si sabía que era fraude y no lo quitó, tendrá que pagarle al banco. Además: verás todas las comisiones antes de pagar. Podrás sacar efectivo en una tienda sin comprar nada. Y podrás hablar con una persona, no solo con un chatbot. ¿Desde cuándo? Aún no: hay unos veintiún meses para aplicar casi todo. ¿Debería pagar el banco aunque fueras tú quien pulsó el botón?"
+ },
+ "resaltar": [
+  "banco",
+  "vacía",
+  "paga",
+  "Parlamento",
+  "devolverte",
+  "todo",
+  "falso",
+  "pagarle",
+  "comisiones",
+  "tienda",
+  "persona",
+  "veintiún",
+  "botón",
+  "él"
+ ],
+ "musica": {
+  "giro": "Y te vacía",
+  "golpe": "Quién paga",
+  "calma": "Desde cuándo",
+  "final": "Debería"
+ },
+ "planos": [
+  {
+   "en": "Te llama",
+   "recurso": "movil",
+   "props": {
+    "modo": "llamada"
+   },
+   "sonido": "golpes"
+  },
+  {
+   "en": "Pero no",
+   "recurso": "movil",
+   "props": {
+    "modo": "falso"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Y te vacía",
+   "recurso": "movil",
+   "props": {
+    "modo": "saldo"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Quién paga",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "¿Quién paga?",
+    "tam": 190
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Este martes",
+   "recurso": "pregunta",
+   "props": {
+    "texto": "Parlamento Europeo"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Si un estafador",
+   "recurso": "movil",
+   "props": {
+    "modo": "denuncia"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "el banco tendrá",
+   "recurso": "sello",
+   "props": {
+    "texto": "TE LO DEVUELVE"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Y si no",
+   "recurso": "balanza",
+   "props": {
+    "izq": "Cliente",
+    "der": "Banco"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y la red",
+   "recurso": "movil",
+   "props": {
+    "modo": "anuncio"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "tendrá que pagarle",
+   "recurso": "sello",
+   "props": {
+    "texto": "PAGA LA RED"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Además",
+   "recurso": "lista",
+   "props": {
+    "hasta": 1
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Podrás sacar",
+   "recurso": "lista",
+   "props": {
+    "hasta": 2
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Y podrás hablar",
+   "recurso": "lista",
+   "props": {
+    "hasta": 3
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Desde cuándo",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "21 meses",
+    "sub": "para aplicarlo",
+    "tam": 230
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Debería",
+   "recurso": "pregunta",
+   "props": {
+    "opciones": [
+     "Sí",
+     "No"
+    ]
+   },
+   "sonido": "corte"
+  }
+ ],
+ "pie": "Te llama «tu banco», pero no es tu banco. ¿Quién paga si te vacían la cuenta?\n\nEl Parlamento Europeo aprobó el 15 de diciembre nuevas normas de pagos: devolución íntegra si te suplantan al banco (con denuncia), bancos y plataformas responsables si no frenan el fraude, comisiones claras y atención de una persona. Los países tienen unos 21 meses para aplicar la mayoría.\n\nFuente: nota de prensa del Parlamento Europeo (15-12-2026). Contado con nuestras palabras y resumido.\n\n¿Debería pagar el banco aunque fueras tú quien pulsó el botón?\n\neldespachodeoverton.es (enlace en el perfil)\n\n#UniónEuropea #Fraude #Bancos #DerechoEuropeo #Consumidores"
+}
