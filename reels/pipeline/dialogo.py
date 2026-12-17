@@ -65,7 +65,8 @@ for i, ln in enumerate(caso['dialogo']):
             gasto['gastado_usd'] = round(gasto['gastado_usd'] + coste, 5)
             gasto['registros'].append({'caso': ID, 'linea': i, 'seg': round(duracion(f), 2), 'usd': round(coste, 5)})
         except Exception as e:
-            avisos.append(f'línea {i}: Gemini falló ({e}); uso Chirp'); usar_gemini = False
+            det = e.read().decode()[:400] if hasattr(e, 'read') else ''
+            avisos.append(f'línea {i}: Gemini falló ({e}) {det}; uso Chirp'); usar_gemini = False
     if not usar_gemini:
         motor = 'chirp'; tts(texto, voz, f, vel=ln.get('vel', 1.0))
         if not avisos or 'tope' not in avisos[-1]: avisos.append(f'línea {i}: Chirp (tope de Gemini alcanzado o fallo)')
