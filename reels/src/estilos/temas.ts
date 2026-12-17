@@ -25,6 +25,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'none', grano: 0.05, vineta: 0.55, parpadeo: 0, centro: '#16224f', tierra: '#1d2c63',
   },
+  retransmision: {
+    nombre: 'Retransmisión de estadio: negro de videomarcador, ámbar LED y focos', fondo: '#0c1116', papel: '#F4F1EA', tinta: '#0c1116', acento: '#FFB020', suave: '#7FA3B8',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#17212b', tierra: '#1d2a36',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

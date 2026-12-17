@@ -840,6 +840,192 @@ const Pila: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+
+// ——— Repertorio retransmisión (17-12, marcador de cumbres de Sánchez) ———
+const Led: React.FC<{ v: string | number; tam?: number; color?: string }> = ({ v, tam = 220, color = '#FFB020' }) => (
+  <span style={{ fontFamily: 'Geist Mono', fontWeight: 700, fontSize: tam, color, textShadow: `0 0 28px ${color}88`, letterSpacing: '0.04em' }}>{v}</span>
+);
+// Tanteo: videomarcador de estadio con goles y paradas; puede llevar un sello encima
+const Tanteo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const g = p.goles as number, pa = p.paradas as number; const ant = (p.antes as number) ?? g;
+  const gv = f < 8 ? ant : g; const flash = g !== ant ? Math.max(0, 1 - Math.abs(f - 9) / 6) : 0;
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 200, background: '#050607', border: '14px solid #2a2f35', borderRadius: 24, padding: '34px 30px 40px', boxShadow: `0 0 ${60 + flash * 120}px ${tema.acento}${flash > 0.1 ? '88' : '22'}`, transform: `scale(${ease(f, 0, 8, 1.08, 1)})` }}>
+        <div style={{ fontFamily: tema.maquina, fontSize: 46, color: tema.suave, textAlign: 'center', letterSpacing: '0.18em' }}>{p.titulo as string}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: 26 }}>
+          {[['GOLES', gv, tema.acento], ['PARADAS', pa, '#E5484D']].map(([l, v, c]) => <div key={l as string} style={{ textAlign: 'center' }}>
+            <Led v={v as number} color={c as string} tam={240} /><div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 54, color: '#fff', letterSpacing: '0.12em' }}>{l as string}</div></div>)}
+        </div>
+      </div>
+      {p.sello && <div style={{ position: 'absolute', left: 0, right: 0, top: 770, textAlign: 'center' }}>
+        <span style={{ display: 'inline-block', transform: `rotate(-6deg) scale(${interpolate(f, [6, 12], [2.4, 1], { ...clamp, easing: Easing.in(Easing.quad) })})`, opacity: f < 6 ? 0 : 1, border: `10px solid ${tema.papel}`, color: tema.papel, fontFamily: 'Outfit', fontWeight: 800, fontSize: 96, padding: '4px 30px', background: '#E5484D' }}>{p.sello as string}</span></div>}
+      {p.sub && <div style={{ position: 'absolute', left: 70, right: 70, top: p.sello ? 960 : 820, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 56, color: tema.papel, lineHeight: 1.1, opacity: ease(f, 10, 16) }}>{p.sub as string}</div>}
+    </Oscuro>
+  );
+};
+// Pitido: silbato del árbitro con ondas y la leyenda del marcador
+const Pitido: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ley = (p.leyenda as [string, string][]) || [];
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {[0, 1, 2].map((k) => { const r = ((f * 9 + k * 70) % 220) + 60; return <circle key={k} cx={700} cy={420} r={r} fill="none" stroke={tema.acento} strokeWidth={10} opacity={1 - r / 280} />; })}
+        <g transform={`translate(380 360) rotate(${Math.sin(f / 2) * 4})`}>
+          <rect x={0} y={20} width={260} height={110} rx={55} fill="#d9dde2" stroke="#7a828b" strokeWidth={8} />
+          <rect x={220} y={30} width={140} height={44} rx={10} fill="#d9dde2" stroke="#7a828b" strokeWidth={8} />
+          <circle cx={90} cy={75} r={26} fill="#7a828b" /><path d="M10 60 Q-60 10 -40 -60" stroke={tema.acento} strokeWidth={10} fill="none" />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 640, textAlign: 'center', fontFamily: tema.titulares, fontSize: 110, color: tema.papel, opacity: ease(f, 2, 8) }}>{p.texto as string}</div>
+      {ley.map(([a, b], i) => <div key={a} style={{ position: 'absolute', left: 90, right: 90, top: 820 + i * 92, display: 'flex', gap: 24, alignItems: 'center', opacity: ease(f, 10 + i * 6, 16 + i * 6) }}>
+        <span style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 50, color: i ? '#E5484D' : tema.acento, minWidth: 230 }}>{a}</span>
+        <span style={{ fontFamily: 'Outfit', fontSize: 48, color: tema.papel }}>{b}</span></div>)}
+    </Oscuro>
+  );
+};
+// Jugada: rótulo de retransmisión que entra barriendo con el número de jugada y el año en un reloj
+const Jugada: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const x = interpolate(f, [0, 8], [-1100, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 380, height: 380, transform: `translateX(${x}px) skewX(-8deg)` }}>
+        <div style={{ position: 'absolute', left: 40, right: 40, top: 0, height: 140, background: tema.acento, display: 'flex', alignItems: 'center', paddingLeft: 50 }}>
+          <span style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 96, color: tema.tinta, letterSpacing: '0.06em' }}>JUGADA {p.n as number}</span></div>
+        <div style={{ position: 'absolute', left: 40, right: 40, top: 150, minHeight: 200, background: '#fff', display: 'flex', alignItems: 'center', padding: '20px 50px', boxSizing: 'border-box' }}>
+          <span style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: (p.tam as number) || 88, color: tema.tinta, lineHeight: 1.02 }}>{p.titulo as string}</span></div>
+      </div>
+      <div style={{ position: 'absolute', right: 80, top: 820, background: '#050607', border: '8px solid #2a2f35', borderRadius: 16, padding: '10px 30px', opacity: ease(f, 8, 12) }}><Led v={p.año as string} tam={120} /></div>
+    </Oscuro>
+  );
+};
+// Maratón: calendario que pasa de 1 a 5 días con sol y luna alternando
+const Maraton: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const d = Math.min(5, 1 + Math.floor(f / 7)); const noche = Math.floor(f / 3.5) % 2;
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 300, top: 260, width: 480, height: 520, background: tema.papel, borderRadius: 24, boxShadow: '0 20px 50px rgba(0,0,0,.5)', overflow: 'hidden' }}>
+        <div style={{ height: 120, background: '#E5484D', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: '#fff', textAlign: 'center', lineHeight: '120px' }}>DÍA</div>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 330, color: tema.tinta, lineHeight: '400px', transform: `rotateX(${(f % 7) < 2 && f > 6 ? 60 : 0}deg)` }}>{d}</div>
+      </div>
+      <div style={{ position: 'absolute', left: 840, top: 200, fontSize: 120 }}>{noche ? '🌙' : '☀️'}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 860, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 60, color: tema.papel, lineHeight: 1.1 }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+// Reparto: tarta del fondo; modo total (750) o modo espana (porción de 140 que se separa y se parte en ayudas y préstamos)
+const Reparto: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const esp = p.modo === 'espana'; const cx = 540, cy = 560, r = 300;
+  const fr = esp ? 140 / 750 : 0; const a1 = -Math.PI / 2, a2 = a1 + fr * Math.PI * 2; const sep = esp ? ease(f, 2, 12) * 70 : 0; const mid = (a1 + a2) / 2;
+  const arc = (b: number, c: number, rr: number) => `M${cx} ${cy} L${cx + rr * Math.cos(b)} ${cy + rr * Math.sin(b)} A${rr} ${rr} 0 ${c - b > Math.PI ? 1 : 0} 1 ${cx + rr * Math.cos(c)} ${cy + rr * Math.sin(c)} Z`;
+  const tot = Math.round(interpolate(f, [0, 20], [0, 750], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const split = 72.7 / 140; const s1 = a1 + fr * split * Math.PI * 2;
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <circle cx={cx} cy={cy} r={r} fill={tema.centro} stroke={tema.suave} strokeWidth={6} opacity={esp ? 0.55 : ease(f, 0, 6)} transform={esp ? undefined : `rotate(${f * 2} ${cx} ${cy})`} strokeDasharray={esp ? undefined : '30 14'} />
+        {esp && <g transform={`translate(${Math.cos(mid) * sep} ${Math.sin(mid) * sep})`}>
+          <path d={arc(a1, s1, r)} fill={tema.acento} /><path d={arc(s1, a2, r)} fill={tema.suave} /></g>}
+      </svg>
+      {!esp && <div style={{ position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center' }}><Led v={`${tot}.000`} tam={130} color={tema.papel} /><div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 56, color: tema.papel }}>millones de euros</div></div>}
+      {esp && <div style={{ position: 'absolute', left: 60, right: 60, top: 900, opacity: ease(f, 10, 16) }}>
+        <div style={{ textAlign: 'center' }}><Led v="≈140.000 M€" tam={96} /><div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 50, color: tema.papel }}>para España</div></div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 20, fontFamily: 'Outfit', fontWeight: 700, fontSize: 46 }}>
+          <span style={{ color: tema.acento }}>72.700 ayudas</span><span style={{ color: tema.suave }}>resto, préstamos</span></div></div>}
+      {!esp && <div style={{ position: 'absolute', left: 60, right: 60, top: 920, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 56, color: tema.suave, opacity: ease(f, 8, 14) }}>{p.sub as string}</div>}
+    </Oscuro>
+  );
+};
+// Gol / parada: la palabra enorme que estalla con confeti o un guante
+const Gol: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const par = p.modo === 'parada'; const c = par ? '#E5484D' : tema.acento;
+  return (
+    <Oscuro tema={tema}>
+      {!par && Array.from({ length: 40 }).map((_, i) => { const a = rnd(i) * Math.PI * 2, v = 12 + rnd(i + 50) * 22; return <div key={i} style={{ position: 'absolute', left: 540 + Math.cos(a) * v * f - 10, top: 560 + Math.sin(a) * v * f + f * f * 0.6, width: 22, height: 12, background: i % 3 ? c : tema.papel, transform: `rotate(${f * 20 + i * 30}deg)` }} />; })}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: par ? 210 : 300, color: c, transform: `scale(${interpolate(f, [0, 6], [2.5, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) })})`, textShadow: `0 0 50px ${c}aa` }}>{par ? '🧤 ' : ''}{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 760, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 60, color: tema.papel, opacity: ease(f, 6, 12) }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+// Techo: el precio del gas sube en una gráfica y choca contra un techo con las siluetas de España y Portugal
+const Techo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ok = p.fase === 'aprobado'; const n = 40; const lim = 470;
+  const pts = Array.from({ length: n }).map((_, i) => { const x = 120 + i * 21; const raw = 900 - i * 14 - Math.sin(i / 2) * 40; return [x, Math.max(raw, lim + (ok ? 0 : 0))] as [number, number]; });
+  const vis = Math.max(2, Math.round(interpolate(f, [0, 22], [2, n], clamp)));
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <line x1={110} y1={960} x2={980} y2={960} stroke={tema.suave} strokeWidth={4} /><line x1={110} y1={300} x2={110} y2={960} stroke={tema.suave} strokeWidth={4} />
+        <polyline points={pts.slice(0, vis).map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#E5484D" strokeWidth={12} strokeLinejoin="round" />
+        <rect x={100} y={lim - 30} width={890} height={30} fill={tema.acento} opacity={ease(f, 6, 12)} />
+        <Silueta id="724" x={640} y={640} w={200} h={170} fill={tema.papel} /><Silueta id="620" x={570} y={660} w={70} h={150} fill={tema.suave} />
+      </svg>
+      <div style={{ position: 'absolute', left: 120, top: 330, fontFamily: 'Outfit', fontWeight: 900, fontSize: 70, color: tema.acento, opacity: ease(f, 8, 14) }}>TOPE AL GAS</div>
+      <div style={{ position: 'absolute', left: 140, top: 990, fontFamily: tema.maquina, fontSize: 44, color: tema.suave }}>precio del gas</div>
+      {ok && <div style={{ position: 'absolute', left: 0, right: 0, top: 1040, textAlign: 'center' }}><span style={{ display: 'inline-block', transform: `rotate(-5deg) scale(${interpolate(f, [4, 10], [2.2, 1], clamp)})`, opacity: f < 4 ? 0 : 1, border: `8px solid ${tema.acento}`, color: tema.acento, fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, padding: '4px 24px' }}>{p.sello as string}</span></div>}
+    </Oscuro>
+  );
+};
+// Carpetas: estantería que se llena de expedientes hasta la cifra; en modo destacado una carpeta sale al frente
+const Carpetas: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const dest = p.destacada as string | undefined; const n = 50; const v = Math.round(interpolate(f, [0, 22], [0, n], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const shown = dest ? n : v; const k = dest ? ease(f, 2, 12) : 0;
+  return (
+    <Oscuro tema={tema}>
+      {Array.from({ length: shown }).map((_, i) => { const fila = Math.floor(i / 10), col = i % 10; return <div key={i} style={{ position: 'absolute', left: 110 + col * 88, top: 300 + fila * 130, width: 72, height: 112, background: i % 4 === 0 ? tema.acento : i % 4 === 1 ? tema.suave : tema.papel, borderRadius: 6, opacity: dest ? 1 - k * 0.6 : 1, borderTop: `10px solid ${tema.centro}` }} />; })}
+      {[0, 1, 2, 3, 4].map((r) => <div key={r} style={{ position: 'absolute', left: 90, width: 900, top: 414 + r * 130, height: 14, background: '#6b4a2b' }} />)}
+      {!dest && <div style={{ position: 'absolute', left: 0, right: 0, top: 980, textAlign: 'center' }}><Led v={`+${v}`} tam={170} /><div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 54, color: tema.papel }}>{p.sub as string}</div></div>}
+      {dest && <div style={{ position: 'absolute', left: 240, top: 330, width: 600, height: 640, background: tema.papel, borderRadius: 18, borderTop: `40px solid ${tema.acento}`, transform: `scale(${0.3 + k * 0.7})`, boxShadow: '0 30px 60px rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+        <div style={{ fontSize: 150 }}>🤖</div><div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 76, color: tema.tinta, textAlign: 'center', lineHeight: 1.05, padding: '0 30px' }}>{dest}</div>
+        <div style={{ fontFamily: tema.maquina, fontSize: 36, color: tema.tinta, marginTop: 20 }}>{p.sub as string}</div></div>}
+    </Oscuro>
+  );
+};
+// Cromos: dos cromos de fichaje (sin caras: silueta y cargo) que giran y se colocan
+const Cromos: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const cs = p.cromos as [string, string, string][];
+  return (
+    <Oscuro tema={tema}><Focos tema={tema} />
+      {cs.map(([nom, cargo, extra], i) => { const t0 = i * 12; const rot = interpolate(f, [t0, t0 + 10], [180, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+        return <div key={nom} style={{ position: 'absolute', left: 70 + i * 480, top: 240, width: 460, height: 700, transform: `perspective(1200px) rotateY(${rot}deg) rotate(${i ? 3 : -3}deg)`, opacity: f < t0 ? 0 : 1, background: `linear-gradient(160deg, ${tema.acento}, #b8741a)`, borderRadius: 26, border: '10px solid #fff', boxShadow: '0 20px 50px rgba(0,0,0,.55)', backfaceVisibility: 'hidden' }}>
+          <svg width={440} height={340} style={{ position: 'absolute', top: 30 }}><circle cx={220} cy={120} r={80} fill={tema.tinta} opacity={0.8} /><path d="M70 340 Q220 170 370 340 Z" fill={tema.tinta} opacity={0.8} /></svg>
+          <div style={{ position: 'absolute', left: 20, right: 20, top: 360, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 64, color: tema.tinta }}>{nom}</div>
+          <div style={{ position: 'absolute', left: 20, right: 20, top: 450, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 44, color: '#fff', lineHeight: 1.08 }}>{cargo}</div>
+          <div style={{ position: 'absolute', left: 20, right: 20, top: 600, textAlign: 'center', fontFamily: tema.maquina, fontSize: 30, color: tema.tinta }}>{extra}</div>
+        </div>; })}
+    </Oscuro>
+  );
+};
+// Guante: un balón con tres etiquetas que el guante para; en fase 2 aparece la regla «27 de 27»
+const Guante: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const et = p.etiquetas as string[]; const bx = interpolate(f, [0, 12], [-150, 470], { ...clamp, easing: Easing.out(Easing.quad) }); const reb = f > 12 ? (f - 12) * 18 : 0;
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: bx - reb, top: 430 - (f > 12 ? Math.min(160, (f - 12) * 12) : 0), width: 170, height: 170, borderRadius: 85, background: '#fff', border: '8px solid #111', transform: `rotate(${f * 25}deg)` }} />
+      <div style={{ position: 'absolute', left: 660, top: 360, fontSize: 300, transform: `rotate(${f > 11 && f < 16 ? -12 : 0}deg)` }}>🧤</div>
+      {et.map((t, i) => <div key={t} style={{ position: 'absolute', left: 80 + i * 320, top: 820, width: 300, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: tema.tinta, background: tema.papel, borderRadius: 14, padding: '14px 0', opacity: ease(f, 2 + i * 4, 8 + i * 4) }}>{t}</div>)}
+      {p.regla && <div style={{ position: 'absolute', left: 60, right: 60, top: 260, textAlign: 'center', opacity: ease(f, 0, 6) }}><Led v={p.regla as string} tam={130} color="#E5484D" /><div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 54, color: tema.papel }}>{p.sub as string}</div></div>}
+    </Oscuro>
+  );
+};
+// Var: pantalla de revisión del VAR con la pregunta final; el árbitro eres tú
+const Var: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const bar = (f * 6) % 1920;
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 180, height: 760, border: `10px solid ${tema.acento}`, borderRadius: 20, background: '#050607', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: bar % 760, height: 6, background: tema.acento, opacity: 0.3 }} />
+        <div style={{ position: 'absolute', left: 40, top: 30, fontFamily: tema.maquina, fontSize: 44, color: tema.acento, letterSpacing: '0.2em', opacity: Math.floor(f / 8) % 2 ? 1 : 0.5 }}>● REVISIÓN</div>
+        <div style={{ position: 'absolute', left: 40, right: 40, top: 160, textAlign: 'center', fontFamily: tema.titulares, fontSize: 120, color: '#fff', lineHeight: 1.02, opacity: ease(f, 2, 8) }}>{p.texto as string}</div>
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 470, display: 'flex', justifyContent: 'space-between' }}>
+          {['SÍ', 'NO'].map((o, i) => <div key={o} style={{ width: 380, height: 160, borderRadius: 20, background: i ? '#E5484D' : '#30A46C', fontFamily: 'Outfit', fontWeight: 900, fontSize: 96, color: '#fff', textAlign: 'center', lineHeight: '160px', transform: `scale(${ease(f, 8 + i * 4, 14 + i * 4)})` }}>{o}</div>)}
+        </div>
+      </div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 980, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 58, color: tema.papel, opacity: ease(f, 14, 20) }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
@@ -848,4 +1034,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   contador: Contador, carnet: Carnet, aduana: Aduana, atriles: Atriles, tachado: Tachado, puerta: Puerta, invoca: Invoca, candado: Candado, encuesta: Encuesta,
   camiseta: Camiseta, sueldo: Sueldo, traspaso: Traspaso, sobre: Sobre, escudos: Escudos, tarjeta: Tarjeta, campo: Campo, cupo: Cupo, marcador: Marcador, porterias: Porterias,
   mesa27: Mesa27, aplauso: Aplauso, interrogante: Interrogante, brujula: Brujula, cartas: Cartas, pila: Pila,
+  tanteo: Tanteo, pitido: Pitido, jugada: Jugada, maraton: Maraton, reparto: Reparto, gol: Gol, techo: Techo, carpetas: Carpetas, cromos: Cromos, guante: Guante, var: Var,
 };

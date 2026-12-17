@@ -1,0 +1,371 @@
+{
+ "id": "9-sanchez-marcador-cumbres",
+ "estetica": "retransmision",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "La Moncloa (intervención 21-07-2020; comparecencia 20-12-2023; nota 08-12-2023), MITECO (08-06-2022), Parlamento Europeo (votación del Colegio 27-11-2024), Comisión Europea (el catalán en la UE)",
+  "afirmaciones": [
+   [
+    "Cinco días de cumbre; fondo de 750.000 M€",
+    "Moncloa, intervención del presidente 21-07-2020 («cinco días de negociación»; 390.000 transferencias + ~360.000 préstamos)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "España, ~140.000 M€; 72.700 en transferencias (más de la mitad)",
+    "Moncloa 21-07-2020",
+    "confirmada (cifra del Gobierno)",
+    "mantener con «unos»"
+   ],
+   [
+    "La Comisión aprueba el tope al gas ibérico, 12 meses",
+    "MITECO 08-06-2022",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Más de 50 expedientes legislativos cerrados en la Presidencia de 2023",
+    "Moncloa, comparecencia 20-12-2023",
+    "cifra del Gobierno",
+    "atribuir: «según el Gobierno»"
+   ],
+   [
+    "Acuerdo sobre la Ley de IA durante la Presidencia española (dic. 2023)",
+    "Moncloa 20-12-2023",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Calviño, primera mujer presidenta del BEI",
+    "Moncloa 08-12-2023 y BEI",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Ribera, vicepresidenta ejecutiva de la Comisión (Colegio aprobado 27-11-2024, mandato desde 01-12-2024)",
+    "Parlamento Europeo / Comisión",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Catalán, euskera y gallego no son oficiales; hace falta unanimidad del Consejo",
+    "Comisión Europea, «El catalán en la UE»; solicitud española de 2023 (doc. Consejo ST 12602/2023)",
+    "confirmada",
+    "mantener"
+   ]
+  ],
+  "simplificaciones": [
+   "«Gol» = lo que España pidió y salió; «parada» = lo que pidió y no salió. Es nuestra forma de ordenar el repaso, no una valoración de la gestión.",
+   "«Bruselas dice que sí» resume la autorización de la Comisión del 08-06-2022.",
+   "«Más de cincuenta acuerdos» = expedientes legislativos cerrados según el Gobierno."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador de retransmisión deportiva, con chispa y neutral.",
+  "frases": [
+   {
+    "t": "¿La labor de Pedro Sánchez en Europa está infravalorada?",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Vamos a mirar el marcador.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Jugada uno: la pandemia. Cinco días de cumbre para repartir setecientos cincuenta mil millones.",
+    "vel": 1.1,
+    "pausa": 0.25
+   },
+   {
+    "t": "España se lleva unos ciento cuarenta mil. Más de la mitad, en ayudas a fondo perdido.",
+    "vel": 1.08,
+    "pausa": 0.2
+   },
+   {
+    "t": "Gol.",
+    "vel": 0.95,
+    "pausa": 0.35
+   },
+   {
+    "t": "Jugada dos: la luz, por las nubes. España y Portugal piden un tope al gas. Bruselas dice que sí.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Jugada tres: seis meses al frente del Consejo de la Unión. Según el Gobierno, más de cincuenta acuerdos. Uno, la ley de inteligencia artificial.",
+    "vel": 1.12,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y dos fichajes: Calviño, primera mujer al frente del Banco Europeo de Inversiones. Ribera, vicepresidenta de la Comisión.",
+    "vel": 1.1,
+    "pausa": 0.45
+   },
+   {
+    "t": "Pero no todo entra: catalán, euskera y gallego siguen sin ser oficiales. Falta unanimidad.",
+    "vel": 1.05,
+    "pausa": 0.2
+   },
+   {
+    "t": "Parada.",
+    "vel": 0.95,
+    "pausa": 0.4
+   },
+   {
+    "t": "Mándaselo a quien opina de Europa sin mirar el marcador.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "¿Infravalorada, o no?",
+    "vel": 0.95,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "¿La labor de Pedro Sánchez en Europa está infravalorada? Vamos a mirar el marcador. Jugada uno: la pandemia. Cinco días de cumbre para repartir setecientos cincuenta mil millones. España se lleva unos ciento cuarenta mil. Más de la mitad, en ayudas a fondo perdido. Gol. Jugada dos: la luz, por las nubes. España y Portugal piden un tope al gas. Bruselas dice que sí. Jugada tres: seis meses al frente del Consejo de la Unión. Según el Gobierno, más de cincuenta acuerdos. Uno, la ley de inteligencia artificial. Y dos fichajes: Calviño, primera mujer al frente del Banco Europeo de Inversiones. Ribera, vicepresidenta de la Comisión. Pero no todo entra: catalán, euskera y gallego siguen sin ser oficiales. Falta unanimidad. Parada. Mándaselo a quien opina de Europa sin mirar el marcador. ¿Infravalorada, o no?"
+ },
+ "resaltar": [
+  "infravalorada",
+  "marcador",
+  "pandemia",
+  "Cinco días",
+  "setecientos",
+  "ciento cuarenta",
+  "fondo perdido",
+  "Gol",
+  "tope al gas",
+  "dice que sí",
+  "cincuenta",
+  "inteligencia artificial",
+  "fichajes",
+  "primera mujer",
+  "Ribera",
+  "no todo entra",
+  "unanimidad",
+  "Parada",
+  "Mándaselo"
+ ],
+ "musica": {
+  "giro": "Pero",
+  "golpe": "Parada.",
+  "calma": "Mándaselo",
+  "final": "¿Infravalorada,"
+ },
+ "planos": [
+  {
+   "en": "¿La",
+   "recurso": "tanteo",
+   "props": {
+    "titulo": "SÁNCHEZ EN EUROPA",
+    "goles": 0,
+    "paradas": 0,
+    "sello": "¿INFRAVALORADA?"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Vamos",
+   "recurso": "pitido",
+   "props": {
+    "texto": "Empieza el repaso",
+    "leyenda": [
+     [
+      "GOL",
+      "lo que España pidió y salió"
+     ],
+     [
+      "PARADA",
+      "lo que pidió y no salió"
+     ]
+    ]
+   },
+   "sonido": "silbato"
+  },
+  {
+   "en": "Jugada uno",
+   "recurso": "jugada",
+   "props": {
+    "n": 1,
+    "titulo": "LA PANDEMIA",
+    "año": "2020"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Cinco",
+   "recurso": "maraton",
+   "props": {
+    "sub": "días de cumbre · julio de 2020"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "setecientos",
+   "recurso": "reparto",
+   "props": {
+    "modo": "total",
+    "sub": "fondo de recuperación de la UE"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "España se",
+   "recurso": "reparto",
+   "props": {
+    "modo": "espana"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Gol.",
+   "recurso": "gol",
+   "props": {
+    "texto": "GOL",
+    "sub": "Fondos de recuperación"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Jugada dos",
+   "recurso": "jugada",
+   "props": {
+    "n": 2,
+    "titulo": "LA FACTURA DE LA LUZ",
+    "año": "2022"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "España y",
+   "recurso": "techo",
+   "props": {},
+   "sonido": "maquina"
+  },
+  {
+   "en": "Bruselas",
+   "recurso": "techo",
+   "props": {
+    "fase": "aprobado",
+    "sello": "«Excepción ibérica» · 12 meses"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Jugada tres",
+   "recurso": "jugada",
+   "props": {
+    "n": 3,
+    "titulo": "PRESIDIR EL CONSEJO DE LA UE",
+    "año": "2023",
+    "tam": 76
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Según el",
+   "recurso": "carpetas",
+   "props": {
+    "sub": "acuerdos legislativos, según el Gobierno"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Uno,",
+   "recurso": "carpetas",
+   "props": {
+    "destacada": "Ley de IA",
+    "sub": "acuerdo: diciembre de 2023"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y dos",
+   "recurso": "cromos",
+   "props": {
+    "cromos": [
+     [
+      "Calviño",
+      "Presidenta del Banco Europeo de Inversiones",
+      "1.ª mujer en el cargo"
+     ],
+     [
+      "Ribera",
+      "Vicepresidenta ejecutiva de la Comisión",
+      "desde diciembre de 2024"
+     ]
+    ]
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Pero",
+   "recurso": "tanteo",
+   "props": {
+    "titulo": "SÁNCHEZ EN EUROPA",
+    "antes": 1,
+    "goles": 4,
+    "paradas": 0
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "catalán",
+   "recurso": "guante",
+   "props": {
+    "etiquetas": [
+     "Catalán",
+     "Euskera",
+     "Gallego"
+    ]
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Falta",
+   "recurso": "guante",
+   "props": {
+    "etiquetas": [
+     "Catalán",
+     "Euskera",
+     "Gallego"
+    ],
+    "regla": "27 de 27",
+    "sub": "países tienen que decir sí"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Parada.",
+   "recurso": "gol",
+   "props": {
+    "modo": "parada",
+    "texto": "PARADA",
+    "sub": "Lenguas oficiales"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "tanteo",
+   "props": {
+    "titulo": "MARCADOR FINAL",
+    "goles": 4,
+    "paradas": 1,
+    "sub": "Mándaselo a quien opina sin mirar el marcador"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "¿Infravalorada,",
+   "recurso": "var",
+   "props": {
+    "texto": "¿Infravalorada?",
+    "sub": "El árbitro eres tú"
+   },
+   "sonido": "acorde"
+  }
+ ],
+ "pie": "¿La labor de Pedro Sánchez en Europa está infravalorada? Lo miramos como un partido: GOL es lo que España pidió y salió, PARADA lo que no.\n\n⚽ Fondos de recuperación (2020): unos 140.000 M€ para España, 72.700 en transferencias (Moncloa).\n⚽ «Excepción ibérica» del gas: aprobada por la Comisión el 8-6-2022, 12 meses (MITECO).\n⚽ Presidencia del Consejo de la UE (2023): más de 50 acuerdos legislativos según el Gobierno, entre ellos la Ley de IA.\n⚽ Calviño, primera mujer al frente del BEI; Ribera, vicepresidenta ejecutiva de la Comisión.\n🧤 Catalán, euskera y gallego: siguen sin ser oficiales en la UE; hace falta unanimidad.\n\nEl marcador es nuestra forma de ordenar los hechos, no una nota a su gestión. El árbitro eres tú: ¿infravalorada o no?\n\nMándaselo a quien opina de Europa sin mirar el marcador.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #ConsejoEuropeo #PedroSánchez #Europa #Política"
+}
