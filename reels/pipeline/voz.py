@@ -17,6 +17,8 @@ ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, d
 ap.add_argument('--velocidad', type=float, default=float(os.environ.get('VOZ_VELOCIDAD', '1.15')))
 a = ap.parse_args()
 caso = json.loads((RAIZ / 'casos' / a.id / 'caso.json').read_text())
+if a.motor == 'gemini':
+    sys.exit('Gemini-TTS solo se usa en vídeos de personajes, con pipeline/dialogo.py y su tope (Bitan, 17-12-2026). Los Reels van con Chirp.')
 dic = {k: v for k, v in json.loads((RAIZ / 'pronunciacion.json').read_text()).items() if not k.startswith('_')}
 sal = RAIZ / 'public' / a.id; sal.mkdir(parents=True, exist_ok=True)
 tmp = sal / 'tmp'; tmp.mkdir(exist_ok=True)

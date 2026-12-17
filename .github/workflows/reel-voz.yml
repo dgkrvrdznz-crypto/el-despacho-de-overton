@@ -39,7 +39,12 @@ jobs:
           mkdir -p ../salida-voz
           for CASO in $CASOS; do
             echo "Caso: $CASO"
-            python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+            if grep -q '"tipo": *"personajes"' "casos/$CASO/caso.json"; then
+              python3 pipeline/dialogo.py "$CASO"   # Gemini con tope de 2 € (solo personajes)
+              mkdir -p ../salida-voz/_gasto && cp gemini-gasto.json ../salida-voz/_gasto/
+            else
+              python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+            fi
             mkdir -p "../salida-voz/$CASO"
             cp "public/$CASO/voz.wav" "public/$CASO/palabras.json" "public/$CASO/informe-voz.txt" "../salida-voz/$CASO/"
           done
@@ -64,6 +69,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          G=$(ls reels/voces/casos/*/_gasto/gemini-gasto.json 2>/dev/null | head -1)
+          [ -n "$G" ] && mv "$G" reels/gemini-gasto.json && git add reels/gemini-gasto.json
+          rm -rf reels/voces/casos/*/_gasto
           git add -f reels/voces/casos
           git commit -qm "Voces generadas (ejecución ${{ github.run_id }})"
           git pull --rebase -X theirs -q origin "${{ github.ref_name }}"
