@@ -1,8 +1,8 @@
-Duración: 40.2 s · motor: google
-Palabras: 113 · diferencias detectadas: 6
-  guion «Tu» → se oye «Su»
-  guion «Fráncfort.» → se oye «Frankfurt.»
-  guion «Cos,» → se oye «Koss,»
-  guion «Cuatrocientos setenta y siete,» → se oye «477,»
+Duración: 41.5 s · motor: google
+Palabras: 116 · diferencias detectadas: 6
+  guion «Fráncfort.» → se oye «Frankfurt,»
+  guion «Cos,» → se oye «Kos,»
+  guion «Cuatrocientos setenta y siete,» → se oye «477»
+  guion «los» → se oye «lo»
   guion «ocho» → se oye «8»
-  guion «Fráncfort,» → se oye «Frankfurt,»
+  guion «Fráncfort,» → se oye «Frankfurt»
