@@ -1,8 +1,6 @@
-Duración: 41.5 s · motor: google
-Palabras: 116 · diferencias detectadas: 6
-  guion «Fráncfort.» → se oye «Frankfurt,»
-  guion «Cos,» → se oye «Kos,»
+Duración: 41.3 s · motor: google
+Palabras: 116 · diferencias detectadas: 4
+  guion «Fráncfort.» → se oye «Frankfurt.»
   guion «Cuatrocientos setenta y siete,» → se oye «477»
-  guion «los» → se oye «lo»
   guion «ocho» → se oye «8»
-  guion «Fráncfort,» → se oye «Frankfurt»
+  guion «Fráncfort,» → se oye «Frankfurt,»

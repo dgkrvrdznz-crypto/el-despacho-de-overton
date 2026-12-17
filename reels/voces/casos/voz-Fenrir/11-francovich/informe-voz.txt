@@ -1,5 +1,5 @@
-Duración: 40.8 s · motor: google
+Duración: 40.7 s · motor: google
 Palabras: 122 · diferencias detectadas: 3
-  guion «Francovich,» → se oye «Frankovic»
+  guion «Francovich,» → se oye «Frankovich»
   guion «treinta y cuatro» → se oye «34»
   guion «noventa y uno.» → se oye «91.»
