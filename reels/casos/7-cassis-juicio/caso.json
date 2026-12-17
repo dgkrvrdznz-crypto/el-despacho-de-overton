@@ -39,7 +39,8 @@
    "pausa": 0.15,
    "img": 6,
    "encuadre": "cara",
-   "efecto": "temblor"
+   "efecto": "temblor",
+   "sonido": "golpe"
   },
   {
    "quien": "Juez",
@@ -177,7 +178,8 @@
    "pausa": 0.15,
    "img": 5,
    "encuadre": "plano",
-   "efecto": "temblor"
+   "efecto": "temblor",
+   "sonido": "mazo"
   },
   {
    "quien": "Cassis",
@@ -186,7 +188,8 @@
    "pausa": 0.15,
    "img": 7,
    "encuadre": "plano",
-   "efecto": "salto"
+   "efecto": "salto",
+   "sonido": "acorde"
   },
   {
    "quien": "Juez",

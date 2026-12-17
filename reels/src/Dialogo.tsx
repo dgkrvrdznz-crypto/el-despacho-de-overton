@@ -3,6 +3,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { FPS, COLA, MarcaDeAgua } from './Reel';
+import { Fuentes } from './Fuentes';
 
 type Linea = { quien: string; t: string; img: number; encuadre?: string; efecto?: string; sonido?: string };
 type CasoD = { id: string; dialogo: Linea[]; personajes: Record<string, { voz: string; color?: string }>;
@@ -57,6 +58,7 @@ export const Dialogo: React.FC<DialogoProps> = ({ caso, palabras }) => {
   const quien = caso.dialogo[actual].quien;
   return (
     <AbsoluteFill style={{ background: '#000' }}>
+      <Fuentes />
       {caso.dialogo.map((l, i) => {
         const de = Math.round(ls[i].s * FPS), a = Math.round((i + 1 < ls.length ? ls[i + 1].s : total) * FPS);
         return <Sequence key={i} from={de} durationInFrames={Math.max(1, a - de)}><Plano caso={caso} l={l} dur={a - de} />
