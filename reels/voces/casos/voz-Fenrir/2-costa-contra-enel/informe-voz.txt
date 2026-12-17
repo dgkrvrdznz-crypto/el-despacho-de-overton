@@ -1,0 +1,4 @@
+Duración: 43.3 s · motor: google
+Palabras: 130 · diferencias detectadas: 2
+  guion «a» → se oye «(nada)»
+  guion «saltarse lo» → se oye «saltárselo»
