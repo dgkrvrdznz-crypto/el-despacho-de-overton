@@ -1,0 +1,15 @@
+{
+  "id": "11-francovich",
+  "seccion": "Sentencia del TJUE",
+  "referencia": "Asuntos C-6/90 y C-9/90 · 19-11-1991",
+  "diapositivas": [
+    { "tipo": "portada", "titulo": "Si tu país no cumple una norma europea y te perjudica, te tiene que pagar.", "texto": "Francovich, en 7 diapositivas." },
+    { "etiqueta": "La norma", "titulo": "Un fondo para cobrar", "texto": "La Directiva 80/987 obligaba a los Estados a crear instituciones que pagaran los salarios pendientes cuando la empresa es insolvente. Plazo: 23 de octubre de 1983." },
+    { "etiqueta": "El incumplimiento", "titulo": "Italia no lo hizo", "texto": "El Tribunal de Justicia ya lo había declarado en 1989. Andrea Francovich, y Danila Bonifaci con otras 33 trabajadoras de una textil en quiebra, se quedaron sin cobrar." },
+    { "etiqueta": "Lo que dijo el Tribunal", "titulo": "El Estado responde", "texto": "Los trabajadores no podían reclamar el salario al Estado como si la directiva estuviera en vigor. Pero sí una indemnización por el daño que les causó el retraso." },
+    { "etiqueta": "Las condiciones", "titulo": "Tres requisitos", "texto": "Que la directiva dé derechos a los particulares, que su contenido pueda identificarse en ella y que el daño venga del incumplimiento del Estado (apartado 40)." },
+    { "etiqueta": "Por qué te importa", "titulo": "Incumplir cuesta dinero", "texto": "Cualquier persona o empresa perjudicada porque España no transpone una directiva a tiempo puede reclamar ante los tribunales españoles. En España, el FOGASA paga salarios pendientes cuando la empresa es insolvente." },
+    { "tipo": "cierre", "titulo": "¿Debería un Estado pagar de su bolsillo cada vez que llega tarde a una norma europea?", "texto": "Análisis completo con fuentes: enlace en el perfil.", "fuente": "TJ, 19-11-1991, Francovich y otros, C-6/90 y C-9/90, ECLI:EU:C:1991:428" }
+  ],
+  "pie": "Tu empresa quiebra y te debe varias nóminas. ¿Y si tu país no tuviera el fondo que exige Europa? Eso pasó en Italia, y de ahí salió una de las reglas más útiles del Derecho europeo: si el Estado incumple y te perjudica, te indemniza.\n\nAnálisis completo con fuentes oficiales: enlace en el perfil.\n\n#DerechoEuropeo #TJUE #Francovich #DerechoLaboral #EstudiantesDeDerecho"
+}

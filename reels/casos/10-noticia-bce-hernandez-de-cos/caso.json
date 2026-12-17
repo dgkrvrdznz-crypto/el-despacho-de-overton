@@ -226,6 +226,25 @@
    "sonido": "golpe"
   },
   {
+   "en": "y este",
+   "recurso": "flujo",
+   "props": {
+    "cajas": [
+     [
+      "Parlamento Europeo",
+      "OPINA"
+     ],
+     [
+      "Consejo Europeo",
+      "DECIDE · 17-12"
+     ]
+    ],
+    "fase": "si",
+    "sello": "SÍ · 17-12-2026"
+   },
+   "sonido": "sello"
+  },
+  {
    "en": "¿Y qué",
    "recurso": "dial",
    "props": {

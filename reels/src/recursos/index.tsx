@@ -1056,7 +1056,7 @@ const Galeria: React.FC<RecursoProps> = ({ p, tema }) => {
         return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 290, height: 390, borderRadius: 18, background: ult ? tema.acento : tema.centro, border: `6px solid ${ult ? '#fff' : tema.suave}`, opacity: k, transform: `scale(${ult ? 1 + 0.08 * Math.sin(f / 4) * ease(f, 22, 28) : 1})` }}>
           <svg width={278} height={220}><circle cx={139} cy={90} r={56} fill={ult ? tema.tinta : tema.suave} /><path d="M40 220 Q139 110 238 220 Z" fill={ult ? tema.tinta : tema.suave} /></svg>
           <div style={{ textAlign: 'center', fontSize: 70 }}>{band}</div>
-          <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 40, color: ult ? tema.tinta : tema.papel }}>{nom}</div></div>; })}
+          <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: nom.length > 16 ? 32 : 40, lineHeight: 1.05, padding: '0 8px', color: ult ? tema.tinta : tema.papel }}>{nom}</div></div>; })}
     </Oscuro>
   );
 };
@@ -1075,15 +1075,16 @@ const Barras: React.FC<RecursoProps> = ({ p, tema }) => {
 };
 // Flujo: dos cajas unidas por una flecha; la primera «opina», la segunda «decide» con sello
 const Flujo: React.FC<RecursoProps> = ({ p, tema }) => {
-  const f = useCurrentFrame(); const [a, b] = p.cajas as [[string, string], [string, string]]; const fl = ease(f, 8, 18);
+  const f = useCurrentFrame(); const [a, b] = p.cajas as [[string, string], [string, string]]; const fl = p.fase === 'si' ? 1 : ease(f, 8, 18);
   const caja = (t: [string, string], y: number, on: number, fuerte: boolean) => <div style={{ position: 'absolute', left: 140, right: 140, top: y, height: 260, borderRadius: 24, background: fuerte ? tema.acento : tema.centro, border: `6px solid ${fuerte ? '#fff' : tema.suave}`, opacity: on, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.9 + 0.1 * on})` }}>
     <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: fuerte ? tema.tinta : tema.papel, textAlign: 'center' }}>{t[0]}</div>
     <div style={{ fontFamily: tema.maquina, fontSize: 52, color: fuerte ? tema.tinta : tema.acento, marginTop: 10, letterSpacing: '0.1em' }}>{t[1]}</div></div>;
   return (
     <Oscuro tema={tema}>
-      {caja(a, 200, ease(f, 0, 8), false)}
+      {caja(a, 200, p.fase === 'si' ? 1 : ease(f, 0, 8), false)}
       <svg width={1080} height={1920} style={{ position: 'absolute' }}><line x1={540} y1={470} x2={540} y2={470 + 160 * fl} stroke={tema.papel} strokeWidth={14} />{fl > 0.95 && <polygon points="510,620 570,620 540,665" fill={tema.papel} />}</svg>
-      {caja(b, 680, ease(f, 16, 24), true)}
+      {caja(b, 680, p.fase === 'si' ? 1 : ease(f, 16, 24), true)}
+      {p.fase === 'si' && <div style={{ position: 'absolute', left: 0, right: 0, top: 990, textAlign: 'center' }}><span style={{ display: 'inline-block', transform: `rotate(-6deg) scale(${interpolate(f, [2, 8], [2.4, 1], clamp)})`, opacity: f < 2 ? 0 : 1, border: '10px solid #30A46C', color: '#30A46C', fontFamily: 'Outfit', fontWeight: 900, fontSize: 96, padding: '0 30px' }}>{p.sello as string}</span></div>}
     </Oscuro>
   );
 };
@@ -1180,7 +1181,7 @@ const Plazo: React.FC<RecursoProps> = ({ p, tema }) => {
         <div style={{ height: 120, background: tema.acento, fontFamily: tema.maquina, fontSize: 52, color: '#fff', textAlign: 'center', lineHeight: '120px' }}>{p.cabecera as string}</div>
         <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 230, color: tema.tinta, lineHeight: '300px' }}>{p.dia as string}</div>
         <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.tinta }}>{p.mesaño as string}</div>
-        <svg width={560} height={560} style={{ position: 'absolute', left: 0, top: 0 }}><line x1={40} y1={160} x2={40 + 480 * k} y2={160 + 360 * k} stroke="#c62828" strokeWidth={22} strokeLinecap="round" /></svg>
+        <svg width={560} height={560} style={{ position: 'absolute', left: 0, top: 0 }}><line x1={110} y1={150} x2={110 + 340 * k} y2={150 + 240 * k} stroke="#c62828" strokeWidth={22} strokeLinecap="round" /></svg>
       </div>
       <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 80, color: tema.papel, opacity: ease(f, 14, 20) }}>{p.texto as string}</div>
     </Oscuro>
@@ -1210,7 +1211,7 @@ const Columnas: React.FC<RecursoProps> = ({ p, tema }) => {
         </g>
       </svg>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: tema.maquina, fontSize: 44, color: tema.tinta, opacity: ease(f, 10, 14) }}>{p.año as string}</div>
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: tema.titulares, fontSize: 90, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: tema.titulares, fontSize: 84, lineHeight: 1, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
     </Oscuro>
   );
 };
@@ -1224,7 +1225,7 @@ const Cheque: React.FC<RecursoProps> = ({ p, tema }) => {
         <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 72, color: tema.tinta, borderBottom: `3px solid ${tema.tinta}`, marginTop: 8 }}>{p.a as string}</div>
         <div style={{ fontFamily: tema.maquina, fontSize: 40, color: tema.tinta, marginTop: 30 }}>CONCEPTO</div>
         <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: tema.tinta }}>{p.concepto as string}</div>
-        <div style={{ position: 'absolute', right: 40, bottom: 40, fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 80, color: '#1d3a8a', clipPath: `inset(0 ${100 - firma * 100}% 0 0)` }}>{p.firma as string}</div>
+        <div style={{ position: 'absolute', right: 110, bottom: 40, fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 80, color: '#1d3a8a', clipPath: `inset(0 ${100 - firma * 100}% 0 0)` }}>{p.firma as string}</div>
       </div>
       {p.texto && <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: tema.papel, opacity: ease(f, 12, 18) }}>{p.texto as string}</div>}
     </Oscuro>

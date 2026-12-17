@@ -155,7 +155,7 @@
    "recurso": "columnas",
    "props": {
     "año": "MCMXCI",
-    "texto": "Tribunal de Justicia · Luxemburgo"
+    "texto": "Tribunal de Justicia"
    },
    "sonido": "whoosh"
   },
@@ -199,7 +199,7 @@
    "recurso": "red",
    "props": {
     "texto": "FOGASA",
-    "sub": "Mándaselo a quien dice que Europa no sirve"
+    "sub": "¿Europa no sirve para nada?"
    },
    "sonido": "acorde"
   },

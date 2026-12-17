@@ -169,7 +169,7 @@
      "2037 NPR",
      "2038 STV"
     ],
-    "texto": "Combustión: se podría seguir matriculando (según el ponente)"
+    "texto": "Combustión: se seguiría matriculando, según el ponente"
    },
    "sonido": "papel"
   },
@@ -179,7 +179,7 @@
    "props": {
     "medida": "hasta 4,2 m",
     "factor": "×1,4",
-    "texto": "Eléctrico pequeño = 1,4 coches en la cuenta"
+    "texto": "Cuenta como 1,4 coches"
    },
    "sonido": "acorde"
   },
@@ -212,7 +212,7 @@
      "GASOLINA",
      "¿2035?"
     ],
-    "texto": "Mándaselo a quien da por muerto su coche"
+    "texto": "¿Tu coche de gasolina, muerto?"
    },
    "sonido": "acorde"
   },
