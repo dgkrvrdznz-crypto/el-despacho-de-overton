@@ -1024,6 +1024,121 @@ const Var: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio banco central (18-12, Hernández de Cos y el BCE) ———
+// Torre: rascacielos de cristal de noche con un símbolo € gigante que se enciende y el rótulo de ciudad
+const Torre: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const on = ease(f, 4, 14);
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {Array.from({ length: 60 }).map((_, i) => <circle key={i} cx={(rnd(i) * 1080)} cy={rnd(i + 9) * 500} r={2} fill="#fff" opacity={0.3 + rnd(i + 3) * 0.5} />)}
+        <g transform={`translate(0 ${ease(f, 0, 12, 80, 0)})`}>
+          <polygon points="380,220 560,180 560,1100 380,1100" fill="#1b3a34" stroke={tema.suave} strokeWidth={4} />
+          <polygon points="560,180 720,240 720,1100 560,1100" fill="#14302a" stroke={tema.suave} strokeWidth={4} />
+          {Array.from({ length: 22 }).map((_, r) => Array.from({ length: 6 }).map((__, c) => <rect key={`${r}-${c}`} x={392 + c * 28 + (c > 2 ? 0 : 0)} y={250 + r * 38} width={16} height={20} fill={tema.acento} opacity={rnd(r * 7 + c) > 0.45 ? 0.15 + 0.6 * on * rnd(r + c * 3) : 0.05} />))}
+          {Array.from({ length: 22 }).map((_, r) => Array.from({ length: 5 }).map((__, c) => <rect key={`b${r}-${c}`} x={574 + c * 28} y={262 + r * 38} width={16} height={20} fill={tema.acento} opacity={rnd(r * 5 + c + 40) > 0.5 ? 0.1 + 0.5 * on : 0.04} />))}
+          <rect x={0} y={1100} width={1080} height={20} fill={tema.tierra} />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 760, top: 300, fontFamily: tema.titulares, fontSize: 260, color: tema.acento, opacity: on, textShadow: `0 0 40px ${tema.acento}` }}>€</div>
+      <div style={{ position: 'absolute', left: 60, top: 160, fontFamily: tema.maquina, fontSize: 52, letterSpacing: '0.2em', color: tema.papel, opacity: ease(f, 6, 12) }}>{p.ciudad as string}</div>
+      {p.texto && <div style={{ position: 'absolute', left: 60, right: 60, top: 940, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 66, color: tema.papel, background: tema.fondo + 'cc', padding: '14px 0', borderRadius: 16, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>}
+    </Oscuro>
+  );
+};
+// Galería: fila de retratos-silueta con bandera; el último hueco se enciende
+const Galeria: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const gs = p.gente as [string, string][];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 170, textAlign: 'center', fontFamily: tema.maquina, fontSize: 46, letterSpacing: '0.16em', color: tema.suave }}>{p.titulo as string}</div>
+      {gs.map(([band, nom], i) => { const ult = i === gs.length - 1; const k = ease(f, i * 4, i * 4 + 8); const x = 70 + (i % 3) * 320, y = 290 + Math.floor(i / 3) * 420;
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 290, height: 390, borderRadius: 18, background: ult ? tema.acento : tema.centro, border: `6px solid ${ult ? '#fff' : tema.suave}`, opacity: k, transform: `scale(${ult ? 1 + 0.08 * Math.sin(f / 4) * ease(f, 22, 28) : 1})` }}>
+          <svg width={278} height={220}><circle cx={139} cy={90} r={56} fill={ult ? tema.tinta : tema.suave} /><path d="M40 220 Q139 110 238 220 Z" fill={ult ? tema.tinta : tema.suave} /></svg>
+          <div style={{ textAlign: 'center', fontSize: 70 }}>{band}</div>
+          <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 40, color: ult ? tema.tinta : tema.papel }}>{nom}</div></div>; })}
+    </Oscuro>
+  );
+};
+// Barras: votación con tres barras que crecen hasta su cifra
+const Barras: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const bs = p.barras as [string, number, string][]; const max = Math.max(...bs.map((b) => b[1]));
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 180, textAlign: 'center', fontFamily: tema.titulares, fontSize: 84, color: tema.papel }}>{p.titulo as string}</div>
+      {bs.map(([l, v, c], i) => { const k = interpolate(f, [4 + i * 5, 22 + i * 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        return <div key={l} style={{ position: 'absolute', left: 70, top: 400 + i * 200 }}>
+          <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 50, color: tema.papel }}>{l}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginTop: 8 }}><div style={{ width: 720 * (v / max) * k, height: 80, background: c, borderRadius: 10 }} /><span style={{ fontFamily: 'Geist Mono', fontWeight: 700, fontSize: 64, color: c }}>{Math.round(v * k)}</span></div></div>; })}
+    </Oscuro>
+  );
+};
+// Flujo: dos cajas unidas por una flecha; la primera «opina», la segunda «decide» con sello
+const Flujo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const [a, b] = p.cajas as [[string, string], [string, string]]; const fl = ease(f, 8, 18);
+  const caja = (t: [string, string], y: number, on: number, fuerte: boolean) => <div style={{ position: 'absolute', left: 140, right: 140, top: y, height: 260, borderRadius: 24, background: fuerte ? tema.acento : tema.centro, border: `6px solid ${fuerte ? '#fff' : tema.suave}`, opacity: on, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.9 + 0.1 * on})` }}>
+    <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: fuerte ? tema.tinta : tema.papel, textAlign: 'center' }}>{t[0]}</div>
+    <div style={{ fontFamily: tema.maquina, fontSize: 52, color: fuerte ? tema.tinta : tema.acento, marginTop: 10, letterSpacing: '0.1em' }}>{t[1]}</div></div>;
+  return (
+    <Oscuro tema={tema}>
+      {caja(a, 200, ease(f, 0, 8), false)}
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}><line x1={540} y1={470} x2={540} y2={470 + 160 * fl} stroke={tema.papel} strokeWidth={14} />{fl > 0.95 && <polygon points="510,620 570,620 540,665" fill={tema.papel} />}</svg>
+      {caja(b, 680, ease(f, 16, 24), true)}
+    </Oscuro>
+  );
+};
+// Dial: rueda de tipos de interés que gira y una casa cuya cuota sube o baja
+const Dial: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const sube = p.modo !== 'baja'; const a = interpolate(f, [2, 20], [-60, sube ? 60 : -100], { ...clamp, easing: Easing.inOut(Easing.cubic) }); const k = ease(f, 8, 22);
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <circle cx={330} cy={520} r={230} fill={tema.centro} stroke={tema.suave} strokeWidth={10} />
+        {Array.from({ length: 11 }).map((_, i) => { const t = (-150 + i * 30) * Math.PI / 180; return <line key={i} x1={330 + Math.sin(t) * 190} y1={520 - Math.cos(t) * 190} x2={330 + Math.sin(t) * 220} y2={520 - Math.cos(t) * 220} stroke={tema.papel} strokeWidth={6} />; })}
+        <g transform={`rotate(${a} 330 520)`}><rect x={318} y={330} width={24} height={200} rx={12} fill={tema.acento} /></g><circle cx={330} cy={520} r={34} fill={tema.papel} />
+        <g transform="translate(640 380)"><polygon points="0,140 150,20 300,140" fill={tema.papel} /><rect x={40} y={140} width={220} height={180} fill={tema.papel} /><rect x={120} y={220} width={60} height={100} fill={tema.fondo} /></g>
+      </svg>
+      <div style={{ position: 'absolute', left: 120, top: 790, fontFamily: tema.maquina, fontSize: 46, color: tema.suave }}>{p.etiqueta as string}</div>
+      <div style={{ position: 'absolute', left: 620, top: 720, width: 340, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: sube ? '#E5484D' : '#30A46C', transform: `translateY(${(sube ? -1 : 1) * 30 * k}px)`, opacity: k }}>{sube ? '▲' : '▼'}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 940, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 58, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Mandato: barra de años que se llena con un candado al final (no renovable)
+const Mandato: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const d = p.desde as number, n = p.años as number; const k = interpolate(f, [4, 30], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) }); const y = Math.round(d + n * k);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 220, textAlign: 'center' }}><Led v={y} tam={200} color={tema.acento} /></div>
+      <div style={{ position: 'absolute', left: 90, right: 90, top: 560, height: 90, borderRadius: 45, background: tema.centro, border: `6px solid ${tema.suave}`, overflow: 'hidden' }}><div style={{ width: `${k * 100}%`, height: '100%', background: tema.acento }} /></div>
+      {Array.from({ length: n + 1 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 90 + i * (900 / n) - 4, top: 670, width: 8, height: 30, background: tema.suave }} />)}
+      <div style={{ position: 'absolute', left: 90, top: 720, fontFamily: tema.maquina, fontSize: 44, color: tema.papel }}>{d}</div>
+      <div style={{ position: 'absolute', right: 90, top: 720, fontFamily: tema.maquina, fontSize: 44, color: tema.papel }}>{d + n}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', fontSize: 130, opacity: ease(f, 26, 32), transform: `scale(${ease(f, 26, 32, 1.6, 1)})` }}>🔒</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: tema.papel, opacity: ease(f, 26, 32) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+
+// Credencial: acreditación colgada de una cinta que se balancea, con nombre y cargo
+const Credencial: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const a = Math.sin(f / 7) * 6 * (1 - ease(f, 10, 40) * 0.7); const y = ease(f, 0, 10, -700, 0);
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 190, top: y + 120, width: 700, height: 900, transformOrigin: '350px -200px', transform: `rotate(${a}deg)` }}>
+        <div style={{ position: 'absolute', left: 300, top: -320, width: 100, height: 330, background: tema.acento }} />
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 700, height: 820, borderRadius: 30, background: tema.papel, boxShadow: '0 30px 60px rgba(0,0,0,.5)', overflow: 'hidden' }}>
+          <div style={{ height: 150, background: tema.tinta, fontFamily: tema.maquina, fontSize: 48, color: tema.acento, textAlign: 'center', lineHeight: '150px', letterSpacing: '0.2em' }}>{p.cabecera as string}</div>
+          <svg width={700} height={300}><circle cx={350} cy={150} r={90} fill={tema.suave} /><path d="M200 300 Q350 180 500 300 Z" fill={tema.suave} /></svg>
+          <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 64, color: tema.tinta, lineHeight: 1.05, padding: '0 30px' }}>{p.nombre as string}</div>
+          <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 48, color: tema.tinta, marginTop: 14 }}>{p.cargo as string}</div>
+          <div style={{ textAlign: 'center', fontFamily: tema.maquina, fontSize: 44, color: tema.tinta, marginTop: 14 }}>{p.extra as string}</div>
+        </div>
+      </div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
@@ -1033,4 +1148,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   camiseta: Camiseta, sueldo: Sueldo, traspaso: Traspaso, sobre: Sobre, escudos: Escudos, tarjeta: Tarjeta, campo: Campo, cupo: Cupo, marcador: Marcador, porterias: Porterias,
   mesa27: Mesa27, aplauso: Aplauso, interrogante: Interrogante, brujula: Brujula, cartas: Cartas, pila: Pila,
   tanteo: Tanteo, pitido: Pitido, jugada: Jugada, maraton: Maraton, reparto: Reparto, gol: Gol, techo: Techo, carpetas: Carpetas, cromos: Cromos, guante: Guante, var: Var,
+  torre: Torre, galeria: Galeria, barras: Barras, flujo: Flujo, dial: Dial, mandato: Mandato, credencial: Credencial,
 };

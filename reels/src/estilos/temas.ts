@@ -30,6 +30,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#17212b', tierra: '#1d2a36',
   },
+  bancocentral: {
+    nombre: 'Banco central: verde billete, oro y cristal de noche', fondo: '#0d221d', papel: '#F2EFE6', tinta: '#0d221d', acento: '#D9B44A', suave: '#7FB5A3',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#16362f', tierra: '#1a3d35',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

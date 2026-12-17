@@ -1,0 +1,309 @@
+{
+ "id": "10-noticia-bce-hernandez-de-cos",
+ "estetica": "bancocentral",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49332 (votación 477/89/37); art. 283.2 TFUE; nombramiento por los líderes de la UE el 17-12-2026 (Euronews, 17-12-2026)",
+  "afirmaciones": [
+   [
+    "Primer español presidente del BCE",
+    "Presidentes previos: Duisenberg (NL, 1998), Trichet (FR, 2003), Draghi (IT, 2011), Lagarde (FR, 2019)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "PE: 477 a favor, 89 en contra, 37 abstenciones",
+    "PE, nota de prensa 20261210IPR49332",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El PE es consultado; nombra el Consejo Europeo por mayoría cualificada de los Estados del euro",
+    "art. 283.2 TFUE; misma nota del PE",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Nombrado el jueves 17-12-2026 por los líderes de la UE",
+    "Euronews 17-12-2026",
+    "confirmada (prensa; comprobar comunicado del Consejo al lanzar)",
+    "mantener"
+   ],
+   [
+    "Mandato de ocho años no renovable",
+    "art. 283.2 TFUE",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Empieza en febrero de 2027 (sustituye a Lagarde)",
+    "PE (Lagarde deja el cargo en febrero de 2027)",
+    "confirmada",
+    "mantener sin día exacto"
+   ],
+   [
+    "El BCE fija los tipos de interés del euro; las hipotecas variables suelen seguirlos (vía Euríbor)",
+    "función del BCE (art. 127 TFUE, política monetaria)",
+    "simplificación",
+    "«suelen», «en parte»"
+   ]
+  ],
+  "simplificaciones": [
+   "«Lo nombraron los líderes de la Unión» = Consejo Europeo por mayoría cualificada de los Estados del euro.",
+   "«Suelen subir/bajar»: las hipotecas variables siguen al Euríbor, que se mueve con los tipos del BCE."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano y ágil, neutral.",
+  "frases": [
+   {
+    "t": "Tu hipoteca depende, en parte, de una sala en Fráncfort.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y esa sala va a tener, por primera vez, presidente español.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Pablo Hernández de Cos, nuevo jefe del Banco Central Europeo.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Antes de nombrarlo, el Parlamento Europeo votó. Cuatrocientos setenta y siete, a favor.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "Pero ojo: ese voto no obliga. El Parlamento opina. Decide el Consejo Europeo, y este jueves dijo que sí.",
+    "vel": 1.08,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Y qué hace el Banco Central? Decide los tipos de interés del euro.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Si los sube, las hipotecas variables suelen subir. Si los baja, bajan.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Empieza en febrero, y se queda ocho años. Sin repetir.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Mándaselo a tu amigo con hipoteca variable.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Porque esa sala de Fráncfort, ahora, habla español.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Tu hipoteca depende, en parte, de una sala en Fráncfort. Y esa sala va a tener, por primera vez, presidente español. Pablo Hernández de Cos, nuevo jefe del Banco Central Europeo. Antes de nombrarlo, el Parlamento Europeo votó. Cuatrocientos setenta y siete, a favor. Pero ojo: ese voto no obliga. El Parlamento opina. Decide el Consejo Europeo, y este jueves dijo que sí. ¿Y qué hace el Banco Central? Decide los tipos de interés del euro. Si los sube, las hipotecas variables suelen subir. Si los baja, bajan. Empieza en febrero, y se queda ocho años. Sin repetir. Mándaselo a tu amigo con hipoteca variable. Porque esa sala de Fráncfort, ahora, habla español."
+ },
+ "resaltar": [
+  "hipoteca",
+  "Fráncfort",
+  "primera vez",
+  "español",
+  "Banco Central Europeo",
+  "setenta y siete",
+  "no obliga",
+  "opina",
+  "Decide",
+  "tipos de interés",
+  "suben",
+  "bajan",
+  "ocho años",
+  "Sin repetir",
+  "Mándaselo"
+ ],
+ "musica": {
+  "giro": "Pero",
+  "golpe": "Decide",
+  "calma": "Mándaselo",
+  "final": "Porque"
+ },
+ "planos": [
+  {
+   "en": "Tu",
+   "recurso": "torre",
+   "props": {
+    "ciudad": "FRÁNCFORT",
+    "texto": "Banco Central Europeo"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y esa",
+   "recurso": "galeria",
+   "props": {
+    "titulo": "PRESIDENTES DEL BCE",
+    "gente": [
+     [
+      "🇳🇱",
+      "Duisenberg · 1998"
+     ],
+     [
+      "🇫🇷",
+      "Trichet · 2003"
+     ],
+     [
+      "🇮🇹",
+      "Draghi · 2011"
+     ],
+     [
+      "🇫🇷",
+      "Lagarde · 2019"
+     ],
+     [
+      "🇪🇸",
+      "Hernández de Cos · 2027"
+     ]
+    ]
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Pablo",
+   "recurso": "credencial",
+   "props": {
+    "cabecera": "BCE · PRESIDENCIA",
+    "nombre": "Pablo Hernández de Cos",
+    "cargo": "Presidente del BCE",
+    "extra": "desde febrero de 2027"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Antes",
+   "recurso": "barras",
+   "props": {
+    "titulo": "Votación en el Parlamento Europeo",
+    "barras": [
+     [
+      "A favor",
+      477,
+      "#30A46C"
+     ],
+     [
+      "En contra",
+      89,
+      "#E5484D"
+     ],
+     [
+      "Abstenciones",
+      37,
+      "#7FB5A3"
+     ]
+    ]
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Pero ojo",
+   "recurso": "flujo",
+   "props": {
+    "cajas": [
+     [
+      "Parlamento Europeo",
+      "OPINA"
+     ],
+     [
+      "Consejo Europeo",
+      "DECIDE · 17-12"
+     ]
+    ]
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "¿Y qué",
+   "recurso": "dial",
+   "props": {
+    "etiqueta": "tipos de interés",
+    "texto": "El BCE fija los tipos del euro",
+    "modo": "sube"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Si los sube",
+   "recurso": "dial",
+   "props": {
+    "etiqueta": "tipos de interés",
+    "texto": "Hipotecas variables: suelen subir",
+    "modo": "sube"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Si los baja",
+   "recurso": "dial",
+   "props": {
+    "etiqueta": "tipos de interés",
+    "texto": "Hipotecas variables: suelen bajar",
+    "modo": "baja"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Empieza",
+   "recurso": "mandato",
+   "props": {
+    "desde": 2027,
+    "años": 8,
+    "texto": "Ocho años · mandato no renovable"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "galeria",
+   "props": {
+    "titulo": "PRESIDENTES DEL BCE",
+    "gente": [
+     [
+      "🇳🇱",
+      "Duisenberg"
+     ],
+     [
+      "🇫🇷",
+      "Trichet"
+     ],
+     [
+      "🇮🇹",
+      "Draghi"
+     ],
+     [
+      "🇫🇷",
+      "Lagarde"
+     ],
+     [
+      "🇪🇸",
+      "Hernández de Cos"
+     ]
+    ]
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Porque",
+   "recurso": "torre",
+   "props": {
+    "ciudad": "FRÁNCFORT",
+    "texto": "…ahora habla español"
+   },
+   "sonido": "acorde"
+  }
+ ],
+ "pie": "Tu hipoteca depende, en parte, de una sala en Fráncfort. Y va a tener, por primera vez, presidente español.\n\nPablo Hernández de Cos presidirá el Banco Central Europeo desde febrero de 2027, sustituyendo a Christine Lagarde. El Parlamento Europeo lo respaldó (477 a favor, 89 en contra, 37 abstenciones), pero su voto es consultivo: lo nombran los líderes de la UE, que dieron el sí este 17 de diciembre. Mandato: 8 años, no renovable (art. 283 TFUE).\n\n¿Por qué te importa? El BCE fija los tipos de interés del euro, y las hipotecas variables suelen seguirlos.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a tu amigo con hipoteca variable.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #BCE #Hipoteca #Economía #Europa"
+}
