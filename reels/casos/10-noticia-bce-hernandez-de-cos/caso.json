@@ -57,7 +57,7 @@
   "instrucciones": "Narrador cercano y ágil, neutral.",
   "frases": [
    {
-    "t": "Tu hipoteca depende, en parte, de una sala en Fráncfort.",
+    "t": "La cuota de tu hipoteca depende, en parte, de una sala en Fráncfort.",
     "vel": 1.0,
     "pausa": 0.3
    },
@@ -107,7 +107,7 @@
     "pausa": 0.0
    }
   ],
-  "texto": "Tu hipoteca depende, en parte, de una sala en Fráncfort. Y esa sala va a tener, por primera vez, presidente español. Pablo Hernández de Cos, nuevo jefe del Banco Central Europeo. Antes de nombrarlo, el Parlamento Europeo votó. Cuatrocientos setenta y siete, a favor. Pero ojo: ese voto no obliga. El Parlamento opina. Decide el Consejo Europeo, y este jueves dijo que sí. ¿Y qué hace el Banco Central? Decide los tipos de interés del euro. Si los sube, las hipotecas variables suelen subir. Si los baja, bajan. Empieza en febrero, y se queda ocho años. Sin repetir. Mándaselo a tu amigo con hipoteca variable. Porque esa sala de Fráncfort, ahora, habla español."
+  "texto": "La cuota de tu hipoteca depende, en parte, de una sala en Fráncfort. Y esa sala va a tener, por primera vez, presidente español. Pablo Hernández de Cos, nuevo jefe del Banco Central Europeo. Antes de nombrarlo, el Parlamento Europeo votó. Cuatrocientos setenta y siete, a favor. Pero ojo: ese voto no obliga. El Parlamento opina. Decide el Consejo Europeo, y este jueves dijo que sí. ¿Y qué hace el Banco Central? Decide los tipos de interés del euro. Si los sube, las hipotecas variables suelen subir. Si los baja, bajan. Empieza en febrero, y se queda ocho años. Sin repetir. Mándaselo a tu amigo con hipoteca variable. Porque esa sala de Fráncfort, ahora, habla español."
  },
  "resaltar": [
   "hipoteca",
@@ -134,7 +134,7 @@
  },
  "planos": [
   {
-   "en": "Tu",
+   "en": "La cuota",
    "recurso": "torre",
    "props": {
     "ciudad": "FRÁNCFORT",
