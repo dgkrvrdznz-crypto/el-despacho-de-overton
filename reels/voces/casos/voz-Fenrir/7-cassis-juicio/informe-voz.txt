@@ -1,0 +1,64 @@
+Duración: 91.0 s · motor: gemini-2.5-pro-tts (tope 2.0 $) · gastado en total: 0.0000 $
+Líneas: 28 · Gemini: 0 · Chirp: 28
+línea 0: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 0: Chirp (tope de Gemini alcanzado o fallo)
+línea 1: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 1: Chirp (tope de Gemini alcanzado o fallo)
+línea 2: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 2: Chirp (tope de Gemini alcanzado o fallo)
+línea 3: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 3: Chirp (tope de Gemini alcanzado o fallo)
+línea 4: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 4: Chirp (tope de Gemini alcanzado o fallo)
+línea 5: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 5: Chirp (tope de Gemini alcanzado o fallo)
+línea 6: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 6: Chirp (tope de Gemini alcanzado o fallo)
+línea 7: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 7: Chirp (tope de Gemini alcanzado o fallo)
+línea 8: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 8: Chirp (tope de Gemini alcanzado o fallo)
+línea 9: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 9: Chirp (tope de Gemini alcanzado o fallo)
+línea 10: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 10: Chirp (tope de Gemini alcanzado o fallo)
+línea 11: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 11: Chirp (tope de Gemini alcanzado o fallo)
+línea 12: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 12: Chirp (tope de Gemini alcanzado o fallo)
+línea 13: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 13: Chirp (tope de Gemini alcanzado o fallo)
+línea 14: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 14: Chirp (tope de Gemini alcanzado o fallo)
+línea 15: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 15: Chirp (tope de Gemini alcanzado o fallo)
+línea 16: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 16: Chirp (tope de Gemini alcanzado o fallo)
+línea 17: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 17: Chirp (tope de Gemini alcanzado o fallo)
+línea 18: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 18: Chirp (tope de Gemini alcanzado o fallo)
+línea 19: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 19: Chirp (tope de Gemini alcanzado o fallo)
+línea 20: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 20: Chirp (tope de Gemini alcanzado o fallo)
+línea 21: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 21: Chirp (tope de Gemini alcanzado o fallo)
+línea 22: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 22: Chirp (tope de Gemini alcanzado o fallo)
+línea 23: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 23: Chirp (tope de Gemini alcanzado o fallo)
+línea 24: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 24: Chirp (tope de Gemini alcanzado o fallo)
+línea 25: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 25: Chirp (tope de Gemini alcanzado o fallo)
+línea 26: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 26: Chirp (tope de Gemini alcanzado o fallo)
+línea 27: Gemini falló (HTTP Error 403: Forbidden); uso Chirp
+línea 27: Chirp (tope de Gemini alcanzado o fallo)
+  Juez: guion «Orden.» → se oye «(nada)»
+  Klaus: guion «Klaus Weber,» → se oye «Lausweber,»
+  Klaus: guion «veinticinco por ciento» → se oye «25 %»
+  Klaus: guion «veinte» → se oye «20»
+  Klaus: guion «impuestos y» → se oye «impuesto si»
+  Juez: guion «Mil novecientos setenta y nueve.» → se oye «1979.»

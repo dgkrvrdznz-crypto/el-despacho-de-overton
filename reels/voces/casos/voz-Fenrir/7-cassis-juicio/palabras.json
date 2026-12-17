@@ -1,0 +1,1987 @@
+{
+ "duracion": 90.962,
+ "palabras": [
+  {
+   "w": "¿Me",
+   "s": 0.0,
+   "e": 0.12,
+   "quien": "Cassis"
+  },
+  {
+   "w": "estáis",
+   "s": 0.12,
+   "e": 0.36,
+   "quien": "Cassis"
+  },
+  {
+   "w": "prohibiendo…",
+   "s": 0.36,
+   "e": 0.88,
+   "quien": "Cassis"
+  },
+  {
+   "w": "por",
+   "s": 1.2,
+   "e": 1.38,
+   "quien": "Cassis"
+  },
+  {
+   "w": "flojo?",
+   "s": 1.38,
+   "e": 1.68,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Orden.",
+   "s": 1.896,
+   "e": 2.315,
+   "quien": "Juez"
+  },
+  {
+   "w": "Un",
+   "s": 1.896,
+   "e": 3.036,
+   "quien": "Juez"
+  },
+  {
+   "w": "supermercado",
+   "s": 3.036,
+   "e": 3.656,
+   "quien": "Juez"
+  },
+  {
+   "w": "alemán",
+   "s": 3.656,
+   "e": 3.996,
+   "quien": "Juez"
+  },
+  {
+   "w": "quiere",
+   "s": 3.996,
+   "e": 4.216,
+   "quien": "Juez"
+  },
+  {
+   "w": "vender",
+   "s": 4.216,
+   "e": 4.516,
+   "quien": "Juez"
+  },
+  {
+   "w": "este",
+   "s": 4.516,
+   "e": 4.776,
+   "quien": "Juez"
+  },
+  {
+   "w": "licor",
+   "s": 4.776,
+   "e": 5.076,
+   "quien": "Juez"
+  },
+  {
+   "w": "francés.",
+   "s": 5.076,
+   "e": 5.636,
+   "quien": "Juez"
+  },
+  {
+   "w": "Alemania",
+   "s": 6.016,
+   "e": 6.536,
+   "quien": "Juez"
+  },
+  {
+   "w": "dice",
+   "s": 6.536,
+   "e": 6.776,
+   "quien": "Juez"
+  },
+  {
+   "w": "que",
+   "s": 6.776,
+   "e": 6.956,
+   "quien": "Juez"
+  },
+  {
+   "w": "no.",
+   "s": 6.956,
+   "e": 7.096,
+   "quien": "Juez"
+  },
+  {
+   "w": "Klaus",
+   "s": 7.343,
+   "e": 7.6,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Weber,",
+   "s": 7.6,
+   "e": 7.856,
+   "quien": "Klaus"
+  },
+  {
+   "w": "por",
+   "s": 8.223,
+   "e": 8.343,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Alemania.",
+   "s": 8.343,
+   "e": 8.783,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Y",
+   "s": 9.123,
+   "e": 9.243,
+   "quien": "Klaus"
+  },
+  {
+   "w": "usted",
+   "s": 9.243,
+   "e": 9.423,
+   "quien": "Klaus"
+  },
+  {
+   "w": "debe",
+   "s": 9.423,
+   "e": 9.703,
+   "quien": "Klaus"
+  },
+  {
+   "w": "de",
+   "s": 9.703,
+   "e": 9.823,
+   "quien": "Klaus"
+  },
+  {
+   "w": "ser",
+   "s": 9.823,
+   "e": 9.963,
+   "quien": "Klaus"
+  },
+  {
+   "w": "la",
+   "s": 9.963,
+   "e": 10.123,
+   "quien": "Klaus"
+  },
+  {
+   "w": "abogada",
+   "s": 10.123,
+   "e": 10.463,
+   "quien": "Klaus"
+  },
+  {
+   "w": "que",
+   "s": 10.463,
+   "e": 10.583,
+   "quien": "Klaus"
+  },
+  {
+   "w": "me",
+   "s": 10.583,
+   "e": 10.703,
+   "quien": "Klaus"
+  },
+  {
+   "w": "va",
+   "s": 10.703,
+   "e": 10.823,
+   "quien": "Klaus"
+  },
+  {
+   "w": "a",
+   "s": 10.823,
+   "e": 10.883,
+   "quien": "Klaus"
+  },
+  {
+   "w": "hacer",
+   "s": 10.883,
+   "e": 10.963,
+   "quien": "Klaus"
+  },
+  {
+   "w": "perder",
+   "s": 10.963,
+   "e": 11.203,
+   "quien": "Klaus"
+  },
+  {
+   "w": "la",
+   "s": 11.203,
+   "e": 11.403,
+   "quien": "Klaus"
+  },
+  {
+   "w": "concentración.",
+   "s": 11.403,
+   "e": 12.003,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Lucía,",
+   "s": 12.22,
+   "e": 12.6,
+   "quien": "Lucía"
+  },
+  {
+   "w": "por",
+   "s": 12.94,
+   "e": 13.08,
+   "quien": "Lucía"
+  },
+  {
+   "w": "el",
+   "s": 13.08,
+   "e": 13.18,
+   "quien": "Lucía"
+  },
+  {
+   "w": "supermercado.",
+   "s": 13.18,
+   "e": 13.8,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Tranquilo,",
+   "s": 14.14,
+   "e": 14.64,
+   "quien": "Lucía"
+  },
+  {
+   "w": "la",
+   "s": 14.9,
+   "e": 15.02,
+   "quien": "Lucía"
+  },
+  {
+   "w": "concentración",
+   "s": 15.02,
+   "e": 15.64,
+   "quien": "Lucía"
+  },
+  {
+   "w": "la",
+   "s": 15.64,
+   "e": 15.76,
+   "quien": "Lucía"
+  },
+  {
+   "w": "va",
+   "s": 15.76,
+   "e": 15.88,
+   "quien": "Lucía"
+  },
+  {
+   "w": "a",
+   "s": 15.88,
+   "e": 15.92,
+   "quien": "Lucía"
+  },
+  {
+   "w": "perder",
+   "s": 15.92,
+   "e": 16.16,
+   "quien": "Lucía"
+  },
+  {
+   "w": "con",
+   "s": 16.16,
+   "e": 16.34,
+   "quien": "Lucía"
+  },
+  {
+   "w": "mis",
+   "s": 16.34,
+   "e": 16.5,
+   "quien": "Lucía"
+  },
+  {
+   "w": "argumentos.",
+   "s": 16.5,
+   "e": 17.12,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Al",
+   "s": 17.335,
+   "e": 17.435,
+   "quien": "Juez"
+  },
+  {
+   "w": "caso,",
+   "s": 17.435,
+   "e": 17.675,
+   "quien": "Juez"
+  },
+  {
+   "w": "por",
+   "s": 17.855,
+   "e": 17.855,
+   "quien": "Juez"
+  },
+  {
+   "w": "favor.",
+   "s": 17.855,
+   "e": 18.075,
+   "quien": "Juez"
+  },
+  {
+   "w": "En",
+   "s": 18.367,
+   "e": 18.467,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Alemania,",
+   "s": 18.467,
+   "e": 18.907,
+   "quien": "Klaus"
+  },
+  {
+   "w": "un",
+   "s": 19.187,
+   "e": 19.327,
+   "quien": "Klaus"
+  },
+  {
+   "w": "licor",
+   "s": 19.327,
+   "e": 19.607,
+   "quien": "Klaus"
+  },
+  {
+   "w": "de",
+   "s": 19.607,
+   "e": 19.687,
+   "quien": "Klaus"
+  },
+  {
+   "w": "frutas",
+   "s": 19.687,
+   "e": 20.047,
+   "quien": "Klaus"
+  },
+  {
+   "w": "necesita",
+   "s": 20.047,
+   "e": 20.447,
+   "quien": "Klaus"
+  },
+  {
+   "w": "un",
+   "s": 20.447,
+   "e": 20.647,
+   "quien": "Klaus"
+  },
+  {
+   "w": "veinticinco",
+   "s": 20.925,
+   "e": 21.245,
+   "quien": "Klaus"
+  },
+  {
+   "w": "por",
+   "s": 21.245,
+   "e": 21.564,
+   "quien": "Klaus"
+  },
+  {
+   "w": "ciento",
+   "s": 21.564,
+   "e": 21.884,
+   "quien": "Klaus"
+  },
+  {
+   "w": "de",
+   "s": 21.527,
+   "e": 21.907,
+   "quien": "Klaus"
+  },
+  {
+   "w": "alcohol.",
+   "s": 21.907,
+   "e": 22.167,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Este",
+   "s": 22.627,
+   "e": 22.827,
+   "quien": "Klaus"
+  },
+  {
+   "w": "tiene",
+   "s": 22.827,
+   "e": 23.087,
+   "quien": "Klaus"
+  },
+  {
+   "w": "veinte",
+   "s": 23.163,
+   "e": 23.483,
+   "quien": "Klaus"
+  },
+  {
+   "w": "como",
+   "s": 23.307,
+   "e": 23.547,
+   "quien": "Klaus"
+  },
+  {
+   "w": "mucho.",
+   "s": 23.547,
+   "e": 23.827,
+   "quien": "Klaus"
+  },
+  {
+   "w": "O",
+   "s": 24.122,
+   "e": 24.202,
+   "quien": "Lucía"
+  },
+  {
+   "w": "sea,",
+   "s": 24.202,
+   "e": 24.342,
+   "quien": "Lucía"
+  },
+  {
+   "w": "que",
+   "s": 24.442,
+   "e": 24.522,
+   "quien": "Lucía"
+  },
+  {
+   "w": "le",
+   "s": 24.522,
+   "e": 24.602,
+   "quien": "Lucía"
+  },
+  {
+   "w": "gustan",
+   "s": 24.602,
+   "e": 24.882,
+   "quien": "Lucía"
+  },
+  {
+   "w": "las",
+   "s": 24.882,
+   "e": 24.982,
+   "quien": "Lucía"
+  },
+  {
+   "w": "cosas",
+   "s": 24.982,
+   "e": 25.182,
+   "quien": "Lucía"
+  },
+  {
+   "w": "fuertes.",
+   "s": 25.182,
+   "e": 25.702,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Me",
+   "s": 25.89,
+   "e": 26.01,
+   "quien": "Klaus"
+  },
+  {
+   "w": "gustan",
+   "s": 26.01,
+   "e": 26.35,
+   "quien": "Klaus"
+  },
+  {
+   "w": "las",
+   "s": 26.35,
+   "e": 26.47,
+   "quien": "Klaus"
+  },
+  {
+   "w": "cosas",
+   "s": 26.47,
+   "e": 26.69,
+   "quien": "Klaus"
+  },
+  {
+   "w": "que",
+   "s": 26.69,
+   "e": 26.89,
+   "quien": "Klaus"
+  },
+  {
+   "w": "cumplen",
+   "s": 26.89,
+   "e": 27.23,
+   "quien": "Klaus"
+  },
+  {
+   "w": "la",
+   "s": 27.23,
+   "e": 27.35,
+   "quien": "Klaus"
+  },
+  {
+   "w": "ley.",
+   "s": 27.35,
+   "e": 27.49,
+   "quien": "Klaus"
+  },
+  {
+   "w": "¡En",
+   "s": 27.724,
+   "e": 27.844,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Francia",
+   "s": 27.844,
+   "e": 28.224,
+   "quien": "Cassis"
+  },
+  {
+   "w": "me",
+   "s": 28.224,
+   "e": 28.364,
+   "quien": "Cassis"
+  },
+  {
+   "w": "venden",
+   "s": 28.364,
+   "e": 28.644,
+   "quien": "Cassis"
+  },
+  {
+   "w": "sin",
+   "s": 28.644,
+   "e": 28.844,
+   "quien": "Cassis"
+  },
+  {
+   "w": "problema!",
+   "s": 28.844,
+   "e": 29.184,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Señoría,",
+   "s": 29.483,
+   "e": 29.983,
+   "quien": "Lucía"
+  },
+  {
+   "w": "eso",
+   "s": 30.403,
+   "e": 30.543,
+   "quien": "Lucía"
+  },
+  {
+   "w": "es",
+   "s": 30.543,
+   "e": 30.663,
+   "quien": "Lucía"
+  },
+  {
+   "w": "una",
+   "s": 30.663,
+   "e": 30.783,
+   "quien": "Lucía"
+  },
+  {
+   "w": "barrera",
+   "s": 30.783,
+   "e": 31.103,
+   "quien": "Lucía"
+  },
+  {
+   "w": "al",
+   "s": 31.103,
+   "e": 31.203,
+   "quien": "Lucía"
+  },
+  {
+   "w": "comercio",
+   "s": 31.203,
+   "e": 31.583,
+   "quien": "Lucía"
+  },
+  {
+   "w": "disfrazada.",
+   "s": 31.583,
+   "e": 32.223,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Como",
+   "s": 32.603,
+   "e": 32.883,
+   "quien": "Lucía"
+  },
+  {
+   "w": "la",
+   "s": 32.883,
+   "e": 33.003,
+   "quien": "Lucía"
+  },
+  {
+   "w": "sonrisa",
+   "s": 33.003,
+   "e": 33.443,
+   "quien": "Lucía"
+  },
+  {
+   "w": "del",
+   "s": 33.443,
+   "e": 33.583,
+   "quien": "Lucía"
+  },
+  {
+   "w": "letrado.",
+   "s": 33.583,
+   "e": 33.943,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Es",
+   "s": 34.197,
+   "e": 34.317,
+   "quien": "Klaus"
+  },
+  {
+   "w": "por",
+   "s": 34.317,
+   "e": 34.477,
+   "quien": "Klaus"
+  },
+  {
+   "w": "la",
+   "s": 34.477,
+   "e": 34.617,
+   "quien": "Klaus"
+  },
+  {
+   "w": "salud.",
+   "s": 34.617,
+   "e": 34.917,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Las",
+   "s": 35.437,
+   "e": 35.717,
+   "quien": "Klaus"
+  },
+  {
+   "w": "bebidas",
+   "s": 35.717,
+   "e": 36.057,
+   "quien": "Klaus"
+  },
+  {
+   "w": "suaves",
+   "s": 36.057,
+   "e": 36.357,
+   "quien": "Klaus"
+  },
+  {
+   "w": "acostumbran",
+   "s": 36.357,
+   "e": 37.017,
+   "quien": "Klaus"
+  },
+  {
+   "w": "a",
+   "s": 37.017,
+   "e": 37.077,
+   "quien": "Klaus"
+  },
+  {
+   "w": "beber.",
+   "s": 37.077,
+   "e": 37.237,
+   "quien": "Klaus"
+  },
+  {
+   "w": "¿Y",
+   "s": 37.531,
+   "e": 37.591,
+   "quien": "Lucía"
+  },
+  {
+   "w": "la",
+   "s": 37.591,
+   "e": 37.691,
+   "quien": "Lucía"
+  },
+  {
+   "w": "cerveza",
+   "s": 37.691,
+   "e": 38.071,
+   "quien": "Lucía"
+  },
+  {
+   "w": "qué",
+   "s": 38.071,
+   "e": 38.191,
+   "quien": "Lucía"
+  },
+  {
+   "w": "es,",
+   "s": 38.191,
+   "e": 38.391,
+   "quien": "Lucía"
+  },
+  {
+   "w": "zumo?",
+   "s": 38.391,
+   "e": 38.691,
+   "quien": "Lucía"
+  },
+  {
+   "w": "¿Hace",
+   "s": 38.866,
+   "e": 39.066,
+   "quien": "Klaus"
+  },
+  {
+   "w": "calor",
+   "s": 39.066,
+   "e": 39.266,
+   "quien": "Klaus"
+  },
+  {
+   "w": "aquí,",
+   "s": 39.266,
+   "e": 39.566,
+   "quien": "Klaus"
+  },
+  {
+   "w": "o",
+   "s": 39.566,
+   "e": 39.886,
+   "quien": "Klaus"
+  },
+  {
+   "w": "es",
+   "s": 39.886,
+   "e": 40.046,
+   "quien": "Klaus"
+  },
+  {
+   "w": "su",
+   "s": 40.046,
+   "e": 40.126,
+   "quien": "Klaus"
+  },
+  {
+   "w": "réplica?",
+   "s": 40.126,
+   "e": 40.546,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Letrado.",
+   "s": 40.754,
+   "e": 41.154,
+   "quien": "Juez"
+  },
+  {
+   "w": "Siguiente",
+   "s": 41.417,
+   "e": 41.737,
+   "quien": "Klaus"
+  },
+  {
+   "w": "argumento.",
+   "s": 41.737,
+   "e": 42.257,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Si",
+   "s": 42.437,
+   "e": 42.617,
+   "quien": "Klaus"
+  },
+  {
+   "w": "tiene",
+   "s": 42.617,
+   "e": 42.797,
+   "quien": "Klaus"
+  },
+  {
+   "w": "menos",
+   "s": 42.797,
+   "e": 42.937,
+   "quien": "Klaus"
+  },
+  {
+   "w": "alcohol,",
+   "s": 42.937,
+   "e": 43.257,
+   "quien": "Klaus"
+  },
+  {
+   "w": "paga",
+   "s": 43.477,
+   "e": 43.677,
+   "quien": "Klaus"
+  },
+  {
+   "w": "menos",
+   "s": 43.677,
+   "e": 43.837,
+   "quien": "Klaus"
+  },
+  {
+   "w": "impuestos",
+   "s": 44.179,
+   "e": 44.524,
+   "quien": "Klaus"
+  },
+  {
+   "w": "y",
+   "s": 44.524,
+   "e": 44.87,
+   "quien": "Klaus"
+  },
+  {
+   "w": "sale",
+   "s": 44.457,
+   "e": 44.617,
+   "quien": "Klaus"
+  },
+  {
+   "w": "más",
+   "s": 44.617,
+   "e": 44.777,
+   "quien": "Klaus"
+  },
+  {
+   "w": "barato.",
+   "s": 44.777,
+   "e": 45.117,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Competencia",
+   "s": 45.657,
+   "e": 46.057,
+   "quien": "Klaus"
+  },
+  {
+   "w": "desleal.",
+   "s": 46.057,
+   "e": 46.437,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Pues",
+   "s": 46.596,
+   "e": 46.716,
+   "quien": "Lucía"
+  },
+  {
+   "w": "que",
+   "s": 46.716,
+   "e": 46.796,
+   "quien": "Lucía"
+  },
+  {
+   "w": "lo",
+   "s": 46.796,
+   "e": 46.896,
+   "quien": "Lucía"
+  },
+  {
+   "w": "pongan",
+   "s": 46.896,
+   "e": 47.176,
+   "quien": "Lucía"
+  },
+  {
+   "w": "en",
+   "s": 47.176,
+   "e": 47.276,
+   "quien": "Lucía"
+  },
+  {
+   "w": "la",
+   "s": 47.276,
+   "e": 47.356,
+   "quien": "Lucía"
+  },
+  {
+   "w": "etiqueta.",
+   "s": 47.356,
+   "e": 47.776,
+   "quien": "Lucía"
+  },
+  {
+   "w": "La",
+   "s": 48.196,
+   "e": 48.496,
+   "quien": "Lucía"
+  },
+  {
+   "w": "gente",
+   "s": 48.496,
+   "e": 48.696,
+   "quien": "Lucía"
+  },
+  {
+   "w": "sabe",
+   "s": 48.696,
+   "e": 48.916,
+   "quien": "Lucía"
+  },
+  {
+   "w": "leer.",
+   "s": 48.916,
+   "e": 49.176,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Yo,",
+   "s": 49.336,
+   "e": 49.456,
+   "quien": "Lucía"
+  },
+  {
+   "w": "por",
+   "s": 49.536,
+   "e": 49.596,
+   "quien": "Lucía"
+  },
+  {
+   "w": "ejemplo,",
+   "s": 49.596,
+   "e": 49.876,
+   "quien": "Lucía"
+  },
+  {
+   "w": "a",
+   "s": 50.136,
+   "e": 50.156,
+   "quien": "Lucía"
+  },
+  {
+   "w": "usted",
+   "s": 50.156,
+   "e": 50.336,
+   "quien": "Lucía"
+  },
+  {
+   "w": "le",
+   "s": 50.336,
+   "e": 50.536,
+   "quien": "Lucía"
+  },
+  {
+   "w": "leo",
+   "s": 50.536,
+   "e": 50.736,
+   "quien": "Lucía"
+  },
+  {
+   "w": "perfectamente.",
+   "s": 50.736,
+   "e": 51.416,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Esto",
+   "s": 51.703,
+   "e": 51.903,
+   "quien": "Cassis"
+  },
+  {
+   "w": "ya",
+   "s": 51.903,
+   "e": 52.063,
+   "quien": "Cassis"
+  },
+  {
+   "w": "no",
+   "s": 52.063,
+   "e": 52.183,
+   "quien": "Cassis"
+  },
+  {
+   "w": "es",
+   "s": 52.183,
+   "e": 52.283,
+   "quien": "Cassis"
+  },
+  {
+   "w": "un",
+   "s": 52.283,
+   "e": 52.383,
+   "quien": "Cassis"
+  },
+  {
+   "w": "juicio,",
+   "s": 52.383,
+   "e": 52.763,
+   "quien": "Cassis"
+  },
+  {
+   "w": "es",
+   "s": 52.983,
+   "e": 53.123,
+   "quien": "Cassis"
+  },
+  {
+   "w": "una",
+   "s": 53.123,
+   "e": 53.283,
+   "quien": "Cassis"
+  },
+  {
+   "w": "cita.",
+   "s": 53.283,
+   "e": 53.603,
+   "quien": "Cassis"
+  },
+  {
+   "w": "¡Silencio!",
+   "s": 53.829,
+   "e": 54.349,
+   "quien": "Juez"
+  },
+  {
+   "w": "Mil",
+   "s": 54.138,
+   "e": 54.448,
+   "quien": "Juez"
+  },
+  {
+   "w": "novecientos",
+   "s": 54.448,
+   "e": 54.757,
+   "quien": "Juez"
+  },
+  {
+   "w": "setenta",
+   "s": 54.757,
+   "e": 55.066,
+   "quien": "Juez"
+  },
+  {
+   "w": "y",
+   "s": 55.066,
+   "e": 55.376,
+   "quien": "Juez"
+  },
+  {
+   "w": "nueve.",
+   "s": 55.376,
+   "e": 55.685,
+   "quien": "Juez"
+  },
+  {
+   "w": "Si",
+   "s": 56.489,
+   "e": 56.789,
+   "quien": "Juez"
+  },
+  {
+   "w": "un",
+   "s": 56.789,
+   "e": 56.909,
+   "quien": "Juez"
+  },
+  {
+   "w": "producto",
+   "s": 56.909,
+   "e": 57.209,
+   "quien": "Juez"
+  },
+  {
+   "w": "se",
+   "s": 57.209,
+   "e": 57.449,
+   "quien": "Juez"
+  },
+  {
+   "w": "vende",
+   "s": 57.449,
+   "e": 57.669,
+   "quien": "Juez"
+  },
+  {
+   "w": "legalmente",
+   "s": 57.669,
+   "e": 58.229,
+   "quien": "Juez"
+  },
+  {
+   "w": "en",
+   "s": 58.229,
+   "e": 58.329,
+   "quien": "Juez"
+  },
+  {
+   "w": "un",
+   "s": 58.329,
+   "e": 58.449,
+   "quien": "Juez"
+  },
+  {
+   "w": "país",
+   "s": 58.449,
+   "e": 58.669,
+   "quien": "Juez"
+  },
+  {
+   "w": "de",
+   "s": 58.669,
+   "e": 58.829,
+   "quien": "Juez"
+  },
+  {
+   "w": "la",
+   "s": 58.829,
+   "e": 58.909,
+   "quien": "Juez"
+  },
+  {
+   "w": "Unión,",
+   "s": 58.909,
+   "e": 59.209,
+   "quien": "Juez"
+  },
+  {
+   "w": "puede",
+   "s": 59.469,
+   "e": 59.629,
+   "quien": "Juez"
+  },
+  {
+   "w": "venderse",
+   "s": 59.629,
+   "e": 60.169,
+   "quien": "Juez"
+  },
+  {
+   "w": "en",
+   "s": 60.169,
+   "e": 60.269,
+   "quien": "Juez"
+  },
+  {
+   "w": "los",
+   "s": 60.269,
+   "e": 60.369,
+   "quien": "Juez"
+  },
+  {
+   "w": "demás.",
+   "s": 60.369,
+   "e": 60.589,
+   "quien": "Juez"
+  },
+  {
+   "w": "¡Toma",
+   "s": 60.944,
+   "e": 61.144,
+   "quien": "Cassis"
+  },
+  {
+   "w": "ya!",
+   "s": 61.144,
+   "e": 61.264,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Y",
+   "s": 61.493,
+   "e": 61.593,
+   "quien": "Juez"
+  },
+  {
+   "w": "si",
+   "s": 61.593,
+   "e": 61.673,
+   "quien": "Juez"
+  },
+  {
+   "w": "un",
+   "s": 61.673,
+   "e": 61.833,
+   "quien": "Juez"
+  },
+  {
+   "w": "país",
+   "s": 61.833,
+   "e": 62.013,
+   "quien": "Juez"
+  },
+  {
+   "w": "quiere",
+   "s": 62.013,
+   "e": 62.293,
+   "quien": "Juez"
+  },
+  {
+   "w": "frenarlo,",
+   "s": 62.293,
+   "e": 62.813,
+   "quien": "Juez"
+  },
+  {
+   "w": "que",
+   "s": 63.133,
+   "e": 63.233,
+   "quien": "Juez"
+  },
+  {
+   "w": "lo",
+   "s": 63.233,
+   "e": 63.353,
+   "quien": "Juez"
+  },
+  {
+   "w": "justifique",
+   "s": 63.353,
+   "e": 63.873,
+   "quien": "Juez"
+  },
+  {
+   "w": "y",
+   "s": 63.873,
+   "e": 64.013,
+   "quien": "Juez"
+  },
+  {
+   "w": "elija",
+   "s": 64.013,
+   "e": 64.273,
+   "quien": "Juez"
+  },
+  {
+   "w": "lo",
+   "s": 64.273,
+   "e": 64.353,
+   "quien": "Juez"
+  },
+  {
+   "w": "mínimo:",
+   "s": 64.353,
+   "e": 64.613,
+   "quien": "Juez"
+  },
+  {
+   "w": "una",
+   "s": 64.993,
+   "e": 65.193,
+   "quien": "Juez"
+  },
+  {
+   "w": "etiqueta,",
+   "s": 65.193,
+   "e": 65.733,
+   "quien": "Juez"
+  },
+  {
+   "w": "no",
+   "s": 66.033,
+   "e": 66.253,
+   "quien": "Juez"
+  },
+  {
+   "w": "una",
+   "s": 66.253,
+   "e": 66.413,
+   "quien": "Juez"
+  },
+  {
+   "w": "prohibición.",
+   "s": 66.413,
+   "e": 66.953,
+   "quien": "Juez"
+  },
+  {
+   "w": "¿Entonces",
+   "s": 67.259,
+   "e": 67.619,
+   "quien": "Klaus"
+  },
+  {
+   "w": "cualquiera",
+   "s": 67.619,
+   "e": 68.139,
+   "quien": "Klaus"
+  },
+  {
+   "w": "puede",
+   "s": 68.139,
+   "e": 68.299,
+   "quien": "Klaus"
+  },
+  {
+   "w": "entrar",
+   "s": 68.299,
+   "e": 68.599,
+   "quien": "Klaus"
+  },
+  {
+   "w": "en",
+   "s": 68.599,
+   "e": 68.739,
+   "quien": "Klaus"
+  },
+  {
+   "w": "mi",
+   "s": 68.739,
+   "e": 68.839,
+   "quien": "Klaus"
+  },
+  {
+   "w": "mercado",
+   "s": 68.839,
+   "e": 69.119,
+   "quien": "Klaus"
+  },
+  {
+   "w": "así,",
+   "s": 69.119,
+   "e": 69.399,
+   "quien": "Klaus"
+  },
+  {
+   "w": "sin",
+   "s": 69.619,
+   "e": 69.799,
+   "quien": "Klaus"
+  },
+  {
+   "w": "más?",
+   "s": 69.799,
+   "e": 69.999,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Si",
+   "s": 70.26,
+   "e": 70.38,
+   "quien": "Lucía"
+  },
+  {
+   "w": "se",
+   "s": 70.38,
+   "e": 70.54,
+   "quien": "Lucía"
+  },
+  {
+   "w": "vende",
+   "s": 70.54,
+   "e": 70.76,
+   "quien": "Lucía"
+  },
+  {
+   "w": "legalmente",
+   "s": 70.76,
+   "e": 71.24,
+   "quien": "Lucía"
+  },
+  {
+   "w": "en",
+   "s": 71.24,
+   "e": 71.36,
+   "quien": "Lucía"
+  },
+  {
+   "w": "su",
+   "s": 71.36,
+   "e": 71.48,
+   "quien": "Lucía"
+  },
+  {
+   "w": "país,",
+   "s": 71.48,
+   "e": 71.72,
+   "quien": "Lucía"
+  },
+  {
+   "w": "sí.",
+   "s": 72.04,
+   "e": 72.3,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Por",
+   "s": 72.86,
+   "e": 73.1,
+   "quien": "Lucía"
+  },
+  {
+   "w": "eso",
+   "s": 73.1,
+   "e": 73.28,
+   "quien": "Lucía"
+  },
+  {
+   "w": "tu",
+   "s": 73.28,
+   "e": 73.42,
+   "quien": "Lucía"
+  },
+  {
+   "w": "súper",
+   "s": 73.42,
+   "e": 73.7,
+   "quien": "Lucía"
+  },
+  {
+   "w": "está",
+   "s": 73.7,
+   "e": 73.96,
+   "quien": "Lucía"
+  },
+  {
+   "w": "lleno",
+   "s": 73.96,
+   "e": 74.22,
+   "quien": "Lucía"
+  },
+  {
+   "w": "de",
+   "s": 74.22,
+   "e": 74.3,
+   "quien": "Lucía"
+  },
+  {
+   "w": "cosas",
+   "s": 74.3,
+   "e": 74.52,
+   "quien": "Lucía"
+  },
+  {
+   "w": "de",
+   "s": 74.52,
+   "e": 74.74,
+   "quien": "Lucía"
+  },
+  {
+   "w": "toda",
+   "s": 74.74,
+   "e": 74.86,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Europa.",
+   "s": 74.86,
+   "e": 75.14,
+   "quien": "Lucía"
+  },
+  {
+   "w": "¿Y",
+   "s": 75.458,
+   "e": 75.538,
+   "quien": "Klaus"
+  },
+  {
+   "w": "usted?",
+   "s": 75.538,
+   "e": 75.798,
+   "quien": "Klaus"
+  },
+  {
+   "w": "¿Usted",
+   "s": 76.178,
+   "e": 76.578,
+   "quien": "Klaus"
+  },
+  {
+   "w": "también",
+   "s": 76.578,
+   "e": 76.838,
+   "quien": "Klaus"
+  },
+  {
+   "w": "circula",
+   "s": 76.838,
+   "e": 77.338,
+   "quien": "Klaus"
+  },
+  {
+   "w": "libremente?",
+   "s": 77.338,
+   "e": 77.858,
+   "quien": "Klaus"
+  },
+  {
+   "w": "Yo",
+   "s": 78.099,
+   "e": 78.239,
+   "quien": "Lucía"
+  },
+  {
+   "w": "me",
+   "s": 78.239,
+   "e": 78.359,
+   "quien": "Lucía"
+  },
+  {
+   "w": "rijo",
+   "s": 78.359,
+   "e": 78.619,
+   "quien": "Lucía"
+  },
+  {
+   "w": "por",
+   "s": 78.619,
+   "e": 78.779,
+   "quien": "Lucía"
+  },
+  {
+   "w": "el",
+   "s": 78.779,
+   "e": 78.859,
+   "quien": "Lucía"
+  },
+  {
+   "w": "reconocimiento",
+   "s": 78.859,
+   "e": 79.519,
+   "quien": "Lucía"
+  },
+  {
+   "w": "mutuo.",
+   "s": 79.519,
+   "e": 79.939,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Si",
+   "s": 80.259,
+   "e": 80.439,
+   "quien": "Lucía"
+  },
+  {
+   "w": "yo",
+   "s": 80.439,
+   "e": 80.579,
+   "quien": "Lucía"
+  },
+  {
+   "w": "te",
+   "s": 80.579,
+   "e": 80.699,
+   "quien": "Lucía"
+  },
+  {
+   "w": "gusto",
+   "s": 80.699,
+   "e": 80.899,
+   "quien": "Lucía"
+  },
+  {
+   "w": "a",
+   "s": 80.899,
+   "e": 81.059,
+   "quien": "Lucía"
+  },
+  {
+   "w": "ti,",
+   "s": 81.059,
+   "e": 81.159,
+   "quien": "Lucía"
+  },
+  {
+   "w": "tú",
+   "s": 81.299,
+   "e": 81.379,
+   "quien": "Lucía"
+  },
+  {
+   "w": "me",
+   "s": 81.379,
+   "e": 81.479,
+   "quien": "Lucía"
+  },
+  {
+   "w": "gustas",
+   "s": 81.479,
+   "e": 81.819,
+   "quien": "Lucía"
+  },
+  {
+   "w": "a",
+   "s": 81.819,
+   "e": 81.919,
+   "quien": "Lucía"
+  },
+  {
+   "w": "mí.",
+   "s": 81.919,
+   "e": 81.999,
+   "quien": "Lucía"
+  },
+  {
+   "w": "Eso",
+   "s": 82.198,
+   "e": 82.378,
+   "quien": "Juez"
+  },
+  {
+   "w": "no",
+   "s": 82.378,
+   "e": 82.538,
+   "quien": "Juez"
+  },
+  {
+   "w": "lo",
+   "s": 82.538,
+   "e": 82.638,
+   "quien": "Juez"
+  },
+  {
+   "w": "dice",
+   "s": 82.638,
+   "e": 82.878,
+   "quien": "Juez"
+  },
+  {
+   "w": "la",
+   "s": 82.878,
+   "e": 83.018,
+   "quien": "Juez"
+  },
+  {
+   "w": "sentencia.",
+   "s": 83.018,
+   "e": 83.558,
+   "quien": "Juez"
+  },
+  {
+   "w": "Mándaselo",
+   "s": 83.831,
+   "e": 84.271,
+   "quien": "Cassis"
+  },
+  {
+   "w": "a",
+   "s": 84.271,
+   "e": 84.371,
+   "quien": "Cassis"
+  },
+  {
+   "w": "quien",
+   "s": 84.371,
+   "e": 84.471,
+   "quien": "Cassis"
+  },
+  {
+   "w": "diga",
+   "s": 84.471,
+   "e": 84.751,
+   "quien": "Cassis"
+  },
+  {
+   "w": "que",
+   "s": 84.751,
+   "e": 84.831,
+   "quien": "Cassis"
+  },
+  {
+   "w": "la",
+   "s": 84.831,
+   "e": 84.951,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Unión",
+   "s": 84.951,
+   "e": 85.191,
+   "quien": "Cassis"
+  },
+  {
+   "w": "no",
+   "s": 85.191,
+   "e": 85.331,
+   "quien": "Cassis"
+  },
+  {
+   "w": "sirve",
+   "s": 85.331,
+   "e": 85.671,
+   "quien": "Cassis"
+  },
+  {
+   "w": "para",
+   "s": 85.671,
+   "e": 85.811,
+   "quien": "Cassis"
+  },
+  {
+   "w": "nada.",
+   "s": 85.811,
+   "e": 86.051,
+   "quien": "Cassis"
+  },
+  {
+   "w": "La",
+   "s": 86.591,
+   "e": 86.731,
+   "quien": "Cassis"
+  },
+  {
+   "w": "historia",
+   "s": 86.731,
+   "e": 86.971,
+   "quien": "Cassis"
+  },
+  {
+   "w": "entera,",
+   "s": 86.971,
+   "e": 87.411,
+   "quien": "Cassis"
+  },
+  {
+   "w": "en",
+   "s": 87.411,
+   "e": 87.811,
+   "quien": "Cassis"
+  },
+  {
+   "w": "El",
+   "s": 87.811,
+   "e": 87.911,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Despacho",
+   "s": 87.911,
+   "e": 88.311,
+   "quien": "Cassis"
+  },
+  {
+   "w": "de",
+   "s": 88.311,
+   "e": 88.411,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Overton.",
+   "s": 88.411,
+   "e": 88.771,
+   "quien": "Cassis"
+  },
+  {
+   "w": "Sigue",
+   "s": 89.075,
+   "e": 89.275,
+   "quien": "Klaus"
+  },
+  {
+   "w": "siendo",
+   "s": 89.275,
+   "e": 89.575,
+   "quien": "Klaus"
+  },
+  {
+   "w": "flojo.",
+   "s": 89.575,
+   "e": 89.935,
+   "quien": "Klaus"
+  },
+  {
+   "w": "¿Cómo",
+   "s": 90.166,
+   "e": 90.266,
+   "quien": "Cassis"
+  },
+  {
+   "w": "que",
+   "s": 90.266,
+   "e": 90.406,
+   "quien": "Cassis"
+  },
+  {
+   "w": "flojo?",
+   "s": 90.406,
+   "e": 90.706,
+   "quien": "Cassis"
+  }
+ ],
+ "lineas": [
+  {
+   "quien": "Cassis",
+   "s": 0.0,
+   "e": 1.896,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 1.896,
+   "e": 7.343,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 7.343,
+   "e": 12.22,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 12.22,
+   "e": 17.335,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 17.335,
+   "e": 18.367,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 18.367,
+   "e": 24.122,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 24.122,
+   "e": 25.89,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 25.89,
+   "e": 27.724,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Cassis",
+   "s": 27.724,
+   "e": 29.483,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 29.483,
+   "e": 34.197,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 34.197,
+   "e": 37.531,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 37.531,
+   "e": 38.866,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 38.866,
+   "e": 40.754,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 40.754,
+   "e": 41.417,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 41.417,
+   "e": 46.596,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 46.596,
+   "e": 51.703,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Cassis",
+   "s": 51.703,
+   "e": 53.829,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 53.829,
+   "e": 60.944,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Cassis",
+   "s": 60.944,
+   "e": 61.493,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 61.493,
+   "e": 67.259,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 67.259,
+   "e": 70.26,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 70.26,
+   "e": 75.458,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 75.458,
+   "e": 78.099,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Lucía",
+   "s": 78.099,
+   "e": 82.198,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Juez",
+   "s": 82.198,
+   "e": 83.831,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Cassis",
+   "s": 83.831,
+   "e": 89.075,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Klaus",
+   "s": 89.075,
+   "e": 90.166,
+   "motor": "chirp"
+  },
+  {
+   "quien": "Cassis",
+   "s": 90.166,
+   "e": 90.962,
+   "motor": "chirp"
+  }
+ ]
+}
