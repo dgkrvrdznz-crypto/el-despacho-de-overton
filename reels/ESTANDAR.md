@@ -148,7 +148,7 @@ Referencia: vídeo de un creador que Bitan pasó el 17-12 (52 s, animación a pa
 | Efecto hoy | mapa espana | lista | invoca, tachado | campo, cupo, marcador |
 | Pregunta final | pregunta Sí/No | pregunta | encuesta | porterias |
 
-Recursos sin estrenar todavía: ninguno; inventar nuevos para el siguiente. Temas usados: noticiario (2, 4), alerta (3), institucional (0), estadio (6).
+Sánchez marcador (9): gancho tanteo+sello · fecha jugada (rótulo de retransmisión) · cifra reparto, maraton, carpetas · conflicto techo, guante · cargos cromos · pregunta final var. Recursos sin estrenar todavía: ninguno; inventar nuevos para el siguiente. Temas usados: noticiario (2, 4), alerta (3), institucional (0), estadio (6).
 
 ## Manual maestro (Bitan, 17-12): método de producción y auditoría de 100 puntos
 
@@ -272,3 +272,4 @@ Fuente: «Manual Maestro de Vídeos Cortos con IA» (PDF de Bitan, 35 págs., 17
 | 16-12-2026 | Reel promocional del medio (43,6 s, `casos/0-promo`) | Tema «institucional» con los colores de la web y capturas reales. Auditoría: textos que se salían (dominio en subtítulos, lema, rótulos) corregidos; cierre con la marca en vez de captura para que la web no se solape. Pendiente de visto bueno. |
 | 17-12 | Van Gend en Loos (extra) | 19 recursos nuevos; voz 49 s → atempo 1,08 (45,4 s); fallos de encuadre (atriles oscuros, título bajo marca, abogado bajo) corregidos | flujo de voz ahora genera todos los casos cambiados en un push |
 | 17-12 | Bosman (extra) | tema estadio; voz 51,5 s → atempo 1,10 (46,8 s); marcador desbordado, campo bajo marca, tarjeta con texto cortado, balón sobre la web corregidos | 47 s, 2 s sobre el máximo |
+| 17-12 | Sánchez: marcador de cumbres (45,3 s, `casos/9`) | Primer vídeo con el Manual maestro. Rúbrica 85/100 (gancho 13, guion 12, rigor 11, visual 10, originalidad 7, montaje 9, widgets 7, locución 5, sonido 4, técnica 7); entretenimiento: todas ≥8. Corregido: cifra encadenada por la voz («repartirse de 150.000») reescrita, sello cortado, leyendas sobre subtítulos, cromo quieto 4 s partido en dos, sonoridad -17,2 → -15,2 LUFS / -1,5 dBTP. Pendiente: Chirp acelerado 1,08 (locución 5/7). |

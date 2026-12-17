@@ -151,7 +151,7 @@
   "giro": "Pero",
   "golpe": "Parada.",
   "calma": "Mándaselo",
-  "final": "¿Infravalorada,"
+  "final": "o no?"
  },
  "planos": [
   {
@@ -161,7 +161,8 @@
     "titulo": "SÁNCHEZ EN EUROPA",
     "goles": 0,
     "paradas": 0,
-    "sello": "¿INFRAVALORADA?"
+    "sello": "¿INFRAVALORADA?",
+    "sub": "Al final, decides tú"
    },
    "sonido": "golpe"
   },
@@ -289,13 +290,28 @@
       "Calviño",
       "Presidenta del Banco Europeo de Inversiones",
       "1.ª mujer en el cargo"
+     ]
+    ]
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Ribera,",
+   "recurso": "cromos",
+   "props": {
+    "cromos": [
+     [
+      "Calviño",
+      "Presidenta del Banco Europeo de Inversiones",
+      "1.ª mujer en el cargo"
      ],
      [
       "Ribera",
       "Vicepresidenta ejecutiva de la Comisión",
       "desde diciembre de 2024"
      ]
-    ]
+    ],
+    "desde": 1
    },
    "sonido": "papel"
   },
