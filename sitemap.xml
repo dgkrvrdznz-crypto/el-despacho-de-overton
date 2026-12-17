@@ -27,6 +27,16 @@
     <loc>https://eldespachodeoverton.es/about/</loc>
   </url>
   <url>
+    <loc>https://eldespachodeoverton.es/colabora/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/colabora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/colabora/en/"/>
+  </url>
+  <url>
+    <loc>https://eldespachodeoverton.es/colabora/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eldespachodeoverton.es/colabora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eldespachodeoverton.es/colabora/en/"/>
+  </url>
+  <url>
     <loc>https://eldespachodeoverton.es/analisis/2-costa-contra-enel/</loc>
     <lastmod>2026-12-09</lastmod>
   </url>

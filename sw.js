@@ -1,7 +1,7 @@
 /* El Despacho de Overton — Service Worker v7
    Siempre red primero: la copia guardada solo se usa si no hay conexión.
    Así una versión vieja guardada en el navegador nunca puede tapar la nueva. */
-const CACHE = 'overton-v17'; // v17: enlaces a Instagram y página /ig/
+const CACHE = 'overton-v18'; // v18: página /colabora/ (convocatoria de colaboradores)
 const PRECACHE = ['/', '/manifest.json', '/favicon.svg', '/css/identidad.css?v=1'];
 
 self.addEventListener('install', e => {
