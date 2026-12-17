@@ -35,6 +35,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#16362f', tierra: '#1a3d35',
   },
+  fabrica: {
+    nombre: 'Fábrica de los 80: ladrillo oscuro, naranja de taller y papel', fondo: '#1c1714', papel: '#F1E9DC', tinta: '#1c1714', acento: '#E0782E', suave: '#A99A88',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.07, vineta: 0.55, parpadeo: 0, centro: '#2a221d', tierra: '#33291f',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

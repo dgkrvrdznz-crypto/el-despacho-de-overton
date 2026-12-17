@@ -1,0 +1,216 @@
+{
+ "id": "11-francovich",
+ "estetica": "fabrica",
+ "tipo": "analisis",
+ "analisis": "5-francovich",
+ "ficha": {
+  "fuente": "Sentencia TJ 19-11-1991, Francovich y otros, C-6/90 y C-9/90, ECLI:EU:C:1991:428; Directiva 80/987/CEE; análisis de la web analisis/5-francovich",
+  "afirmaciones": [
+   [
+    "Directiva 80/987 obligaba a crear instituciones de garantía salarial; plazo 23-10-1983; Italia no cumplió",
+    "Sentencia y análisis",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Francovich (empresa de Vicenza) y Bonifaci con otras 33 trabajadoras (34) de una textil en quiebra, sin cobrar",
+    "Sentencia (hechos)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Estado que incumple y causa daño debe indemnizar",
+    "Sentencia, ap. 35-37",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Condiciones (ap. 40): derechos para particulares, contenido identificable, nexo causal",
+    "Sentencia ap. 40",
+    "confirmada",
+    "simplificar 1+2 en «derecho claro»"
+   ],
+   [
+    "FOGASA existe en España desde 1976 (anterior a la sentencia); no se le atribuye a Francovich",
+    "Estatuto de los Trabajadores, art. 33",
+    "confirmada",
+    "decir solo que cumple esa función"
+   ]
+  ],
+  "simplificaciones": [
+   "Las condiciones del ap. 40 (derechos para particulares, contenido identificable, nexo causal) se dicen como «derecho claro» + «daño»; en pantalla «en resumen»."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano, con tensión en el giro.",
+  "frases": [
+   {
+    "t": "Tu empresa quiebra y te debe tres nóminas. ¿Quién te las paga?",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "En España, el FOGASA. Pero, ¿y si tu país no tuviera ese fondo?",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Eso le pasó a Italia. Una directiva europea le obligaba a crearlo, y no lo hizo.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "Andrea Francovich, y treinta y cuatro trabajadoras de una textil en quiebra, se quedaron sin cobrar.",
+    "vel": 1.08,
+    "pausa": 0.4
+   },
+   {
+    "t": "El caso llega a Luxemburgo, y el Tribunal dice algo nuevo.",
+    "vel": 1.05,
+    "pausa": 0.5
+   },
+   {
+    "t": "Si un Estado no cumple una norma europea que te da un derecho claro, y eso te hace daño, te tiene que indemnizar.",
+    "vel": 1.03,
+    "pausa": 0.4
+   },
+   {
+    "t": "Año noventa y uno. Desde entonces, incumplir sale caro.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Mándaselo a quien dice que Europa no sirve para nada.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Y si te deben tres nóminas, ya sabes: alguien tiene que pagar.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Tu empresa quiebra y te debe tres nóminas. ¿Quién te las paga? En España, el FOGASA. Pero, ¿y si tu país no tuviera ese fondo? Eso le pasó a Italia. Una directiva europea le obligaba a crearlo, y no lo hizo. Andrea Francovich, y treinta y cuatro trabajadoras de una textil en quiebra, se quedaron sin cobrar. El caso llega a Luxemburgo, y el Tribunal dice algo nuevo. Si un Estado no cumple una norma europea que te da un derecho claro, y eso te hace daño, te tiene que indemnizar. Año noventa y uno. Desde entonces, incumplir sale caro. Mándaselo a quien dice que Europa no sirve para nada. Y si te deben tres nóminas, ya sabes: alguien tiene que pagar."
+ },
+ "resaltar": [
+  "quiebra",
+  "tres nóminas",
+  "FOGASA",
+  "Italia",
+  "sin cobrar",
+  "Luxemburgo",
+  "algo nuevo",
+  "derecho claro",
+  "indemnizar",
+  "incumplir sale caro",
+  "Mándaselo"
+ ],
+ "musica": {
+  "giro": "El caso",
+  "golpe": "indemnizar.",
+  "calma": "Mándaselo",
+  "final": "Y si te"
+ },
+ "planos": [
+  {
+   "en": "Tu",
+   "recurso": "nominas",
+   "props": {
+    "n": 3
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "En España",
+   "recurso": "red",
+   "props": {
+    "texto": "FOGASA",
+    "sub": "Fondo de Garantía Salarial (desde 1976)"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Eso",
+   "recurso": "plazo",
+   "props": {
+    "pais": "380",
+    "cabecera": "PLAZO",
+    "dia": "23",
+    "mesaño": "octubre 1983",
+    "texto": "Italia no cumple"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Andrea",
+   "recurso": "hilos",
+   "props": {
+    "n": 35,
+    "texto": "sin cobrar"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "El caso",
+   "recurso": "columnas",
+   "props": {
+    "año": "MCMXCI",
+    "texto": "Tribunal de Justicia · Luxemburgo"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Si un",
+   "recurso": "semaforo",
+   "props": {
+    "condiciones": [
+     "El Estado no cumple una norma europea",
+     "La norma te da un derecho claro",
+     "Eso te causa un daño"
+    ],
+    "sub": "Francovich, C-6/90 y C-9/90 (en resumen)"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "te tiene",
+   "recurso": "cheque",
+   "props": {
+    "a": "La persona perjudicada",
+    "concepto": "Daño por incumplir el Derecho europeo",
+    "firma": "El Estado"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Año",
+   "recurso": "cheque",
+   "props": {
+    "a": "Francovich y otros",
+    "concepto": "Sentencia de 19-11-1991",
+    "firma": "Italia",
+    "arranca": true,
+    "texto": "Incumplir sale caro"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "red",
+   "props": {
+    "texto": "FOGASA",
+    "sub": "Mándaselo a quien dice que Europa no sirve"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Y si",
+   "recurso": "nominas",
+   "props": {
+    "n": 3
+   },
+   "sonido": "acorde"
+  }
+ ],
+ "pie": "Tu empresa quiebra y te debe tres nóminas. ¿Quién te las paga?\n\nEn 1991, en el caso Francovich, el Tribunal de Justicia dijo que si un Estado no cumple el Derecho europeo y eso te causa un daño, tiene que indemnizarte. Italia no había creado a tiempo el fondo que exigía una directiva para pagar los salarios cuando la empresa quiebra.\n\nEn España ese papel lo cumple el FOGASA.\n\n(Las condiciones de la sentencia aparecen en resumen.)\n\nMándaselo a quien dice que Europa no sirve para nada.\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Derecho #Trabajo #FOGASA #Europa"
+}

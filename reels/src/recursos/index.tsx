@@ -1139,6 +1139,111 @@ const Credencial: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio fábrica (19-12, Francovich) ———
+// Nóminas: tres nóminas que caen y reciben el sello IMPAGADA
+const Nominas: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const n = (p.n as number) || 3;
+  return (
+    <Oscuro tema={tema}>
+      {Array.from({ length: n }).map((_, i) => { const y = interpolate(f, [i * 4, i * 4 + 10], [-900, 0], { ...clamp, easing: Easing.out(Easing.back(1.2)) }); const st = f > 14 + i * 3;
+        return <div key={i} style={{ position: 'absolute', left: 150 + i * 40, top: 230 + i * 90 + y, width: 700, height: 420, background: tema.papel, transform: `rotate(${(i - 1) * 5}deg)`, boxShadow: '0 20px 40px rgba(0,0,0,.5)', padding: 36, boxSizing: 'border-box' }}>
+          <div style={{ fontFamily: tema.maquina, fontSize: 40, color: tema.tinta, borderBottom: `3px solid ${tema.tinta}`, paddingBottom: 10 }}>NÓMINA · MES {i + 1}</div>
+          {['Salario base', 'Horas', 'Total a cobrar'].map((l, k) => <div key={l} style={{ fontFamily: tema.maquina, fontSize: 36, color: tema.tinta, marginTop: 24, borderBottom: '2px dotted #998', paddingBottom: 6 }}>{l}</div>)}
+          {st && <div style={{ position: 'absolute', left: 120, top: 130, transform: `rotate(-12deg) scale(${interpolate(f, [14 + i * 3, 18 + i * 3], [2, 1], clamp)})`, border: `8px solid ${tema.acento}`, color: tema.acento, fontFamily: 'Outfit', fontWeight: 900, fontSize: 92, padding: '0 20px', mixBlendMode: 'multiply' }}>IMPAGADA</div>}
+        </div>; })}
+    </Oscuro>
+  );
+};
+// Red: una red de seguridad recoge monedas que caen; rótulo con el nombre del fondo
+const Red: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const sag = 40 + 30 * Math.min(1, f / 30);
+  return (
+    <Oscuro tema={tema}>
+      {Array.from({ length: 14 }).map((_, i) => { const t0 = i * 2; const y = Math.min(640 + sag * Math.sin((rnd(i) * 0.8 + 0.1) * Math.PI) - 40, 120 + (f - t0) * (f - t0) * 1.6); return f > t0 ? <div key={i} style={{ position: 'absolute', left: 200 + rnd(i) * 640, top: y, width: 70, height: 70, borderRadius: 35, background: tema.acento, border: '5px solid #a8701f', fontFamily: 'Outfit', fontWeight: 900, fontSize: 40, color: '#5a3a0a', textAlign: 'center', lineHeight: '60px' }}>€</div> : null; })}
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <path d={`M120 640 Q540 ${640 + sag * 2} 960 640`} fill="none" stroke={tema.papel} strokeWidth={10} />
+        {Array.from({ length: 13 }).map((_, i) => { const x = 120 + i * 70; const yy = 640 + sag * 2 * (1 - Math.pow((x - 540) / 420, 2)) * 0.5; return <line key={i} x1={x} y1={yy - 60} x2={x} y2={yy + 10} stroke={tema.papel} strokeWidth={3} opacity={0.6} />; })}
+        <line x1={120} y1={500} x2={120} y2={1000} stroke={tema.suave} strokeWidth={14} /><line x1={960} y1={500} x2={960} y2={1000} stroke={tema.suave} strokeWidth={14} />
+      </svg>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 860, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: tema.papel, opacity: ease(f, 6, 12) }}>{p.texto as string}</div>
+      {p.sub && <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: tema.suave, opacity: ease(f, 10, 16) }}>{p.sub as string}</div>}
+    </Oscuro>
+  );
+};
+// Plazo: una hoja de calendario con la fecha límite que se tacha sobre la silueta del país que no cumple
+const Plazo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const k = ease(f, 10, 18);
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute', opacity: 0.35 }}><Silueta id={(p.pais as string) || '380'} x={540} y={120} w={480} h={900} fill={tema.suave} /></svg>
+      <div style={{ position: 'absolute', left: 170, top: 260, width: 560, height: 560, background: tema.papel, borderRadius: 20, boxShadow: '0 20px 50px rgba(0,0,0,.5)', overflow: 'hidden', transform: `rotate(-4deg) scale(${ease(f, 0, 8, 1.2, 1)})` }}>
+        <div style={{ height: 120, background: tema.acento, fontFamily: tema.maquina, fontSize: 52, color: '#fff', textAlign: 'center', lineHeight: '120px' }}>{p.cabecera as string}</div>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 230, color: tema.tinta, lineHeight: '300px' }}>{p.dia as string}</div>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.tinta }}>{p.mesaño as string}</div>
+        <svg width={560} height={560} style={{ position: 'absolute', left: 0, top: 0 }}><line x1={40} y1={160} x2={40 + 480 * k} y2={160 + 360 * k} stroke="#c62828" strokeWidth={22} strokeLinecap="round" /></svg>
+      </div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 80, color: tema.papel, opacity: ease(f, 14, 20) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Hilos: figuras en fila que se apagan una a una (personas sin cobrar), con contador
+const Hilos: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const n = p.n as number; const off = Math.round(interpolate(f, [4, 26], [0, n], clamp));
+  return (
+    <Oscuro tema={tema}>
+      {Array.from({ length: n }).map((_, i) => { const x = 110 + (i % 7) * 125, y = 220 + Math.floor(i / 7) * 150; const apag = i < off; return <svg key={i} width={100} height={140} style={{ position: 'absolute', left: x, top: y }}><circle cx={50} cy={30} r={24} fill={apag ? '#4a4540' : tema.papel} /><path d="M10 140 Q50 50 90 140 Z" fill={apag ? '#4a4540' : i === 0 ? tema.acento : tema.papel} /></svg>; })}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1000, textAlign: 'center' }}><Led v={off} tam={120} color={tema.acento} /><span style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: tema.papel, marginLeft: 20 }}>{p.texto as string}</span></div>
+    </Oscuro>
+  );
+};
+// Columnas: fachada clásica de tribunal que se levanta, con el año grabado
+const Columnas: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const k = ease(f, 0, 12);
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <g transform={`translate(0 ${(1 - k) * 300})`} opacity={k}>
+          <polygon points="140,420 540,220 940,420" fill={tema.papel} />
+          <rect x={160} y={430} width={760} height={50} fill={tema.papel} />
+          {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={190 + i * 132} y={490} width={70} height={420} fill={tema.papel} opacity={0.92} />)}
+          <rect x={130} y={910} width={820} height={50} fill={tema.papel} />
+        </g>
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: tema.maquina, fontSize: 44, color: tema.tinta, opacity: ease(f, 10, 14) }}>{p.año as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: tema.titulares, fontSize: 90, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Cheque: un cheque gigante que se firma solo y se arranca del talonario
+const Cheque: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const firma = interpolate(f, [8, 20], [0, 1], clamp); const tira = p.arranca ? ease(f, 22, 30) : 0;
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 70, top: 300, width: 940, height: 470, background: '#e9f1e4', border: `6px solid ${tema.suave}`, borderRadius: 14, transform: `rotate(${-3 - tira * 8}deg) translate(${tira * 60}px, ${tira * -40}px)`, boxShadow: '0 20px 50px rgba(0,0,0,.5)', padding: 40, boxSizing: 'border-box' }}>
+        <div style={{ fontFamily: tema.maquina, fontSize: 40, color: tema.tinta }}>PÁGUESE A</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 72, color: tema.tinta, borderBottom: `3px solid ${tema.tinta}`, marginTop: 8 }}>{p.a as string}</div>
+        <div style={{ fontFamily: tema.maquina, fontSize: 40, color: tema.tinta, marginTop: 30 }}>CONCEPTO</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: tema.tinta }}>{p.concepto as string}</div>
+        <div style={{ position: 'absolute', right: 40, bottom: 40, fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 80, color: '#1d3a8a', clipPath: `inset(0 ${100 - firma * 100}% 0 0)` }}>{p.firma as string}</div>
+      </div>
+      {p.texto && <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: tema.papel, opacity: ease(f, 12, 18) }}>{p.texto as string}</div>}
+    </Oscuro>
+  );
+};
+// Semáforo: condiciones que se encienden en verde una a una
+const Semaforo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const cs = p.condiciones as string[];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 80, top: 200, width: 200, height: 160 * cs.length + 40, background: '#151515', borderRadius: 40, border: '8px solid #333' }}>
+        {cs.map((_, i) => { const on = f > 4 + i * 9; return <div key={i} style={{ position: 'absolute', left: 40, top: 40 + i * 160, width: 120, height: 120, borderRadius: 60, background: on ? '#30A46C' : '#2a2a2a', boxShadow: on ? '0 0 40px #30A46C' : 'none' }} />; })}
+      </div>
+      {cs.map((c, i) => <div key={c} style={{ position: 'absolute', left: 330, right: 60, top: 230 + i * 160, minHeight: 120, display: 'flex', alignItems: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 52, lineHeight: 1.05, color: tema.papel, opacity: ease(f, 4 + i * 9, 10 + i * 9) }}>{c}</div>)}
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 300 + 160 * cs.length, textAlign: 'center', fontFamily: tema.maquina, fontSize: 44, color: tema.suave, opacity: ease(f, 6, 12) }}>{p.sub as string}</div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
@@ -1149,4 +1254,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   mesa27: Mesa27, aplauso: Aplauso, interrogante: Interrogante, brujula: Brujula, cartas: Cartas, pila: Pila,
   tanteo: Tanteo, pitido: Pitido, jugada: Jugada, maraton: Maraton, reparto: Reparto, gol: Gol, techo: Techo, carpetas: Carpetas, cromos: Cromos, guante: Guante, var: Var,
   torre: Torre, galeria: Galeria, barras: Barras, flujo: Flujo, dial: Dial, mandato: Mandato, credencial: Credencial,
+  nominas: Nominas, red: Red, plazo: Plazo, hilos: Hilos, columnas: Columnas, cheque: Cheque, semaforo: Semaforo,
 };
