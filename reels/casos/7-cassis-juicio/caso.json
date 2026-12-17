@@ -54,8 +54,8 @@
    "t": "Klaus Weber, por Alemania. Y usted debe de ser la abogada que me va a hacer perder la concentración.",
    "tono": "serio y seductor a la vez, voz grave, media sonrisa",
    "pausa": 0.15,
-   "img": 0,
-   "encuadre": "cara"
+   "img": 10,
+   "encuadre": "plano"
   },
   {
    "quien": "Lucía",
@@ -86,8 +86,8 @@
    "t": "O sea, que le gustan las cosas fuertes.",
    "tono": "pícara, en voz baja",
    "pausa": 0.15,
-   "img": 2,
-   "encuadre": "cara"
+   "img": 12,
+   "encuadre": "plano"
   },
   {
    "quien": "Klaus",
@@ -127,8 +127,8 @@
    "t": "¿Y la cerveza qué es, zumo?",
    "tono": "rápida, burlona",
    "pausa": 0.15,
-   "img": 3,
-   "encuadre": "cara"
+   "img": 13,
+   "encuadre": "plano"
   },
   {
    "quien": "Klaus",
@@ -201,7 +201,7 @@
    "t": "¿Entonces cualquiera puede entrar en mi mercado así, sin más?",
    "tono": "escandalizado pero intrigado",
    "pausa": 0.15,
-   "img": 9,
+   "img": 11,
    "encuadre": "plano"
   },
   {
@@ -304,6 +304,22 @@
    "9": [
     0.5,
     0.25
+   ],
+   "10": [
+    0.5,
+    0.4
+   ],
+   "11": [
+    0.5,
+    0.3
+   ],
+   "12": [
+    0.5,
+    0.3
+   ],
+   "13": [
+    0.5,
+    0.3
    ]
   },
   "izq": {

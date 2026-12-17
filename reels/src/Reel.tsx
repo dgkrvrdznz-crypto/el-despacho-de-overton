@@ -59,7 +59,7 @@ export const Marco: React.FC<{ tam: number; tinta?: string; azul?: string }> = (
     <rect x={48} y={28} width={48} height={64} stroke={azul} strokeWidth={4} />
   </svg>
 );
-const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
+export const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
   const f = useCurrentFrame(); const finIni = (total - 3) * FPS;
   const web = ease(f, finIni, finIni + 10);
   return (

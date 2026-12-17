@@ -1,8 +1,10 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Reel, ReelProps, FPS, COLA } from './Reel';
+import { Dialogo, DialogoProps } from './Dialogo';
 
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Reel"
     component={Reel}
@@ -15,4 +17,15 @@ export const Root: React.FC = () => (
       durationInFrames: Math.ceil((props.palabras.duracion + COLA) * FPS),
     })}
   />
+  <Composition
+    id="Dialogo"
+    component={Dialogo}
+    fps={FPS}
+    width={1080}
+    height={1920}
+    durationInFrames={FPS * 60}
+    defaultProps={{ caso: null, palabras: null } as unknown as DialogoProps}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.ceil((props.palabras.duracion + COLA) * FPS) })}
+  />
+  </>
 );

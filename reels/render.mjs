@@ -9,7 +9,7 @@ const palabras = JSON.parse(readFileSync(path.join(RAIZ, 'public', id, 'palabras
 const inputProps = { caso, palabras };
 const browserExecutable = process.env.CHROME_PATH || undefined;
 const serveUrl = await bundle({ entryPoint: path.join(RAIZ, 'src/index.ts'), publicDir: path.join(RAIZ, 'public') });
-const comp = await selectComposition({ serveUrl, id: 'Reel', inputProps, browserExecutable });
+const comp = await selectComposition({ serveUrl, id: caso.tipo === 'personajes' ? 'Dialogo' : 'Reel', inputProps, browserExecutable });
 mkdirSync(path.join(RAIZ, 'salida'), { recursive: true });
 if (process.argv.includes('--fotogramas')) {
   const n = Number(process.env.N || 24);
