@@ -123,6 +123,21 @@ Receta:
 9. Pie de foto escrito y revisado.
 10. Auditoría con puntuaciones de 1 a 10 en los 15 apartados; todo lo que quede por debajo de 8 se rehace si es viable, y lo que no, se explica.
 
+## Repertorio (regla de Bitan, 17-12)
+[R] Cada vídeo estrena al menos 4 recursos nuevos y NO repite de un vídeo a otro el mismo recurso para el mismo tipo de idea (fecha, cifra, móvil, tribunal, pregunta final...). Antes de elegir planos, mirar esta tabla. Se repiten demasiado: rótulo con radar para fechas, móvil, sello, balanza, hemiciclo Sí/No.
+
+| Idea | Costa (2) | Pagos (3) | Van Gend (4) | Bosman (6) |
+|---|---|---|---|---|
+| Gancho / cifra | factura | movil llamada | contador | camiseta |
+| Fecha / lugar | rotulo | rotulo | mapa ruta | camiseta 1990 |
+| Conflicto | duelo | movil falso | aduana, atriles, tachado | sueldo, traspaso, sobre, escudos |
+| Cita oficial | documento | documento | documento ×2 | (ninguna) |
+| Sentencia / decisión | mazo, sello | pregunta hemiciclo | puerta, candado | tarjeta roja |
+| Efecto hoy | mapa espana | lista | invoca, tachado | campo, cupo, marcador |
+| Pregunta final | pregunta Sí/No | pregunta | encuesta | porterias |
+
+Recursos sin estrenar todavía: ninguno; inventar nuevos para el siguiente. Temas usados: noticiario (2, 4), alerta (3), institucional (0), estadio (6).
+
 ## Registro de auditorías
 
 | Fecha | Vídeo | Resultado |
@@ -131,3 +146,5 @@ Receta:
 | 16-12-2026 | Costa contra ENEL, versión reconstruida (44,3 s) | Aprobado por Bitan («me encanta»). Vídeo de referencia. Publicado en Instagram el 16-12. |
 | 17-12-2026 | Noticia: nuevas normas de pagos contra el fraude (41,9 s) | Ronda 1: textos del móvil pequeños, sellos en blanco sobre tema oscuro, hemiciclo quieto 4 s. Corregido (móvil más grande, sello oscuro, ficha «En resumen» de la nota). Notas: guion 8, voz 7, visual 8, montaje 8, música 6, claridad 9. |
 | 16-12-2026 | Reel promocional del medio (43,6 s, `casos/0-promo`) | Tema «institucional» con los colores de la web y capturas reales. Auditoría: textos que se salían (dominio en subtítulos, lema, rótulos) corregidos; cierre con la marca en vez de captura para que la web no se solape. Pendiente de visto bueno. |
+| 17-12 | Van Gend en Loos (extra) | 19 recursos nuevos; voz 49 s → atempo 1,08 (45,4 s); fallos de encuadre (atriles oscuros, título bajo marca, abogado bajo) corregidos | flujo de voz ahora genera todos los casos cambiados en un push |
+| 17-12 | Bosman (extra) | tema estadio; voz 51,5 s → atempo 1,10 (46,8 s); marcador desbordado, campo bajo marca, tarjeta con texto cortado, balón sobre la web corregidos | 47 s, 2 s sobre el máximo |
