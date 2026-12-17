@@ -40,6 +40,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'none', grano: 0.07, vineta: 0.55, parpadeo: 0, centro: '#2a221d', tierra: '#33291f',
   },
+  carretera: {
+    nombre: 'Carretera de noche: asfalto, verde eléctrico y líneas amarillas', fondo: '#14171a', papel: '#F2F2EE', tinta: '#14171a', acento: '#3DDC84', suave: '#9AA5B1',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#22272d', tierra: '#2a3037',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

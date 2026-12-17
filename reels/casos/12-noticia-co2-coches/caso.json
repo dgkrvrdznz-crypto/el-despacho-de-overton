@@ -1,0 +1,232 @@
+{
+ "id": "12-noticia-co2-coches",
+ "estetica": "carretera",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49328 «Revised CO2 emission targets and more incentives for cleaner cars» (15-12-2026)",
+  "afirmaciones": [
+   [
+    "Votación: 363 a favor, 189 en contra, 102 abstenciones",
+    "PE 20261210IPR49328",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Es la posición del Parlamento; falta negociar con los Estados",
+    "misma nota",
+    "confirmada",
+    "mantener («aún no es ley»)"
+   ],
+   [
+    "Objetivo 2035: del 100 % al 95 %",
+    "misma nota",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Seguirá siendo posible matricular coches térmicos sin compensación",
+    "declaración del ponente Salini en la nota",
+    "declaración",
+    "atribuir: «según el ponente»"
+   ],
+   [
+    "Eléctricos pequeños (≤4,2 m) cuentan como 1,4",
+    "misma nota",
+    "confirmada",
+    "mantener"
+   ]
+  ],
+  "simplificaciones": [
+   "«Recortar el 100 % del CO₂ de los coches nuevos» = objetivo de reducción de emisiones de la flota de turismos nuevos.",
+   "Los créditos por acero bajo en carbono (hasta 7,5 %) y los combustibles renovables se dejan para el pie."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador ágil, con ironía ligera, neutral.",
+  "frases": [
+   {
+    "t": "¿Se acaban los coches de gasolina en dos mil treinta y cinco?",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "El Parlamento Europeo acaba de votar que no del todo.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "La regla actual obliga a recortar el cien por cien del CO₂ de los coches nuevos.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "El Parlamento propone dejarlo en un noventa y cinco.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Y, según el ponente, se podrán seguir matriculando coches de combustión.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Además, premia a los eléctricos pequeños: cada uno contaría como uno coma cuatro coches.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "Trescientos sesenta y tres votos a favor, ciento ochenta y nueve en contra.",
+    "vel": 1.08,
+    "pausa": 0.35
+   },
+   {
+    "t": "Pero ojo: esto aún no es ley. Ahora toca negociarlo con los gobiernos.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Mándaselo al amigo que ya da por muerto su coche de gasolina.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Porque en dos mil treinta y cinco, todavía no está todo dicho.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "¿Se acaban los coches de gasolina en dos mil treinta y cinco? El Parlamento Europeo acaba de votar que no del todo. La regla actual obliga a recortar el cien por cien del CO₂ de los coches nuevos. El Parlamento propone dejarlo en un noventa y cinco. Y, según el ponente, se podrán seguir matriculando coches de combustión. Además, premia a los eléctricos pequeños: cada uno contaría como uno coma cuatro coches. Trescientos sesenta y tres votos a favor, ciento ochenta y nueve en contra. Pero ojo: esto aún no es ley. Ahora toca negociarlo con los gobiernos. Mándaselo al amigo que ya da por muerto su coche de gasolina. Porque en dos mil treinta y cinco, todavía no está todo dicho."
+ },
+ "resaltar": [
+  "gasolina",
+  "dos mil treinta y cinco",
+  "no del todo",
+  "cien por cien",
+  "noventa y cinco",
+  "combustión",
+  "eléctricos pequeños",
+  "uno coma cuatro",
+  "aún no es ley",
+  "negociarlo",
+  "Mándaselo"
+ ],
+ "musica": {
+  "giro": "Pero",
+  "golpe": "ley.",
+  "calma": "Mándaselo",
+  "final": "Porque"
+ },
+ "planos": [
+  {
+   "en": "¿Se",
+   "recurso": "surtidor",
+   "props": {
+    "desde": 2026,
+    "hasta": 2035,
+    "etiqueta": "GASOLINA",
+    "texto": "?"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "El Parlamento",
+   "recurso": "escanos",
+   "props": {
+    "votos": [
+     363,
+     189,
+     102
+    ]
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "La regla",
+   "recurso": "anillo",
+   "props": {
+    "de": 0,
+    "a": 100,
+    "texto": "Regla actual: recorte del 100 % del CO₂ en 2035"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "El Parlamento propone",
+   "recurso": "anillo",
+   "props": {
+    "de": 100,
+    "a": 95,
+    "texto": "Propuesta del Parlamento: 95 %"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y,",
+   "recurso": "matricula",
+   "props": {
+    "placas": [
+     "2036 KLM",
+     "2037 NPR",
+     "2038 STV"
+    ],
+    "texto": "Combustión: se podría seguir matriculando (según el ponente)"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Además",
+   "recurso": "multiplica",
+   "props": {
+    "medida": "hasta 4,2 m",
+    "factor": "×1,4",
+    "texto": "Eléctrico pequeño = 1,4 coches en la cuenta"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Trescientos",
+   "recurso": "escanos",
+   "props": {
+    "votos": [
+     363,
+     189,
+     102
+    ]
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Pero ojo",
+   "recurso": "valla",
+   "props": {
+    "texto": "AÚN NO ES LEY",
+    "siguiente": "Siguiente: negociar con los gobiernos"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "matricula",
+   "props": {
+    "placas": [
+     "GASOLINA",
+     "¿2035?"
+    ],
+    "texto": "Mándaselo a quien da por muerto su coche"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Porque",
+   "recurso": "surtidor",
+   "props": {
+    "desde": 2035,
+    "hasta": 2035,
+    "etiqueta": "GASOLINA",
+    "texto": "?"
+   },
+   "sonido": "acorde"
+  }
+ ],
+ "pie": "¿Se acaban los coches de gasolina en 2035? El Parlamento Europeo acaba de votar que no del todo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo al amigo que ya da por muerto su coche de gasolina.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa"
+}

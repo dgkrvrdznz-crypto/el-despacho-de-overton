@@ -1244,6 +1244,112 @@ const Semaforo: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// ——— Repertorio carretera (20-12, CO₂ de los coches) ———
+// Surtidor: surtidor de gasolina con pantalla LED que cuenta hasta un año y una pregunta
+const Surtidor: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const y = Math.round(interpolate(f, [0, 18], [p.desde as number, p.hasta as number], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <rect x={300} y={240} width={420} height={760} rx={30} fill="#c8352b" stroke="#7d1d17" strokeWidth={10} />
+        <rect x={340} y={290} width={340} height={200} rx={12} fill="#050607" />
+        <rect x={720} y={420} width={60} height={30} fill="#333" /><path d="M780 435 Q880 450 860 700 L860 820" stroke="#222" strokeWidth={24} fill="none" />
+        <rect x={830} y={800} width={60} height={110} rx={10} fill="#444" />
+        <rect x={360} y={560} width={300} height={70} rx={8} fill={tema.papel} opacity={0.9} />
+        <rect x={260} y={990} width={500} height={40} fill="#333" />
+      </svg>
+      <div style={{ position: 'absolute', left: 340, top: 320, width: 340, textAlign: 'center' }}><Led v={y} tam={130} color={tema.acento} /></div>
+      <div style={{ position: 'absolute', left: 360, top: 568, width: 300, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 48, color: tema.tinta }}>{p.etiqueta as string}</div>
+      {p.texto && <div style={{ position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 300, color: '#fff', opacity: ease(f, 14, 20), textShadow: '0 10px 40px rgba(0,0,0,.6)' }}>{p.texto as string}</div>}
+    </Oscuro>
+  );
+};
+// Anillo: un anillo de porcentaje que pasa de un valor a otro y deja ver el hueco
+const Anillo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const a = p.de as number, b = p.a as number; const v = interpolate(f, [8, 22], [a, b], { ...clamp, easing: Easing.inOut(Easing.cubic) }); const R = 280, C = 2 * Math.PI * R;
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <circle cx={540} cy={580} r={R} fill="none" stroke={tema.centro} strokeWidth={70} />
+        <circle cx={540} cy={580} r={R} fill="none" stroke={tema.acento} strokeWidth={70} strokeDasharray={`${C * v / 100} ${C}`} transform="rotate(-90 540 580)" />
+        {v < 99.5 && <circle cx={540} cy={580} r={R} fill="none" stroke="#E5484D" strokeWidth={70} strokeDasharray={`${C * (100 - v) / 100} ${C}`} strokeDashoffset={-C * v / 100} transform="rotate(-90 540 580)" opacity={0.9} />}
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center' }}><Led v={`${Math.round(v)} %`} tam={170} color={tema.papel} /></div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 940, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 58, color: tema.papel, opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Matrícula: placas de matrícula que caen y se apilan
+const Matricula: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const ls = (p.placas as string[]) || ['2036 KLM', '2037 NPR', '2038 STV'];
+  return (
+    <Oscuro tema={tema}>
+      {ls.map((l, i) => { const y = interpolate(f, [i * 5, i * 5 + 10], [-500, 0], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+        return <div key={l} style={{ position: 'absolute', left: 150, top: 260 + i * 190 + y, width: 780, height: 160, background: '#f7f7f2', border: '8px solid #111', borderRadius: 16, display: 'flex', alignItems: 'center', transform: `rotate(${(i - 1) * 3}deg)` }}>
+          <div style={{ width: 90, height: '100%', background: '#1e3faa', color: '#f2c94c', fontFamily: 'Outfit', fontWeight: 800, fontSize: 40, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 14, boxSizing: 'border-box' }}>E</div>
+          <div style={{ flex: 1, textAlign: 'center', fontFamily: 'Geist Mono', fontWeight: 700, fontSize: 100, color: '#111', letterSpacing: '0.08em' }}>{l}</div></div>; })}
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 58, color: tema.papel, opacity: ease(f, 14, 20) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Multiplica: un coche eléctrico pequeño con la medida y la insignia ×1,4
+const Multiplica: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const x = interpolate(f, [0, 12], [-700, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <g transform={`translate(${x} 0)`}>
+          <path d="M220 640 Q260 520 380 500 L640 500 Q740 510 800 600 L860 620 Q880 690 860 720 L220 720 Z" fill={tema.acento} />
+          <path d="M400 520 L620 520 Q690 530 730 600 L380 600 Z" fill="#cfeee0" />
+          <circle cx={350} cy={730} r={62} fill="#111" /><circle cx={350} cy={730} r={26} fill="#777" />
+          <circle cx={740} cy={730} r={62} fill="#111" /><circle cx={740} cy={730} r={26} fill="#777" />
+          <text x={540} y={680} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={60} fill="#0b3b25">⚡</text>
+        </g>
+        <line x1={220} y1={850} x2={860} y2={850} stroke={tema.papel} strokeWidth={6} opacity={ease(f, 10, 14)} /><line x1={220} y1={830} x2={220} y2={870} stroke={tema.papel} strokeWidth={6} opacity={ease(f, 10, 14)} /><line x1={860} y1={830} x2={860} y2={870} stroke={tema.papel} strokeWidth={6} opacity={ease(f, 10, 14)} />
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 880, textAlign: 'center', fontFamily: tema.maquina, fontSize: 46, color: tema.papel, opacity: ease(f, 10, 14) }}>{p.medida as string}</div>
+      <div style={{ position: 'absolute', left: 700, top: 260, width: 300, height: 300, borderRadius: 150, background: '#fff', border: `12px solid ${tema.acento}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${interpolate(f, [12, 18], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) })}) rotate(-10deg)` }}><span style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: '#0b3b25' }}>{p.factor as string}</span></div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 980, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: tema.papel, opacity: ease(f, 16, 22) }}>{p.texto as string}</div>
+    </Oscuro>
+  );
+};
+// Escaños: hemiciclo de puntos que se colorean según el voto, con los totales
+const Escanos: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const [si, no, abs] = p.votos as [number, number, number]; const tot = si + no + abs; const filas = 9;
+  const pts: [number, number][] = []; for (let r = 0; r < filas; r++) { const rad = 200 + r * 32; const n = Math.round(tot * rad / (filas * 360)); for (let k = 0; k < n; k++) { const a = Math.PI * (k / (n - 1)); pts.push([540 - Math.cos(a) * rad, 720 - Math.sin(a) * rad]); } }
+  pts.sort((a, b) => Math.atan2(720 - a[1], 540 - a[0]) - Math.atan2(720 - b[1], 540 - b[0]));
+  const lit = Math.round(interpolate(f, [2, 24], [0, pts.length], clamp));
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {pts.map(([x, y], i) => { const fr = i / pts.length; const c = fr < si / tot ? '#30A46C' : fr < (si + no) / tot ? '#E5484D' : tema.suave; return <circle key={i} cx={x} cy={y} r={9} fill={i < lit ? c : tema.centro} />; })}
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 800, display: 'flex', justifyContent: 'space-around', opacity: ease(f, 16, 22) }}>
+        {[[si, 'sí', '#30A46C'], [no, 'no', '#E5484D'], [abs, 'abst.', tema.suave]].map(([v, l, c]) => <div key={l as string} style={{ textAlign: 'center' }}><Led v={v as number} tam={100} color={c as string} /><div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 48, color: tema.papel }}>{l as string}</div></div>)}
+      </div>
+    </Oscuro>
+  );
+};
+// Valla: valla de obras «aún no es ley» con el siguiente paso en una señal
+const Valla: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const k = ease(f, 0, 10);
+  return (
+    <Oscuro tema={tema}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <g transform={`translate(0 ${(1 - k) * 400})`}>
+          <rect x={120} y={480} width={840} height={150} fill="#fff" />
+          {Array.from({ length: 8 }).map((_, i) => <polygon key={i} points={`${120 + i * 120},480 ${180 + i * 120},480 ${120 + i * 120 + 60 - 120},630 ${120 + i * 120 - 120},630`} fill="#E5484D" />)}
+          <rect x={120} y={480} width={840} height={150} fill="none" stroke="#111" strokeWidth={6} />
+          <rect x={200} y={630} width={30} height={300} fill="#ddd" /><rect x={850} y={630} width={30} height={300} fill="#ddd" />
+        </g>
+        <circle cx={160} cy={440} r={30} fill="#FFB020" opacity={Math.floor(f / 6) % 2 ? 1 : 0.3} /><circle cx={920} cy={440} r={30} fill="#FFB020" opacity={Math.floor(f / 6) % 2 ? 0.3 : 1} />
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: tema.papel, opacity: k }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 140, right: 140, top: 960, padding: '20px 0', textAlign: 'center', background: '#1f6f43', border: '6px solid #fff', borderRadius: 14, fontFamily: 'Outfit', fontWeight: 800, fontSize: 52, color: '#fff', opacity: ease(f, 10, 16) }}>{p.siguiente as string}</div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
@@ -1255,4 +1361,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   tanteo: Tanteo, pitido: Pitido, jugada: Jugada, maraton: Maraton, reparto: Reparto, gol: Gol, techo: Techo, carpetas: Carpetas, cromos: Cromos, guante: Guante, var: Var,
   torre: Torre, galeria: Galeria, barras: Barras, flujo: Flujo, dial: Dial, mandato: Mandato, credencial: Credencial,
   nominas: Nominas, red: Red, plazo: Plazo, hilos: Hilos, columnas: Columnas, cheque: Cheque, semaforo: Semaforo,
+  surtidor: Surtidor, anillo: Anillo, matricula: Matricula, multiplica: Multiplica, escanos: Escanos, valla: Valla,
 };
