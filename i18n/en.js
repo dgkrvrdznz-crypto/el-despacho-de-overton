@@ -416,6 +416,9 @@ var D = {
 "¿Quieres publicar con nosotros?":"Want to publish with us?",
 "Si eres jurista, académico o simplemente apasionado del derecho europeo, escríbenos. Publicamos análisis rigurosos y accesibles.":"If you are a lawyer, an academic or simply passionate about European law, write to us. We publish rigorous and accessible analysis.",
 "Enviar propuesta":"Send a proposal",
+"Cómo colaborar":"How to contribute",
+"Escribe con nosotros":"Write for us",
+"Buscamos estudiantes y jóvenes juristas de Derecho de la UE y Relaciones Internacionales. Publica con tu firma, con revisión editorial y difusión en Instagram.":"We are looking for students and young lawyers in EU law and International Relations. Publish under your own name, with editorial review and promotion on Instagram.",
 
 /* Alias de comunidad */
 "Elige tu alias de comunidad":"Choose your community alias",

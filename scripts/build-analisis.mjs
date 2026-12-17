@@ -184,6 +184,7 @@ ${indicador(a.overton)}
 ${main}
 <div class="id-sep" aria-hidden="true"></div>
 <div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
+<p class="ig">¿Estudias Derecho o Relaciones Internacionales? <a href="/colabora/">Escribe con nosotros</a>.</p>
 <p class="ig">${REELS[a.id] ? `<a href="${esc(REELS[a.id])}" rel="noopener">Míralo en 45 segundos en Instagram ↗</a>` : `Cada análisis, también en vídeo: <a href="${IG}" rel="noopener">síguenos en Instagram ↗</a>`}</p>
 </main>
 <footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
@@ -230,6 +231,10 @@ for (const [v, type] of Object.entries(SECTIONS)) {
   if (list.length) sm += url(`/${v}/`, maxDay(list));
 }
 for (const v of ['pregunta', 'glosario', 'comunidad', 'about']) sm += url(`/${v}/`);
+{ // Convocatoria de colaboradores (17-12): página estática en español e inglés.
+  const alt = `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/colabora/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/colabora/en/"/>\n`;
+  sm += url('/colabora/', '', alt) + url('/colabora/en/', '', alt);
+}
 for (const a of arts) sm += url(`/analisis/${artDir(a)}/`, day(a));
 for (const [es, en] of LEGAL) {
   const alt = `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/${es}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/${en}"/>\n`;
@@ -291,6 +296,7 @@ ${btn('/#newsletter', 'Newsletter', 'Un correo a la semana, sin spam')}
 <h2>Al día</h2>
 ${btn('/noticias/', 'Noticias de la UE', 'Titulares de fuentes oficiales y medios especializados')}
 ${btn('/glosario/', 'Glosario', 'Los términos del derecho europeo, en claro')}
+${btn('/colabora/', 'Escribe con nosotros', 'Convocatoria para estudiantes y jóvenes juristas')}
 <footer>eldespachodeoverton.es · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a></footer>
 </main>
 </body>
