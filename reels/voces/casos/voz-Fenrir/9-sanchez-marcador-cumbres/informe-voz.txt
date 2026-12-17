@@ -1,9 +1,9 @@
-Duración: 47.4 s · motor: google
-Palabras: 134 · diferencias detectadas: 10
+Duración: 48.3 s · motor: google
+Palabras: 135 · diferencias detectadas: 10
   guion «uno:» → se oye «1.»
   guion «Cinco» → se oye «5»
-  guion «repartir setecientos cincuenta mil» → se oye «repartirse de 150 .000»
-  guion «ciento cuarenta mil.» → se oye «140 .000.»
+  guion «setecientos cincuenta mil» → se oye «750 .000»
+  guion «ciento cuarenta mil.» → se oye «140 .000,»
   guion «dos:» → se oye «2.»
   guion «tres: seis» → se oye «3. 6»
   guion «cincuenta» → se oye «50»
