@@ -1,0 +1,6 @@
+Duración: 51.5 s · motor: google
+Palabras: 153 · diferencias detectadas: 4
+  guion «Jean-Marc» → se oye «Jan Mark»
+  guion «doce» → se oye «12»
+  guion «tres» → se oye «3»
+  guion «dos.» → se oye «2.»

@@ -1,0 +1,7 @@
+Duración: 49.0 s · motor: google
+Palabras: 141 · diferencias detectadas: 5
+  guion «ocho por ciento» → se oye «8 %»
+  guion «tres.» → se oye «3,»
+  guion «Van Gend» → se oye «Fan Jend,»
+  guion «Loos» → se oye «Lowes,»
+  guion «aduana» → se oye «duana»
