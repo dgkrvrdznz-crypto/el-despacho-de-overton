@@ -1,0 +1,331 @@
+{
+ "id": "7-cassis-juicio",
+ "tipo": "personajes",
+ "analisis": "4",
+ "estetica": "juicio-3d",
+ "direccion": "Comedia en español de España, ritmo rápido de sitcom, como un vídeo viral de TikTok.",
+ "personajes": {
+  "Juez": {
+   "voz": "Charon"
+  },
+  "Klaus": {
+   "voz": "Orus"
+  },
+  "Lucía": {
+   "voz": "Kore"
+  },
+  "Cassis": {
+   "voz": "Puck"
+  }
+ },
+ "ficha": {
+  "fuente": "Análisis de la web (analisis/4-cassis-de-dijon) y sentencia TJ 20-2-1979, Rewe-Zentral, asunto 120/78, ECLI:EU:C:1979:42",
+  "datos": [
+   "Alemania exigía un 25 % mínimo a los licores de frutas; el cassis tenía 15-20 %",
+   "Argumentos alemanes: salud y lealtad comercial (menos alcohol, menos impuestos, más barato)",
+   "El TJ: en Alemania se vendían muchas bebidas de baja graduación; bastaba con etiquetar origen y grado",
+   "Regla: lo vendido legalmente en un Estado miembro puede venderse en los demás; el Estado de destino debe justificar cualquier freno con la medida menos restrictiva"
+  ],
+  "simplificaciones": [
+   "Juicio ficticio y humorístico: en la realidad fue una cuestión prejudicial del Tribunal Financiero de Hesse, sin juicio con abogados así",
+   "Los personajes son inventados"
+  ]
+ },
+ "dialogo": [
+  {
+   "quien": "Cassis",
+   "t": "¿Me estáis prohibiendo… por flojo?",
+   "tono": "ofendidísimo, incrédulo, cómico",
+   "pausa": 0.15,
+   "img": 6,
+   "encuadre": "cara",
+   "efecto": "temblor"
+  },
+  {
+   "quien": "Juez",
+   "t": "Orden. Un supermercado alemán quiere vender este licor francés. Alemania dice que no.",
+   "tono": "solemne, cansado",
+   "pausa": 0.15,
+   "img": 4,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Klaus",
+   "t": "Klaus Weber, por Alemania. Y usted debe de ser la abogada que me va a hacer perder la concentración.",
+   "tono": "serio y seductor a la vez, voz grave, media sonrisa",
+   "pausa": 0.15,
+   "img": 0,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Lucía",
+   "t": "Lucía, por el supermercado. Tranquilo, la concentración la va a perder con mis argumentos.",
+   "tono": "segura, coqueta, divertida",
+   "pausa": 0.15,
+   "img": 2,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Juez",
+   "t": "Al caso, por favor.",
+   "tono": "seco, impaciente",
+   "pausa": 0.15,
+   "img": 4,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Klaus",
+   "t": "En Alemania, un licor de frutas necesita un veinticinco por ciento de alcohol. Este tiene veinte como mucho.",
+   "tono": "muy profesional, rígido",
+   "pausa": 0.15,
+   "img": 0,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Lucía",
+   "t": "O sea, que le gustan las cosas fuertes.",
+   "tono": "pícara, en voz baja",
+   "pausa": 0.15,
+   "img": 2,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Klaus",
+   "t": "Me gustan las cosas que cumplen la ley.",
+   "tono": "intentando mantener la seriedad, se le escapa una sonrisa",
+   "pausa": 0.15,
+   "img": 1,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Cassis",
+   "t": "¡En Francia me venden sin problema!",
+   "tono": "indignado, dramático",
+   "pausa": 0.15,
+   "img": 6,
+   "encuadre": "cara",
+   "efecto": "temblor"
+  },
+  {
+   "quien": "Lucía",
+   "t": "Señoría, eso es una barrera al comercio disfrazada. Como la sonrisa del letrado.",
+   "tono": "firme y luego coqueta",
+   "pausa": 0.15,
+   "img": 3,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Klaus",
+   "t": "Es por la salud. Las bebidas suaves acostumbran a beber.",
+   "tono": "serio, convencido",
+   "pausa": 0.15,
+   "img": 0,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Lucía",
+   "t": "¿Y la cerveza qué es, zumo?",
+   "tono": "rápida, burlona",
+   "pausa": 0.15,
+   "img": 3,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Klaus",
+   "t": "¿Hace calor aquí, o es su réplica?",
+   "tono": "nervioso, se afloja la corbata, seductor",
+   "pausa": 0.15,
+   "img": 1,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Juez",
+   "t": "Letrado.",
+   "tono": "advertencia seca",
+   "pausa": 0.15,
+   "img": 4,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Klaus",
+   "t": "Siguiente argumento. Si tiene menos alcohol, paga menos impuestos y sale más barato. Competencia desleal.",
+   "tono": "recuperando la compostura, profesional",
+   "pausa": 0.15,
+   "img": 0,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Lucía",
+   "t": "Pues que lo pongan en la etiqueta. La gente sabe leer. Yo, por ejemplo, a usted le leo perfectamente.",
+   "tono": "acercándose, susurro seductor",
+   "pausa": 0.15,
+   "img": 8,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Cassis",
+   "t": "Esto ya no es un juicio, es una cita.",
+   "tono": "exasperado, cómico",
+   "pausa": 0.15,
+   "img": 6,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Juez",
+   "t": "¡Silencio! Mil novecientos setenta y nueve. Si un producto se vende legalmente en un país de la Unión, puede venderse en los demás.",
+   "tono": "solemne, golpe de mazo",
+   "pausa": 0.15,
+   "img": 5,
+   "encuadre": "plano",
+   "efecto": "temblor"
+  },
+  {
+   "quien": "Cassis",
+   "t": "¡Toma ya!",
+   "tono": "eufórico",
+   "pausa": 0.15,
+   "img": 7,
+   "encuadre": "plano",
+   "efecto": "salto"
+  },
+  {
+   "quien": "Juez",
+   "t": "Y si un país quiere frenarlo, que lo justifique y elija lo mínimo: una etiqueta, no una prohibición.",
+   "tono": "didáctico, firme",
+   "pausa": 0.15,
+   "img": 4,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Klaus",
+   "t": "¿Entonces cualquiera puede entrar en mi mercado así, sin más?",
+   "tono": "escandalizado pero intrigado",
+   "pausa": 0.15,
+   "img": 9,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Lucía",
+   "t": "Si se vende legalmente en su país, sí. Por eso tu súper está lleno de cosas de toda Europa.",
+   "tono": "triunfal, sonriente",
+   "pausa": 0.15,
+   "img": 3,
+   "encuadre": "plano"
+  },
+  {
+   "quien": "Klaus",
+   "t": "¿Y usted? ¿Usted también circula libremente?",
+   "tono": "seductor, directo",
+   "pausa": 0.15,
+   "img": 8,
+   "encuadre": "der"
+  },
+  {
+   "quien": "Lucía",
+   "t": "Yo me rijo por el reconocimiento mutuo. Si yo te gusto a ti, tú me gustas a mí.",
+   "tono": "coqueta, muy segura",
+   "pausa": 0.15,
+   "img": 8,
+   "encuadre": "izq"
+  },
+  {
+   "quien": "Juez",
+   "t": "Eso no lo dice la sentencia.",
+   "tono": "seco, cómico",
+   "pausa": 0.15,
+   "img": 4,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Cassis",
+   "t": "Mándaselo a quien diga que la Unión no sirve para nada. La historia entera, en El Despacho de Overton.",
+   "tono": "a cámara, cómplice",
+   "pausa": 0.15,
+   "img": 7,
+   "encuadre": "cara"
+  },
+  {
+   "quien": "Klaus",
+   "t": "Sigue siendo flojo.",
+   "tono": "por lo bajo, picado",
+   "pausa": 0.15,
+   "img": 9,
+   "encuadre": "izq"
+  },
+  {
+   "quien": "Cassis",
+   "t": "¿Cómo que flojo?",
+   "tono": "ofendidísimo",
+   "pausa": 0.15,
+   "img": 6,
+   "encuadre": "cara",
+   "efecto": "temblor"
+  }
+ ],
+ "imagenes": {
+  "origen": "Generadas por Bitan con Gemini (17-12-2026), personajes originales",
+  "caras": {
+   "0": [
+    0.5,
+    0.2
+   ],
+   "1": [
+    0.5,
+    0.2
+   ],
+   "2": [
+    0.55,
+    0.22
+   ],
+   "3": [
+    0.55,
+    0.22
+   ],
+   "4": [
+    0.6,
+    0.22
+   ],
+   "5": [
+    0.5,
+    0.32
+   ],
+   "6": [
+    0.5,
+    0.45
+   ],
+   "7": [
+    0.5,
+    0.45
+   ],
+   "8": [
+    0.5,
+    0.3
+   ],
+   "9": [
+    0.5,
+    0.25
+   ]
+  },
+  "izq": {
+   "8": [
+    0.32,
+    0.32
+   ],
+   "9": [
+    0.38,
+    0.25
+   ]
+  },
+  "der": {
+   "8": [
+    0.65,
+    0.3
+   ],
+   "9": [
+    0.72,
+    0.27
+   ]
+  }
+ },
+ "pie": "¿Prohibir un licor por FLOJO? Alemania lo intentó y acabó creando una de las reglas más importantes de Europa. ⚖️🍷\n\nJuicio ficticio y con humor basado en un caso real: la sentencia Cassis de Dijon (1979). En realidad fue una consulta de un tribunal alemán al Tribunal de Justicia, sin abogados ligando. Los personajes son inventados.\n\nLo que dijo de verdad: si un producto se vende legalmente en un país de la UE, puede venderse en los demás, y para frenarlo hay que justificarlo con la medida menos restrictiva.\n\nMándaselo a quien diga que la UE no sirve para nada. Análisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#DerechoEuropeo #UniónEuropea #Humor #Abogados #CassisDeDijon"
+}
