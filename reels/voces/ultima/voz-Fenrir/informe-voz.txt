@@ -1,3 +1,8 @@
-Duración: 41.4 s · motor: google
-Palabras: 136 · diferencias detectadas: 1
-  guion «veintiún» → se oye «21»
+Duración: 52.9 s · motor: google
+Palabras: 156 · diferencias detectadas: 6
+  guion «ocho por ciento» → se oye «8 %»
+  guion «tres.» → se oye «3.»
+  guion «Van Gend» → se oye «Fan Jend,»
+  guion «Loos» → se oye «Lowes,»
+  guion «tres» → se oye «3»
+  guion «ocho por ciento.» → se oye «8%,»
