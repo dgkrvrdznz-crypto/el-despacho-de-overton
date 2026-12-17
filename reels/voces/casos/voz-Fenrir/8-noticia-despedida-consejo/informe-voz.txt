@@ -1,0 +1,7 @@
+Duración: 46.1 s · motor: google
+Palabras: 137 · diferencias detectadas: 5
+  guion «Veintisiete» → se oye «27»
+  guion «veintisiete» → se oye «27»
+  guion «setenta» → se oye «70»
+  guion «gobierne» → se oye «Gobierno»
+  guion «veintisiete» → se oye «27»
