@@ -123,6 +123,17 @@ Receta:
 9. Pie de foto escrito y revisado.
 10. Auditoría con puntuaciones de 1 a 10 en los 15 apartados; todo lo que quede por debajo de 8 se rehace si es viable, y lo que no, se explica.
 
+## Retención y viralidad (Bitan, 17-12: «buena información, pero aburridos»)
+Referencia: vídeo de un creador que Bitan pasó el 17-12 (52 s, animación a pantalla completa, un corte cada ~2 s, una metáfora visual por frase). Se puntúa APARTE del resto y manda sobre él: si un apartado sale <8, se rehace el guion antes de producir.
+1. [R] **Gancho de 1 s**: la imagen más fuerte y de qué va, con un ejemplo de la vida real o un hipotético con alguien conocido («Imagina que Cristiano no hubiera podido fichar por el Madrid…»). Tiene que ser jurídicamente exacto. Ni fechas, ni nombres de asunto, ni «En 1960» en los primeros 5 s.
+2. [R] **Qué está en juego para quien mira** antes del segundo 5: dinero, trabajo, móvil, viajes, fútbol...
+3. [R] **Cadena de preguntas**: cada frase responde a la anterior y abre otra. En caso.json, cada frase lleva «abre» (la pregunta que deja en el aire). Si una frase no abre nada, se corta o se fusiona.
+4. [R] **Una metáfora visual por frase**, en movimiento todo el rato: corte o cambio fuerte cada ≤2 s, y ninguna tarjeta de texto quieta más de 2 s. Las citas de la sentencia van como mucho una vez y en corto.
+5. [R] **Final que enlaza con el principio** para que el vídeo vuelva a empezar sin notarse (la última frase completa la primera).
+6. [R] **Motivo para enviarlo**: sorpresa, indignación o miedo, y una llamada a mandárselo a alguien concreto («mándaselo a tu amigo que…»). Según el propio vídeo de referencia, que lo envíen es lo que más lo lleva a desconocidos.
+7. [D] Prueba del pulgar: mirando solo los fotogramas del 0 y 1 s, ¿pararía yo de deslizar? Si no, se rehace el gancho.
+8. [E] Datos reales: en cuanto haya permiso de estadísticas, mirar la retención a 3 s y los envíos de cada Reel, y ajustar esta sección con ellos.
+
 ## Repertorio (regla de Bitan, 17-12)
 [R] Cada vídeo estrena al menos 4 recursos nuevos y NO repite de un vídeo a otro el mismo recurso para el mismo tipo de idea (fecha, cifra, móvil, tribunal, pregunta final...). Antes de elegir planos, mirar esta tabla. Se repiten demasiado: rótulo con radar para fechas, móvil, sello, balanza, hemiciclo Sí/No.
 
