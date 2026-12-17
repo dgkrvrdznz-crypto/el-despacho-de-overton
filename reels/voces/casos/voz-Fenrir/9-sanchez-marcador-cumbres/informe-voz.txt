@@ -1,9 +1,9 @@
-Duración: 48.3 s · motor: google
+Duración: 50.0 s · motor: google
 Palabras: 135 · diferencias detectadas: 10
   guion «uno:» → se oye «1.»
   guion «Cinco» → se oye «5»
   guion «setecientos cincuenta mil» → se oye «750 .000»
-  guion «ciento cuarenta mil.» → se oye «140 .000,»
+  guion «ciento cuarenta mil.» → se oye «140 .000.»
   guion «dos:» → se oye «2.»
   guion «tres: seis» → se oye «3. 6»
   guion «cincuenta» → se oye «50»
