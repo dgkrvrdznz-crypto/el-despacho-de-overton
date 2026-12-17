@@ -131,10 +131,23 @@
   },
   {
    "en": "Son los",
-   "recurso": "mesa27",
+   "recurso": "marcador",
    "props": {
-    "modo": "todos",
-    "etiqueta": "27 jefes de Estado o de Gobierno + presidentes del Consejo y la Comisión"
+    "titulo": "QUIÉN SE SIENTA",
+    "filas": [
+     [
+      "Jefes de Estado o de Gobierno",
+      "27"
+     ],
+     [
+      "Presidente del Consejo Europeo",
+      "1"
+     ],
+     [
+      "Presidenta de la Comisión",
+      "1"
+     ]
+    ]
    },
    "sonido": "papel"
   },

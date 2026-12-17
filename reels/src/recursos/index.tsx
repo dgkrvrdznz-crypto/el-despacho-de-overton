@@ -753,18 +753,18 @@ const Mesa27: React.FC<RecursoProps> = ({ p, tema }) => {
   return (
     <Oscuro tema={tema}>
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>
-        <ellipse cx={540} cy={640} rx={300} ry={300} fill="#5b3b22" stroke="#8b6a3e" strokeWidth={14} />
-        <ellipse cx={540} cy={640} rx={170} ry={170} fill={tema.fondo} />
-        {Array.from({ length: 27 }).map((_, i) => { const a = (i / 27) * Math.PI * 2 - Math.PI / 2; const x = 540 + Math.cos(a) * 390, y = 640 + Math.sin(a) * 390;
+        <ellipse cx={540} cy={560} rx={250} ry={250} fill="#5b3b22" stroke="#8b6a3e" strokeWidth={14} />
+        <ellipse cx={540} cy={560} rx={140} ry={140} fill={tema.fondo} />
+        {Array.from({ length: 27 }).map((_, i) => { const a = (i / 27) * Math.PI * 2 - Math.PI / 2; const x = 540 + Math.cos(a) * 330, y = 560 + Math.sin(a) * 330;
           const es = i === sel; const k = ease(f, i * 0.6, i * 0.6 + 6);
           const ocup = modo === 'vacia' ? (es ? 1 - ease(f, 18, 26) : 1) : modo === 'cambio' && es ? 1 : 1;
           const col = es ? (modo === 'cambio' ? (f < 20 ? tema.suave : tema.acento) : tema.acento) : tema.suave;
           return <g key={i} opacity={k} transform={`translate(${x} ${y})`}>
             <rect x={-30} y={-30} width={60} height={60} rx={14} fill={es ? '#2a3a7a' : tema.centro} stroke={es ? tema.acento : 'none'} strokeWidth={6} />
-            <circle r={20} fill={col} opacity={ocup} transform={modo === 'cambio' && es ? `scale(${f < 20 ? 1 - ease(f, 12, 18) : ease(f, 20, 26)})` : undefined} />
+            <circle r={es ? 26 : 20} fill={col} opacity={ocup} transform={modo === 'cambio' && es ? `scale(${f < 20 ? 1 - ease(f, 12, 18) : ease(f, 20, 26)})` : undefined} />
           </g>; })}
       </svg>
-      {p.etiqueta && <div style={{ position: 'absolute', left: 60, right: 60, top: 1100, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 62, color: tema.papel, opacity: ease(f, 10, 18) }}>{p.etiqueta as string}</div>}
+      {p.etiqueta && <div style={{ position: 'absolute', left: 60, right: 60, top: 950, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 62, color: tema.papel, opacity: ease(f, 10, 18) }}>{p.etiqueta as string}</div>}
     </Oscuro>
   );
 };
@@ -777,7 +777,7 @@ const Aplauso: React.FC<RecursoProps> = ({ p, tema }) => {
       <div style={{ position: 'absolute', left: 340, top: 360, width: 400, height: 400, borderRadius: 200, background: `radial-gradient(${tema.acento}55, transparent 70%)` }} />
       {Array.from({ length: 14 }).map((_, i) => { const a = (i / 14) * Math.PI * 2; const x = 540 + Math.cos(a) * 360 - 50, y = 560 + Math.sin(a) * 300 - 50; const c = Math.abs(Math.sin((f + i * 3) / 2.2));
         return <div key={i} style={{ position: 'absolute', left: x, top: y, fontSize: 96, transform: `scale(${0.85 + 0.2 * c}) rotate(${(i % 2 ? 1 : -1) * 10 * c}deg)`, opacity: ease(f, i, i + 6) }}>👏</div>; })}
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 1080, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 104, color: tema.papel, opacity: ease(f, 8, 16) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 920, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 100, color: tema.papel, opacity: ease(f, 8, 16) }}>{p.texto as string}</div>
     </Oscuro>
   );
 };
@@ -788,7 +788,7 @@ const Interrogante: React.FC<RecursoProps> = ({ p, tema }) => {
   return (
     <Oscuro tema={tema}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: tema.titulares, fontSize: 720, lineHeight: 1, color: tema.acento, transform: `translateY(${y}px) rotate(${Math.sin(f / 6) * 4}deg)` }}>?</div>
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 80, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 930, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 80, color: tema.papel, opacity: ease(f, 10, 16) }}>{p.texto as string}</div>
     </Oscuro>
   );
 };
@@ -799,12 +799,12 @@ const Brujula: React.FC<RecursoProps> = ({ p, tema }) => {
   return (
     <Oscuro tema={tema}>
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>
-        <circle cx={540} cy={620} r={300} fill={tema.centro} stroke={tema.acento} strokeWidth={14} />
-        {['N', 'E', 'S', 'O'].map((l, i) => <text key={l} x={540 + Math.sin(i * Math.PI / 2) * 240} y={640 - Math.cos(i * Math.PI / 2) * 240} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={56} fill={tema.papel}>{l}</text>)}
-        <g transform={`rotate(${g} 540 620)`}><path d="M540 380 L575 620 L540 860 L505 620 Z" fill={tema.acento} /><path d="M540 620 L575 620 L540 860 L505 620 Z" fill={tema.papel} /></g>
-        <circle cx={540} cy={620} r={22} fill={tema.fondo} />
+        <circle cx={540} cy={580} r={280} fill={tema.centro} stroke={tema.acento} strokeWidth={14} />
+        {['N', 'E', 'S', 'O'].map((l, i) => <text key={l} x={540 + Math.sin(i * Math.PI / 2) * 220} y={600 - Math.cos(i * Math.PI / 2) * 220} textAnchor="middle" fontFamily="Outfit" fontWeight={800} fontSize={56} fill={tema.papel}>{l}</text>)}
+        <g transform={`rotate(${g} 540 580)`}><path d="M540 360 L575 580 L540 800 L505 580 Z" fill={tema.acento} /><path d="M540 580 L575 580 L540 800 L505 580 Z" fill={tema.papel} /></g>
+        <circle cx={540} cy={580} r={22} fill={tema.fondo} />
       </svg>
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center' }}>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 960, textAlign: 'center' }}>
         <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 64, color: tema.suave, textDecoration: f > 8 ? 'line-through' : 'none', textDecorationColor: '#E5484D', textDecorationThickness: 8 }}>{p.no as string}</div>
         <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 96, color: tema.acento, opacity: ease(f, 14, 22) }}>{p.si as string}</div>
       </div>
@@ -832,10 +832,10 @@ const Pila: React.FC<RecursoProps> = ({ p, tema }) => {
   const vis = Math.min(14, Math.round(v / n * 14));
   return (
     <Oscuro tema={tema}>
-      {Array.from({ length: vis }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 340 + (i % 2 ? 14 : -14), top: 900 - i * 38, width: 400, height: 120, borderRadius: 16, background: i % 3 === 0 ? tema.acento : tema.papel, border: `4px solid ${tema.fondo}`, transform: `rotate(${(i % 3 - 1) * 4}deg)`, boxShadow: '0 6px 12px rgba(0,0,0,.35)' }}>
+      {Array.from({ length: vis }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 340 + (i % 2 ? 14 : -14), top: 820 - i * 34, width: 400, height: 110, borderRadius: 16, background: i % 3 === 0 ? tema.acento : tema.papel, border: `4px solid ${tema.fondo}`, transform: `rotate(${(i % 3 - 1) * 4}deg)`, boxShadow: '0 6px 12px rgba(0,0,0,.35)' }}>
         <div style={{ fontFamily: tema.maquina, fontSize: 30, color: tema.tinta, padding: '14px 20px' }}>CUMBRE · BRUSELAS</div></div>)}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 160, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 200, color: tema.papel }}>{(p.prefijo as string) || ''}{v}</div>
-      <div style={{ position: 'absolute', left: 60, right: 60, top: 1100, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 58, color: tema.suave }}>{p.sub as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 60, top: 1000, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 700, fontSize: 58, color: tema.suave }}>{p.sub as string}</div>
     </Oscuro>
   );
 };
