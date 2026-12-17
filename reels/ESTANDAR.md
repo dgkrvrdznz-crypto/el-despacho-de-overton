@@ -110,6 +110,12 @@ Receta:
 - [R] Textos dentro de pantallas simuladas (móvil) ≥ 44 px; el móvil ocupa al menos 700 px de ancho.
 - [R] Antes de montar la hoja de fotogramas, borrar los fotogramas viejos de `salida/` (se coló uno de otro vídeo).
 
+- [R] (17-12, Sánchez) Techo de ~120 palabras para 45 s con Fenrir: con 134 salieron 48 s y hubo que acelerar 1,08, lo que baja la locución.
+- [R] (17-12) Las cifras grandes van solas en su frase o tras una pausa («Sobre la mesa, setecientos cincuenta mil millones»): pegadas a un verbo («repartir setecientos…») Chirp las encadena y Whisper oye otra cifra.
+- [R] (17-12) Ningún texto de un recurso por debajo de 1150 px de alto (los subtítulos empiezan ~1300): las leyendas bajo gráficos se comprueban en la hoja de fotogramas.
+- [R] (17-12) La conversión para Instagram normaliza el audio a -15 LUFS / -1,5 dBTP (loudnorm lineal con los valores medidos del render).
+- [D] (17-12) Si la publicación falla con «API access blocked» (subcódigo 5258005), es una restricción de la app en Meta: avisar a Bitan con el enlace a developers.facebook.com/apps y, cuando lo arregle, relanzar modificando el .json.
+
 ## 10. Checklist antes de entregar
 
 1. Fechas, nombres y números de la voz y la pantalla coinciden con la ficha.
