@@ -105,6 +105,11 @@ Receta:
 - [D] Vídeos promocionales del propio medio: tema `institucional`, capturas reales de la web (recurso `web`) y presentación con el símbolo (recurso `marca`). Solo se anuncian planes de futuro que Bitan haya dicho.
 - [R] Las palabras largas (dominios) se muestran más pequeñas en los subtítulos para que no se salgan.
 
+- [D] Noticias («La UE en 30 segundos»): tema según el asunto (p. ej. `alerta` para fraude y consumo), ficha con la nota oficial (URL y fecha del pleno), «En resumen» en toda ficha de documento, y pie con la fuente y la frase «contado con nuestras palabras». Nunca decir que una norma ya se aplica si solo se ha aprobado: indicar el plazo.
+- [R] En temas oscuros, los sellos van sobre fondo oscuro (no papel claro): el blanco repentino rompe la estética (fallo visto en el Reel de pagos, 17-12).
+- [R] Textos dentro de pantallas simuladas (móvil) ≥ 44 px; el móvil ocupa al menos 700 px de ancho.
+- [R] Antes de montar la hoja de fotogramas, borrar los fotogramas viejos de `salida/` (se coló uno de otro vídeo).
+
 ## 10. Checklist antes de entregar
 
 1. Fechas, nombres y números de la voz y la pantalla coinciden con la ficha.
@@ -124,4 +129,5 @@ Receta:
 | --- | --- | --- |
 | 16-12-2026 | Costa contra ENEL, primera versión con Fenrir (41,7 s) | 4 defectos críticos, 7 importantes, 6 moderados y 4 menores. Rehecho. |
 | 16-12-2026 | Costa contra ENEL, versión reconstruida (44,3 s) | Aprobado por Bitan («me encanta»). Vídeo de referencia. Publicado en Instagram el 16-12. |
+| 17-12-2026 | Noticia: nuevas normas de pagos contra el fraude (41,9 s) | Ronda 1: textos del móvil pequeños, sellos en blanco sobre tema oscuro, hemiciclo quieto 4 s. Corregido (móvil más grande, sello oscuro, ficha «En resumen» de la nota). Notas: guion 8, voz 7, visual 8, montaje 8, música 6, claridad 9. |
 | 16-12-2026 | Reel promocional del medio (43,6 s, `casos/0-promo`) | Tema «institucional» con los colores de la web y capturas reales. Auditoría: textos que se salían (dominio en subtítulos, lema, rótulos) corregidos; cierre con la marca en vez de captura para que la web no se solape. Pendiente de visto bueno. |

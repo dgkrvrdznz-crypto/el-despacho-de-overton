@@ -10,6 +10,11 @@ export const TEMAS: Record<string, Tema> = {
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
     filtro: 'sepia(0.35) contrast(1.08) saturate(0.85)', grano: 0.16, vineta: 0.75, parpadeo: 0.04, rayas: true,
   },
+  alerta: {
+    nombre: 'Alerta en el móvil: noche, rojo de aviso', fondo: '#0d1117', papel: '#F2F4F7', tinta: '#0d1117', acento: '#E5484D', suave: '#8B95A7',
+    titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',
+    filtro: 'none', grano: 0.05, vineta: 0.5, parpadeo: 0, centro: '#1b2333', tierra: '#263042',
+  },
   institucional: {
     nombre: 'La propia web: azul tinta, papel y dorado', fondo: '#0B1838', papel: '#EEE9DD', tinta: '#0B1838', acento: '#3D5BC9', suave: '#8EA2EC',
     titulares: 'Instrument Serif', texto: 'Outfit', maquina: 'Geist Mono',

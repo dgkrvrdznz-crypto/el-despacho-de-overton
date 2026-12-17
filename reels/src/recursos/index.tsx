@@ -181,9 +181,9 @@ const Linea: React.FC<RecursoProps> = ({ p, tema }) => {
 const SelloGrande: React.FC<RecursoProps> = ({ p, tema }) => {
   const f = useCurrentFrame(); const s = interpolate(f, [0, 6], [3, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   return (
-    <Papel tema={tema}><Temblor desde={6} fuerza={26}>
+    <Papel tema={tema} tono={tema.centro}><Temblor desde={6} fuerza={26}>
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', top: -260 }}>
-        <div style={{ transform: `rotate(-9deg) scale(${s})`, border: `14px double ${tema.acento}`, color: tema.acento, fontFamily: 'Outfit', fontWeight: 700, fontSize: 150, padding: '20px 50px', lineHeight: 1, textAlign: 'center', mixBlendMode: 'multiply' }}>{p.texto as string}</div>
+        <div style={{ transform: `rotate(-9deg) scale(${s})`, border: `14px double ${tema.acento}`, color: tema.acento, fontFamily: 'Outfit', fontWeight: 700, fontSize: 150, padding: '20px 50px', lineHeight: 1, textAlign: 'center', mixBlendMode: tema.centro ? 'normal' : 'multiply' }}>{p.texto as string}</div>
       </AbsoluteFill>
     </Temblor></Papel>
   );
@@ -364,9 +364,78 @@ const Marca: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+// Móvil: llamada entrante, aviso de fraude, saldo que se vacía, denuncia, anuncio falso
+const Movil: React.FC<RecursoProps> = ({ p, tema, dur }) => {
+  const f = useCurrentFrame(); const modo = p.modo as string;
+  const vib = modo === 'llamada' ? Math.sin(f * 2.2) * 6 * (f % 20 < 12 ? 1 : 0) : 0;
+  const ent = ease(f, 0, 8);
+  const T = (s: React.CSSProperties) => ({ fontFamily: 'Outfit', color: '#fff', textAlign: 'center' as const, ...s });
+  let cont: React.ReactNode = null;
+  if (modo === 'llamada' || modo === 'falso') {
+    const rojo = modo === 'falso';
+    cont = (<>
+      <div style={T({ fontSize: 44, opacity: 0.75, marginTop: 130 })}>Llamada entrante</div>
+      <div style={T({ fontSize: 96, fontWeight: 700, marginTop: 20 })}>Tu banco</div>
+      <div style={T({ fontSize: 44, opacity: 0.75, marginTop: 10 })}>+34 9•• ••• •••</div>
+      {rojo && <div style={{ margin: '60px 40px 0', background: tema.acento, borderRadius: 26, padding: '26px 20px', transform: `scale(${ease(f, 2, 8, 1.4, 1)})`, opacity: ease(f, 2, 6) }}>
+        <div style={T({ fontSize: 62, fontWeight: 700 })}>⚠ Suplantación</div>
+        <div style={T({ fontSize: 46, marginTop: 6 })}>No es tu banco</div></div>}
+      <div style={{ position: 'absolute', bottom: 110, left: 0, right: 0, display: 'flex', justifyContent: 'space-around' }}>
+        <div style={{ width: 130, height: 130, borderRadius: 70, background: '#E5484D' }} />
+        <div style={{ width: 130, height: 130, borderRadius: 70, background: rojo ? '#3a414d' : '#30A46C', transform: `scale(${rojo ? 1 : 1 + 0.08 * Math.sin(f / 3)})` }} />
+      </div></>);
+  } else if (modo === 'saldo') {
+    const v = interpolate(f, [6, Math.min(dur * 0.7, 40)], [2480.35, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+    cont = (<>
+      <div style={T({ fontSize: 46, opacity: 0.75, marginTop: 150 })}>Saldo disponible</div>
+      <div style={T({ fontSize: 130, fontWeight: 700, marginTop: 20, color: v < 1 ? tema.acento : '#fff' })}>{v.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</div>
+      {[0, 1, 2].map((k) => <div key={k} style={{ margin: '22px 40px 0', padding: '20px 26px', background: '#1f2633', borderRadius: 20, display: 'flex', justifyContent: 'space-between', opacity: ease(f, 8 + k * 6, 12 + k * 6) }}>
+        <span style={T({ fontSize: 44, textAlign: 'left' })}>Transferencia</span><span style={T({ fontSize: 44, color: tema.acento })}>−{[1200, 980, 300.35][k].toLocaleString('es-ES')} €</span></div>)}</>);
+  } else if (modo === 'denuncia') {
+    cont = (<>
+      <div style={T({ fontSize: 54, fontWeight: 700, marginTop: 130 })}>Pasos</div>
+      {['1 · Denuncia a la policía', '2 · Aviso al banco', '3 · Te devuelven el total'].map((s, k) => <div key={k} style={{ margin: '30px 40px 0', padding: '28px 26px', background: k === 2 ? '#30A46C' : '#1f2633', borderRadius: 22, opacity: ease(f, 2 + k * 10, 8 + k * 10), transform: `translateX(${ease(f, 2 + k * 10, 8 + k * 10, 60, 0)}px)` }}>
+        <span style={T({ fontSize: 50, fontWeight: 600 })}>{s}</span></div>)}</>);
+  } else if (modo === 'anuncio') {
+    cont = (<>
+      <div style={T({ fontSize: 40, opacity: 0.65, marginTop: 110, textAlign: 'left', paddingLeft: 40 })}>Publicidad</div>
+      <div style={{ margin: '16px 40px 0', borderRadius: 24, overflow: 'hidden', background: '#1f2633' }}>
+        <div style={{ height: 300, background: 'linear-gradient(135deg,#F2C14E,#E5484D)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><span style={T({ fontSize: 96, fontWeight: 800 })}>¡GANA 500 €!</span></div>
+        <div style={T({ fontSize: 44, padding: 26, textAlign: 'left' })}>Invierte hoy y duplica tu dinero. Plazas limitadas.</div>
+      </div>
+      <div style={{ margin: '40px auto 0', width: 420, padding: '18px 0', border: `5px solid ${tema.acento}`, borderRadius: 18, transform: `rotate(-6deg) scale(${ease(f, 10, 16, 1.6, 1)})`, opacity: ease(f, 10, 14) }}><div style={T({ fontSize: 52, fontWeight: 800, color: tema.acento })}>FRAUDE</div></div></>);
+  }
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 190, top: 100, width: 700, height: 1060, borderRadius: 76, zoom: 1, background: '#111620', border: '14px solid #2b3240', boxShadow: '0 40px 90px rgba(0,0,0,.6)', overflow: 'hidden',
+        transform: `translateX(${vib}px) translateY(${(1 - ent) * 200}px) rotate(${(1 - ent) * -8}deg)`, opacity: ent }}>
+        <div style={{ position: 'absolute', top: 18, left: 280, width: 140, height: 34, borderRadius: 20, background: '#000' }} />
+        {cont}
+      </div>
+    </Oscuro>
+  );
+};
+
+// Lista de novedades: aparecen hasta «hasta» elementos; el último entra animado
+const Lista: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const n = (p.hasta as number) || 3;
+  const items = (p.items as string[]) || ['Comisiones claras antes de pagar', 'Efectivo en tiendas sin comprar', 'Hablar con una persona, no un chatbot'];
+  return (
+    <Oscuro tema={tema}>
+      <div style={{ position: 'absolute', left: 90, right: 90, top: 180 }}>
+        <div style={{ fontFamily: tema.titulares, fontSize: 120, color: tema.papel, marginBottom: 40 }}>Además…</div>
+        {items.slice(0, n).map((s, k) => { const nuevo = k === n - 1; const a = nuevo ? ease(f, 0, 8) : 1;
+          return <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 34, opacity: (nuevo ? 1 : 0.55) * a, transform: `translateX(${(1 - a) * 80}px)` }}>
+            <div style={{ width: 84, height: 84, borderRadius: 20, background: nuevo ? '#30A46C' : '#2b3240', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: '#fff', flexShrink: 0 }}>✓</div>
+            <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 62, lineHeight: 1.05, color: tema.papel }}>{s}</div></div>; })}
+      </div>
+    </Oscuro>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
   puzle: (props) => <Mapa {...props} p={{ ...props.p, modo: 'puzle' }} />, bloques: Bloques, pregunta: Pregunta,
-  gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca,
+  gancho: Gancho, torres: Torres, balanza: Balanza, web: Web, marca: Marca, movil: Movil, lista: Lista,
 };

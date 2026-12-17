@@ -157,6 +157,18 @@
    "sonido": "whoosh"
   },
   {
+   "en": "aprobó nuevas",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Parlamento Europeo · nota de prensa",
+    "fecha": "Pleno del 15 de diciembre de 2026",
+    "etiqueta": "En resumen",
+    "texto": "Un Reglamento y una tercera Directiva de servicios de pago.",
+    "subrayar": "servicios de pago"
+   },
+   "sonido": "maquina"
+  },
+  {
    "en": "Si un estafador",
    "recurso": "movil",
    "props": {
