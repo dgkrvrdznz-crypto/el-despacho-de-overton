@@ -150,7 +150,7 @@ const Duelo: React.FC<RecursoProps> = ({ p, tema }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ clipPath: 'polygon(62% 0, 100% 0, 100% 100%, 38% 100%)', transform: `translateX(${300 * (1 - k)}px)`, display: 'flex', flexDirection: 'row' }}>
         {['#2f7d4a', '#efe7d3', '#b3261e'].map((c) => <div key={c} style={{ flex: 1, background: c, opacity: 0.9 }} />)}
-        <svg width={1080} height={1920} style={{ position: 'absolute' }}><Silueta id="380" x={600} y={380} w={420} h={760} fill="#1d1a15" /></svg>
+        <svg width={1080} height={1920} style={{ position: 'absolute' }}><Silueta id={(p.silueta as string) || "380"} x={600} y={380} w={420} h={760} fill="#1d1a15" /></svg>
       </AbsoluteFill>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: tema.titulares, fontStyle: 'italic', fontSize: 260, color: '#CAA328', transform: `scale(${ease(f, 6, 14, 2, 1)})`, opacity: ease(f, 6, 10), textShadow: '0 8px 30px rgba(0,0,0,.6)' }}>vs</div>
       <div style={{ position: 'absolute', left: 110, top: 230, fontFamily: 'Outfit', fontWeight: 700, fontSize: 96, color: tema.papel, textShadow: '0 4px 16px rgba(0,0,0,.5)' }}>{p.izq as string}</div>

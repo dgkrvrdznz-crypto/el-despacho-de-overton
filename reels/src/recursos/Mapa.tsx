@@ -11,7 +11,7 @@ import { interpolate } from 'remotion';
 export const PAISES = (feature(mundo as any, (mundo as any).objects.countries) as any).features as any[];
 const FUND = ['056', '276', '250', '380', '442', '528'];
 const UE27 = ['040', '056', '100', '191', '196', '203', '208', '233', '246', '250', '276', '300', '348', '372', '380', '428', '440', '442', '470', '528', '616', '620', '642', '703', '705', '724', '752'];
-const CIUDAD: Record<string, [number, number]> = { 'Milán': [9.19, 45.46], 'Luxemburgo': [6.13, 49.61], 'Madrid': [-3.7, 40.42] };
+const CIUDAD: Record<string, [number, number]> = { 'Milán': [9.19, 45.46], 'Luxemburgo': [6.13, 49.61], 'Madrid': [-3.7, 40.42], 'Alemania': [9.5, 51.0], 'Países Bajos': [5.1, 52.2] };
 const caja = (lon0: number, lat0: number, lon1: number, lat1: number) => ({ type: 'MultiPoint', coordinates: [[lon0, lat0], [lon1, lat0], [lon1, lat1], [lon0, lat1], [(lon0 + lon1) / 2, lat0], [(lon0 + lon1) / 2, lat1]] });
 
 export const Mapa: React.FC<RecursoProps> = ({ p, tema }) => {

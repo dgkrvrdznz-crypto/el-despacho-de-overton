@@ -1,0 +1,275 @@
+{
+ "id": "4-van-gend-en-loos",
+ "estetica": "noticiario",
+ "tipo": "analisis",
+ "analisis": "3",
+ "ficha": {
+  "fuente": "Análisis de la web (analisis/3-van-gend-en-loos) y sentencia TJ 5-2-1963, asunto 26/62, ECLI:EU:C:1963:1",
+  "datos": [
+   "1960: Van Gend en Loos importa urea-formaldehído de Alemania a Países Bajos",
+   "Arancel pasa del 3 % al 8 % tras reclasificación Benelux",
+   "Art. 12 Tratado CEE prohibía nuevos aranceles o subir los existentes",
+   "Gobiernos NL, BE, DE: solo obliga a Estados entre sí; AG Roemer les dio la razón",
+   "TJ: «nuevo ordenamiento jurídico» cuyos sujetos son también los nacionales; art. 12 claro e incondicional → efecto directo"
+  ],
+  "simplificaciones": [
+   "«Producto químico»: urea-formaldehído.",
+   "El Tribunal dejó al tribunal neerlandés comprobar si hubo subida; el vídeo no dice que la empresa ganara.",
+   "Las fichas de documento son resúmenes («En resumen»)."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cómplice; ironía en «Una empresa no pinta nada»; pausa antes del giro.",
+  "frases": [
+   {
+    "t": "Una empresa pagó un ocho por ciento en vez de un tres.",
+    "vel": 1.0,
+    "pausa": 0.2
+   },
+   {
+    "t": "Y acabó dándote derechos a ti.",
+    "vel": 0.95,
+    "pausa": 0.5
+   },
+   {
+    "t": "Países Bajos, 1960. Van Gend en Loos importa un producto químico desde Alemania.",
+    "vel": 1.12,
+    "pausa": 0.25
+   },
+   {
+    "t": "Y la aduana le sube el arancel del tres al ocho por ciento.",
+    "vel": 1.08,
+    "pausa": 0.3
+   },
+   {
+    "t": "Pero el Tratado europeo prohibía subir aranceles entre socios.",
+    "vel": 1.1,
+    "pausa": 0.35
+   },
+   {
+    "t": "Los Gobiernos responden: el Tratado es un pacto entre Estados. Una empresa no pinta nada.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Hasta el Abogado General les da la razón.",
+    "vel": 1.05,
+    "pausa": 0.6
+   },
+   {
+    "t": "Pero en 1963, el Tribunal de Justicia les lleva la contraria.",
+    "vel": 1.05,
+    "pausa": 0.5
+   },
+   {
+    "t": "Europa es un nuevo ordenamiento jurídico, y sus sujetos también son las personas.",
+    "vel": 1.08,
+    "pausa": 0.35
+   },
+   {
+    "t": "Si una norma europea es clara e incondicional, cualquiera puede invocarla ante un juez.",
+    "vel": 1.1,
+    "pausa": 0.3
+   },
+   {
+    "t": "Así nace el efecto directo.",
+    "vel": 0.95,
+    "pausa": 0.5
+   },
+   {
+    "t": "Hoy, si una norma europea clara te da un derecho, puedes pedirlo ante un juez en España, aunque el Gobierno no haya hecho nada.",
+    "vel": 1.12,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?",
+    "vel": 1.05,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Una empresa pagó un ocho por ciento en vez de un tres. Y acabó dándote derechos a ti. Países Bajos, 1960. Van Gend en Loos importa un producto químico desde Alemania. Y la aduana le sube el arancel del tres al ocho por ciento. Pero el Tratado europeo prohibía subir aranceles entre socios. Los Gobiernos responden: el Tratado es un pacto entre Estados. Una empresa no pinta nada. Hasta el Abogado General les da la razón. Pero en 1963, el Tribunal de Justicia les lleva la contraria. Europa es un nuevo ordenamiento jurídico, y sus sujetos también son las personas. Si una norma europea es clara e incondicional, cualquiera puede invocarla ante un juez. Así nace el efecto directo. Hoy, si una norma europea clara te da un derecho, puedes pedirlo ante un juez en España, aunque el Gobierno no haya hecho nada. ¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?"
+ },
+ "resaltar": [
+  "ocho",
+  "tres",
+  "derechos",
+  "1960",
+  "arancel",
+  "prohibía",
+  "nada",
+  "razón",
+  "1963",
+  "contraria",
+  "ordenamiento",
+  "personas",
+  "cualquiera",
+  "efecto directo",
+  "España",
+  "Gobierno"
+ ],
+ "musica": {
+  "giro": "Pero en",
+  "golpe": "Así nace",
+  "calma": "Hoy",
+  "final": "Debería"
+ },
+ "planos": [
+  {
+   "en": "Una empresa",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "8 %",
+    "sub": "en vez de 3 %",
+    "tam": 300
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y acabó",
+   "recurso": "personaje",
+   "props": {
+    "animo": "serio",
+    "nombre": "Tú",
+    "rol": "Ciudadano europeo"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Países Bajos",
+   "recurso": "mapa",
+   "props": {
+    "modo": "ruta",
+    "desde": "Alemania",
+    "hasta": "Países Bajos"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Y la aduana",
+   "recurso": "linea",
+   "props": {
+    "hitos": [
+     [
+      "3 %",
+      "Al entrar en vigor el Tratado"
+     ],
+     [
+      "8 %",
+      "Tras la reclasificación"
+     ]
+    ]
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Pero el Tratado",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Tratado CEE · artículo 12",
+    "fecha": "Roma, 1957",
+    "etiqueta": "En resumen",
+    "texto": "Los Estados no crearán aranceles nuevos entre ellos ni subirán los que ya existen.",
+    "subrayar": "ni subirán"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Los Gobiernos",
+   "recurso": "duelo",
+   "props": {
+    "izq": "Van Gend",
+    "der": "Gobiernos",
+    "silueta": "528"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Una empresa no",
+   "recurso": "sello",
+   "props": {
+    "texto": "NO PINTA NADA"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Hasta el",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Abogado General Karl Roemer",
+    "fecha": "Conclusiones · asunto 26/62",
+    "etiqueta": "En resumen",
+    "texto": "El artículo 12 obliga a los Estados entre sí. No da derechos a las empresas.",
+    "subrayar": "entre sí"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Pero en",
+   "recurso": "rotulo",
+   "props": {
+    "titulo": "Tribunal de Justicia",
+    "sub": "1963",
+    "tam": 150
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Europa es",
+   "recurso": "documento",
+   "props": {
+    "cabecera": "Tribunal de Justicia · Luxemburgo",
+    "fecha": "Asunto 26/62 · 5 de febrero de 1963",
+    "etiqueta": "En resumen",
+    "texto": "Un nuevo ordenamiento jurídico cuyos sujetos son también los ciudadanos.",
+    "subrayar": "también los ciudadanos"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Si una norma",
+   "recurso": "balanza",
+   "props": {
+    "izq": "Gobierno",
+    "der": "Ciudadano"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Así nace",
+   "recurso": "sello",
+   "props": {
+    "texto": "EFECTO DIRECTO"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Hoy",
+   "recurso": "mapa",
+   "props": {
+    "modo": "espana"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "aunque el Gobierno",
+   "recurso": "personaje",
+   "props": {
+    "animo": "serio",
+    "nombre": "Tu derecho",
+    "rol": "Ante cualquier juez"
+   }
+  },
+  {
+   "en": "Debería",
+   "recurso": "pregunta",
+   "props": {
+    "opciones": [
+     "Sí",
+     "No"
+    ]
+   },
+   "sonido": "corte"
+  }
+ ],
+ "pie": "Una empresa pagó un 8 % en vez de un 3 %... y acabó dándote derechos a ti. Van Gend en Loos (1963): la sentencia que creó el efecto directo del Derecho europeo.\n\n¿Debería un ciudadano poder exigir sus derechos europeos aunque su Gobierno no quiera?\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil). Las fichas del vídeo son resúmenes, no citas literales.\n\n#DerechoEuropeo #UniónEuropea #TJUE #Derecho #HistoriaDelDerecho"
+}
