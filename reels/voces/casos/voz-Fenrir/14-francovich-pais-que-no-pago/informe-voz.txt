@@ -1,8 +1,8 @@
-Duración: 49.3 s · motor: google
-Palabras: 145 · diferencias detectadas: 6
-  guion «Francovich,» → se oye «Frankovich,»
-  guion «mil novecientos ochenta» → se oye «1980»
+Duración: 44.7 s · motor: google
+Palabras: 136 · diferencias detectadas: 6
+  guion «Francovich,» → se oye «Frankovic,»
+  guion «mil novecientos ochenta,» → se oye «1980,»
   guion «mil novecientos ochenta y tres.» → se oye «1983.»
   guion «mil novecientos ochenta y nueve.» → se oye «1989.»
-  guion «Francovich,» → se oye «Frankovich»
+  guion «Francovich» → se oye «Frankovic»
   guion «mil novecientos noventa y uno:» → se oye «1991.»
