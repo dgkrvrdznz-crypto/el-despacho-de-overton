@@ -156,7 +156,8 @@
       "en": "te debe",
       "recurso": "nominacerca",
       "props": {},
-      "sonido": "sello"
+      "sonido": "sello",
+      "impacto": true
     },
     {
       "en": "Y nadie",
@@ -170,7 +171,15 @@
       "props": {
         "texto": "ITALIA"
       },
-      "sonido": "triste"
+      "sonido": "triste",
+      "titular": {
+        "t": "ANDREA FRANCOVICH",
+        "estilo": "cinta",
+        "y": 960,
+        "tam": 72,
+        "c": 0,
+        "en": 4
+      }
     },
     {
       "en": "Y no tenía",
@@ -188,7 +197,15 @@
         "n": 1,
         "modo": "directiva"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "titular": {
+        "t": "OBLIGATORIO",
+        "estilo": "bloque",
+        "y": 980,
+        "tam": 96,
+        "c": 1,
+        "en": 6
+      }
     },
     {
       "en": "a tener",
@@ -203,13 +220,30 @@
       "en": "Plazo",
       "recurso": "arena",
       "props": {},
-      "sonido": "maquina"
+      "sonido": "maquina",
+      "titular": {
+        "t": "1983",
+        "estilo": "contorno",
+        "y": 960,
+        "tam": 170,
+        "c": 1
+      }
     },
     {
       "en": "Italia no",
       "recurso": "hueco",
       "props": {},
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "fondo": "propio",
+      "impacto": true,
+      "titular": {
+        "t": "NO LO HIZO",
+        "estilo": "bloque",
+        "y": 980,
+        "tam": 100,
+        "c": 1,
+        "en": 4
+      }
     },
     {
       "en": "Ni siquiera",
@@ -235,13 +269,15 @@
         "n": 2,
         "modo": "condena"
       },
-      "sonido": "sello"
+      "sonido": "sello",
+      "impacto": true
     },
     {
       "en": "Así que",
       "recurso": "porton",
       "props": {},
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "trans": "barrido"
     },
     {
       "en": "demandaron",
@@ -257,7 +293,17 @@
       "props": {
         "modo": "sala"
       },
-      "sonido": "acorde"
+      "sonido": "acorde",
+      "impacto": true,
+      "trans": "barrido",
+      "titular": {
+        "t": "VEREDICTO",
+        "estilo": "cinta",
+        "y": 1000,
+        "tam": 96,
+        "c": 0,
+        "en": 3
+      }
     },
     {
       "en": "si un Estado",
@@ -320,7 +366,16 @@
       "props": {
         "modo": "sello"
       },
-      "sonido": "mazo"
+      "sonido": "mazo",
+      "impacto": true,
+      "titular": {
+        "t": "INDEMNIZAR",
+        "estilo": "bloque",
+        "y": 990,
+        "tam": 100,
+        "c": 0,
+        "en": 6
+      }
     },
     {
       "en": "Mándaselo",
@@ -342,9 +397,60 @@
       "en": "le toca",
       "recurso": "facturaestado",
       "props": {},
-      "sonido": "papel"
+      "sonido": "papel",
+      "titular": {
+        "t": "PAGA EL ESTADO",
+        "estilo": "cinta",
+        "y": 820,
+        "tam": 80,
+        "c": 0,
+        "en": 4
+      }
     }
   ],
   "pie": "Tu empresa quiebra, te debe 3 nóminas y nadie te las va a pagar. Le pasó a Andrea Francovich, en Italia.\n\nUna directiva de 1980 (80/987) obligaba a cada país a crear un fondo que pagara los salarios cuando la empresa quiebra, con plazo hasta 1983. Italia no lo hizo, ni siquiera tras ser condenada en 1989. Francovich y otros trabajadores reclamaron al propio Estado, y el 19 de noviembre de 1991 el Tribunal de Justicia (C-6/90 y C-9/90) dijo que un Estado que incumple el Derecho europeo debe indemnizar el daño que causa, si se cumplen tres condiciones: que la norma conceda derechos a los particulares, que su contenido se pueda identificar y que haya relación entre el incumplimiento y el daño.\n\nEn España, el FOGASA existe desde 1976: no nace de esta sentencia.\n\nMándaselo a quien dice que Europa no sirve para nada.\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Derecho #Trabajo #Francovich #Europa",
-  "gancho_pantalla": "Te deben 3 nóminas"
+  "gancho_pantalla": "Te deben 3 nóminas",
+  "arte": {
+    "paleta": {
+      "escenas": [
+        [
+          "#D3DCFF",
+          "#6E7FD6"
+        ],
+        [
+          "#FFEBB0",
+          "#F0A33C"
+        ],
+        [
+          "#FFD3C4",
+          "#C95A3F"
+        ]
+      ],
+      "acentos": [
+        "#FF7A00",
+        "#FF4F64",
+        "#20C9B5",
+        "#F4D35E"
+      ],
+      "tinta": "#1A1423",
+      "claro": "#FFF8EC"
+    },
+    "secciones": [
+      {
+        "desde": "Tu empresa",
+        "nombre": "El impago",
+        "tono": 0
+      },
+      {
+        "desde": "Desde mil",
+        "nombre": "La norma",
+        "tono": 1
+      },
+      {
+        "desde": "Así que",
+        "nombre": "El juicio",
+        "tono": 2
+      }
+    ]
+  }
 }
