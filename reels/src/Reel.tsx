@@ -56,7 +56,7 @@ const GanchoPantalla: React.FC<{ texto: string }> = ({ texto }) => {
   const f = useCurrentFrame(); const sal = interpolate(f, [72, 80], [1, 0], clamp);
   return (
     <div style={{ position: 'absolute', left: 60, right: 230, top: 880, display: 'flex', justifyContent: 'center', opacity: sal }}>
-      <div style={{ background: '#111', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 74, lineHeight: 1.05, padding: '14px 28px', borderRadius: 14, textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.35)', transform: `rotate(-2deg) scale(${interpolate(f, [0, 5], [1.12, 1], clamp)})` }}>{texto}</div>
+      <div style={{ background: '#111', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: texto.length > 18 ? 60 : 74, lineHeight: 1.05, padding: '14px 28px', borderRadius: 14, textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.35)', transform: `rotate(-2deg) scale(${interpolate(f, [0, 5], [1.12, 1], clamp)})` }}>{texto}</div>
     </div>
   );
 };
@@ -74,7 +74,7 @@ export const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
   const web = ease(f, finIni, finIni + 10);
   return (
     <>
-      <div style={{ position: 'absolute', right: 250, top: 262, opacity: 0.75 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={96} /></div>
+      <div style={{ position: 'absolute', left: 60, top: 1378, opacity: 0.8 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={60} /></div>
       <div style={{ position: 'absolute', left: 0, right: 230, top: 1000, display: 'flex', justifyContent: 'center', opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}><div style={{ display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(16,14,12,.62)', borderRadius: 18, padding: '10px 28px' }}>
         <Marco tam={84} />
         <span style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: '#EAE7DC', letterSpacing: '0.01em', textShadow: '0 3px 12px rgba(0,0,0,.7)' }}>eldespachodeoverton.es</span>

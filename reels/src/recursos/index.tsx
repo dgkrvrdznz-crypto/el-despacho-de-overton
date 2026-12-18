@@ -1645,10 +1645,10 @@ const Demanda: React.FC<RecursoProps> = ({ p }) => {
   const f = useCurrentFrame(); const pal = (p.texto as string).split(' ');
   return (
     <AbsoluteFill style={{ background: '#F4EEDF' }}>
-      <div style={{ position: 'absolute', left: 80, right: 80, top: 330, textAlign: 'center' }}>
-        {pal.map((w, i) => { const t = 2 + i * 3; return <div key={i} style={{ display: 'inline-block', margin: '0 18px', fontFamily: 'Instrument Serif', fontSize: w === 'contra' ? 90 : 150, fontStyle: w === 'contra' ? 'italic' : 'normal', color: w === 'contra' ? '#A3352E' : '#1c1714', transform: `scale(${interpolate(f, [t, t + 3], [1.8, 1], clamp)})`, opacity: f < t ? 0 : 1 }}>{w}</div>; })}
+      <div style={{ position: 'absolute', left: 60, right: 230, top: 330, textAlign: 'center' }}>
+        {pal.map((w, i) => { const t = 2 + i * 3; return <div key={i} style={{ display: 'inline-block', margin: '0 18px', fontFamily: 'Instrument Serif', fontSize: w === 'contra' ? 80 : 130, fontStyle: w === 'contra' ? 'italic' : 'normal', color: w === 'contra' ? '#A3352E' : '#1c1714', transform: `scale(${interpolate(f, [t, t + 3], [1.8, 1], clamp)})`, opacity: f < t ? 0 : 1 }}>{w}</div>; })}
       </div>
-      <div style={{ position: 'absolute', left: 90, right: 90, top: 980, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 34, lineHeight: 1.4, color: '#6e6457', opacity: ease(f, 14, 20) }}>Pretura di Vicenza · Pretura di Bassano del Grappa</div>
+      <div style={{ position: 'absolute', left: 60, right: 230, top: 980, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 34, lineHeight: 1.4, color: '#6e6457', opacity: ease(f, 14, 20) }}>Pretura di Vicenza · Pretura di Bassano del Grappa</div>
     </AbsoluteFill>
   );
 };
@@ -1663,10 +1663,10 @@ const Lacre: React.FC<RecursoProps> = ({ p }) => {
   if (modo === 'lista') {
     const items = (p.items as string[]) || []; const at = (p.at as number[]) || [];
     return (
-      <AbsoluteFill style={{ background: CALIDO }}>
-        <div style={{ position: 'absolute', left: 160, top: 260, width: 760, height: 860, background: '#FFFBF2', boxShadow: '0 30px 60px rgba(80,50,20,.3)', padding: 60, boxSizing: 'border-box' }}>
+      <AbsoluteFill style={{ background: CALIDO, transform: p.zoom ? `scale(${interpolate(f, [0, 40], [1.12, 1.22], clamp)})` : undefined, transformOrigin: '420px 760px' }}>
+        <div style={{ position: 'absolute', left: 110, top: 260, width: 700, height: 860, background: '#FFFBF2', boxShadow: '0 30px 60px rgba(80,50,20,.3)', padding: 60, boxSizing: 'border-box' }}>
           <div style={{ fontFamily: 'Geist Mono', fontSize: 38, color: '#6e6457', borderBottom: '3px solid #1c1714', paddingBottom: 12 }}>C-6/90 y C-9/90</div>
-          {items.map((t, i) => { const on = f >= (at[i] || 0); return <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 70 }}><div style={{ width: 90, height: 90, border: '6px solid #1c1714', fontSize: 80, lineHeight: '84px', textAlign: 'center', color: '#1F7A4D', fontWeight: 900 }}>{on ? '✓' : ''}</div><div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 70, color: on ? '#1c1714' : '#b9ad98' }}>{t}</div></div>; })}
+          {items.map((t, i) => { const on = f >= (at[i] || 0); return <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 70 }}><div style={{ width: 90, height: 90, border: '6px solid #1c1714', fontSize: 80, lineHeight: '84px', textAlign: 'center', color: '#1F7A4D', fontWeight: 900 }}>{on ? '✓' : ''}</div><div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 62, color: on ? '#1c1714' : '#b9ad98' }}>{t}</div></div>; })}
         </div>
       </AbsoluteFill>
     );
@@ -1756,13 +1756,13 @@ const Flota: React.FC<RecursoProps> = ({ p }) => {
   const f = useCurrentFrame(); const baja = p.modo === 'baja'; const llena = baja ? 1 : ease(f, 2, 20); const k = baja ? ease(f, 4, 16) : 0;
   return (
     <AbsoluteFill style={{ background: '#FFFFFF' }}>
-      <div style={{ position: 'absolute', left: 140, top: 300, width: 800, height: 120, border: '6px solid #1f2328', borderRadius: 20, overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', left: 100, top: 360, width: 720, height: 120, border: '6px solid #1f2328', borderRadius: 20, overflow: 'hidden' }}>
         <div style={{ width: `${llena * (100 - 5 * k)}%`, height: '100%', background: '#C62828' }} />
       </div>
-      {baja && <div style={{ position: 'absolute', left: 140 + 800 * 0.95, top: 306, width: 800 * 0.05 - 6, height: 108, background: '#C62828', transform: `translate(${-310 * k}px, ${420 * k}px) scale(${1 + 2.2 * k}, ${1 + 1.6 * k})`, transformOrigin: '0 0', borderRadius: 6 * k }} />}
+      {baja && <div style={{ position: 'absolute', left: 100 + 720 * 0.95, top: 366, width: 720 * 0.05 - 6, height: 108, background: '#C62828', transform: `translate(${-300 * k}px, ${360 * k}px) scale(${1 + 2.2 * k}, ${1 + 1.6 * k})`, transformOrigin: '0 0', borderRadius: 6 * k }} />}
       {baja && <div style={{ position: 'absolute', left: 515, top: 780, width: 110, height: 230, border: '8px solid #1f2328', opacity: ease(f, 14, 20) }}><div style={{ position: 'absolute', right: 12, top: 110, width: 16, height: 16, borderRadius: 8, background: '#1f2328' }} /></div>}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 190, color: '#1f2328' }}>{baja ? Math.round(100 - 5 * k) : Math.round(100 * llena)} %</div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 46, color: '#6b7078' }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 230, top: 510, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 190, color: '#1f2328' }}>{baja ? Math.round(100 - 5 * k) : Math.round(100 * llena)} %</div>
+      <div style={{ position: 'absolute', left: 60, right: 230, top: 290, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 42, color: '#6b7078' }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
 };
@@ -1887,7 +1887,7 @@ const Escaner: React.FC<RecursoProps> = ({ p }) => {
       <div style={{ position: 'absolute', left: 360, top: y, width: 360, height: 12, background: '#2ECC71', boxShadow: '0 0 30px #2ECC71', opacity: 0.85 }} />
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>{[0, 1, 2].map((i) => { const x = interpolate((f + i * 25) % 75, [0, 75], [120, 960]); return <g key={i} transform={`translate(${x} 0)`}><circle cy={640} r={50} fill="#3c4a57" /><path d="M-80 1090 C-75 830 -40 720 0 715 C40 720 75 830 80 1090Z" fill="#3c4a57" /></g>; })}</svg>
       <div style={{ position: 'absolute', left: 60, right: 230, top: 1130, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 0, color: '#1b2a33' }}>.</div>
-      <div style={{ position: 'absolute', left: 60, right: 230, top: 250, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 40, letterSpacing: '0.12em', color: '#1b2a33', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 60, right: 230, top: 250, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 34, letterSpacing: '0.04em', color: '#1b2a33', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
 };
@@ -1927,7 +1927,7 @@ const Carta: React.FC<RecursoProps> = ({ p }) => {
   return (
     <AbsoluteFill style={{ background: '#F1ECE1' }}>
       <div style={{ position: 'absolute', left: 150, top: 300, width: 780, height: 820, background: '#FFFDF7', boxShadow: '0 30px 60px rgba(0,0,0,.18)', padding: 50, boxSizing: 'border-box' }}>
-        <div style={{ fontFamily: 'Geist Mono', fontSize: 32, color: '#6e6457' }}>19-06-2026 · Carta a los líderes de la UE</div>
+        <div style={{ fontFamily: 'Geist Mono', fontSize: 32, color: '#6e6457', width: 520 }}>19-06-2026 · Carta a los líderes de la UE</div>
         {[0, 1, 2].map((i) => <div key={i} style={{ height: 14, background: '#d6cbb6', marginTop: 30, width: `${80 + i * 6}%` }} />)}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '22px 30px', marginTop: 60 }}>
           {Array.from({ length: 19 }).map((_, i) => <svg key={i} width={110} height={60} style={{ opacity: dest ? (i === 1 ? 1 : 0.25) : (i < n ? 1 : 0) }}><path d={`M5 40 C20 ${10 + (i % 3) * 8} 35 50 50 25 S80 ${20 + (i % 4) * 6} 105 30`} fill="none" stroke={dest && i === 1 ? '#C62828' : '#1b2a33'} strokeWidth={4} /></svg>)}
