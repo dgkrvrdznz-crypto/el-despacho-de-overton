@@ -1,6 +1,7 @@
-Duración: 40.0 s · motor: google
-Palabras: 108 · diferencias detectadas: 4
+Duración: 40.3 s · motor: google
+Palabras: 108 · diferencias detectadas: 5
   guion «veintiocho» → se oye «28»
   guion «Cos.» → se oye «Kos.»
   guion «los» → se oye «lo»
-  guion «Fráncfort,» → se oye «Frankfurt,»
+  guion «Porque» → se oye «¿Por qué»
+  guion «Fráncfort,» → se oye «Frankfurt?»
