@@ -1351,7 +1351,162 @@ const Valla: React.FC<RecursoProps> = ({ p, tema }) => {
   );
 };
 
+
+// ——— Repertorio «La silla vacía» (18-12, BCE reconstruido): escenas claras, no iconos ———
+const MARMOL = 'linear-gradient(180deg,#F4F0E7 0%,#E9E3D6 55%,#DCD4C3 100%)';
+// Silla de despacho vista de frente (o de espaldas) con placa opcional
+const SillaSVG: React.FC<{ x: number; y: number; s?: number; color?: string; luz?: number; espaldas?: boolean; giro?: number }> = ({ x, y, s = 1, color = '#2d4a42', luz = 0, espaldas = false, giro = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s * Math.max(0.15, Math.abs(Math.cos(giro * Math.PI / 180)))} ${s})`}>
+    {luz > 0 && <ellipse cx={0} cy={-60} rx={150} ry={190} fill="#F7D774" opacity={0.45 * luz} />}
+    <rect x={-70} y={-200} width={140} height={170} rx={30} fill={color} />
+    {!espaldas && <rect x={-52} y={-182} width={104} height={130} rx={22} fill="#ffffff" opacity={0.12} />}
+    <rect x={-85} y={-35} width={170} height={36} rx={12} fill={color} />
+    <rect x={-8} y={0} width={16} height={60} fill="#4b4b4b" />
+    <path d="M-60 70 L60 70" stroke="#4b4b4b" strokeWidth={12} strokeLinecap="round" />
+  </g>
+);
+const Recibo: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'quieto';
+  const base = 742; const fin = modo === 'sube' ? 861 : modo === 'baja' ? 668 : base;
+  const ini = modo === 'baja' ? 861 : base;
+  const v = p.fijo ? fin : Math.round(interpolate(f, [6, 30], [ini, fin], { ...clamp, easing: Easing.inOut(Easing.cubic) }));
+  const z = p.zoom ? interpolate(f, [0, 50], [1.7, 1.95], clamp) : interpolate(f, [0, 50], [1.08, 1.18], clamp);
+  const parp = modo === 'quieto' ? 0.55 + 0.45 * Math.abs(Math.sin(f / 4)) : 1;
+  const col = modo === 'sube' ? '#C62828' : modo === 'baja' ? '#1E8E4E' : '#1d2a26';
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(160deg,#D9B98C,#C29A68)' }}>
+      {Array.from({ length: 9 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: i * 220 + 40, height: 3, background: 'rgba(90,60,30,.18)' }} />)}
+      <AbsoluteFill style={{ transform: `scale(${z}) rotate(-4deg)`, transformOrigin: p.zoom ? '420px 960px' : '540px 960px' }}>
+        <div style={{ position: 'absolute', left: 620, top: 160, width: 230, height: 230, borderRadius: 115, background: '#F4F1EA', boxShadow: '0 16px 30px rgba(0,0,0,.25)' }}><div style={{ margin: 35, width: 160, height: 160, borderRadius: 80, background: '#6B4A2E' }} /></div>
+        <div style={{ position: 'absolute', left: 150, top: 380, width: 720, height: 780, background: '#FFFDF7', boxShadow: '0 30px 60px rgba(0,0,0,.3)', padding: 50, boxSizing: 'border-box', color: '#1d2a26' }}>
+          <div style={{ ...mono(tema), fontSize: 30, borderBottom: '3px solid #1d2a26', paddingBottom: 12 }}>BANCO · RECIBO DE PRÉSTAMO</div>
+          {['Tipo: variable (Euríbor + diferencial)', 'Capital pendiente', 'Plazo restante'].map((l) => <div key={l} style={{ ...mono(tema), fontSize: 30, marginTop: 30, borderBottom: '2px dotted #9c917c', paddingBottom: 8 }}>{l}</div>)}
+          <div style={{ ...mono(tema), fontSize: 34, marginTop: 60 }}>CUOTA MENSUAL</div>
+          <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 170, color: col, opacity: parp, lineHeight: 1.1 }}>{v} €</div>
+          {modo !== 'quieto' && <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 90, color: col, position: 'absolute', right: 60, top: 520, opacity: ease(f, 10, 16) }}>{modo === 'sube' ? '▲' : '▼'}</div>}
+          <div style={{ ...mono(tema), fontSize: 22, marginTop: 20, color: '#8a8270' }}>Cifras de ejemplo</div>
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+// Ventana: de la cocina a una sala de mármol lejana; la cámara empuja a través del cristal
+const Ventana: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const z = interpolate(f, [0, 40], [1, 3.2], { ...clamp, easing: Easing.in(Easing.cubic) });
+  return (
+    <AbsoluteFill style={{ background: '#E8DCC6', overflow: 'hidden' }}>
+      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: '540px 640px' }}>
+        <div style={{ position: 'absolute', left: 190, top: 250, width: 700, height: 800, background: 'linear-gradient(#BFD9EA,#EAF2F6)', border: '30px solid #FBF8F1', boxShadow: 'inset 0 0 0 6px #d8cfbf' }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 220, background: '#B9C4B0' }} />
+          <svg width={640} height={740} style={{ position: 'absolute', left: 0, top: 0 }}>
+            <rect x={240} y={260} width={160} height={330} fill="#EFEAE0" stroke="#b7ad9a" strokeWidth={4} />
+            {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={256 + i * 28} y={300} width={14} height={260} fill="#d4ccbc" />)}
+            <polygon points="230,262 320,215 410,262" fill="#E3DDD0" stroke="#b7ad9a" strokeWidth={4} />
+            <text x={320} y={250} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={30} fill="#B8902F">€</text>
+          </svg>
+          <div style={{ position: 'absolute', left: 337, top: 0, width: 26, height: '100%', background: '#FBF8F1' }} />
+        </div>
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.2em', color: '#1d2a26', opacity: ease(f, 6, 12) * (1 - ease(f, 34, 40)) }}>{p.texto as string}</div>
+    </AbsoluteFill>
+  );
+};
+// Sillas: la sala de mármol con la mesa y la silla presidencial. Modos: vacia, placa (i), gira, general, consejo, arriba, llena
+const Sillas: React.FC<RecursoProps> = ({ p, tema }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'vacia';
+  const placas: [string, string][] = [['🇳🇱', 'Países Bajos'], ['🇫🇷', 'Francia'], ['🇮🇹', 'Italia'], ['🇫🇷', 'Francia']];
+  if (modo === 'placa') {
+    const i = p.i as number; const [b, n] = placas[i]; const k = ease(f, 0, 5);
+    return (
+      <AbsoluteFill style={{ background: MARMOL }}>
+        <svg width={1080} height={1920} style={{ position: 'absolute' }}><SillaSVG x={540} y={760} s={2.2} luz={k * (1 - ease(f, 12, 18))} color="#3b5a51" /></svg>
+        <div style={{ position: 'absolute', left: 240, right: 240, top: 930, background: '#B8902F', borderRadius: 10, padding: '18px 0', textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 64, color: '#FFFDF7', transform: `translateY(${(1 - k) * 40}px)`, opacity: k }}>{b} {n}</div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 46, color: '#5E7D72' }}>{['1998', '2003', '2011', '2019'][i]}</div>
+      </AbsoluteFill>
+    );
+  }
+  if (modo === 'gira') {
+    const g = interpolate(f, [2, 16], [180, 0], { ...clamp, easing: Easing.out(Easing.cubic) }); const k = ease(f, 14, 22);
+    return (
+      <AbsoluteFill style={{ background: MARMOL }}>
+        <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 40%, rgba(247,215,116,.75), transparent 55%)', opacity: k }} />
+        <svg width={1080} height={1920} style={{ position: 'absolute' }}><SillaSVG x={540} y={900} s={2.2} giro={g} espaldas={g > 90} color="#24433b" luz={k} /></svg>
+        <div style={{ position: 'absolute', left: 200, right: 200, top: 1050, background: '#B8902F', borderRadius: 10, padding: '18px 0', textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 70, color: '#FFFDF7', opacity: k, transform: `scale(${ease(f, 14, 22, 1.3, 1)})` }}>🇪🇸 España</div>
+        <div style={{ position: 'absolute', left: 40, right: 40, top: 300, textAlign: 'center', fontFamily: 'Instrument Serif', fontSize: 104, lineHeight: 1, color: '#1d2a26', opacity: ease(f, 20, 28) }}>Pablo Hernández de Cos</div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 405, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 44, color: '#5E7D72', opacity: ease(f, 24, 30) }}>desde febrero de 2027</div>
+      </AbsoluteFill>
+    );
+  }
+  // Mesa larga en perspectiva
+  const n = 10; const cons = modo === 'consejo'; const llena = modo === 'llena' || modo === 'arriba' || cons;
+  const zoom = modo === 'arriba' ? interpolate(f, [0, 60], [1, 1.25], clamp) : modo === 'general' ? interpolate(f, [0, 60], [1.15, 1], clamp) : modo === 'vacia' ? interpolate(f, [0, 100], [1, 1.22], clamp) : 1;
+  const luzPres = modo === 'vacia' ? 0 : llena ? 1 : 0;
+  return (
+    <AbsoluteFill style={{ background: MARMOL, overflow: 'hidden' }}>
+      {modo === 'llena' && <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 30%, rgba(247,215,116,.6), transparent 60%)', opacity: ease(f, 0, 20) }} />}
+      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
+        {(modo === 'general' || modo === 'vacia') && <div style={{ position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', fontFamily: 'Instrument Serif', fontSize: 260, color: '#B8902F', opacity: modo === 'general' ? 0.9 : 0.25 }}>€</div>}
+        <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+          <polygon points="420,560 660,560 900,1180 180,1180" fill="#6B4A2E" />
+          <polygon points="420,560 660,560 670,575 410,575" fill="#8a6440" />
+          {Array.from({ length: n }).map((_, i) => { const t = (i % 5) / 4; const izq = i < 5; const y = 600 + t * 520; const x = izq ? 400 - t * 250 : 680 + t * 250; const on = cons ? ease(f, 4 + (4 - (i % 5)) * 3, 10 + (4 - (i % 5)) * 3) : llena ? 1 : 0;
+            return <SillaSVG key={i} x={x} y={y} s={0.45 + t * 0.5} color="#3b5a51" luz={on * 0.8} />; })}
+          <SillaSVG x={540} y={540} s={0.75} color="#24433b" espaldas={modo === 'vacia'} luz={luzPres} />
+        </svg>
+        {modo === 'llena' && <div style={{ position: 'absolute', left: 390, right: 390, top: 590, background: '#B8902F', borderRadius: 8, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 40, color: '#fff', padding: '6px 0', opacity: ease(f, 6, 14) }}>🇪🇸</div>}
+      </AbsoluteFill>
+      {p.texto && <div style={{ position: 'absolute', left: 60, right: 60, top: 240, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.12em', color: '#1d2a26', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>}
+    </AbsoluteFill>
+  );
+};
+// Martillo: mazo de presidencia que golpea una placa
+const Martillo: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const a = interpolate(f, [0, 7, 9, 14], [-50, 8, 0, 0], { ...clamp, easing: Easing.in(Easing.quad) }); const golpe = f >= 7 && f < 12;
+  return (
+    <AbsoluteFill style={{ background: MARMOL }}>
+      <Temblor desde={7} fuerza={26}>
+        <div style={{ position: 'absolute', left: 140, right: 140, top: 820, height: 120, background: '#6B4A2E', borderRadius: 14, boxShadow: '0 20px 40px rgba(0,0,0,.25)' }} />
+        <div style={{ position: 'absolute', left: 230, right: 230, top: 760, height: 80, background: '#B8902F', borderRadius: 8, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 48, lineHeight: '80px', color: '#FFFDF7', letterSpacing: '0.08em' }}>{p.texto as string}</div>
+        <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+          <g transform={`rotate(${a} 880 760)`}><rect x={450} y={600} width={420} height={36} rx={18} fill="#5a3b22" /><rect x={360} y={540} width={150} height={150} rx={26} fill="#4a2f1a" /></g>
+          {golpe && [0, 1, 2, 3, 4].map((i) => <line key={i} x1={435 + (i - 2) * 60} y1={740} x2={435 + (i - 2) * 110} y2={660} stroke="#B8902F" strokeWidth={8} strokeLinecap="round" />)}
+        </svg>
+      </Temblor>
+    </AbsoluteFill>
+  );
+};
+// Hojas: calendario de pared que pasa los años de un mandato
+const Hojas: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const d = p.desde as number, n = p.años as number; const prog = interpolate(f, [2, 40], [0, n], { ...clamp, easing: Easing.inOut(Easing.quad) }); const y = d + Math.floor(prog); const fr = prog % 1;
+  return (
+    <AbsoluteFill style={{ background: '#F1ECE1' }}>
+      <div style={{ position: 'absolute', left: 520, top: 170, width: 40, height: 40, borderRadius: 20, background: '#7a6a55' }} />
+      <div style={{ position: 'absolute', left: 190, top: 220, width: 700, height: 740, background: '#FFFDF7', boxShadow: '0 30px 60px rgba(0,0,0,.2)', borderTop: '70px solid #24433b' }}>
+        <div style={{ textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 250, color: '#1d2a26', lineHeight: '560px' }}>{Math.min(y, d + n)}</div>
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 60, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 40, color: '#5E7D72' }}>{p.texto as string}</div>
+        {y < d + n && <div style={{ position: 'absolute', left: 0, top: 0, width: 700, height: 670, background: '#FBF7EE', transformOrigin: '350px 0', transform: `perspective(1600px) rotateX(${fr * 110}deg)`, opacity: 1 - fr * 0.6, boxShadow: '0 10px 30px rgba(0,0,0,.15)', textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 250, color: '#1d2a26', lineHeight: '560px' }}>{y}</div>}
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1020, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 90, color: '#B8902F', opacity: ease(f, 36, 44), transform: `scale(${ease(f, 36, 44, 1.4, 1)})` }}>{p.sello as string}</div>
+    </AbsoluteFill>
+  );
+};
+// Sobre: el recibo se dobla y entra en un sobre listo para enviar
+const SobreEnvio: React.FC<RecursoProps> = () => {
+  const f = useCurrentFrame(); const k = ease(f, 2, 16); const sale = ease(f, 48, 60);
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(160deg,#D9B98C,#C29A68)' }}>
+      <div style={{ position: 'absolute', left: 190, top: 380, width: 700, height: 460, transform: `translate(${sale * 900}px, ${-sale * 300}px) rotate(${-sale * 18}deg)` }}>
+        <div style={{ position: 'absolute', left: 60, top: -300 + k * 280, width: 580, height: 420, background: '#FFFDF7', boxShadow: '0 10px 20px rgba(0,0,0,.2)', fontFamily: 'Geist Mono', fontSize: 30, padding: 30, boxSizing: 'border-box', color: '#1d2a26' }}>CUOTA MENSUAL</div>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 700, height: 460, background: '#F4EEDF', boxShadow: '0 30px 50px rgba(0,0,0,.3)' }} />
+        <svg width={700} height={460} style={{ position: 'absolute', left: 0, top: 0 }}><polyline points="0,0 350,250 700,0" fill="none" stroke="#c9bfa8" strokeWidth={6} /></svg>
+        <div style={{ position: 'absolute', right: 40, top: 30, width: 90, height: 110, border: '4px dashed #B8902F', fontSize: 60, textAlign: 'center', lineHeight: '110px' }}>✈️</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
+  recibo: Recibo, ventana: Ventana, sillas: Sillas, martillo: Martillo, hojas: Hojas, envio: SobreEnvio,
   factura: Factura, mapa: Mapa, rotulo: Rotulo, titular: Titular, fichas: Fichas, personaje: Personaje,
   juzgado: Juzgado, duelo: Duelo, linea: Linea, sello: SelloGrande, documento: Documento, mazo: Mazo,
   puzle: (props) => <Mapa {...props} p={{ ...props.p, modo: 'puzle' }} />, bloques: Bloques, pregunta: Pregunta,

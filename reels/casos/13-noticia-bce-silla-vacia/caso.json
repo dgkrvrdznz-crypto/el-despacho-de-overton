@@ -142,6 +142,160 @@
   "calma": "Mándaselo",
   "final": "Porque esa"
  },
- "planos": [],
+ "planos": [
+  {
+   "en": "Hay una",
+   "recurso": "recibo",
+   "props": {
+    "modo": "quieto"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "en lo que",
+   "recurso": "ventana",
+   "props": {
+    "texto": "FRÁNCFORT"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "En veintiocho",
+   "recurso": "sillas",
+   "props": {
+    "modo": "vacia",
+    "texto": "1998 · 2026"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Países",
+   "recurso": "sillas",
+   "props": {
+    "modo": "placa",
+    "i": 0
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Francia",
+   "recurso": "sillas",
+   "props": {
+    "modo": "placa",
+    "i": 1
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Italia",
+   "recurso": "sillas",
+   "props": {
+    "modo": "placa",
+    "i": 2
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Francia",
+   "recurso": "sillas",
+   "props": {
+    "modo": "placa",
+    "i": 3
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Y desde",
+   "recurso": "sillas",
+   "props": {
+    "modo": "gira"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Es el",
+   "recurso": "sillas",
+   "props": {
+    "modo": "general",
+    "texto": "BANCO CENTRAL EUROPEO"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "y decide",
+   "recurso": "martillo",
+   "props": {
+    "texto": "TIPOS DE INTERÉS"
+   },
+   "sonido": "mazo"
+  },
+  {
+   "en": "Cuando los sube",
+   "recurso": "recibo",
+   "props": {
+    "modo": "sube"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "y con él",
+   "recurso": "recibo",
+   "props": {
+    "modo": "sube",
+    "fijo": true,
+    "zoom": true
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Cuando los baja",
+   "recurso": "recibo",
+   "props": {
+    "modo": "baja"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Ojo",
+   "recurso": "sillas",
+   "props": {
+    "modo": "consejo",
+    "texto": "CONSEJO DE GOBIERNO"
+   },
+   "sonido": "piezas"
+  },
+  {
+   "en": "pero él",
+   "recurso": "sillas",
+   "props": {
+    "modo": "arriba"
+   }
+  },
+  {
+   "en": "Y no por",
+   "recurso": "hojas",
+   "props": {
+    "desde": 2027,
+    "años": 8,
+    "texto": "MANDATO",
+    "sello": "SIN REPETIR"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "envio",
+   "props": {},
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Porque esa",
+   "recurso": "sillas",
+   "props": {
+    "modo": "llena"
+   },
+   "sonido": "acorde"
+  }
+ ],
  "pie": "Hay una sala que influye en lo que pagas de hipoteca. En 28 años, nunca la ha presidido un español. Hasta ahora.\n\nPablo Hernández de Cos presidirá el Banco Central Europeo desde febrero de 2027, sustituyendo a Christine Lagarde. Antes: Duisenberg (Países Bajos), Trichet (Francia), Draghi (Italia) y Lagarde (Francia). Lo nombraron los líderes de la UE el 17 de diciembre; el Parlamento Europeo fue consultado y lo respaldó (477 a favor, 89 en contra, 37 abstenciones). Mandato: 8 años, no renovable (art. 283 TFUE).\n\nOjo: el presidente no decide solo. Los tipos de interés los vota el Consejo de Gobierno del BCE, que él preside. Cuando suben, el Euríbor suele subir, y con él la cuota de las hipotecas variables (las fijas no cambian).\n\nFuente: Parlamento Europeo y TFUE. Contado con nuestras palabras.\n\nMándaselo a quien tenga hipoteca variable.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #BCE #Hipoteca #Euríbor #Europa"
 }

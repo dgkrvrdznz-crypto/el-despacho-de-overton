@@ -4,7 +4,7 @@ La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO,
 
 | Día | Tipo | Tema | Fuente de partida | Idea de gancho / ángulo |
 |---|---|---|---|---|
-| 18-12 · PREPARADO (`10-noticia-bce-hernandez-de-cos`) | Noticia | El Parlamento respalda a Pablo Hernández de Cos para presidir el BCE | PE, nota de prensa 15-12 | «Un español va a influir en lo que pagas de hipoteca». Comprobar: si sería el primer español presidente del BCE, quién nombra (Consejo Europeo) y cuándo empieza. |
+| 18-12 · PREPARADO (`13-noticia-bce-silla-vacia`, versión reconstruida; la 10 queda descartada) | Noticia | El Parlamento respalda a Pablo Hernández de Cos para presidir el BCE | PE, nota de prensa 15-12 | «Un español va a influir en lo que pagas de hipoteca». Comprobar: si sería el primer español presidente del BCE, quién nombra (Consejo Europeo) y cuándo empieza. |
 | 19-12 · PREPARADO (`11-francovich` + carrusel) | Análisis | Francovich (1991) | análisis de la web | «Tu país no cumple una ley europea… y te tiene que pagar». Caso breve: trabajadores sin cobrar → Estado condenado a indemnizar. |
 | 20-12 · PREPARADO (`12-noticia-co2-coches`) | Noticia | Objetivos de CO₂ revisados para coches | PE, nota de prensa 15-12 | «¿Se acaba el coche de gasolina en 2035?» Mito/realidad; decir solo lo aprobado y sus plazos. |
 | 21-12 | Análisis | Superliga (C-333/21) + carrusel | análisis 10-superliga | Aniversario: «Hace 3 años, un tribunal dejó a la UEFA en fuera de juego». |
