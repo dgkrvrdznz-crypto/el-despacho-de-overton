@@ -1,8 +1,9 @@
-Duración: 48.5 s · motor: google
-Palabras: 140 · diferencias detectadas: 6
+Duración: 47.5 s · motor: google
+Palabras: 137 · diferencias detectadas: 7
   guion «veintinueve por ciento» → se oye «29 %»
   guion «cincuenta y cinco por ciento» → se oye «55 %»
   guion «veintiuno por ciento» → se oye «21 %»
+  guion «Asilo» → se oye «así lo»
   guion «diecinueve» → se oye «19»
+  guion «socialdemócrata» → se oye «social demócrata»
   guion «Mette Frederiksen.» → se oye «Metfred Ericsson.»
-  guion «uno» → se oye «1»
