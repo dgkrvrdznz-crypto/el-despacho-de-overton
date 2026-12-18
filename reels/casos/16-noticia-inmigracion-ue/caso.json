@@ -185,7 +185,18 @@
           "-29%"
         ]
       },
-      "sonido": "maquina"
+      "sonido": "maquina",
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 540,
+          "y": 500,
+          "w": 400,
+          "h": 150,
+          "c": 1,
+          "en": 4
+        }
+      ]
     },
     {
       "en": "en la UE",
@@ -198,7 +209,16 @@
         ],
         "pie": "Frontex · datos provisionales"
       },
-      "sonido": "maquina"
+      "sonido": "maquina",
+      "marcas": [
+        {
+          "tipo": "subrayado",
+          "x": 540,
+          "y": 955,
+          "w": 440,
+          "c": 3
+        }
+      ]
     },
     {
       "en": "Por Italia",
@@ -208,7 +228,19 @@
         "cifra": "-55 %",
         "texto": "Mediterráneo central"
       },
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 405,
+          "y": 930,
+          "w": 360,
+          "h": 170,
+          "c": 3,
+          "en": 10
+        }
+      ],
+      "fondo": "propio"
     },
     {
       "en": "Hacia España",
@@ -218,7 +250,20 @@
         "cifra": "+21 %",
         "texto": "Mediterráneo occidental"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "impacto": true,
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 555,
+          "y": 930,
+          "w": 360,
+          "h": 170,
+          "c": 1,
+          "en": 12
+        }
+      ],
+      "fondo": "propio"
     },
     {
       "en": "Y aun así",
@@ -226,13 +271,30 @@
       "props": {
         "texto": "REGLAS"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "trans": "barrido",
+      "impacto": true,
+      "titular": {
+        "t": "REGLAS MÁS DURAS",
+        "estilo": "cinta",
+        "y": 930,
+        "tam": 84,
+        "c": 0,
+        "en": 4
+      }
     },
     {
       "en": "Qué piden",
       "recurso": "atril",
       "props": {},
-      "sonido": "corte"
+      "sonido": "corte",
+      "titular": {
+        "t": "¿QUÉ PIDEN?",
+        "estilo": "bloque",
+        "y": 250,
+        "tam": 100,
+        "c": 1
+      }
     },
     {
       "en": "Meloni",
@@ -247,7 +309,8 @@
       "en": "centros fuera",
       "recurso": "centrofuera",
       "props": {
-        "texto": "Centros fuera de la UE"
+        "texto": "Centros fuera de la UE",
+        "solido": true
       },
       "sonido": "whoosh"
     },
@@ -255,7 +318,8 @@
       "en": "como los de",
       "recurso": "centrofuera",
       "props": {
-        "texto": "Albania"
+        "texto": "Albania",
+        "solido": true
       },
       "sonido": "papel"
     },
@@ -263,7 +327,15 @@
       "en": "Diecinueve líderes",
       "recurso": "carta",
       "props": {},
-      "sonido": "papel"
+      "sonido": "papel",
+      "titular": {
+        "t": "19 FIRMAS",
+        "estilo": "bloque",
+        "y": 960,
+        "tam": 92,
+        "c": 0,
+        "en": 6
+      }
     },
     {
       "en": "incluida la",
@@ -272,7 +344,18 @@
         "destaca": true,
         "texto": "Dinamarca · socialdemócrata"
       },
-      "sonido": "corte"
+      "sonido": "corte",
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 395,
+          "y": 612,
+          "w": 190,
+          "h": 100,
+          "c": 1,
+          "en": 2
+        }
+      ]
     },
     {
       "en": "En octubre",
@@ -280,14 +363,16 @@
       "props": {
         "sello": "APROBADO · 01-10-2026"
       },
-      "sonido": "sello"
+      "sonido": "sello",
+      "impacto": true
     },
     {
       "en": "si se respetan",
       "recurso": "centrofuera",
       "props": {
         "modo": "condicion",
-        "texto": "Derechos humanos"
+        "texto": "Derechos humanos",
+        "solido": true
       },
       "sonido": "acorde"
     },
@@ -296,9 +381,11 @@
       "recurso": "atril",
       "props": {
         "bandera": "es",
-        "texto": "ESPAÑA · INVESTIDURA EN JUEGO"
+        "texto": "ESPAÑA · INVESTIDURA"
       },
-      "sonido": "golpe"
+      "sonido": "golpe",
+      "trans": "barrido",
+      "impacto": true
     },
     {
       "en": "pide prioridad",
@@ -317,7 +404,19 @@
           }
         ]
       },
-      "sonido": "papel"
+      "sonido": "papel",
+      "marcas": [
+        {
+          "tipo": "caja",
+          "x": 450,
+          "y": 528,
+          "w": 660,
+          "h": 180,
+          "c": 1,
+          "en": 8,
+          "giro": -1.5
+        }
+      ]
     },
     {
       "en": "y remigración",
@@ -336,7 +435,19 @@
           }
         ]
       },
-      "sonido": "corte"
+      "sonido": "corte",
+      "marcas": [
+        {
+          "tipo": "caja",
+          "x": 450,
+          "y": 770,
+          "w": 660,
+          "h": 240,
+          "c": 0,
+          "en": 8,
+          "giro": -1.5
+        }
+      ]
     },
     {
       "en": "según Vox",
@@ -355,7 +466,17 @@
           }
         ]
       },
-      "sonido": "corte"
+      "sonido": "corte",
+      "marcas": [
+        {
+          "tipo": "subrayado",
+          "x": 400,
+          "y": 832,
+          "w": 500,
+          "c": 3,
+          "en": 3
+        }
+      ]
     },
     {
       "en": "Aún no hay",
@@ -367,13 +488,31 @@
         ],
         "pie": "Cortes: 23-12-2026"
       },
-      "sonido": "maquina"
+      "sonido": "maquina",
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 540,
+          "y": 500,
+          "w": 540,
+          "h": 160,
+          "c": 1,
+          "en": 10
+        }
+      ]
     },
     {
       "en": "Mándaselo",
       "recurso": "avion",
       "props": {},
-      "sonido": "whoosh"
+      "sonido": "whoosh",
+      "titular": {
+        "t": "MÁNDASELO",
+        "estilo": "bloque",
+        "y": 820,
+        "tam": 110,
+        "c": 1
+      }
     },
     {
       "en": "Porque hay",
@@ -388,5 +527,48 @@
       "sonido": "maquina"
     }
   ],
-  "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\n¿Y en España? Vox, que negocia con el PP la investidura de Alberto Núñez Feijóo, pide «prioridad nacional» para los españoles en las ayudas y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. A 18 de diciembre no hay acuerdo; las Cortes se constituyen el 23.\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE; para España, información publicada por Qué!, 101TV y elDiario.es. Contado con nuestras palabras.\n\nMándaselo a quien opina sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #España"
+  "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\n¿Y en España? Vox, que negocia con el PP la investidura de Alberto Núñez Feijóo, pide «prioridad nacional» para los españoles en las ayudas y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. A 18 de diciembre no hay acuerdo; las Cortes se constituyen el 23.\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE; para España, información publicada por Qué!, 101TV y elDiario.es. Contado con nuestras palabras.\n\nMándaselo a quien opina sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #España",
+  "arte": {
+    "paleta": {
+      "escenas": [
+        [
+          "#BDF0EC",
+          "#2FA9B8"
+        ],
+        [
+          "#FFE29A",
+          "#F39A3D"
+        ],
+        [
+          "#FFC2B4",
+          "#E8506A"
+        ]
+      ],
+      "acentos": [
+        "#FFD21F",
+        "#FF4D6D",
+        "#14B8A6",
+        "#3A86FF"
+      ],
+      "tinta": "#0B1B2B",
+      "claro": "#FFF7E6"
+    },
+    "secciones": [
+      {
+        "desde": "Nadie te",
+        "nombre": "Los datos",
+        "tono": 0
+      },
+      {
+        "desde": "Y aun así",
+        "nombre": "Reglas más duras",
+        "tono": 1
+      },
+      {
+        "desde": "Y en España",
+        "nombre": "España",
+        "tono": 2
+      }
+    ]
+  }
 }

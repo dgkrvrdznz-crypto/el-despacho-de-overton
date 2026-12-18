@@ -36,6 +36,23 @@ Comprobación antes de cada vídeo: las tres skills cargadas · instrucciones re
 - Registro en reels/EXPERIMENTOS.md (hipótesis, variable, métricas, resultado, decisión, patrón). Prioridad de la cola de hipótesis por ICE.
 - Hasta que llegue el permiso de estadísticas de Meta no se puede medir: se registran las hipótesis y se mide al llegar.
 
+## DIRECCIÓN VISUAL OBLIGATORIA (Bitan, 18-12, directiva permanente)
+Bitan: los Reels eran «sosos, planos, minimalistas, monótonos». Desde el 18-12 ningún vídeo se da por terminado si es visualmente pobre, aunque guion y técnica estén bien. Convive con la norma de las skills (que sigue mandando en guion, gancho, ritmo y Stories); esta directiva manda en la imagen.
+
+**Antes de montar, cada caso define su dirección de arte en `caso.arte`** (y en brief.md): identidad visual, paleta (escenas por sección + 3-4 acentos + tinta), tipografía principal (Outfit 900 para titulares) y secundaria (Geist Mono para rótulos, Instrument Serif para documentos), recursos, estilo de animación, estilo de subtítulos, momentos de impacto y cómo se diferencia cada sección (color de escena + rótulo de sección numerado).
+
+**Herramientas (src/Arte.tsx, se activan con `caso.arte`):**
+- Escenario continuo: degradado rico por sección, focos de color que derivan, banda diagonal, trama de puntos y luz. Los fondos propios de los recursos se vuelven transparentes; `"fondo": "propio"` en un plano conserva el del recurso (p. ej. el mar de `ruta`).
+- `titular` por plano: tipografía cinética palabra a palabra, estilos `bloque`, `contorno` o `cinta`, color de acento. No repetir la frase de la voz: palabra clave, cifra o idea.
+- `marcas` por plano: círculo, flecha, subrayado o caja dibujados a mano, en coordenadas del recurso (siguen a la cámara).
+- `trans` por plano: `zoom`, `empuje`, `barrido` (cortinilla de color), `giro` o `corte`; por defecto alternan.
+- `impacto`: sacudida + ondas de color en los golpes del guion.
+- Cámara más viva: acercamiento, alejamiento, paneo y picado alternos.
+- Subtítulos con personalidad: la palabra salta al sonar, las palabras clave crecen y rotan entre los acentos, banda teñida con la tinta de la paleta.
+- Paleta distinta en cada vídeo: no repetir la del anterior.
+
+**Auditoría visual (obligatoria, se anota en el registro):** ¿atrae desde el primer segundo? ¿riqueza gráfica suficiente? ¿la paleta tiene personalidad? ¿hay tramos planos o monótonos (más de 2 s sin un cambio visual)? ¿variedad de composición? ¿subtítulos con personalidad? ¿cada elemento gráfico aporta? ¿parece profesional o solo funcional? ¿momentos memorables? ¿dirección de arte clara? ¿mejoraría mucho con más recursos? Si algo falla, se corrige antes de entregar. Puntuación aparte: «Visual» 1-10, rehacer si <8.
+
 ## 0. Vídeo de referencia aprobado por Bitan
 
 [R] El 16-12-2026 Bitan aprobó «Costa contra ENEL, versión reconstruida» (44,3 s; project-files videos/costa-contra-enel-reconstruido.mp4) con un «me encanta». Es el modelo para todos los Reels de análisis. Su receta completa está en `casos/2-costa-contra-enel/caso.json` y se copia como plantilla para cada caso nuevo.
@@ -317,3 +334,4 @@ Fuente: «Manual Maestro de Vídeos Cortos con IA» (PDF de Bitan, 35 págs., 17
 | 18-12 | CO₂ «Tu coche, en 2036» (43,3 s, `casos/15`, sustituye a `casos/12`) | Antes/después en concesionario blanco con giro a oscuro («aún no es ley»); objeto que viaja = la llave. Rúbrica 87/100 (gancho 14, guion 13, rigor 12, visual 10, originalidad 8, montaje 8, widgets 7, locución 6, sonido 4, técnica 8); entretenimiento ≥8. Ronda 1: tubo de escape quieto 4 s (partido con la barra del 100 %). Queda flojo: negociación de 4,2 s y cierre con la llave en dos planos parecidos. |
 | 18-12 | Prueba inmigración «Datos y lo que piden» (45,3 s, `casos/16`) | Rúbrica 85/100 (gancho 13, guion 13, rigor 11, visual 9, originalidad 7, montaje 8, widgets 7, locución 6, sonido 4, técnica 7); entretenimiento: «qué te juegas tú» 7, el resto ≥8. Ronda 2: «controlar a todos en la frontera» era impreciso (el control previo del Pacto es para quien llega de forma irregular): corregido y relocutado, voz 47,5 s → atempo 1,06. Primer Reel hecho entero con la norma de skills. Gancho #3 «Nadie te cuenta» (80 en traducción fiel), rótulo de gancho, zona segura, ningún plano >4 s (beats medidos con palabras.json). ig-human 56 REVIEW (detector solo en inglés: VOICE 30 fijo en español). Ronda 1: rótulo tapaba el tablero (bajado a 880), flecha de ruta pisaba los porcentajes, contador de firmas montado sobre la cabecera de la carta. Voz 48,8 s → atempo 1,10. |
 | 18-12 | Repaso con skills de Francovich (14) y CO₂ (15) | CO₂: guion reescrito tras ig-human (variación de frases 0,30 → 0,51), voz 37,7 s; rótulo del gancho partía «100 %» (espacio duro y letra 60 si pasa de 18 caracteres); etiqueta de la barra pisada por la barra (bajada a 360). Francovich: lista de requisitos 4,3 s partida con zoom; texto de la demanda y lista fuera de los 230 px de la derecha. |
+| 18-12 | Inmigración con España y nueva dirección visual (45,3 s, `casos/16`) | Primer vídeo con `caso.arte`: escenas turquesa (datos), ámbar (reglas) y coral (España); acentos amarillo, rosa, turquesa y azul; titulares «REGLAS MÁS DURAS», «¿QUÉ PIDEN?», «19 FIRMAS», «MÁNDASELO»; marcas a mano sobre cifras y propuestas; barridos e impactos en los giros. Auditoría visual 8/10: ronda 1 subrayados tachaban texto (marcas pasadas a coordenadas del recurso), rótulo de sección pisaba etiquetas (bajado junto a la marca de agua), círculo de la UE invisible sobre ámbar (azul sólido). Queda flojo: la mitad inferior es solo degradado (zona del pie de Instagram) y los recursos siguen siendo planos vectoriales. |

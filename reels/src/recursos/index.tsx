@@ -1913,9 +1913,9 @@ const CentroFuera: React.FC<RecursoProps> = ({ p }) => {
   return (
     <AbsoluteFill style={{ background: '#E9EEF2' }}>
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>
-        <circle cx={360} cy={700} r={230} fill="#1F3A8A" opacity={0.12} />
+        <circle cx={360} cy={700} r={230} fill="#1F3A8A" opacity={p.solido ? 0.95 : 0.12} />
         {Array.from({ length: 12 }).map((_, i) => { const a = i * Math.PI / 6; return <text key={i} x={360 + Math.cos(a) * 230} y={712 + Math.sin(a) * 230} fontSize={40} textAnchor="middle" fill="#D9A400">★</text>; })}
-        <path d={`M440 700 Q620 ${560} ${440 + 340 * k} 720`} fill="none" stroke="#1F3A8A" strokeWidth={8} strokeDasharray="20 14" />
+        <path d={`M440 700 Q620 ${560} ${440 + 340 * k} 720`} fill="none" stroke={p.solido ? '#FFFFFF' : '#1F3A8A'} strokeWidth={p.solido ? 10 : 8} strokeDasharray="20 14" />
         <g transform="translate(800 700)"><rect x={-90} y={-60} width={180} height={150} fill="#B8BEC6" /><polygon points="-110,-60 0,-130 110,-60" fill="#8A929C" /><rect x={-25} y={20} width={50} height={70} fill="#4b535c" />
           {cond && <g transform={`scale(${ease(f, 4, 12, 1.6, 1)})`} opacity={ease(f, 4, 12)}><path d="M0 -40 L60 -15 C60 40 30 80 0 95 C-30 80 -60 40 -60 -15Z" fill="#2E8B57" stroke="#fff" strokeWidth={6} /><path d="M-25 25 L-5 45 L30 5" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" /></g>}
         </g>
