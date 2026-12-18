@@ -1,0 +1,140 @@
+{
+ "id": "14-francovich-pais-que-no-pago",
+ "estetica": "fabrica",
+ "tipo": "analisis",
+ "ficha": {
+  "fuente": "Sentencia TJ 19-11-1991, Francovich y otros, C-6/90 y C-9/90, ECLI:EU:C:1991:428; Directiva 80/987/CEE; análisis de la web analisis/5-francovich",
+  "afirmaciones": [
+   [
+    "Directiva 80/987 obligaba a crear instituciones de garantía salarial; plazo 23-10-1983; Italia no cumplió",
+    "Sentencia y análisis",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Francovich (empresa de Vicenza) y Bonifaci con otras 33 trabajadoras (34) de una textil en quiebra, sin cobrar",
+    "Sentencia (hechos)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Estado que incumple y causa daño debe indemnizar",
+    "Sentencia, ap. 35-37",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Condiciones (ap. 40): derechos para particulares, contenido identificable, nexo causal",
+    "Sentencia ap. 40",
+    "confirmada",
+    "simplificar 1+2 en «derecho claro»"
+   ],
+   [
+    "FOGASA existe en España desde 1976 (anterior a la sentencia); no se le atribuye a Francovich",
+    "Estatuto de los Trabajadores, art. 33",
+    "confirmada",
+    "decir solo que cumple esa función"
+   ],
+   [
+    "Italia ya había sido condenada por no transponer la Directiva 80/987 (sentencia de 2-2-1989, Comisión/Italia, 22/87)",
+    "Sentencia Francovich, apartado sobre los antecedentes",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Los demandantes reclamaron al Estado italiano ante jueces italianos (Vicenza y Bassano del Grappa), que preguntaron al Tribunal de Justicia",
+    "Sentencia, hechos",
+    "confirmada",
+    "«demandaron a su propio país»"
+   ]
+  ],
+  "simplificaciones": [
+   "Las condiciones del ap. 40 (derechos para particulares, contenido identificable, nexo causal) se dicen como «derecho claro» + «daño»; en pantalla «en resumen»."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano, tono de juicio que avanza.",
+  "frases": [
+   {
+    "t": "Tu empresa quiebra. Te debe tres nóminas. Y no hay nadie que te las pague.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Le pasó a Andrea Francovich, en Italia.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y lo peor: no tenía por qué pasar.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Europa había ordenado en mil novecientos ochenta que cada país creara un fondo para pagar estos sueldos.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Plazo: mil novecientos ochenta y tres.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Italia no lo hizo. Ni siquiera después de que el Tribunal de Justicia la condenara en mil novecientos ochenta y nueve.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Así que Francovich, y otros trabajadores, le dieron la vuelta al problema: demandaron a su propio país.",
+    "vel": 1.05,
+    "pausa": 0.45
+   },
+   {
+    "t": "Veredicto, noviembre de mil novecientos noventa y uno:",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Desde entonces, cuando un país no cumple con Europa, la factura puede acabar pagándola él.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Mándaselo a quien dice que Europa no sirve para nada.",
+    "vel": 1.05,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Tu empresa quiebra. Te debe tres nóminas. Y no hay nadie que te las pague. Le pasó a Andrea Francovich, en Italia. Y lo peor: no tenía por qué pasar. Europa había ordenado en mil novecientos ochenta que cada país creara un fondo para pagar estos sueldos. Plazo: mil novecientos ochenta y tres. Italia no lo hizo. Ni siquiera después de que el Tribunal de Justicia la condenara en mil novecientos ochenta y nueve. Así que Francovich, y otros trabajadores, le dieron la vuelta al problema: demandaron a su propio país. Veredicto, noviembre de mil novecientos noventa y uno: si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte. Desde entonces, cuando un país no cumple con Europa, la factura puede acabar pagándola él. Mándaselo a quien dice que Europa no sirve para nada."
+ },
+ "resaltar": [
+  "tres nóminas",
+  "nadie",
+  "Francovich",
+  "no tenía por qué",
+  "fondo",
+  "Plazo",
+  "no lo hizo",
+  "condenara",
+  "demandaron",
+  "propio país",
+  "Veredicto",
+  "indemnizarte",
+  "factura",
+  "Mándaselo"
+ ],
+ "musica": {
+  "giro": "Así que",
+  "golpe": "Veredicto",
+  "calma": "Desde entonces",
+  "final": "Mándaselo"
+ },
+ "planos": [],
+ "pie": "Tu empresa quiebra, te debe tres nóminas y no hay nadie que te las pague. Le pasó a Andrea Francovich, en Italia.\n\nUna directiva de 1980 (80/987) obligaba a cada país a crear un fondo que pagara los salarios cuando la empresa quiebra, con plazo hasta 1983. Italia no lo hizo, ni siquiera tras ser condenada en 1989. Francovich y otros trabajadores reclamaron al propio Estado, y el 19 de noviembre de 1991 el Tribunal de Justicia (C-6/90 y C-9/90) dijo que un Estado que incumple el Derecho europeo debe indemnizar el daño que causa, si se cumplen tres condiciones: que la norma conceda derechos a los particulares, que su contenido se pueda identificar y que haya relación entre el incumplimiento y el daño.\n\nEn España, el FOGASA existe desde 1976: no nace de esta sentencia.\n\nMándaselo a quien dice que Europa no sirve para nada.\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Derecho #Trabajo #Francovich #Europa"
+}
