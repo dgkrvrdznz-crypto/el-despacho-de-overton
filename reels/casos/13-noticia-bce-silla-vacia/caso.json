@@ -1,0 +1,147 @@
+{
+ "id": "13-noticia-bce-silla-vacia",
+ "estetica": "bancocentral",
+ "tipo": "noticia",
+ "ficha": {
+  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49332 (votación 477/89/37); art. 283.2 TFUE; nombramiento por los líderes de la UE el 17-12-2026 (Euronews, 17-12-2026)",
+  "afirmaciones": [
+   [
+    "Primer español presidente del BCE",
+    "Presidentes previos: Duisenberg (NL, 1998), Trichet (FR, 2003), Draghi (IT, 2011), Lagarde (FR, 2019)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El PE es consultado; nombra el Consejo Europeo por mayoría cualificada de los Estados del euro",
+    "art. 283.2 TFUE; misma nota del PE",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Nombrado el jueves 17-12-2026 por los líderes de la UE",
+    "Euronews 17-12-2026",
+    "confirmada (prensa; comprobar comunicado del Consejo al lanzar)",
+    "mantener"
+   ],
+   [
+    "Mandato de ocho años no renovable",
+    "art. 283.2 TFUE",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Empieza en febrero de 2027 (sustituye a Lagarde)",
+    "PE (Lagarde deja el cargo en febrero de 2027)",
+    "confirmada",
+    "mantener sin día exacto"
+   ],
+   [
+    "El BCE fija los tipos de interés del euro; las hipotecas variables suelen seguirlos (vía Euríbor)",
+    "función del BCE (art. 127 TFUE, política monetaria)",
+    "simplificación",
+    "«suelen», «en parte»"
+   ],
+   [
+    "En 28 años (BCE desde 1998) ningún español lo ha presidido",
+    "Presidentes: Duisenberg, Trichet, Draghi, Lagarde",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Los tipos los decide el Consejo de Gobierno (Comité Ejecutivo + gobernadores del euro), presidido por el presidente del BCE",
+    "arts. 129 y 283.1 TFUE; Estatutos del SEBC y del BCE, art. 13",
+    "confirmada",
+    "mantener"
+   ]
+  ],
+  "simplificaciones": [
+   "«Lo nombraron los líderes de la Unión» = Consejo Europeo por mayoría cualificada de los Estados del euro.",
+   "«Suelen subir/bajar»: las hipotecas variables siguen al Euríbor, que se mueve con los tipos del BCE."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano y ágil, neutral.",
+  "frases": [
+   {
+    "t": "Hay una sala que influye en lo que pagas de hipoteca.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "En veintiocho años, nunca la ha presidido un español.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Países Bajos. Francia. Italia. Francia.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y desde febrero, esta silla: Pablo Hernández de Cos.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Es el Banco Central Europeo, y decide los tipos de interés del euro.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Cuando los sube, el Euríbor suele subir, y con él la cuota de las hipotecas variables.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Cuando los baja, suele bajar.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Ojo: no decide él solo. Vota el Consejo de Gobierno, pero él lo preside.",
+    "vel": 1.05,
+    "pausa": 0.35
+   },
+   {
+    "t": "Y no por poco tiempo: ocho años, sin repetir.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Mándaselo a quien tenga hipoteca variable.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Porque esa sala de Fráncfort, a partir de febrero, habla español.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Hay una sala que influye en lo que pagas de hipoteca. En veintiocho años, nunca la ha presidido un español. Países Bajos. Francia. Italia. Francia. Y desde febrero, esta silla: Pablo Hernández de Cos. Es el Banco Central Europeo, y decide los tipos de interés del euro. Cuando los sube, el Euríbor suele subir, y con él la cuota de las hipotecas variables. Cuando los baja, suele bajar. Ojo: no decide él solo. Vota el Consejo de Gobierno, pero él lo preside. Y no por poco tiempo: ocho años, sin repetir. Mándaselo a quien tenga hipoteca variable. Porque esa sala de Fráncfort, a partir de febrero, habla español."
+ },
+ "resaltar": [
+  "hipoteca",
+  "nunca",
+  "español",
+  "esta silla",
+  "Banco Central Europeo",
+  "tipos de interés",
+  "Euríbor",
+  "cuota",
+  "no decide él solo",
+  "lo preside",
+  "ocho años",
+  "sin repetir",
+  "Mándaselo",
+  "habla español"
+ ],
+ "musica": {
+  "giro": "Y desde",
+  "golpe": "Cuando los sube",
+  "calma": "Mándaselo",
+  "final": "Porque esa"
+ },
+ "planos": [],
+ "pie": "Hay una sala que influye en lo que pagas de hipoteca. En 28 años, nunca la ha presidido un español. Hasta ahora.\n\nPablo Hernández de Cos presidirá el Banco Central Europeo desde febrero de 2027, sustituyendo a Christine Lagarde. Antes: Duisenberg (Países Bajos), Trichet (Francia), Draghi (Italia) y Lagarde (Francia). Lo nombraron los líderes de la UE el 17 de diciembre; el Parlamento Europeo fue consultado y lo respaldó (477 a favor, 89 en contra, 37 abstenciones). Mandato: 8 años, no renovable (art. 283 TFUE).\n\nOjo: el presidente no decide solo. Los tipos de interés los vota el Consejo de Gobierno del BCE, que él preside. Cuando suben, el Euríbor suele subir, y con él la cuota de las hipotecas variables (las fijas no cambian).\n\nFuente: Parlamento Europeo y TFUE. Contado con nuestras palabras.\n\nMándaselo a quien tenga hipoteca variable.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #BCE #Hipoteca #Euríbor #Europa"
+}
