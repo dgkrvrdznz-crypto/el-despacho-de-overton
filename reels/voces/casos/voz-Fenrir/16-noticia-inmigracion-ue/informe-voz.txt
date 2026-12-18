@@ -1,6 +1,8 @@
-Duración: 49.3 s · motor: google
-Palabras: 139 · diferencias detectadas: 4
+Duración: 50.0 s · motor: google
+Palabras: 139 · diferencias detectadas: 6
   guion «veintinueve por ciento» → se oye «29 %»
+  guion «irregulares» → se oye «y regulares»
   guion «cincuenta y cinco por ciento» → se oye «55 %»
   guion «veintiuno por ciento» → se oye «21 %»
-  guion «Feijóo,» → se oye «Feijo,»
+  guion «Feijóo,» → se oye «cejo,»
+  guion «Porque» → se oye «¿Por qué»
