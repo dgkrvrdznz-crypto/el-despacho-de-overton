@@ -36,14 +36,14 @@
     "decir solo que cumple esa función"
    ],
    [
-    "Italia ya había sido condenada por no transponer la Directiva 80/987 (sentencia de 2-2-1989, Comisión/Italia, 22/87)",
-    "Sentencia Francovich, apartado sobre los antecedentes",
+    "Italia ya había sido declarada incumplidora por el Tribunal de Justicia (sentencia de 2-2-1989)",
+    "Análisis de la web 5-francovich (contexto de la sentencia)",
     "confirmada",
     "mantener"
    ],
    [
     "Los demandantes reclamaron al Estado italiano ante jueces italianos (Vicenza y Bassano del Grappa), que preguntaron al Tribunal de Justicia",
-    "Sentencia, hechos",
+    "Análisis de la web 5-francovich (Pretura di Vicenza y Pretura di Bassano del Grappa)",
     "confirmada",
     "«demandaron a su propio país»"
    ]
@@ -71,7 +71,7 @@
     "pausa": 0.4
    },
    {
-    "t": "Europa había ordenado en mil novecientos ochenta que cada país creara un fondo para pagar estos sueldos.",
+    "t": "Desde mil novecientos ochenta, Europa obligaba a cada país a tener un fondo para pagar esos sueldos.",
     "vel": 1.05,
     "pausa": 0.3
    },
@@ -81,17 +81,17 @@
     "pausa": 0.35
    },
    {
-    "t": "Italia no lo hizo. Ni siquiera después de que el Tribunal de Justicia la condenara en mil novecientos ochenta y nueve.",
+    "t": "Italia no lo hizo. Ni siquiera tras una condena del Tribunal de Justicia en mil novecientos ochenta y nueve.",
     "vel": 1.05,
     "pausa": 0.4
    },
    {
-    "t": "Así que Francovich, y otros trabajadores, le dieron la vuelta al problema: demandaron a su propio país.",
+    "t": "Así que Francovich y otros trabajadores demandaron a su propio país.",
     "vel": 1.05,
     "pausa": 0.45
    },
    {
-    "t": "Veredicto, noviembre de mil novecientos noventa y uno:",
+    "t": "Veredicto, en mil novecientos noventa y uno:",
     "vel": 1.0,
     "pausa": 0.3
    },
@@ -111,7 +111,7 @@
     "pausa": 0.0
    }
   ],
-  "texto": "Tu empresa quiebra. Te debe tres nóminas. Y no hay nadie que te las pague. Le pasó a Andrea Francovich, en Italia. Y lo peor: no tenía por qué pasar. Europa había ordenado en mil novecientos ochenta que cada país creara un fondo para pagar estos sueldos. Plazo: mil novecientos ochenta y tres. Italia no lo hizo. Ni siquiera después de que el Tribunal de Justicia la condenara en mil novecientos ochenta y nueve. Así que Francovich, y otros trabajadores, le dieron la vuelta al problema: demandaron a su propio país. Veredicto, noviembre de mil novecientos noventa y uno: si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte. Desde entonces, cuando un país no cumple con Europa, la factura puede acabar pagándola él. Mándaselo a quien dice que Europa no sirve para nada."
+  "texto": "Tu empresa quiebra. Te debe tres nóminas. Y no hay nadie que te las pague. Le pasó a Andrea Francovich, en Italia. Y lo peor: no tenía por qué pasar. Desde mil novecientos ochenta, Europa obligaba a cada país a tener un fondo para pagar esos sueldos. Plazo: mil novecientos ochenta y tres. Italia no lo hizo. Ni siquiera tras una condena del Tribunal de Justicia en mil novecientos ochenta y nueve. Así que Francovich y otros trabajadores demandaron a su propio país. Veredicto, en mil novecientos noventa y uno: si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte. Desde entonces, cuando un país no cumple con Europa, la factura puede acabar pagándola él. Mándaselo a quien dice que Europa no sirve para nada."
  },
  "resaltar": [
   "tres nóminas",
@@ -132,9 +132,137 @@
  "musica": {
   "giro": "Así que",
   "golpe": "Veredicto",
-  "calma": "Desde entonces",
+  "calma": "la factura",
   "final": "Mándaselo"
  },
- "planos": [],
+ "planos": [
+  {
+   "en": "Tu empresa",
+   "recurso": "persiana",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "Te debe",
+   "recurso": "nominacerca",
+   "props": {},
+   "sonido": "sello"
+  },
+  {
+   "en": "Y no hay",
+   "recurso": "alquiler",
+   "props": {},
+   "sonido": "papel"
+  },
+  {
+   "en": "Le pasó",
+   "recurso": "trabajador",
+   "props": {
+    "texto": "ITALIA"
+   },
+   "sonido": "triste"
+  },
+  {
+   "en": "Y lo peor",
+   "recurso": "carpeta",
+   "props": {
+    "n": 1,
+    "modo": "cerrada"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Desde mil",
+   "recurso": "carpeta",
+   "props": {
+    "n": 1,
+    "modo": "directiva"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Plazo",
+   "recurso": "arena",
+   "props": {},
+   "sonido": "maquina"
+  },
+  {
+   "en": "Italia no",
+   "recurso": "hueco",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "Ni siquiera",
+   "recurso": "carpeta",
+   "props": {
+    "n": 2,
+    "modo": "condena"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Así que",
+   "recurso": "porton",
+   "props": {},
+   "sonido": "whoosh"
+  },
+  {
+   "en": "demandaron",
+   "recurso": "demanda",
+   "props": {
+    "texto": "Francovich contra Italia"
+   },
+   "sonido": "golpes"
+  },
+  {
+   "en": "Veredicto",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sala"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "si un Estado",
+   "recurso": "lacre",
+   "props": {
+    "modo": "lista",
+    "items": [
+     "Derecho",
+     "Incumplimiento",
+     "Daño"
+    ],
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "tiene que",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sello"
+   },
+   "sonido": "mazo"
+  },
+  {
+   "en": "Desde entonces",
+   "recurso": "facturaestado",
+   "props": {},
+   "sonido": "papel"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "nominacerca",
+   "props": {
+    "sello2": "C-6/90"
+   },
+   "sonido": "sello"
+  }
+ ],
  "pie": "Tu empresa quiebra, te debe tres nóminas y no hay nadie que te las pague. Le pasó a Andrea Francovich, en Italia.\n\nUna directiva de 1980 (80/987) obligaba a cada país a crear un fondo que pagara los salarios cuando la empresa quiebra, con plazo hasta 1983. Italia no lo hizo, ni siquiera tras ser condenada en 1989. Francovich y otros trabajadores reclamaron al propio Estado, y el 19 de noviembre de 1991 el Tribunal de Justicia (C-6/90 y C-9/90) dijo que un Estado que incumple el Derecho europeo debe indemnizar el daño que causa, si se cumplen tres condiciones: que la norma conceda derechos a los particulares, que su contenido se pueda identificar y que haya relación entre el incumplimiento y el daño.\n\nEn España, el FOGASA existe desde 1976: no nace de esta sentencia.\n\nMándaselo a quien dice que Europa no sirve para nada.\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Derecho #Trabajo #Francovich #Europa"
 }
