@@ -1,6 +1,6 @@
 {
  "id": "16-noticia-inmigracion-ue",
- "estetica": "bancocentral",
+ "estetica": "cumbre",
  "tipo": "noticia",
  "gancho_pantalla": "−29 % de entradas irregulares",
  "ficha": {
@@ -164,6 +164,168 @@
   "calma": "Mándaselo",
   "final": "Porque hay"
  },
- "planos": [],
+ "planos": [
+  {
+   "en": "Nadie te",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "    "
+    ],
+    "mano": true
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "veintinueve",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "-29%"
+    ]
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "En la Unión",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "UNIÓN EUROPEA",
+    "filas": [
+     "ENE-OCT",
+     "2026"
+    ],
+    "pie": "Frontex · datos provisionales"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Por Italia",
+   "recurso": "ruta",
+   "props": {
+    "modo": "italia",
+    "cifra": "-55 %",
+    "texto": "Mediterráneo central"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Pero hacia",
+   "recurso": "ruta",
+   "props": {
+    "modo": "espana",
+    "cifra": "+21 %",
+    "texto": "Mediterráneo occidental"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Y aun así",
+   "recurso": "libro",
+   "props": {
+    "texto": "REGLAS"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Desde junio",
+   "recurso": "escaner",
+   "props": {
+    "texto": "PACTO DE MIGRACIÓN Y ASILO"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "obliga a",
+   "recurso": "escaner",
+   "props": {
+    "texto": "CONTROL EN LA FRONTERA"
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Y qué piden",
+   "recurso": "atril",
+   "props": {},
+   "sonido": "corte"
+  },
+  {
+   "en": "Meloni",
+   "recurso": "atril",
+   "props": {
+    "bandera": true,
+    "texto": "ITALIA · GOBIERNO MELONI"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "centros fuera",
+   "recurso": "centrofuera",
+   "props": {
+    "texto": "Centros fuera de la UE"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "como los que",
+   "recurso": "centrofuera",
+   "props": {
+    "texto": "Albania"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "En junio",
+   "recurso": "carta",
+   "props": {},
+   "sonido": "papel"
+  },
+  {
+   "en": "También la",
+   "recurso": "carta",
+   "props": {
+    "destaca": true,
+    "texto": "Dinamarca · socialdemócrata"
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Y el uno",
+   "recurso": "reglamento",
+   "props": {
+    "sello": "APROBADO · 01-10-2026"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Con una condición",
+   "recurso": "centrofuera",
+   "props": {
+    "modo": "condicion",
+    "texto": "Derechos humanos"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "avion",
+   "props": {},
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Porque hay",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "-29%"
+    ],
+    "mano": true
+   },
+   "sonido": "maquina"
+  }
+ ],
  "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE. Contado con nuestras palabras.\n\nMándaselo a quien opina de inmigración sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #Europa"
 }

@@ -55,7 +55,7 @@ const Sello: React.FC<{ tema: Tema }> = ({ tema }) => {
 const GanchoPantalla: React.FC<{ texto: string }> = ({ texto }) => {
   const f = useCurrentFrame(); const sal = interpolate(f, [72, 80], [1, 0], clamp);
   return (
-    <div style={{ position: 'absolute', left: 60, right: 230, top: 300, display: 'flex', justifyContent: 'center', opacity: sal }}>
+    <div style={{ position: 'absolute', left: 60, right: 230, top: 880, display: 'flex', justifyContent: 'center', opacity: sal }}>
       <div style={{ background: '#111', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 74, lineHeight: 1.05, padding: '14px 28px', borderRadius: 14, textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.35)', transform: `rotate(-2deg) scale(${interpolate(f, [0, 5], [1.12, 1], clamp)})` }}>{texto}</div>
     </div>
   );

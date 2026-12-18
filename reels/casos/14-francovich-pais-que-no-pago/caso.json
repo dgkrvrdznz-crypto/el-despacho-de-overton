@@ -221,7 +221,15 @@
    "sonido": "papel"
   },
   {
-   "en": "condena del",
+   "en": "Tribunal de",
+   "recurso": "demanda",
+   "props": {
+    "texto": "Tribunal de Justicia"
+   },
+   "sonido": "golpes"
+  },
+  {
+   "en": "en mil novecientos ochenta",
    "recurso": "carpeta",
    "props": {
     "n": 2,
@@ -262,9 +270,27 @@
      "Daño"
     ],
     "at": [
+     22,
+     104,
+     9999
+    ]
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "y eso",
+   "recurso": "lacre",
+   "props": {
+    "modo": "lista",
+    "items": [
+     "Incumplimiento",
+     "Derecho",
+     "Daño"
+    ],
+    "at": [
      0,
      0,
-     0
+     26
     ]
    },
    "sonido": "corte"
@@ -287,6 +313,14 @@
   },
   {
    "en": "Porque desde",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sala"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "le toca",
    "recurso": "facturaestado",
    "props": {},
    "sonido": "papel"

@@ -1,248 +1,253 @@
 {
- "id": "15-noticia-co2-tu-coche-2036",
- "estetica": "carretera",
- "tipo": "noticia",
- "ficha": {
-  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49328 «Revised CO2 emission targets and more incentives for cleaner cars» (15-12-2026)",
-  "afirmaciones": [
-   [
-    "Votación: 363 a favor, 189 en contra, 102 abstenciones",
-    "PE 20261210IPR49328",
-    "confirmada",
-    "mantener"
-   ],
-   [
-    "Es la posición del Parlamento; falta negociar con los Estados",
-    "misma nota",
-    "confirmada",
-    "mantener («aún no es ley»)"
-   ],
-   [
-    "Objetivo 2035: del 100 % al 95 %",
-    "misma nota",
-    "confirmada",
-    "mantener"
-   ],
-   [
-    "Seguirá siendo posible matricular coches térmicos sin compensación",
-    "declaración del ponente Salini en la nota",
-    "declaración",
-    "atribuir: «según el ponente», «permitiría»"
-   ],
-   [
-    "Eléctricos pequeños (≤4,2 m) cuentan como 1,4",
-    "misma nota",
-    "confirmada",
-    "mantener"
-   ]
+  "id": "15-noticia-co2-tu-coche-2036",
+  "estetica": "carretera",
+  "tipo": "noticia",
+  "ficha": {
+    "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49328 «Revised CO2 emission targets and more incentives for cleaner cars» (15-12-2026)",
+    "afirmaciones": [
+      [
+        "Votación: 363 a favor, 189 en contra, 102 abstenciones",
+        "PE 20261210IPR49328",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Es la posición del Parlamento; falta negociar con los Estados",
+        "misma nota",
+        "confirmada",
+        "mantener («aún no es ley»)"
+      ],
+      [
+        "Objetivo 2035: del 100 % al 95 %",
+        "misma nota",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Seguirá siendo posible matricular coches térmicos sin compensación",
+        "declaración del ponente Salini en la nota",
+        "declaración",
+        "atribuir: «según el ponente», «permitiría»"
+      ],
+      [
+        "Eléctricos pequeños (≤4,2 m) cuentan como 1,4",
+        "misma nota",
+        "confirmada",
+        "mantener"
+      ]
+    ],
+    "simplificaciones": [
+      "«Recortar el 100 % del CO₂ de los coches nuevos» = objetivo de reducción de emisiones de la flota de turismos nuevos.",
+      "Los créditos por acero bajo en carbono (hasta 7,5 %) y los combustibles renovables se dejan para el pie."
+    ]
+  },
+  "voz": {
+    "instrucciones": "Narrador cercano, de antes/después.",
+    "frases": [
+      {
+        "t": "Nadie te cuenta que dos mil treinta y cinco ya no es el cien por cien.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "El Parlamento Europeo acaba de votar suavizar el fin de los coches de gasolina.",
+        "vel": 1.05,
+        "pausa": 0.4
+      },
+      {
+        "t": "Hoy la norma pide que, para entonces, los coches nuevos dejen de emitir CO₂, un recorte del cien por cien,",
+        "vel": 1.05,
+        "pausa": 0.15
+      },
+      {
+        "t": "y el Parlamento lo baja al noventa y cinco.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "Parece poco.",
+        "vel": 1.0,
+        "pausa": 0.2
+      },
+      {
+        "t": "Pero, según el ponente, ese cinco por ciento permitiría seguir matriculando coches de combustión.",
+        "vel": 1.05,
+        "pausa": 0.35
+      },
+      {
+        "t": "Trescientos sesenta y tres votos a favor.",
+        "vel": 1.0,
+        "pausa": 0.4
+      },
+      {
+        "t": "Aquí viene la trampa.",
+        "vel": 1.0,
+        "pausa": 0.3
+      },
+      {
+        "t": "Esto aún no es ley:",
+        "vel": 1.0,
+        "pausa": 0.15
+      },
+      {
+        "t": "ahora lo negocian los veintisiete gobiernos, y el texto final puede cambiar.",
+        "vel": 1.05,
+        "pausa": 0.4
+      },
+      {
+        "t": "Mándaselo a quien esté a punto de comprarse un coche.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Porque dos mil treinta y cinco todavía no está decidido.",
+        "vel": 1.0,
+        "pausa": 0.0
+      }
+    ],
+    "texto": "Nadie te cuenta que dos mil treinta y cinco ya no es el cien por cien. El Parlamento Europeo acaba de votar suavizar el fin de los coches de gasolina. Hoy la norma pide que, para entonces, los coches nuevos dejen de emitir CO₂, un recorte del cien por cien, y el Parlamento lo baja al noventa y cinco. Parece poco. Pero, según el ponente, ese cinco por ciento permitiría seguir matriculando coches de combustión. Trescientos sesenta y tres votos a favor. Aquí viene la trampa. Esto aún no es ley: ahora lo negocian los veintisiete gobiernos, y el texto final puede cambiar. Mándaselo a quien esté a punto de comprarse un coche. Porque dos mil treinta y cinco todavía no está decidido."
+  },
+  "resaltar": [
+    "Nadie",
+    "cien por cien",
+    "gasolina",
+    "noventa y cinco",
+    "según el ponente",
+    "combustión",
+    "sesenta y tres",
+    "trampa",
+    "no es ley",
+    "veintisiete gobiernos",
+    "puede cambiar",
+    "Mándaselo",
+    "no está decidido"
   ],
-  "simplificaciones": [
-   "«Recortar el 100 % del CO₂ de los coches nuevos» = objetivo de reducción de emisiones de la flota de turismos nuevos.",
-   "Los créditos por acero bajo en carbono (hasta 7,5 %) y los combustibles renovables se dejan para el pie."
-  ]
- },
- "voz": {
-  "instrucciones": "Narrador cercano, de antes/después.",
-  "frases": [
-   {
-    "t": "Nadie te cuenta que dos mil treinta y cinco ya no es el cien por cien.",
-    "vel": 1.0,
-    "pausa": 0.35
-   },
-   {
-    "t": "El Parlamento Europeo acaba de votar suavizar el fin de los coches de gasolina.",
-    "vel": 1.05,
-    "pausa": 0.4
-   },
-   {
-    "t": "Hoy la norma pide que, para entonces, los coches nuevos dejen de emitir CO₂: un recorte del cien por cien.",
-    "vel": 1.05,
-    "pausa": 0.3
-   },
-   {
-    "t": "El Parlamento lo baja al noventa y cinco.",
-    "vel": 1.0,
-    "pausa": 0.35
-   },
-   {
-    "t": "Parece poco.",
-    "vel": 1.0,
-    "pausa": 0.2
-   },
-   {
-    "t": "Pero, según el ponente, ese cinco por ciento permitiría seguir matriculando coches de combustión.",
-    "vel": 1.05,
-    "pausa": 0.35
-   },
-   {
-    "t": "Trescientos sesenta y tres votos a favor.",
-    "vel": 1.0,
-    "pausa": 0.4
-   },
-   {
-    "t": "Y aquí viene la trampa: esto aún no es ley.",
-    "vel": 1.0,
-    "pausa": 0.35
-   },
-   {
-    "t": "Ahora lo negocian los veintisiete gobiernos, y el texto final puede cambiar.",
-    "vel": 1.05,
-    "pausa": 0.4
-   },
-   {
-    "t": "Mándaselo a quien esté a punto de comprarse un coche.",
-    "vel": 1.05,
-    "pausa": 0.3
-   },
-   {
-    "t": "Porque lo de dos mil treinta y cinco, todavía no está decidido.",
-    "vel": 1.0,
-    "pausa": 0.0
-   }
+  "musica": {
+    "giro": "El Parlamento Europeo",
+    "golpe": "Aquí viene",
+    "calma": "Mándaselo",
+    "final": "Porque dos"
+  },
+  "planos": [
+    {
+      "en": "Nadie te",
+      "recurso": "llave",
+      "props": {
+        "modo": "entra"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "en": "El Parlamento Europeo acaba",
+      "recurso": "expositor",
+      "props": {},
+      "sonido": "golpe"
+    },
+    {
+      "en": "suavizar",
+      "recurso": "expositor",
+      "props": {
+        "modo": "rompe"
+      },
+      "sonido": "papel"
+    },
+    {
+      "en": "Hoy la norma",
+      "recurso": "escape",
+      "props": {},
+      "sonido": "maquina"
+    },
+    {
+      "en": "dejen de",
+      "recurso": "flota",
+      "props": {
+        "texto": "REGLA ACTUAL · 2035"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "en": "el Parlamento lo baja",
+      "recurso": "flota",
+      "props": {
+        "modo": "baja",
+        "texto": "PROPUESTA DEL PARLAMENTO"
+      },
+      "sonido": "corte"
+    },
+    {
+      "en": "Parece poco",
+      "recurso": "puerta5",
+      "props": {
+        "modo": "abre"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "en": "según el ponente",
+      "recurso": "puerta5",
+      "props": {
+        "modo": "otro",
+        "texto": "SEGÚN EL PONENTE"
+      },
+      "sonido": "acorde"
+    },
+    {
+      "en": "seguir matriculando",
+      "recurso": "puerta5",
+      "props": {
+        "modo": "desfile"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "en": "Trescientos",
+      "recurso": "votos",
+      "props": {
+        "n": 363,
+        "texto": "votos a favor",
+        "sub": "189 en contra · 102 abstenciones"
+      },
+      "sonido": "maquina"
+    },
+    {
+      "en": "Aquí viene",
+      "recurso": "obra",
+      "props": {
+        "texto": "AÚN NO ES LEY"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "en": "Ahora lo negocian",
+      "recurso": "negocia",
+      "props": {},
+      "sonido": "papel"
+    },
+    {
+      "en": "y el texto",
+      "recurso": "etiqueta",
+      "props": {},
+      "sonido": "corte"
+    },
+    {
+      "en": "Mándaselo",
+      "recurso": "llave",
+      "props": {
+        "modo": "gira",
+        "etiqueta": "¿2035?"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "en": "Porque dos",
+      "recurso": "llave",
+      "props": {
+        "modo": "final",
+        "etiqueta": "¿2035?"
+      },
+      "sonido": "acorde"
+    }
   ],
-  "texto": "Nadie te cuenta que dos mil treinta y cinco ya no es el cien por cien. El Parlamento Europeo acaba de votar suavizar el fin de los coches de gasolina. Hoy la norma pide que, para entonces, los coches nuevos dejen de emitir CO₂: un recorte del cien por cien. El Parlamento lo baja al noventa y cinco. Parece poco. Pero, según el ponente, ese cinco por ciento permitiría seguir matriculando coches de combustión. Trescientos sesenta y tres votos a favor. Y aquí viene la trampa: esto aún no es ley. Ahora lo negocian los veintisiete gobiernos, y el texto final puede cambiar. Mándaselo a quien esté a punto de comprarse un coche. Porque lo de dos mil treinta y cinco, todavía no está decidido."
- },
- "resaltar": [
-  "Nadie",
-  "cien por cien",
-  "gasolina",
-  "noventa y cinco",
-  "según el ponente",
-  "combustión",
-  "sesenta y tres",
-  "trampa",
-  "no es ley",
-  "veintisiete gobiernos",
-  "puede cambiar",
-  "Mándaselo",
-  "no está decidido"
- ],
- "musica": {
-  "giro": "El Parlamento Europeo",
-  "golpe": "Y aquí",
-  "calma": "Mándaselo",
-  "final": "Porque lo"
- },
- "planos": [
-  {
-   "en": "Nadie te",
-   "recurso": "llave",
-   "props": {
-    "modo": "entra"
-   },
-   "sonido": "whoosh"
-  },
-  {
-   "en": "El Parlamento Europeo acaba",
-   "recurso": "expositor",
-   "props": {},
-   "sonido": "golpe"
-  },
-  {
-   "en": "suavizar",
-   "recurso": "expositor",
-   "props": {
-    "modo": "rompe"
-   },
-   "sonido": "papel"
-  },
-  {
-   "en": "Hoy la norma",
-   "recurso": "escape",
-   "props": {},
-   "sonido": "maquina"
-  },
-  {
-   "en": "dejen de",
-   "recurso": "flota",
-   "props": {
-    "texto": "REGLA ACTUAL · 2035"
-   },
-   "sonido": "golpe"
-  },
-  {
-   "en": "El Parlamento lo baja",
-   "recurso": "flota",
-   "props": {
-    "modo": "baja",
-    "texto": "PROPUESTA DEL PARLAMENTO"
-   },
-   "sonido": "corte"
-  },
-  {
-   "en": "Parece poco",
-   "recurso": "puerta5",
-   "props": {
-    "modo": "abre"
-   },
-   "sonido": "whoosh"
-  },
-  {
-   "en": "según el ponente",
-   "recurso": "puerta5",
-   "props": {
-    "modo": "otro",
-    "texto": "SEGÚN EL PONENTE"
-   },
-   "sonido": "acorde"
-  },
-  {
-   "en": "seguir matriculando",
-   "recurso": "puerta5",
-   "props": {
-    "modo": "desfile"
-   },
-   "sonido": "whoosh"
-  },
-  {
-   "en": "Trescientos",
-   "recurso": "votos",
-   "props": {
-    "n": 363,
-    "texto": "votos a favor",
-    "sub": "189 en contra · 102 abstenciones"
-   },
-   "sonido": "maquina"
-  },
-  {
-   "en": "Y aquí",
-   "recurso": "obra",
-   "props": {
-    "texto": "AÚN NO ES LEY"
-   },
-   "sonido": "golpe"
-  },
-  {
-   "en": "Ahora lo negocian",
-   "recurso": "negocia",
-   "props": {},
-   "sonido": "papel"
-  },
-  {
-   "en": "y el texto",
-   "recurso": "etiqueta",
-   "props": {},
-   "sonido": "corte"
-  },
-  {
-   "en": "Mándaselo",
-   "recurso": "llave",
-   "props": {
-    "modo": "gira",
-    "etiqueta": "¿2035?"
-   },
-   "sonido": "whoosh"
-  },
-  {
-   "en": "Porque lo de",
-   "recurso": "llave",
-   "props": {
-    "modo": "final",
-    "etiqueta": "¿2035?"
-   },
-   "sonido": "acorde"
-  }
- ],
- "pie": "Nadie te cuenta esto: el fin de los coches de gasolina en 2035 ya no es del 100 %. El Parlamento Europeo acaba de votar suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa",
- "gancho_pantalla": "2035 ya no es el 100 %"
+  "pie": "Nadie te cuenta esto: el fin de los coches de gasolina en 2035 ya no es del 100 %. El Parlamento Europeo acaba de votar suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa",
+  "gancho_pantalla": "2035 ya no es el 100 %"
 }
