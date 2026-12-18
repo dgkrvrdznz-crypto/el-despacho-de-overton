@@ -9,6 +9,33 @@ Cada regla lleva su tipo:
 - **[E] Preferencia estética**: gusto de la casa; se puede variar por caso.
 - **[X] Mejora experimental**: se prueba y se conserva o se quita según el resultado.
 
+## PRIORIDAD ABSOLUTA: skills obligatorias (Bitan, 18-12, norma permanente)
+
+Todos los vídeos para Instagram se hacen con **/instagram-agent:ig-reel**, **/instagram-agent:ig-story** y **/marketing-skills:ab-testing** (ig-reel añadida por Bitan el 18-12 a las 17:40). Se cargan con la herramienta Skill al empezar cada vídeo, se leen enteras y se aplican en todas las fases. **Mandan sobre todo lo demás de este documento**: si algo choca, se aplica la skill y se adapta nuestro método; el resto del sistema (16 fases, rúbrica de 100, auditoría de entretenimiento, repertorio, registro) sigue vigente. Si una skill no se puede cargar, se dice expresamente y no se afirma haberla usado. Solo la ley, la veracidad (no inventar) y las reglas de seguridad de Bitan (sí con tarjeta, nada de caras reales) quedan por encima, y ninguna skill las contradice.
+
+Comprobación antes de cada vídeo: las tres skills cargadas · instrucciones relevantes anotadas en brief.md · aplicadas en el proceso · ningún criterio suyo sustituido por preferencias nuestras.
+
+### ig-reel (forma del Reel)
+- **Ganchos:** 3 fórmulas distintas de hooks.json (26 fórmulas), cada una con frase hablada y rótulo en pantalla aparte. Se puntúan con `hookscore.py`; si el mejor saca menos de 50, no hay gancho. El puntuador solo entiende inglés: se puntúa una **traducción fiel** al inglés y se dice así en el brief. Nuestra puntuación /25 se mantiene como segunda opinión (gana hookscore si discrepan).
+- **Forma:** 0-2 s gancho (movimiento en el primer fotograma) · 2-7 s lo que está en juego · cuerpo con una idea por beat y cambio de plano en cada beat · últimos 3 s el pago y UNA sola petición · última frase con eco de una palabra del gancho (bucle). 15-45 s.
+- **Beats:** `beats.py guion.txt --target <s>` hasta que no queden avisos (gancho >3 s, beat >4 s, tramo sin nada concreto, sin bucle). **Ningún plano de más de 4 s** (sustituye a la tolerancia anterior).
+- **Rótulo del gancho:** en pantalla desde el fotograma 1, 6 palabras o menos (campo `gancho_pantalla` del caso). Rótulos de 6 palabras o menos.
+- **Zona segura 1080x1920:** nada por encima de y=230 ni por debajo de y=1440, y 230 px libres a la derecha (subtítulos, rótulos y marca de agua). Sustituye al límite anterior de 1150-1600.
+- **Voz:** perfil en ~/.claude/instagram/voice.md (escrito a partir de nuestros Reels publicados). Guion pasado por /instagram-agent:ig-human antes de grabar.
+- **Números antes que adjetivos; nunca inventar.** Coincide con nuestra regla.
+- Registro en ~/.claude/instagram/log.md (fecha, fórmula, primera frase) cuando Bitan dice sí.
+
+### ig-story (Stories que acompañan a cada Reel)
+- Pensada para Stories, no para Reels. De ella se aplica al Reel: **mano o cara en el primer fotograma** (dibujada: nunca caras reales), una idea por plano, hablar a una sola persona («tú»).
+- Con cada Reel se entrega una **secuencia de Stories de 3 a 7 pantallas** (apertura con mano, contenido, petición en la pantalla 4 con un sticker: cuestionario si hay un error común, encuesta o caja de preguntas; cierre). Texto entre y=250 e y=1600. Nunca compartir el Reel en Stories sin comentario: decir por qué merece la pena. Las sube Bitan (la API no publica stickers). Fichero: project-files videos/stories/<fecha>-<tema>.md.
+- Las respuestas de la caja de preguntas se guardan como ganchos futuros (fórmula #16 de ig-reel).
+
+### ab-testing (mejora con datos)
+- **Una sola variable por vídeo**, con hipótesis escrita: «Porque [observación], creemos que [cambio] causará [resultado] en [público]. Lo sabremos cuando [métrica]». Métrica principal (por defecto, retención media o reproducciones a 3 s), secundarias (compartidos, guardados) y de control (que no empeoren los comentarios negativos ni los dejados de seguir).
+- Sin muestras suficientes no hay ganador: con nuestro volumen los resultados son **orientativos** y se etiquetan así. No se mira a mitad ni se cambia el vídeo durante la prueba.
+- Registro en reels/EXPERIMENTOS.md (hipótesis, variable, métricas, resultado, decisión, patrón). Prioridad de la cola de hipótesis por ICE.
+- Hasta que llegue el permiso de estadísticas de Meta no se puede medir: se registran las hipótesis y se mide al llegar.
+
 ## 0. Vídeo de referencia aprobado por Bitan
 
 [R] El 16-12-2026 Bitan aprobó «Costa contra ENEL, versión reconstruida» (44,3 s; project-files videos/costa-contra-enel-reconstruido.mp4) con un «me encanta». Es el modelo para todos los Reels de análisis. Su receta completa está en `casos/2-costa-contra-enel/caso.json` y se copia como plantilla para cada caso nuevo.

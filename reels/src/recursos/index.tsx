@@ -1524,6 +1524,7 @@ const Persiana: React.FC<RecursoProps> = () => {
         <div style={{ position: 'absolute', left: 200, right: 200, top: 300, height: 90, background: '#F2EFE8', border: '6px solid #6e6a62' }} />
         <div style={{ position: 'absolute', left: 200, width: 680, top: 460, height: 700, background: '#2b2b2b' }} />
         <div style={{ position: 'absolute', left: 200, width: 680, top: 460, height: 700 * b, background: 'repeating-linear-gradient(180deg,#8d939a 0 34px,#6f757c 34px 40px)', boxShadow: '0 10px 20px rgba(0,0,0,.3)' }} />
+        <svg width={1080} height={1920} style={{ position: 'absolute', left: 0, top: 0 }}><g transform={`translate(560 ${460 + 700 * b - 30})`}><rect x={-60} y={0} width={120} height={26} rx={10} fill="#4b5056" /><path d="M-70 -10 C-60 -60 -20 -80 20 -70 L60 -60 C80 -50 80 -20 60 -10 L40 10 L-60 10 Z" fill="#E0B597" /><path d="M-40 -60 C-60 -160 -80 -260 -90 -420 L10 -420 C20 -260 30 -150 40 -64Z" fill="#3c4a57" /></g></svg>
         {f > 12 && Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: 200 + rnd(i) * 680, top: 1130 - (f - 12) * (2 + rnd(i + 3) * 4), width: 60, height: 60, borderRadius: 30, background: '#d9d4ca', opacity: Math.max(0, 0.7 - (f - 12) / 20) }} />)}
       </Temblor>
     </AbsoluteFill>
@@ -1566,7 +1567,7 @@ const Trabajador: React.FC<RecursoProps> = ({ p }) => {
       <svg width={1080} height={1920} style={{ position: 'absolute', transform: `translateX(${interpolate(f, [0, 60], [20, -20], clamp)}px)` }}>
         <circle cx={540} cy={760} r={80} fill="#2b2622" /><path d="M380 1200 C390 950 450 860 540 850 C630 860 690 950 700 1200Z" fill="#2b2622" />
       </svg>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.25em', color: '#1c1714', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.25em', color: '#1c1714', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
 };
@@ -1585,16 +1586,16 @@ const Carpeta: React.FC<RecursoProps> = ({ p }) => {
       {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{ position: 'absolute', left: 60, right: 60 + (i % 2) * 120, top: 80 + i * 60, height: 16, background: '#b7ad9a' }} />)}
       <div style={{ position: 'absolute', left: 80, top: 380, transform: `rotate(-10deg) scale(${interpolate(f, [10, 15], [2.2, 1], clamp)})`, opacity: f < 10 ? 0 : 0.92, border: '10px solid #C0392B', color: '#C0392B', fontFamily: 'Outfit', fontWeight: 900, fontSize: 84, padding: '0 24px', mixBlendMode: 'multiply' }}>INCUMPLE · 1989</div>
     </>);
-    return <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Instrument Serif', fontSize: 120, color: '#1c1714' }}>¿?</div>;
+    return <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Instrument Serif', fontSize: 120, color: '#1c1714' }}>¿?</div>;
   };
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(180deg,#9DA6AA,#7F888C)' }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 700, bottom: 0, background: '#6B5442' }} />
       <div style={{ position: 'absolute', left: 140, top: 340, width: 800, height: 640, background: '#FBF8F1', boxShadow: '0 20px 40px rgba(0,0,0,.3)', overflow: 'hidden' }}>{contenido()}</div>
       <div style={{ position: 'absolute', left: 140, top: 340, width: 800, height: 640, background: '#D9B36A', transformOrigin: '400px 0', transform: `perspective(1800px) rotateX(${ab * 175}deg)`, backfaceVisibility: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,.3)' }}>
-        <div style={{ position: 'absolute', left: 60, top: 60, background: '#FBF8F1', padding: '14px 30px', fontFamily: 'Geist Mono', fontSize: 50, color: '#1c1714', border: '4px solid #1c1714' }}>PRUEBA {p.n as number}</div>
+        <div style={{ position: 'absolute', left: 60, top: 270, background: '#FBF8F1', padding: '14px 30px', fontFamily: 'Geist Mono', fontSize: 50, color: '#1c1714', border: '4px solid #1c1714' }}>PRUEBA {p.n as number}</div>
       </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 180, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.18em', color: '#1c1714', opacity: ease(f, 6, 12) }}>PRUEBA {p.n as number}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.18em', color: '#1c1714', opacity: ease(f, 6, 12) }}>PRUEBA {p.n as number}</div>
     </AbsoluteFill>
   );
 };
@@ -1605,13 +1606,13 @@ const Hueco: React.FC<RecursoProps> = ({ p, tema }) => {
       <svg width={1080} height={1920} style={{ position: 'absolute' }}><HuchaSVG x={540} y={760} s={1.7} />
         {Array.from({ length: 8 }).map((_, i) => { const t = f - i * 5; if (t < 0) return null; const y = Math.min(540, 120 + t * t * 2.2); return <g key={i} opacity={y >= 540 ? 0 : 1}><circle cx={555} cy={y} r={42} fill="#D9A441" stroke="#a8701f" strokeWidth={5} /><text x={555} y={y + 16} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={44} fill="#5a3a0a">€</text></g>; })}
       </svg>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 48, letterSpacing: '0.12em', color: '#1c1714', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 48, letterSpacing: '0.12em', color: '#1c1714', opacity: ease(f, 4, 10) }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
   return (
     <Oscuro tema={tema}>
       <svg width={1080} height={1920} style={{ position: 'absolute' }}><Silueta id="380" x={540} y={140} w={560} h={960} fill="#3a322b" /><g opacity={pul}><HuchaSVG x={540} y={640} s={1.1} vacia /></g></svg>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.25em', color: '#F1E9DC', opacity: ease(f, 4, 10) }}>ITALIA</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 52, letterSpacing: '0.25em', color: '#F1E9DC', opacity: ease(f, 4, 10) }}>ITALIA</div>
     </Oscuro>
   );
 };
@@ -1727,7 +1728,7 @@ const Llave: React.FC<RecursoProps> = ({ p }) => {
 const Expositor: React.FC<RecursoProps> = ({ p }) => {
   const f = useCurrentFrame(); const rompe = p.modo === 'rompe'; const sw = rompe ? 0 : Math.sin(f / 5) * 8 * Math.max(0, 1 - f / 40) + (f < 6 ? -30 + f * 5 : 0); const r = rompe ? ease(f, 2, 12) : 0;
   const cartel = (lado: number) => (
-    <div style={{ position: 'absolute', left: 240, top: 230, width: 600, height: 300, background: '#C62828', clipPath: lado === 0 ? 'none' : lado < 0 ? 'polygon(0 0,52% 0,46% 35%,55% 65%,48% 100%,0 100%)' : 'polygon(52% 0,100% 0,100% 100%,48% 100%,55% 65%,46% 35%)', transformOrigin: '300px -100px', transform: `rotate(${sw}deg) translate(${lado * 260 * r}px, ${r * 500}px) rotate(${lado * 25 * r}deg)`, fontFamily: 'Outfit', fontWeight: 900, fontSize: 130, color: '#fff', textAlign: 'center', lineHeight: '300px' }}>FIN 2035</div>
+    <div style={{ position: 'absolute', left: 240, top: 270, width: 600, height: 300, background: '#C62828', clipPath: lado === 0 ? 'none' : lado < 0 ? 'polygon(0 0,52% 0,46% 35%,55% 65%,48% 100%,0 100%)' : 'polygon(52% 0,100% 0,100% 100%,48% 100%,55% 65%,46% 35%)', transformOrigin: '300px -100px', transform: `rotate(${sw}deg) translate(${lado * 260 * r}px, ${r * 500}px) rotate(${lado * 25 * r}deg)`, fontFamily: 'Outfit', fontWeight: 900, fontSize: 130, color: '#fff', textAlign: 'center', lineHeight: '300px' }}>FIN 2035</div>
   );
   return (
     <AbsoluteFill style={{ background: SALA }}>
@@ -1761,7 +1762,7 @@ const Flota: React.FC<RecursoProps> = ({ p }) => {
       {baja && <div style={{ position: 'absolute', left: 140 + 800 * 0.95, top: 306, width: 800 * 0.05 - 6, height: 108, background: '#C62828', transform: `translate(${-310 * k}px, ${420 * k}px) scale(${1 + 2.2 * k}, ${1 + 1.6 * k})`, transformOrigin: '0 0', borderRadius: 6 * k }} />}
       {baja && <div style={{ position: 'absolute', left: 515, top: 780, width: 110, height: 230, border: '8px solid #1f2328', opacity: ease(f, 14, 20) }}><div style={{ position: 'absolute', right: 12, top: 110, width: 16, height: 16, borderRadius: 8, background: '#1f2328' }} /></div>}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 190, color: '#1f2328' }}>{baja ? Math.round(100 - 5 * k) : Math.round(100 * llena)} %</div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 46, color: '#6b7078' }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 46, color: '#6b7078' }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
 };
@@ -1771,7 +1772,7 @@ const PuertaCinco: React.FC<RecursoProps> = ({ p }) => {
     return (
       <AbsoluteFill style={{ background: '#FFFFFF', overflow: 'hidden' }}><AbsoluteFill style={{ transform: `scale(${z})` }}>
         <div style={{ position: 'absolute', left: 340, top: 360, width: 400, height: 780, background: 'linear-gradient(#cfe3f0,#eef5f9)' }} />
-        <div style={{ position: 'absolute', left: 340, top: 360, width: 400, height: 780, background: '#C62828', transformOrigin: '0 50%', transform: `perspective(1600px) rotateY(${-a}deg)`, boxShadow: '0 0 30px rgba(0,0,0,.25)' }}><div style={{ position: 'absolute', right: 40, top: 380, width: 30, height: 30, borderRadius: 15, background: '#fff' }} /><div style={{ position: 'absolute', left: 0, right: 0, top: 80, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: '#fff' }}>5 %</div></div>
+        <div style={{ position: 'absolute', left: 340, top: 360, width: 400, height: 780, background: '#C62828', transformOrigin: '0 50%', transform: `perspective(1600px) rotateY(${-a}deg)`, boxShadow: '0 0 30px rgba(0,0,0,.25)' }}><div style={{ position: 'absolute', right: 40, top: 380, width: 30, height: 30, borderRadius: 15, background: '#fff' }} /><div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 110, color: '#fff' }}>5 %</div></div>
       </AbsoluteFill></AbsoluteFill>);
   }
   const desfile = modo === 'desfile';
@@ -1781,7 +1782,7 @@ const PuertaCinco: React.FC<RecursoProps> = ({ p }) => {
         {desfile ? [0, 1, 2].map((i) => <CocheSVG key={i} x={-400 + ((f * 22 + i * 520) % 1900)} y={1100} s={0.9} color={['#3E5C76', '#7A3B2E', '#4E6B3A'][i]} />) : <CocheSVG x={540} y={1120} s={1.4} color="#3E5C76" placa={f > 6 ? '2036' : undefined} />}
       </svg>
       {!desfile && <div style={{ position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 120, color: '#1f2328', opacity: ease(f, 6, 12), transform: `scale(${ease(f, 6, 12, 1.4, 1)})` }}>2036</div>}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 44, color: '#3a4047' }}>{p.texto as string}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 270, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 44, color: '#3a4047' }}>{p.texto as string}</div>
     </AbsoluteFill>
   );
 };

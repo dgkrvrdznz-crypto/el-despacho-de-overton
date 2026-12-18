@@ -11,7 +11,7 @@ export const FPS = 30;
 export const COLA = 0.5; // segundos de cierre tras la voz (corto, para que el bucle enlace)
 export type Palabra = { w: string; s: number; e: number };
 export type Plano = { en: string; recurso: string; props: Record<string, unknown>; sonido?: string };
-export type Caso = { id: string; estetica: string; resaltar: string[]; planos: Plano[]; musica?: Record<string, string> };
+export type Caso = { id: string; estetica: string; resaltar: string[]; planos: Plano[]; musica?: Record<string, string>; gancho_pantalla?: string };
 export type ReelProps = { caso: Caso; palabras: { duracion: number; palabras: Palabra[] } };
 export type RecursoProps = { p: Record<string, unknown>; tema: Tema; dur: number; i: number };
 
@@ -51,6 +51,16 @@ const Sello: React.FC<{ tema: Tema }> = ({ tema }) => {
   );
 };
 
+// Rótulo del gancho (skill ig-reel): desde el fotograma 1, ≤6 palabras, dentro de la zona segura
+const GanchoPantalla: React.FC<{ texto: string }> = ({ texto }) => {
+  const f = useCurrentFrame(); const sal = interpolate(f, [72, 80], [1, 0], clamp);
+  return (
+    <div style={{ position: 'absolute', left: 60, right: 230, top: 300, display: 'flex', justifyContent: 'center', opacity: sal }}>
+      <div style={{ background: '#111', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 74, lineHeight: 1.05, padding: '14px 28px', borderRadius: 14, textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,.35)', transform: `rotate(-2deg) scale(${interpolate(f, [0, 5], [1.12, 1], clamp)})` }}>{texto}</div>
+    </div>
+  );
+};
+
 // Marca de agua (regla fija de Bitan): símbolo «El marco» durante todo el vídeo y la web al final
 export const Marco: React.FC<{ tam: number; tinta?: string; azul?: string }> = ({ tam, tinta = '#EAE7DC', azul = '#8EA2EC' }) => (
   <svg viewBox="0 0 120 120" width={tam} height={tam} fill="none" stroke={tinta} strokeWidth={2}>
@@ -64,8 +74,8 @@ export const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
   const web = ease(f, finIni, finIni + 10);
   return (
     <>
-      <div style={{ position: 'absolute', right: 150, top: 150, opacity: 0.75 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={96} /></div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', justifyContent: 'center', opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}><div style={{ display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(16,14,12,.62)', borderRadius: 18, padding: '10px 28px' }}>
+      <div style={{ position: 'absolute', right: 250, top: 262, opacity: 0.75 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={96} /></div>
+      <div style={{ position: 'absolute', left: 0, right: 230, top: 1000, display: 'flex', justifyContent: 'center', opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}><div style={{ display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(16,14,12,.62)', borderRadius: 18, padding: '10px 28px' }}>
         <Marco tam={84} />
         <span style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: '#EAE7DC', letterSpacing: '0.01em', textShadow: '0 3px 12px rgba(0,0,0,.7)' }}>eldespachodeoverton.es</span>
       </div></div>
@@ -99,6 +109,7 @@ export const Reel: React.FC<ReelProps> = ({ caso, palabras }) => {
         </AbsoluteFill>
       </Pelicula>
       <MarcaDeAgua total={total} />
+      {caso.gancho_pantalla && <GanchoPantalla texto={caso.gancho_pantalla} />}
       <Subtitulos palabras={palabras.palabras} resaltar={caso.resaltar} acento={tema.acento} />
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
       <Audio src={staticFile(caso.musica ? `${caso.id}/musica.wav` : 'sonidos/musica.wav')} volume={(f) => interpolate(f, [0, 6, total * FPS - 12, total * FPS], [0, caso.musica ? 0.5 : 0.16, caso.musica ? 0.5 : 0.16, 0], clamp)} />
