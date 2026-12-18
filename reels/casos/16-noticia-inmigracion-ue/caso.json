@@ -1,0 +1,169 @@
+{
+ "id": "16-noticia-inmigracion-ue",
+ "estetica": "bancocentral",
+ "tipo": "noticia",
+ "gancho_pantalla": "−29 % de entradas irregulares",
+ "ficha": {
+  "fuente": "Frontex, nota de 13-11-2026 (datos provisionales enero-octubre 2026); Pacto de Migración y Asilo (se aplica desde el 12-06-2026); Consejo de la UE, adopción del Reglamento de retorno (01-10-2026); carta de 19 líderes encabezada por Meloni y Frederiksen (ANSA, 19-06-2026); decreto italiano que convierte los centros de Albania en centros de repatriación (Euronews, 29-03-2025)",
+  "afirmaciones": [
+   [
+    "Unas 110.000 entradas irregulares detectadas en enero-octubre 2026, un 29 % menos",
+    "Frontex 13-11-2026",
+    "confirmada (provisional)",
+    "«entradas irregulares», «este año»"
+   ],
+   [
+    "Mediterráneo central (hacia Italia) -55 %; Mediterráneo occidental (hacia España) +21 %",
+    "Frontex 13-11-2026",
+    "confirmada (provisional)",
+    "mantener"
+   ],
+   [
+    "El Pacto se aplica desde el 12-06-2026: control (registro y comprobaciones de seguridad) en frontera y solidaridad obligatoria",
+    "Comisión / Defensor del Pueblo Europeo",
+    "confirmada",
+    "«controlar a todos en la frontera» = cribado obligatorio de quien entra de forma irregular"
+   ],
+   [
+    "Italia (Meloni) promueve centros de retorno en terceros países y convirtió los de Albania en centros de repatriación",
+    "decreto de 28-03-2025 (Euronews); carta de 19-06-2026",
+    "confirmada",
+    "«lleva la voz cantante»: encabezó la carta"
+   ],
+   [
+    "19 líderes firmaron la carta (Meloni y Frederiksen la encabezan)",
+    "ANSA 19-06-2026",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Consejo adoptó el Reglamento de retorno el 01-10-2026; permite centros en terceros países con acuerdo y respeto de derechos humanos y no devolución; excluye a menores no acompañados",
+    "Consejo 01-10-2026 (vía The European Post); Comisión 02-06-2026",
+    "confirmada",
+    "«la Unión aprobó» (Parlamento y Consejo)"
+   ],
+   [
+    "Etiqueta «derecha radical» para el Gobierno de Meloni",
+    "clasificación académica habitual de Hermanos de Italia",
+    "valoración atribuible",
+    "en pregunta genérica, sin adjetivos en el resto"
+   ]
+  ],
+  "simplificaciones": [
+   "«Este año» = enero-octubre 2026, datos provisionales de Frontex (se dice en pantalla).",
+   "España (investidura en curso) se deja fuera: aún no hay Gobierno."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador neutral, ágil.",
+  "frases": [
+   {
+    "t": "Nadie te cuenta esto: veintinueve por ciento menos de entradas irregulares.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "En la Unión Europea, este año.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Por Italia, un cincuenta y cinco por ciento menos.",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "Pero hacia España, un veintiuno por ciento más.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Y aun así, Europa endurece las reglas.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Desde junio, el Pacto de Migración y Asilo obliga a controlar a todos en la frontera.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Y qué piden los gobiernos de derecha radical?",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Meloni, en Italia, lleva la voz cantante:",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "centros fuera de la Unión para migrantes con orden de expulsión,",
+    "vel": 1.05,
+    "pausa": 0.2
+   },
+   {
+    "t": "como los que abrió en Albania.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "En junio, diecinueve líderes lo pidieron por carta.",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "También la socialdemócrata danesa Mette Frederiksen.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Y el uno de octubre, la Unión aprobó el reglamento que lo permite.",
+    "vel": 1.05,
+    "pausa": 0.25
+   },
+   {
+    "t": "Con una condición: respetar los derechos humanos.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Mándaselo a quien opina de inmigración sin estos datos.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Porque hay menos entradas, y reglas más duras.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Nadie te cuenta esto: veintinueve por ciento menos de entradas irregulares. En la Unión Europea, este año. Por Italia, un cincuenta y cinco por ciento menos. Pero hacia España, un veintiuno por ciento más. Y aun así, Europa endurece las reglas. Desde junio, el Pacto de Migración y Asilo obliga a controlar a todos en la frontera. ¿Y qué piden los gobiernos de derecha radical? Meloni, en Italia, lleva la voz cantante: centros fuera de la Unión para migrantes con orden de expulsión, como los que abrió en Albania. En junio, diecinueve líderes lo pidieron por carta. También la socialdemócrata danesa Mette Frederiksen. Y el uno de octubre, la Unión aprobó el reglamento que lo permite. Con una condición: respetar los derechos humanos. Mándaselo a quien opina de inmigración sin estos datos. Porque hay menos entradas, y reglas más duras."
+ },
+ "resaltar": [
+  "veintinueve",
+  "menos",
+  "cincuenta y cinco",
+  "España",
+  "veintiuno",
+  "endurece",
+  "Pacto",
+  "derecha radical",
+  "Meloni",
+  "Albania",
+  "diecinueve",
+  "Frederiksen",
+  "reglamento",
+  "derechos humanos",
+  "Mándaselo",
+  "reglas más duras"
+ ],
+ "musica": {
+  "giro": "Y aun así",
+  "golpe": "También la",
+  "calma": "Mándaselo",
+  "final": "Porque hay"
+ },
+ "planos": [],
+ "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE. Contado con nuestras palabras.\n\nMándaselo a quien opina de inmigración sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #Europa"
+}
