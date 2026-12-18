@@ -118,6 +118,125 @@
   "calma": "Así que",
   "final": "Mándaselo"
  },
- "planos": [],
+ "planos": [
+  {
+   "en": "Todo el mundo",
+   "recurso": "llave",
+   "props": {
+    "modo": "entra"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "se acaban",
+   "recurso": "expositor",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "El Parlamento Europeo acaba",
+   "recurso": "expositor",
+   "props": {
+    "modo": "rompe"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Hoy la norma",
+   "recurso": "escape",
+   "props": {},
+   "sonido": "maquina"
+  },
+  {
+   "en": "dejen de",
+   "recurso": "flota",
+   "props": {
+    "texto": "REGLA ACTUAL · 2035"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "El Parlamento lo baja",
+   "recurso": "flota",
+   "props": {
+    "modo": "baja",
+    "texto": "PROPUESTA DEL PARLAMENTO"
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "Parece poco",
+   "recurso": "puerta5",
+   "props": {
+    "modo": "abre"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "según el ponente",
+   "recurso": "puerta5",
+   "props": {
+    "modo": "otro",
+    "texto": "SEGÚN EL PONENTE"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "seguir matriculando",
+   "recurso": "puerta5",
+   "props": {
+    "modo": "desfile"
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "Trescientos",
+   "recurso": "votos",
+   "props": {
+    "n": 363,
+    "texto": "votos a favor",
+    "sub": "189 en contra · 102 abstenciones"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Y aquí",
+   "recurso": "obra",
+   "props": {
+    "texto": "AÚN NO ES LEY"
+   },
+   "sonido": "golpe"
+  },
+  {
+   "en": "Ahora lo negocian",
+   "recurso": "negocia",
+   "props": {},
+   "sonido": "papel"
+  },
+  {
+   "en": "Así que",
+   "recurso": "etiqueta",
+   "props": {},
+   "sonido": "corte"
+  },
+  {
+   "en": "La respuesta",
+   "recurso": "llave",
+   "props": {
+    "modo": "final",
+    "etiqueta": "¿2035?"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "llave",
+   "props": {
+    "modo": "gira",
+    "etiqueta": "¿2035?"
+   },
+   "sonido": "whoosh"
+  }
+ ],
  "pie": "Todo el mundo te ha dicho que en 2035 se acaban los coches de gasolina. El Parlamento Europeo acaba de votar otra cosa.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa"
 }

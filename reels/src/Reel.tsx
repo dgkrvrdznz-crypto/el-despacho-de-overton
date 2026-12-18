@@ -65,10 +65,10 @@ export const MarcaDeAgua: React.FC<{ total: number }> = ({ total }) => {
   return (
     <>
       <div style={{ position: 'absolute', right: 150, top: 150, opacity: 0.75 * (1 - web), filter: 'drop-shadow(0 2px 6px rgba(0,0,0,.6))' }}><Marco tam={96} /></div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', justifyContent: 'center', opacity: web, transform: `translateY(${(1 - web) * 20}px)` }}><div style={{ display: 'flex', alignItems: 'center', gap: 18, background: 'rgba(16,14,12,.62)', borderRadius: 18, padding: '10px 28px' }}>
         <Marco tam={84} />
         <span style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, color: '#EAE7DC', letterSpacing: '0.01em', textShadow: '0 3px 12px rgba(0,0,0,.7)' }}>eldespachodeoverton.es</span>
-      </div>
+      </div></div>
     </>
   );
 };

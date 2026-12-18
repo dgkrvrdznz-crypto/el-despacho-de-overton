@@ -181,6 +181,15 @@
    "sonido": "whoosh"
   },
   {
+   "en": "a tener",
+   "recurso": "hueco",
+   "props": {
+    "llena": true,
+    "texto": "FONDO DE GARANTÍA"
+   },
+   "sonido": "maquina"
+  },
+  {
    "en": "Plazo",
    "recurso": "arena",
    "props": {},
@@ -194,6 +203,15 @@
   },
   {
    "en": "Ni siquiera",
+   "recurso": "carpeta",
+   "props": {
+    "n": 2,
+    "modo": "cerrada"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "condena del",
    "recurso": "carpeta",
    "props": {
     "n": 2,
@@ -229,14 +247,14 @@
    "props": {
     "modo": "lista",
     "items": [
-     "Derecho",
      "Incumplimiento",
+     "Derecho",
      "Daño"
     ],
     "at": [
-     0,
-     0,
-     0
+     14,
+     77,
+     121
     ]
    },
    "sonido": "corte"
@@ -251,6 +269,12 @@
   },
   {
    "en": "Desde entonces",
+   "recurso": "hueco",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "la factura",
    "recurso": "facturaestado",
    "props": {},
    "sonido": "papel"
