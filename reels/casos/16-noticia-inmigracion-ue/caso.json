@@ -4,7 +4,7 @@
   "tipo": "noticia",
   "gancho_pantalla": "−29 % de entradas irregulares",
   "ficha": {
-    "fuente": "Frontex, nota de 13-11-2026 (datos provisionales enero-octubre 2026); Pacto de Migración y Asilo (se aplica desde el 12-06-2026); Consejo de la UE, adopción del Reglamento de retorno (01-10-2026); carta de 19 líderes encabezada por Meloni y Frederiksen (ANSA, 19-06-2026); decreto italiano que convierte los centros de Albania en centros de repatriación (Euronews, 29-03-2025)",
+    "fuente": "Frontex, nota de 13-11-2026 (datos provisionales enero-octubre 2026); Pacto de Migración y Asilo (se aplica desde el 12-06-2026); Consejo de la UE, adopción del Reglamento de retorno (01-10-2026); carta de 19 líderes encabezada por Meloni y Frederiksen (ANSA, 19-06-2026); decreto italiano que convierte los centros de Albania en centros de repatriación (Euronews, 29-03-2025); España: negociación PP-Vox de la investidura de Feijóo y demandas de Vox (Qué!, 17-12-2026; 101TV, 01-12-2026; elDiario.es, 17-12-2026; proyecto electoral de Vox)",
     "afirmaciones": [
       [
         "Unas 110.000 entradas irregulares detectadas en enero-octubre 2026, un 29 % menos",
@@ -47,18 +47,25 @@
         "clasificación académica habitual de Hermanos de Italia",
         "valoración atribuible",
         "en pregunta genérica, sin adjetivos en el resto"
+      ],
+      [
+        "Vox negocia la investidura de Feijóo y pide «prioridad nacional» (ayudas, vivienda pública para españoles) y «remigración» (regreso de irregulares y de extranjeros que «no contribuyan o vivan de subsidios»); sin acuerdo a 18-12-2026; Cortes el 23-12-2026",
+        "Qué! 17-12-2026; 101TV 01-12-2026; elDiario.es 17-12-2026",
+        "confirmada (prensa; documento programático aún no publicado)",
+        "«según Vox» para la parte de las ayudas; «aún no hay acuerdo»"
       ]
     ],
     "simplificaciones": [
       "«Este año» = enero-octubre 2026, datos provisionales de Frontex (se dice en pantalla).",
-      "España (investidura en curso) se deja fuera: aún no hay Gobierno."
+      "España: se cuenta como negociación en curso (Vox aspira a gobernar con el PP, aún no gobierna). Se omite la cifra de «10,43 millones» de Rocío de Meer por no tener criterio verificable.",
+      "Se quita del guion el Pacto de Migración y Asilo para dejar sitio a España (sigue en el pie)."
     ]
   },
   "voz": {
     "instrucciones": "Narrador neutral, ágil.",
     "frases": [
       {
-        "t": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la Unión.",
+        "t": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la UE.",
         "vel": 1.0,
         "pausa": 0.35
       },
@@ -68,59 +75,54 @@
         "pausa": 0.25
       },
       {
-        "t": "Pero hacia España, un veintiuno por ciento más.",
+        "t": "Hacia España, un veintiuno por ciento más.",
         "vel": 1.0,
         "pausa": 0.4
       },
       {
-        "t": "Y aun así, Europa endurece las reglas.",
+        "t": "Y aun así, las reglas se endurecen.",
         "vel": 1.0,
         "pausa": 0.35
       },
       {
-        "t": "Desde junio, el Pacto de Migración y Asilo obliga a filtrar en la frontera a quien llega de forma irregular.",
-        "vel": 1.05,
-        "pausa": 0.4
+        "t": "¿Qué piden los gobiernos de derecha radical?",
+        "vel": 1.0,
+        "pausa": 0.25
       },
       {
-        "t": "¿Y qué piden los gobiernos de derecha radical?",
+        "t": "Meloni: centros fuera de la Unión para migrantes con orden de expulsión, como los de Albania.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Diecinueve líderes lo pidieron por carta, incluida la socialdemócrata Frederiksen.",
         "vel": 1.0,
         "pausa": 0.3
       },
       {
-        "t": "Meloni lleva la voz cantante:",
+        "t": "En octubre, la UE lo permitió, si se respetan los derechos humanos.",
+        "vel": 1.0,
+        "pausa": 0.4
+      },
+      {
+        "t": "¿Y en España?",
         "vel": 1.0,
         "pausa": 0.2
       },
       {
-        "t": "centros fuera de la Unión para migrantes con orden de expulsión,",
+        "t": "Vox, que negocia la investidura de Feijóo, pide prioridad para los españoles en las ayudas,",
         "vel": 1.05,
-        "pausa": 0.2
+        "pausa": 0.15
       },
       {
-        "t": "como los que abrió en Albania.",
+        "t": "y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Aún no hay acuerdo.",
         "vel": 1.0,
         "pausa": 0.35
-      },
-      {
-        "t": "En junio, diecinueve líderes lo pidieron por carta.",
-        "vel": 1.0,
-        "pausa": 0.25
-      },
-      {
-        "t": "También la socialdemócrata danesa Mette Frederiksen.",
-        "vel": 1.0,
-        "pausa": 0.4
-      },
-      {
-        "t": "En octubre, la Unión aprobó la norma que lo permite.",
-        "vel": 1.05,
-        "pausa": 0.25
-      },
-      {
-        "t": "Con una condición: respetar los derechos humanos.",
-        "vel": 1.0,
-        "pausa": 0.4
       },
       {
         "t": "Mándaselo a quien opina sin estos datos.",
@@ -133,7 +135,7 @@
         "pausa": 0.0
       }
     ],
-    "texto": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la Unión. Por Italia, un cincuenta y cinco por ciento menos. Pero hacia España, un veintiuno por ciento más. Y aun así, Europa endurece las reglas. Desde junio, el Pacto de Migración y Asilo obliga a filtrar en la frontera a quien llega de forma irregular. ¿Y qué piden los gobiernos de derecha radical? Meloni lleva la voz cantante: centros fuera de la Unión para migrantes con orden de expulsión, como los que abrió en Albania. En junio, diecinueve líderes lo pidieron por carta. También la socialdemócrata danesa Mette Frederiksen. En octubre, la Unión aprobó la norma que lo permite. Con una condición: respetar los derechos humanos. Mándaselo a quien opina sin estos datos. Porque hay menos entradas, y reglas más duras."
+    "texto": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la UE. Por Italia, un cincuenta y cinco por ciento menos. Hacia España, un veintiuno por ciento más. Y aun así, las reglas se endurecen. ¿Qué piden los gobiernos de derecha radical? Meloni: centros fuera de la Unión para migrantes con orden de expulsión, como los de Albania. Diecinueve líderes lo pidieron por carta, incluida la socialdemócrata Frederiksen. En octubre, la UE lo permitió, si se respetan los derechos humanos. ¿Y en España? Vox, que negocia la investidura de Feijóo, pide prioridad para los españoles en las ayudas, y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. Aún no hay acuerdo. Mándaselo a quien opina sin estos datos. Porque hay menos entradas, y reglas más duras."
   },
   "resaltar": [
     "veintinueve",
@@ -141,21 +143,23 @@
     "cincuenta y cinco",
     "España",
     "veintiuno",
-    "endurece",
-    "Pacto",
+    "endurecen",
     "derecha radical",
     "Meloni",
     "Albania",
-    "diecinueve",
+    "Diecinueve",
     "Frederiksen",
     "octubre",
     "derechos humanos",
+    "Vox",
+    "remigración",
+    "acuerdo",
     "Mándaselo",
     "reglas más duras"
   ],
   "musica": {
     "giro": "Y aun así",
-    "golpe": "También la",
+    "golpe": "Y en España",
     "calma": "Mándaselo",
     "final": "Porque hay"
   },
@@ -184,7 +188,7 @@
       "sonido": "maquina"
     },
     {
-      "en": "en la Unión",
+      "en": "en la UE",
       "recurso": "paleta",
       "props": {
         "cabecera": "UNIÓN EUROPEA",
@@ -207,7 +211,7 @@
       "sonido": "whoosh"
     },
     {
-      "en": "Pero hacia",
+      "en": "Hacia España",
       "recurso": "ruta",
       "props": {
         "modo": "espana",
@@ -225,23 +229,7 @@
       "sonido": "golpe"
     },
     {
-      "en": "Desde junio",
-      "recurso": "escaner",
-      "props": {
-        "texto": "PACTO DE MIGRACIÓN Y ASILO"
-      },
-      "sonido": "maquina"
-    },
-    {
-      "en": "obliga a",
-      "recurso": "escaner",
-      "props": {
-        "texto": "FILTRO EN LA FRONTERA"
-      },
-      "sonido": "corte"
-    },
-    {
-      "en": "Y qué piden",
+      "en": "Qué piden",
       "recurso": "atril",
       "props": {},
       "sonido": "corte"
@@ -264,7 +252,7 @@
       "sonido": "whoosh"
     },
     {
-      "en": "como los que",
+      "en": "como los de",
       "recurso": "centrofuera",
       "props": {
         "texto": "Albania"
@@ -272,13 +260,13 @@
       "sonido": "papel"
     },
     {
-      "en": "En junio",
+      "en": "Diecinueve líderes",
       "recurso": "carta",
       "props": {},
       "sonido": "papel"
     },
     {
-      "en": "También la",
+      "en": "incluida la",
       "recurso": "carta",
       "props": {
         "destaca": true,
@@ -295,13 +283,91 @@
       "sonido": "sello"
     },
     {
-      "en": "Con una condición",
+      "en": "si se respetan",
       "recurso": "centrofuera",
       "props": {
         "modo": "condicion",
         "texto": "Derechos humanos"
       },
       "sonido": "acorde"
+    },
+    {
+      "en": "Y en España",
+      "recurso": "atril",
+      "props": {
+        "bandera": "es",
+        "texto": "ESPAÑA · INVESTIDURA EN JUEGO"
+      },
+      "sonido": "golpe"
+    },
+    {
+      "en": "pide prioridad",
+      "recurso": "propuesta",
+      "props": {
+        "titulo": "Lo que pide Vox al PP",
+        "n": 1,
+        "items": [
+          {
+            "t": "Prioridad nacional",
+            "sub": "Para los españoles en las ayudas"
+          },
+          {
+            "t": "Remigración",
+            "sub": "Regreso de extranjeros en situación irregular"
+          }
+        ]
+      },
+      "sonido": "papel"
+    },
+    {
+      "en": "y remigración",
+      "recurso": "propuesta",
+      "props": {
+        "titulo": "Lo que pide Vox al PP",
+        "n": 2,
+        "items": [
+          {
+            "t": "Prioridad nacional",
+            "sub": "Para los españoles en las ayudas"
+          },
+          {
+            "t": "Remigración",
+            "sub": "Regreso de extranjeros en situación irregular"
+          }
+        ]
+      },
+      "sonido": "corte"
+    },
+    {
+      "en": "según Vox",
+      "recurso": "propuesta",
+      "props": {
+        "titulo": "Lo que pide Vox al PP",
+        "n": 2,
+        "items": [
+          {
+            "t": "Prioridad nacional",
+            "sub": "Para los españoles en las ayudas"
+          },
+          {
+            "t": "Remigración",
+            "sub": "Y, según Vox, de quien vive de ayudas"
+          }
+        ]
+      },
+      "sonido": "corte"
+    },
+    {
+      "en": "Aún no hay",
+      "recurso": "paleta",
+      "props": {
+        "cabecera": "INVESTIDURA · ESPAÑA",
+        "filas": [
+          "PENDIENTE"
+        ],
+        "pie": "Cortes: 23-12-2026"
+      },
+      "sonido": "maquina"
     },
     {
       "en": "Mándaselo",
@@ -322,5 +388,5 @@
       "sonido": "maquina"
     }
   ],
-  "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE. Contado con nuestras palabras.\n\nMándaselo a quien opina de inmigración sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #Europa"
+  "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\n¿Y en España? Vox, que negocia con el PP la investidura de Alberto Núñez Feijóo, pide «prioridad nacional» para los españoles en las ayudas y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. A 18 de diciembre no hay acuerdo; las Cortes se constituyen el 23.\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE; para España, información publicada por Qué!, 101TV y elDiario.es. Contado con nuestras palabras.\n\nMándaselo a quien opina sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #España"
 }

@@ -1895,7 +1895,9 @@ const Atril: React.FC<RecursoProps> = ({ p }) => {
   const f = useCurrentFrame(); const k = ease(f, 4, 12);
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(180deg,#EEF0F2,#D8DCE0)' }}>
-      {[0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: 300 + i * 160, top: 330, width: 160, height: 250, background: ['#009246', '#F1F2F1', '#CE2B37'][i], opacity: p.bandera ? 0.85 * k : 0 }} />)}
+      {p.bandera === 'es'
+        ? [0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: 300, top: [330, 392, 518][i], width: 480, height: [62, 126, 62][i], background: i === 1 ? '#F1BF00' : '#AA151B', opacity: 0.85 * k }} />)
+        : [0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: 300 + i * 160, top: 330, width: 160, height: 250, background: ['#009246', '#F1F2F1', '#CE2B37'][i], opacity: p.bandera ? 0.85 * k : 0 }} />)}
       <svg width={1080} height={1920} style={{ position: 'absolute' }}>
         <path d="M380 1100 L420 700 L660 700 L700 1100Z" fill="#5a3b22" /><rect x={400} y={670} width={280} height={40} rx={8} fill="#6B4A2E" />
         <line x1={540} y1={670} x2={540} y2={560} stroke="#2b2f35" strokeWidth={10} /><rect x={520} y={510} width={40} height={70} rx={20} fill="#2b2f35" />
@@ -1963,8 +1965,24 @@ const Avion: React.FC<RecursoProps> = () => {
   );
 };
 
+const Propuesta: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const items = (p.items as { t: string; sub: string }[]) || []; const n = (p.n as number) || items.length;
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg,#F3EFE6,#E4DED2)' }}>
+      <div style={{ position: 'absolute', left: 90, top: 290, width: 720, height: 830, background: '#FFFDF8', boxShadow: '0 30px 60px rgba(0,0,0,.16)', padding: '50px 54px', boxSizing: 'border-box', transform: `rotate(-1.5deg) translateY(${ease(f, 0, 8, 200, 0)}px)` }}>
+        <div style={{ fontFamily: 'Geist Mono', fontSize: 32, color: '#6e6457', borderBottom: '3px solid #1c1714', paddingBottom: 14 }}>{p.titulo as string}</div>
+        {items.slice(0, n).map((it, i) => { const nuevoItem = i === n - 1; const o = nuevoItem ? ease(f, 4, 10) : 1; return (
+          <div key={i} style={{ marginTop: 56, opacity: nuevoItem ? o : 0.45, transform: `translateX(${nuevoItem ? (1 - o) * 60 : 0}px)` }}>
+            <div style={{ fontFamily: 'Instrument Serif', fontSize: 84, lineHeight: 1, color: '#1c1714' }}>«{it.t}»</div>
+            <div style={{ fontFamily: 'Outfit', fontWeight: 600, fontSize: 40, lineHeight: 1.25, color: '#5b5247', marginTop: 16 }}>{it.sub}</div>
+          </div>); })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
-  paleta: Paleta, ruta: Ruta, libro: Libro, escaner: Escaner, atril: Atril, centrofuera: CentroFuera, carta: Carta, reglamento: Reglamento, avion: Avion,
+  paleta: Paleta, ruta: Ruta, libro: Libro, escaner: Escaner, atril: Atril, centrofuera: CentroFuera, carta: Carta, reglamento: Reglamento, avion: Avion, propuesta: Propuesta,
   llave: Llave, expositor: Expositor, escape: Escape, flota: Flota, puerta5: PuertaCinco, votos: ContadorVotos, obra: Obra, negocia: Negocia, etiqueta: Etiqueta,
   persiana: Persiana, nominacerca: NominaCerca, alquiler: Alquiler, trabajador: Trabajador, carpeta: Carpeta, hueco: Hueco, arena: Arena, porton: Porton, demanda: Demanda, lacre: Lacre, facturaestado: FacturaEstado,
   recibo: Recibo, ventana: Ventana, sillas: Sillas, martillo: Martillo, hojas: Hojas, envio: SobreEnvio,

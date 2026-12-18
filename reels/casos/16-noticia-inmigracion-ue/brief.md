@@ -22,7 +22,7 @@ Rótulo en pantalla: «−29 % de entradas irregulares».
 - Carta de 19-06-2026 de 19 líderes encabezada por Meloni y Frederiksen pidiendo «soluciones innovadoras» como centros en terceros países: ANSA y comunicados de los gobiernos.
 - Centros de Albania reconvertidos en centros de repatriación (decreto italiano de 28-03-2025).
 - Reglamento de retorno adoptado por el Consejo el 01-10-2026: permite «centros de retorno» en terceros países mediante acuerdos que respeten los derechos humanos y la no devolución: Consejo de la UE.
-- Fuera del vídeo a propósito: España (investidura PP-Vox en curso tras el 29-11-2026, aún no es gobierno) y Hungría (ya gobierna Péter Magyar).
+- España añadida el 18-12 a petición de Bitan: Vox negocia la investidura de Feijóo y pide «prioridad nacional» y «remigración»; sin acuerdo (Qué! y elDiario.es 17-12, 101TV 01-12). Se quita del guion el Pacto (queda en el pie). Hungría fuera (ya gobierna Péter Magyar).
 
 ## Neutralidad
 Se citan gobiernos de distinto signo (Meloni y la socialdemócrata Frederiksen) y la condición de derechos humanos. Sin adjetivos valorativos. «Derecha radical» es la denominación habitual en prensa europea para Hermanos de Italia.
