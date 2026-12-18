@@ -1,9 +1,9 @@
-Duración: 42.8 s · motor: google
+Duración: 42.0 s · motor: google
 Palabras: 128 · diferencias detectadas: 7
   guion «dos mil treinta y cinco» → se oye «2035»
   guion «CO₂:» → se oye «CO2,»
   guion «cien por cien.» → se oye «100%.»
-  guion «noventa y cinco.» → se oye «95%.»
+  guion «noventa y cinco.» → se oye «95.»
   guion «cinco por ciento» → se oye «5 %»
   guion «Trescientos sesenta y tres» → se oye «363»
   guion «dos mil treinta y cinco?» → se oye «2035?»
