@@ -1,0 +1,4 @@
+Duración: 46.3 s · motor: google · modo: continuo
+Palabras: 130 · diferencias detectadas: 2
+  guion «Francovich,» → se oye «Frankovic,»
+  guion «Francovich» → se oye «Frankovic»
