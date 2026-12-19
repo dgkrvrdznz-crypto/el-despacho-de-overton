@@ -14,6 +14,7 @@ export type EscenaSpec = {
   trans?: Transicion;               // cómo ENTRA la escena
   beats?: Record<string, string>;   // subestados: nombre → ancla (se resuelven a fotogramas relativos)
   props?: Record<string, any>;
+  sonidos?: { en: string | number; s: string; v?: number }[]; // efectos: en = beat o segundos desde el inicio de la escena
 };
 
 export type CasoExplicador = {

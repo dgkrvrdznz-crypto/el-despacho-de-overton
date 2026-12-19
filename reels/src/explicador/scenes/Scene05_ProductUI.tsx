@@ -8,7 +8,41 @@ import { C, T, SOMBRA, R, ACENTO } from '../theme/tokens';
 import { entra, tween, clamp } from '../animations/easing';
 import { ImpactFX } from '../components/ImpactFX';
 
-export const Scene05_ProductUI: React.FC<EscenaProps> = ({ dur, beats, p, fps, preset }) => {
+const Ico: React.FC<{ k: string }> = ({ k }) => (
+  <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    {k === 'avion' && <path d="M21 15.5v-2l-8-5V3.6a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="#fff" stroke="none" />}
+    {k === 'datos' && <path d="M7 20V9M12 20V4M17 20v-7M7 9l-3 3M7 9l3 3" />}
+    {k === 'wifi' && <path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19h.01" />}
+    {k === 'bt' && <path d="M7 7l10 10-5 4V3l5 4L7 17" />}
+  </svg>
+);
+// Modo 'avion': ajustes rápidos del móvil con el interruptor de modo avión que se activa.
+const Avion: React.FC<EscenaProps> = ({ dur, p, fps }) => {
+  const f = useCurrentFrame(); const tOn = Math.round(fps * 0.5); const on = tween(f, tOn, tOn + 8);
+  return (
+    <AbsoluteFill>
+      <CameraRig keys={[{ t: 0, scale: 1.25, y: 120 }, { t: dur, scale: 1.05, y: 0 }]}>
+        <PhoneMockup x={295} y={460} w={470} tiltX={6} pantalla="#11151f">
+          <div style={{ position: 'absolute', left: 26, right: 26, top: 80, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+            {([['avion', 'Modo avión', true], ['datos', 'Datos móviles', false], ['wifi', 'Wifi', false], ['bt', 'Bluetooth', false]] as [string, string, boolean][]).map(([ic, t, main], k) => {
+              const act = main ? on > 0.5 : !(on > 0.5) && k === 1;
+              return <div key={t as string} style={{ height: 170, borderRadius: 34, background: act ? (main ? '#F5A524' : '#2EC27E') : '#262c3a', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 24px', transform: main ? `scale(${1 + 0.08 * Math.sin(Math.min(1, on) * Math.PI)})` : 'none' }}>
+                <Ico k={ic} />
+                <div style={{ fontFamily: T.ui, fontWeight: 700, fontSize: 26, color: '#fff', marginTop: 8 }}>{t}</div>
+              </div>;
+            })}
+          </div>
+          <div style={{ position: 'absolute', left: 26, right: 26, top: 500, fontFamily: T.ui, fontWeight: 700, fontSize: 28, color: '#aab3c2', textAlign: 'center', opacity: on }}>{p.estado || 'Sin conexión a la red del barco o del avión'}</div>
+        </PhoneMockup>
+      </CameraRig>
+      <ImpactFX en={tOn} x={420} y={640} color="#F5A524" />
+    </AbsoluteFill>
+  );
+};
+
+export const Scene05_ProductUI: React.FC<EscenaProps> = (props) => props.p.modo === 'avion' ? <Avion {...props} /> : <Marcador {...props} />;
+
+const Marcador: React.FC<EscenaProps> = ({ dur, beats, p, fps, preset }) => {
   const f = useCurrentFrame(); const ac = ACENTO[preset];
   const num: string = p.numero || '112';
   const tTec = beats.teclea ?? 14;

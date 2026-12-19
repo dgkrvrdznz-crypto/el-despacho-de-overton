@@ -9,19 +9,20 @@ import { ImpactFX } from '../components/ImpactFX';
 
 export const Scene04_ComparisonData: React.FC<EscenaProps> = ({ dur, beats, p, fps, preset }) => {
   const f = useCurrentFrame(); const ac = ACENTO[preset];
-  const t2 = beats.contador ?? Math.round(dur * 0.45);
+  const parte: 'ambas' | 'medidor' | 'contador' = p.parte || 'ambas';
+  const t2 = parte === 'contador' ? -10 : parte === 'medidor' ? dur + 100 : beats.contador ?? Math.round(dur * 0.45);
   const tope = p.tope ?? 50;
   // Parte 1: medidor
   const g = entra(f, fps, 0); const aguja = interpolate(f, [8, 34, 44], [-80, 52, 44], { ...clamp, easing: easeInOutCubic });
   const sale = tween(f, t2 - 8, t2 + 6, 0, 1, easeInOutCubic);
   // Parte 2: contador
-  const tFin = t2 + Math.round(1.6 * fps);
-  const eur = Math.round(interpolate(f, [t2 + 4, tFin], [0, tope], { ...clamp, easing: Easing2 }));
+  const tLlega = beats.llega ?? t2 + Math.round(1.6 * fps); const tFin = beats.corte ?? tLlega;
+  const eur = Math.round(interpolate(f, [Math.max(0, t2 + 4), tLlega], [0, tope], { ...clamp, easing: Easing2 }));
   const corte = f >= tFin; const sh = shake(f, tFin, 9, 12);
   const sw = tween(f, tFin, tFin + 8);
   return (
     <AbsoluteFill>
-      <CameraRig keys={[{ t: 0, scale: 1.1, y: 40 }, { t: t2 - 8, scale: 1.0, y: 0 }, { t: t2 + 10, scale: 1.0, y: 0 }, { t: dur, scale: 1.08, y: -40 }]}>
+      <CameraRig keys={parte === 'ambas' ? [{ t: 0, scale: 1.1, y: 40 }, { t: t2 - 8, scale: 1.0, y: 0 }, { t: t2 + 10, scale: 1.0, y: 0 }, { t: dur, scale: 1.08, y: -40 }] : [{ t: 0, scale: 1.14, y: 50 }, { t: dur, scale: 1.0, y: -10 }]}>
         {/* Medidor */}
         <div style={{ position: 'absolute', left: 0, width: 1080, top: 560, height: 700, opacity: 1 - sale, transform: `translateY(${-sale * 300}px) scale(${g})` }}>
           <svg width={1080} height={700} viewBox="0 0 1080 700">
@@ -39,7 +40,7 @@ export const Scene04_ComparisonData: React.FC<EscenaProps> = ({ dur, beats, p, f
         {f >= t2 - 4 && (
           <div style={{ position: 'absolute', inset: 0, transform: `translate(${sh.x}px, ${sh.y}px)` }}>
             {Array.from({ length: 14 }).map((_, i) => {
-              const t = t2 + 4 + i * 3; const k = f - t; if (k < 0) return null;
+              const t = Math.max(0, t2 + 4) + i * 3; const k = f - t; if (k < 0) return null;
               const y = Math.min(1180 - (i % 7) * 22, 420 + k * k * 1.6); const x = 130 + (i >= 7 ? 170 : 0) + (rnd(i) - 0.5) * 16;
               return <div key={i} style={{ position: 'absolute', left: x, top: y, width: 150, height: 40, borderRadius: '50%', background: `linear-gradient(${C.ambar2}, #c9a227)`, border: '3px solid #a88516', boxShadow: '0 4px 6px rgba(0,0,0,.2)' }} />;
             })}
@@ -51,7 +52,7 @@ export const Scene04_ComparisonData: React.FC<EscenaProps> = ({ dur, beats, p, f
               </div>
               <div style={{ fontFamily: T.mono, fontWeight: 700, fontSize: 24, color: corte ? C.rojo : C.tinta2 }}>{corte ? 'DATOS: CORTE' : 'DATOS'}</div>
             </div>
-            {corte && <div style={{ position: 'absolute', left: 130, top: 1290, background: C.tinta, color: C.tintaClara, borderRadius: R.pill, padding: '14px 30px', fontFamily: T.ui, fontWeight: 700, fontSize: 34, transform: `scale(${entra(f, fps, tFin + 14, 'leve')})` }}>{p.pregunta || '¿Seguir?  Tú decides'}</div>}
+            {f >= (beats.pregunta ?? tFin + 14) && <div style={{ position: 'absolute', left: 130, top: 1290, background: C.tinta, color: C.tintaClara, borderRadius: R.pill, padding: '14px 30px', fontFamily: T.ui, fontWeight: 700, fontSize: 34, transform: `scale(${entra(f, fps, beats.pregunta ?? tFin + 14, 'leve')})` }}>{p.pregunta || '¿Seguir?  Tú decides'}</div>}
           </div>
         )}
         <ImpactFX en={tFin} x={700} y={1140} color={C.rojo} />

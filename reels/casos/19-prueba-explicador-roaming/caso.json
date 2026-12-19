@@ -144,7 +144,14 @@
    "props": {
     "modo": "gancho",
     "foco": "Andorra"
-   }
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "golpe",
+     "v": 0.4
+    }
+   ]
   },
   {
    "en": "En la Unión",
@@ -154,9 +161,15 @@
     "metrica": "cuesta lo mismo"
    },
    "props": {
-    "modo": "red",
-    "eee": false
-   }
+    "modo": "red"
+   },
+   "sonidos": [
+    {
+     "en": "metrica",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ]
   },
   {
    "en": "Llamadas",
@@ -164,8 +177,7 @@
    "preset": "geo_metrics",
    "trans": "barrido",
    "beats": {
-    "calendario": "garantizado",
-    "extra": "Vale también"
+    "calendario": "garantizado"
    },
    "props": {
     "categorias": [
@@ -179,25 +191,96 @@
      2027,
      2032
     ],
-    "meta": 2032,
-    "extra": [
-     "Noruega",
-     "Islandia",
-     "Liechtenstein"
-    ],
-    "extraTitulo": "TAMBIÉN EN"
-   }
+    "meta": 2032
+   },
+   "sonidos": [
+    {
+     "en": 0.45,
+     "s": "golpes",
+     "v": 0.3
+    },
+    {
+     "en": 3.3,
+     "s": "sello",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Vale también",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "trans": "zoom",
+   "props": {
+    "modo": "eee"
+   },
+   "sonidos": [
+    {
+     "en": 0.4,
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
   },
   {
    "en": "Pero Andorra",
    "tipo": "hook_map",
    "preset": "institutional_map",
    "beats": {
-    "etiqueta": "ahí depende"
+    "etiqueta": "no están"
    },
    "props": {
     "modo": "fuera"
-   }
+   },
+   "sonidos": [
+    {
+     "en": 0.12,
+     "s": "mazo",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "ahí depende",
+   "tipo": "tactile",
+   "preset": "postal_dossier",
+   "trans": "barrido",
+   "beats": {
+    "sello": "puede salir caro"
+   },
+   "props": {
+    "modo": "recibo",
+    "cabecera": "ROAMING",
+    "sub": "FUERA DE LA UE",
+    "lineas": [
+     [
+      "Llamadas",
+      "? €"
+     ],
+     [
+      "Mensajes",
+      "? €"
+     ],
+     [
+      "Datos",
+      "? €"
+     ]
+    ],
+    "total": "¿? €",
+    "sello": "SEGÚN TU COMPAÑÍA"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "sello",
+     "s": "sello",
+     "v": 0.55
+    }
+   ]
   },
   {
    "en": "Ojo también",
@@ -205,32 +288,85 @@
    "preset": "postal_dossier",
    "trans": "barrido",
    "beats": {
-    "sello": "dejan de aplicarse",
-    "nota": "Modo avión"
+    "sello": "dejan de aplicarse"
    },
    "props": {
     "uno": "Avión",
     "dos": "Barco",
     "tres": "satélite",
-    "sello": "SIN NORMAS UE",
-    "nota": "Modo avión ✈"
-   }
+    "sello": "SIN NORMAS UE"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.5
+    },
+    {
+     "en": 0.2,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "sello",
+     "s": "sello",
+     "v": 0.55
+    }
+   ]
+  },
+  {
+   "en": "Modo avión",
+   "tipo": "product_ui",
+   "preset": "institutional_map",
+   "props": {
+    "modo": "avion"
+   },
+   "sonidos": [
+    {
+     "en": 0.5,
+     "s": "corte",
+     "v": 0.5
+    }
+   ]
   },
   {
    "en": "Si tu tarifa",
    "tipo": "comparison",
    "preset": "geo_metrics",
    "trans": "barrido",
+   "props": {
+    "parte": "medidor",
+    "medidor": "Tarifa ilimitada",
+    "zona": "USO RAZONABLE"
+   }
+  },
+  {
+   "en": "Y si los cargos",
+   "tipo": "comparison",
+   "preset": "geo_metrics",
    "beats": {
-    "contador": "Y si los cargos"
+    "llega": "euros",
+    "corte": "te cortan",
+    "pregunta": "salvo que"
    },
    "props": {
-    "medidor": "Tarifa ilimitada",
-    "zona": "USO RAZONABLE",
+    "parte": "contador",
     "tope": 50,
     "contador": "de cargos extra",
     "pregunta": "¿Seguir? Tú decides"
-   }
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "corte",
+     "s": "corte",
+     "v": 0.6
+    }
+   ]
   },
   {
    "en": "Ah, y llamar",
@@ -240,12 +376,20 @@
     "numero": "112",
     "aviso": "Bienvenido. Emergencias: 112, gratis.",
     "pill": "Gratis en toda la UE"
-   }
+   },
+   "sonidos": [
+    {
+     "en": 0.25,
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
   },
   {
    "en": "Mándaselo",
    "tipo": "outro",
    "preset": "postal_dossier",
+   "trans": "barrido",
    "props": {
     "frase": [
      "Europa, contada claro.",
@@ -253,7 +397,14 @@
     ],
     "dominio": "eldespachodeoverton.es",
     "usuario": "eldespachodeoverton"
-   }
+   },
+   "sonidos": [
+    {
+     "en": 0.35,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
   }
  ]
 }

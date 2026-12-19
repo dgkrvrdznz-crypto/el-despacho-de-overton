@@ -70,6 +70,11 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
             <BackgroundLayer tipo={fondoDe(e)} />
             <S dur={dur} beats={beats} p={e.props || {}} preset={e.preset} fps={fps} />
             {e.trans === 'barrido' && <Barrido color={FONDO[fondoDe(e)].oscuro ? C.ambar2 : C.navy} />}
+            {i > 0 && (e.trans === 'barrido' || e.trans === 'zoom') && <Audio src={staticFile('sonidos/whoosh.wav')} volume={0.35} />}
+            {(e.sonidos || []).map((so, j) => {
+              const at = typeof so.en === 'number' ? Math.round(so.en * fps) : beats[so.en] ?? 0;
+              return <Sequence key={j} from={Math.max(0, at)} layout="none"><Audio src={staticFile(`sonidos/${so.s}.wav`)} volume={so.v ?? 0.45} /></Sequence>;
+            })}
           </Sequence>
         );
       })}
