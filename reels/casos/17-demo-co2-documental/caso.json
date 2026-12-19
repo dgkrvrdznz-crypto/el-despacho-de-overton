@@ -127,37 +127,33 @@
  "planos": [
   {
    "en": "Te vas",
-   "medio": "concesionario-3.jpg",
+   "medio": "showroom.mp4",
    "titular": {
     "t": "¿COCHE NUEVO?",
     "estilo": "impacto",
     "y": 620
    },
-   "trans": "corte",
-   "paralaje": true
+   "trans": "corte"
   },
   {
    "en": "Espera",
-   "medio": "llaves-3.jpg",
-   "mov": "acercar",
-   "trans": "latigo",
+   "medio": "parking-nuevos.mp4",
+   "trans": "corte",
    "sonido": "whoosh"
   },
   {
    "en": "El Parlamento Europeo",
-   "medio": "pleno-1.jpg",
-   "paralaje": true,
+   "medio": "hemiciclo-abre.mp4",
    "titular": {
     "t": "ESTRASBURGO · 15-12-2026",
     "estilo": "etiqueta",
     "y": 360
    },
-   "trans": "flash"
+   "trans": "corte"
   },
   {
    "en": "suavizar",
-   "medio": "escape-1.jpg",
-   "mov": "der",
+   "medio": "trafico.mp4",
    "trans": "corte"
   },
   {
@@ -165,6 +161,16 @@
    "medio": "contaminacion-2.jpg",
    "paralaje": true,
    "grade": "frio",
+   "titular": {
+    "t": "LEY ACTUAL",
+    "estilo": "etiqueta",
+    "y": 360
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "los coches nuevos",
+   "medio": "vw-sale.mp4",
    "trans": "corte"
   },
   {
@@ -178,12 +184,11 @@
     "suf": " %",
     "pie": "menos CO₂ en 2035 (ley actual)"
    },
-   "trans": "zoom"
+   "trans": "corte"
   },
   {
    "en": "El Parlamento quiere",
-   "medio": "atasco-3.jpg",
-   "paralaje": true,
+   "medio": "hemiciclo-voto.mp4",
    "cifra": {
     "de": 100,
     "a": 95,
@@ -191,64 +196,57 @@
     "pie": "lo que propone el Parlamento",
     "color": "#FFD400"
    },
-   "trans": "latigo",
+   "trans": "corte",
    "sonido": "golpe"
   },
   {
    "en": "Parece poco",
-   "medio": "atasco-4.jpg",
+   "medio": "atasco-3.jpg",
    "mov": "alejar",
-   "titular": {
-    "t": "PARECE POCO",
-    "estilo": "etiqueta",
-    "y": 360
-   },
    "trans": "corte"
   },
   {
    "en": "según el ponente",
-   "medio": "salini-1.jpg",
-   "encuadre": "tarjeta",
-   "rotulo": {
-    "nombre": "Massimiliano Salini",
-    "cargo": "Eurodiputado, ponente del texto"
-   },
-   "trans": "corte",
+   "medio": "salini-pleno.mp4",
    "foco": [
     0.5,
-    0.3
-   ]
+    0.4
+   ],
+   "rotulo": {
+    "nombre": "Massimiliano Salini",
+    "cargo": "Ponente (PPE, Italia) · Pleno, 15-12-2026"
+   },
+   "trans": "corte"
   },
   {
    "en": "seguir matriculando",
-   "medio": "fabrica-3.jpg",
-   "paralaje": true,
+   "medio": "vw-linea.mp4",
    "titular": {
     "t": "COMBUSTIÓN, TAMBIÉN",
     "estilo": "impacto",
     "y": 560
    },
-   "trans": "flash"
+   "trans": "corte"
   },
   {
    "en": "Trescientos",
-   "medio": "parlamento.jpg",
-   "grade": "noche",
-   "mov": "izq",
-   "cifra": {
-    "de": 0,
-    "a": 363,
-    "suf": "",
-    "pie": "a favor · 189 en contra · 102 abstenciones"
+   "medio": "voto-pantalla.mp4",
+   "desde": 2.3,
+   "encuadre": "tarjeta",
+   "titular": {
+    "t": "RESULTADO OFICIAL DE LA VOTACIÓN",
+    "estilo": "etiqueta",
+    "y": 220
    },
-   "trans": "zoom"
+   "trans": "corte",
+   "foco": [
+    0.28,
+    0.5
+   ]
   },
   {
    "en": "trampa",
-   "trans": "flash",
-   "sonido": "golpe",
    "medio": "pleno-1.jpg",
-   "grade": "noche",
    "mov": "acercar",
    "proceso": {
     "titulo": "¿Ya es ley? Todavía no.",
@@ -287,24 +285,24 @@
      }
     ],
     "sello": "AÚN NO ES LEY"
-   }
+   },
+   "trans": "corte",
+   "sonido": "golpe"
   },
   {
    "en": "Así que",
-   "medio": "electrico-1.jpg",
-   "paralaje": true,
+   "medio": "carga-led.mp4",
    "trans": "corte"
   },
   {
    "en": "mándale esto",
-   "medio": "atasco-1.jpg",
-   "mov": "acercar",
+   "medio": "coche-rojo.mp4",
    "titular": {
     "t": "MÁNDASELO",
     "estilo": "impacto",
     "y": 620
    },
-   "trans": "zoom"
+   "trans": "corte"
   }
  ],
  "pie": "Nadie te cuenta esto: el fin de los coches de gasolina en 2035 ya no es del 100 %. El Parlamento Europeo acaba de votar suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa",
@@ -319,5 +317,6 @@
  },
  "musica": {
   "_": "banda.py"
- }
+ },
+ "_montaje": "Transiciones: corte seco (montaje de informativo); el énfasis lo ponen la música y los gráficos, no los efectos."
 }

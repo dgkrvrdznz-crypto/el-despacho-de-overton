@@ -234,9 +234,12 @@ const Documento: React.FC<{ d: NonNullable<PlanoDoc['documento']>; acento: strin
 
 const CreditoFoto: React.FC<{ c?: Credito }> = ({ c }) => {
   if (!c) return null;
+  const ue = (c.autor || '').startsWith('© Unión Europea');
   const fuente = (c.fuente || '').replace(/^Openverse \/ /, '').replace('wikimedia', 'Wikimedia Commons').replace('flickr', 'Flickr');
-  const txt = [c.autor && c.autor.slice(0, 40), fuente, c.licencia].filter(Boolean).join(' · ');
-  return <div style={{ position: 'absolute', left: 60, top: 1452, fontFamily: 'Outfit', fontWeight: 500, fontSize: 24, color: 'rgba(255,255,255,.78)', textShadow: '0 1px 4px rgba(0,0,0,.9)', maxWidth: 760, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Foto: {txt}</div>;
+  const autor = (c.autor || '').replace(/\s*Photo portfolio/i, '').replace(/\s*\(.*?\)\s*$/, '').slice(0, 40);
+  const txt = ue ? c.autor : [autor, fuente, c.licencia].filter(Boolean).join(' · ');
+  const tipo = /\.mp4$/i.test(c.archivo || '') ? 'Vídeo' : 'Foto';
+  return <div style={{ position: 'absolute', left: 60, top: 1452, fontFamily: 'Outfit', fontWeight: 500, fontSize: 24, color: 'rgba(255,255,255,.78)', textShadow: '0 1px 4px rgba(0,0,0,.9)', maxWidth: 760, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tipo}: {txt}</div>;
 };
 
 // Transiciones: corte por defecto; las demás solo donde hay motivo (giro, cambio de lugar o de tiempo)
