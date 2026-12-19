@@ -58,6 +58,7 @@ def main(cid):
     N = int(dur * SR); L = np.zeros(N); R = np.zeros(N)
     giro = ancla(ps['palabras'], cfg['giro']) if cfg.get('giro') else None
     golpes = [t for t in (ancla(ps['palabras'], g) for g in cfg.get('golpes', [])) if t is not None]
+    animado = cfg.get('estilo') == 'animado'  # más pulso: bajo sincopado, palmas en 2 y 4, arpegio
     rng = np.random.default_rng(7)
 
     def pon(x, t, gan=1.0, pan=0.0):
@@ -77,9 +78,11 @@ def main(cid):
         x = filtro(x, 900 + 500 * (k % 2)) * env(n, 0.5, 0.6) * 0.045
         pon(x, t, pan=-0.3); pon(np.roll(x, 900), t, pan=0.3)
         # bajo: corcheas con «sidechain» (baja en cada negra)
+        patron = [0, None, 12, 0, None, 0, 12, None] if animado else [0] * 8  # semitonos sobre la raíz (None = silencio)
         for c in range(8):
+            if patron[c] is None: continue
             nb = int(beat / 2 * SR)
-            fb = hz(tonica + raiz - 24)
+            fb = hz(tonica + raiz - 24 + patron[c])
             b = (np.sin(2 * np.pi * fb * np.arange(nb) / SR) + 0.3 * np.sin(4 * np.pi * fb * np.arange(nb) / SR)) * env(nb, 0.005, 0.12) * 0.22
             pon(b, t + c * beat / 2)
         k += 1; t += compas
@@ -97,6 +100,23 @@ def main(cid):
     t = compas
     while t < dur - 3:
         pon(kick, t); t += beat
+    if animado:
+        # palmas (ruido filtrado con doble ataque) en los tiempos 2 y 4
+        npal = int(0.18 * SR); tp = np.arange(npal) / SR
+        palma = filtro(rng.standard_normal(npal), [900, 5000], 'band') * (np.exp(-tp * 40) + 0.6 * np.exp(-np.maximum(tp - 0.012, 0) * 30) * (tp > 0.012))
+        t = 2 * compas + beat
+        while t < dur - 3:
+            pon(palma, t, 0.14); t += 2 * beat
+        # arpegio brillante en semicorcheas a partir del compás 3 (notas del acorde, eco a la derecha)
+        t = 2 * compas; k = 0
+        while t < dur - 3.5:
+            raiz, triada = PROG[int(t // compas) % 4]
+            nota = tonica + raiz + [0, 7, 12, 7, 3 if triada[1] == 3 else 4, 7, 12, 15][k % 8]
+            na = int(beat / 4 * SR * 0.9)
+            x = (saw(hz(nota), na) + 0.5 * saw(hz(nota) * 2.002, na))
+            x = filtro(x, 2600) * env(na, 0.003, 0.08) * 0.035
+            pon(x, t, pan=-0.2); pon(x * 0.45, t + 3 * beat / 4, pan=0.5)
+            t += beat / 4; k += 1
     # golpe (sub + ruido) en las cifras y en el giro
     ng = int(1.6 * SR); tg = np.arange(ng) / SR
     impacto = (np.sin(2 * np.pi * (38 + 60 * np.exp(-tg * 12)) * tg) * np.exp(-tg * 2.2) * 0.6
@@ -115,7 +135,7 @@ def main(cid):
     est *= env(N, 0.8, 2.5)[:, None]
     est = np.tanh(est * 1.4) / np.tanh(1.4)
     est *= 10 ** (-3 / 20) / max(1e-9, np.abs(est).max())
-    sal = RAIZ / 'public' / cid / 'musica.wav'
+    sal = RAIZ / 'public' / cid / (sys.argv[2] if len(sys.argv) > 2 else 'musica.wav')
     with wave.open(str(sal), 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((est * 32767).astype('<i2').tobytes())
