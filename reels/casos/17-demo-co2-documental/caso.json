@@ -277,5 +277,17 @@
    "trans": "zoom"
   }
  ],
- "pie": "Nadie te cuenta esto: el fin de los coches de gasolina en 2035 ya no es del 100 %. El Parlamento Europeo acaba de votar suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa"
+ "pie": "Nadie te cuenta esto: el fin de los coches de gasolina en 2035 ya no es del 100 %. El Parlamento Europeo acaba de votar suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches, y los que funcionen solo con combustibles renovables, como cero emisiones.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo. Contado con nuestras palabras.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa",
+ "banda": {
+  "giro": "trampa",
+  "golpes": [
+   "noventa y cinco",
+   "Trescientos"
+  ],
+  "bpm": 100,
+  "tono": "la"
+ },
+ "musica": {
+  "_": "banda.py"
+ }
 }

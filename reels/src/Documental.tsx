@@ -182,7 +182,7 @@ const Documento: React.FC<{ d: NonNullable<PlanoDoc['documento']>; acento: strin
           <span style={{ position: 'relative' }}>{l}</span>
         </div>
       ))}
-      {d.sello && <div style={{ position: 'absolute', right: 30, bottom: -40, border: `6px solid ${acento}`, color: acento, fontFamily: 'Outfit', fontWeight: 700, fontSize: 52, padding: '6px 20px', transform: `rotate(-10deg) scale(${interpolate(f, [18, 24], [2, 1], clamp)})`, opacity: interpolate(f, [18, 22], [0, 1], clamp), background: '#f6f3eaee' }}>{d.sello}</div>}
+      {d.sello && <div style={{ position: 'absolute', right: 30, bottom: -40, border: '6px solid #D62828', color: '#D62828', fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, padding: '6px 20px', transform: `rotate(-10deg) scale(${interpolate(f, [18, 24], [2, 1], clamp)})`, opacity: interpolate(f, [18, 22], [0, 1], clamp), background: '#f6f3eaee' }}>{d.sello}</div>}
     </div>
   );
 };
@@ -220,14 +220,20 @@ const grupos = (ps: Palabra[]) => {
 const Subs: React.FC<{ palabras: Palabra[]; resaltar: string[]; acento: string }> = ({ palabras, resaltar, acento }) => {
   const f = useCurrentFrame(); const t = f / FPS;
   const gs = React.useMemo(() => grupos(palabras), [palabras]);
-  const clave = React.useMemo(() => new Set(resaltar.flatMap((r) => norm(r).split(' '))), [resaltar]);
+  // Se resalta la FRASE entera solo donde aparece seguida (así «cinco» no se pinta en «treinta y cinco»).
+  const marcadas = React.useMemo(() => {
+    const W = palabras.map((p) => norm(p.w)); const m = new Set<number>();
+    resaltar.forEach((r) => { const a = norm(r).split(' ').filter(Boolean);
+      for (let k = 0; k + a.length <= W.length; k++) if (a.every((x, j) => W[k + j] === x)) a.forEach((_, j) => m.add(k + j)); });
+    return m;
+  }, [palabras, resaltar]);
   const g = gs.find((x, k) => t >= x[0].s - 0.05 && t < (gs[k + 1] ? gs[k + 1][0].s - 0.05 : x[x.length - 1].e + 0.4));
   if (!g) return null;
   const pop = interpolate(t, [g[0].s - 0.05, g[0].s + 0.06], [0.9, 1], clamp);
   return (
     <div style={{ position: 'absolute', left: 70, right: 230, top: 1190, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 18px', transform: `scale(${pop})` }}>
       {g.map((p, k) => {
-        const ahora = t >= p.s - 0.03 && t < p.e + 0.05; const dicha = t >= p.s - 0.03; const esClave = clave.has(norm(p.w));
+        const ahora = t >= p.s - 0.03 && t < p.e + 0.05; const dicha = t >= p.s - 0.03; const esClave = marcadas.has(palabras.indexOf(p));
         return <span key={k} style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: esClave ? 86 : 72, lineHeight: 1.08, color: esClave && dicha ? acento : ahora ? '#fff' : 'rgba(255,255,255,.82)', textTransform: esClave ? 'uppercase' : 'none', WebkitTextStroke: '3px rgba(0,0,0,.9)', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.65)', transform: ahora ? 'translateY(-4px)' : 'none' }}>{p.w.replace(/[.,:;]$/, '')}</span>;
       })}
     </div>

@@ -17,7 +17,7 @@ from html import unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-UA = 'EduReelsMediaSearch/1.0 (automated search of freely licensed media for short educational videos) python-urllib'
+UA = 'EduReelsMediaSearch/1.0 (short educational videos with attribution; eldespachodeoverton@gmail.com) python-urllib'
 CRED_OV = Path.home() / '.config' / 'overton' / 'openverse.json'  # client_id/secret de la app registrada (fuera del repo)
 _TOKEN = {}
 LIC_OK = re.compile(r'^(cc0|cc[- ]?zero|pdm|public domain|dominio público|pd|cc[- ]?by(?:[- ]sa)?(?:[- ][\d.]+)?)', re.I)
@@ -225,7 +225,7 @@ def main(cid):
                         informe.append(f'{clave}: no se pudo bajar {c["url"][:80]} ({str(e)[:60]})'); continue
                     c['archivo'] = f'medios/{f.name}'; c['busqueda'] = q
                     creditos[f.stem] = c; elegidos.append(c)
-                    time.sleep(8 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
+                    time.sleep(3 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
         print(f'{clave}: {len(elegidos)}/{n}', flush=True)
         informe.append(f'{clave}: {len(elegidos)} de {n} ({", ".join(c["fuente"] + " · " + c["licencia"] for c in elegidos)})')
     cred_f.write_text(json.dumps(creditos, ensure_ascii=False, indent=1))

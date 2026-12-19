@@ -1,0 +1,34 @@
+# Busca y descarga fotos reales con licencia libre para un Reel (pipeline/medios.py) desde un runner de GitHub,
+# porque Wikimedia limita mucho la IP del entorno de trabajo. Solo lectura del repo: el resultado sale como
+# artefacto («medios») y se baja con gh api. No publica nada ni escribe en el repositorio.
+name: Medios de un Reel
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/casos/**/medios.json']
+  workflow_dispatch:
+    inputs:
+      caso: { description: 'id del caso', required: true }
+permissions:
+  contents: read
+jobs:
+  medios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Casos
+        id: casos
+        run: |
+          if [ -n "${{ github.event.inputs.caso }}" ]; then echo "lista=${{ github.event.inputs.caso }}" >> $GITHUB_OUTPUT
+          else echo "lista=$(git diff --name-only HEAD~1 -- 'reels/casos/*/medios.json' | cut -d/ -f3 | sort -u | tr '\n' ' ')" >> $GITHUB_OUTPUT; fi
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Descargar
+        working-directory: reels
+        run: python3 -u pipeline/medios.py ${{ steps.casos.outputs.lista }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medios
+          path: reels/public/*/medios/
+          retention-days: 7
