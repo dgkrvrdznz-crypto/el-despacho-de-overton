@@ -1,4 +1,2 @@
-Duración: 37.5 s · motor: google · modo: continuo · IPA aceptada: ninguna
-Palabras: 128 · diferencias detectadas: 2
-  guion «suavizar» → se oye «su avizar»
-  guion «cien.» → se oye «ciento.»
+Duración: 38.6 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 128 · diferencias detectadas: 0
