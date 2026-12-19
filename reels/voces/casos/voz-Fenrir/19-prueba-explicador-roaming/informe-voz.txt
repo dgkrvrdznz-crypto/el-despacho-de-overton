@@ -1,2 +1,4 @@
-Duración: 45.4 s · motor: google · modo: continuo · IPA aceptada: ninguna
-Palabras: 142 · diferencias detectadas: 0
+Duración: 43.5 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 142 · diferencias detectadas: 2
+  guion «de» → se oye «(nada)»
+  guion «uno uno dos» → se oye «ciento doce»
