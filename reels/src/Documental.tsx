@@ -4,6 +4,7 @@ import { tiempos, MarcaDeAgua, FPS, COLA, Palabra } from './Reel';
 import { RECURSOS } from './recursos';
 import { TEMAS } from './estilos/temas';
 import { Fuentes } from './Fuentes';
+import { ESCENAS, Fondo, Nota } from './Escenas';
 import { clamp, ease, norm, rnd } from './util';
 
 // Formato «documental» (19-12-2026): fotos y vídeo reales a pantalla completa con licencia libre,
@@ -22,7 +23,7 @@ export type PlanoDoc = {
   marca?: { x: number; y: number; r?: number; color?: string };
   documento?: { titulo: string; lineas: string[]; resalta?: number; sello?: string };
   proceso?: { titulo: string; pasos: { t: string; quien?: string; fecha?: string; estado: 'hecho' | 'ahora' | 'pendiente'; nota?: string }[]; sello?: string };
-  recurso?: string; props?: Record<string, unknown>;
+  recurso?: string; props?: Record<string, unknown>; escena?: string;
   trans?: 'corte' | 'flash' | 'latigo' | 'zoom' | 'fundido'; sonido?: string;
 };
 export type CasoDoc = { id: string; estetica?: string; resaltar: string[]; planos: PlanoDoc[]; gancho_pantalla?: string; musica?: Record<string, string>; grade?: PlanoDoc['grade']; acento?: string; musica_archivo?: string; musica_vol?: number };
@@ -79,6 +80,10 @@ const Escena: React.FC<{ caso: CasoDoc; pl: PlanoDoc; dur: number; k: number }> 
   const grade = GRADES[pl.grade || caso.grade || 'actualidad'];
   const archivo = (pl.grade || caso.grade) === 'archivo';
   const weave = archivo ? { transform: `translate(${(rnd(f) - 0.5) * 3}px, ${(rnd(f + 99) - 0.5) * 3}px)` } : {};
+  if (pl.escena && ESCENAS[pl.escena]) { // escena animada propia (formato animado)
+    const E = ESCENAS[pl.escena];
+    return <AbsoluteFill><Fondo acento={caso.acento || '#FFD400'} tono={(caso as { fondo?: string }).fondo} /><E p={(pl.props || {}) as Record<string, any>} dur={dur} acento={caso.acento || '#FFD400'} />{(pl.props as { nota?: string } | undefined)?.nota && <Nota t={(pl.props as { nota: string }).nota} />}</AbsoluteFill>;
+  }
   if (pl.recurso && !pl.medio) { // gráfico propio sobre fondo oscuro con grano (para datos que no tienen foto)
     const R = RECURSOS[pl.recurso]; const tema = TEMAS[caso.estetica || 'cumbre'] || Object.values(TEMAS)[0];
     return <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 35%, #2a2f3a, #0c0e12 70%)' }}><AbsoluteFill style={{ transform: `translateY(60px) scale(${1.08 + 0.05 * t})` }}><R p={pl.props || {}} tema={tema} dur={dur} i={k} /></AbsoluteFill></AbsoluteFill>;

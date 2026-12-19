@@ -136,5 +136,265 @@
   "tono": "re",
   "estilo": "animado"
  },
- "planos": []
+ "planos": [
+  {
+   "en": "Escribe",
+   "escena": "movil",
+   "props": {
+    "consulta": "tu nombre"
+   }
+  },
+  {
+   "en": "¿Qué sale",
+   "escena": "buscador",
+   "props": {
+    "consulta": "Mario Costeja González",
+    "resultados": [
+     {
+      "titulo": "Anuncio de subasta de inmuebles por deudas (1998)",
+      "url": "hemeroteca · 1998",
+      "destacado": true
+     },
+     {
+      "titulo": "Mario Costeja González",
+      "url": "resultado 2"
+     },
+     {
+      "titulo": "Mario Costeja González · noticias",
+      "url": "resultado 3"
+     }
+    ],
+    "nota": "Recreación ilustrativa"
+   }
+  },
+  {
+   "en": "un anuncio",
+   "escena": "periodico",
+   "props": {
+    "cabecera": "Hemeroteca",
+    "fecha": "Enero y marzo de 1998",
+    "anuncio": "Subasta",
+    "detalle": "Inmuebles embargados por deudas con la Seguridad Social",
+    "nota": "Recreación ilustrativa"
+   }
+  },
+  {
+   "en": "con la subasta",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Subasta",
+      "g": true
+     },
+     {
+      "t": "de sus inmuebles"
+     }
+    ]
+   }
+  },
+  {
+   "en": "por una deuda",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "por una deuda con la"
+     },
+     {
+      "t": "Seguridad Social",
+      "g": true
+     }
+    ]
+   }
+  },
+  {
+   "en": "En dos mil diez",
+   "escena": "anios",
+   "props": {
+    "de": 1998,
+    "a": 2010,
+    "pie": "El embargo, resuelto hace años"
+   }
+  },
+  {
+   "en": "Pero Google",
+   "escena": "buscador",
+   "props": {
+    "consulta": "Mario Costeja González",
+    "resultados": [
+     {
+      "titulo": "Anuncio de subasta de inmuebles por deudas (1998)",
+      "url": "hemeroteca · 1998",
+      "destacado": true
+     },
+     {
+      "titulo": "Mario Costeja González",
+      "url": "resultado 2"
+     }
+    ],
+    "nota": "2010 · Recreación ilustrativa",
+    "escrito": true
+   }
+  },
+  {
+   "en": "Así que reclamó",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Reclamó",
+      "g": true
+     },
+     {
+      "t": "ante la Agencia Española"
+     },
+     {
+      "t": "de Protección de Datos"
+     }
+    ]
+   }
+  },
+  {
+   "en": "El periódico",
+   "escena": "dividido",
+   "props": {
+    "izq": {
+     "titulo": "La página del periódico",
+     "estado": "Legal",
+     "ok": true
+    },
+    "der": {
+     "titulo": "El enlace en el buscador",
+     "estado": "En juego",
+     "ok": false
+    }
+   }
+  },
+  {
+   "en": "Pero en dos mil catorce",
+   "escena": "sello",
+   "props": {
+    "ref": "C-131/12",
+    "fecha": "13·05·2014",
+    "titulo": "Tribunal de Justicia de la UE",
+    "veredicto": "Le da la razón",
+    "veredicto_en": 100
+   }
+  },
+  {
+   "en": "el buscador responde",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "El buscador"
+     },
+     {
+      "t": "Responde",
+      "g": true
+     },
+     {
+      "t": "de lo que enseña"
+     }
+    ]
+   }
+  },
+  {
+   "en": "Puedes pedirle",
+   "escena": "buscador",
+   "props": {
+    "consulta": "tu nombre",
+    "resultados": [
+     {
+      "titulo": "Información antigua o que ya no es pertinente",
+      "url": "resultado 1",
+      "destacado": true
+     },
+     {
+      "titulo": "Otro resultado",
+      "url": "resultado 2"
+     }
+    ],
+    "tachar": true,
+    "retirado": "Enlace retirado"
+   }
+  },
+  {
+   "en": "aunque la página",
+   "escena": "periodico",
+   "props": {
+    "cabecera": "Hemeroteca",
+    "fecha": "La página sigue ahí",
+    "anuncio": "Sigue publicada",
+    "detalle": "Lo que se retira es el enlace en el buscador"
+   }
+  },
+  {
+   "en": "Eso sí",
+   "escena": "balanza",
+   "props": {
+    "izq": "Tu privacidad",
+    "der": "Interés del público",
+    "peso": "Papel público",
+    "cambia_en": 36
+   }
+  },
+  {
+   "en": "Hoy está",
+   "escena": "articulo",
+   "props": {
+    "norma": "Reglamento (UE) 2016/679 · RGPD",
+    "articulo": "Art. 17",
+    "titulo": "Derecho de supresión",
+    "alias": "derecho al olvido"
+   }
+  },
+  {
+   "en": "el derecho al olvido",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Derecho",
+      "g": true
+     },
+     {
+      "t": "al olvido",
+      "g": true
+     },
+     {
+      "t": "art. 17 RGPD"
+     }
+    ]
+   }
+  },
+  {
+   "en": "Búscate",
+   "escena": "movil",
+   "props": {
+    "consulta": "tu nombre"
+   }
+  },
+  {
+   "en": "si encuentras",
+   "escena": "buscador",
+   "props": {
+    "consulta": "tu nombre",
+    "resultados": [
+     {
+      "titulo": "Algo que ya no debería estar",
+      "url": "resultado 1",
+      "destacado": true
+     }
+    ],
+    "tachar": true,
+    "retirado": "Pide que lo retiren"
+   }
+  }
+ ],
+ "musica": {
+  "fuente": "banda.py"
+ },
+ "musica_vol": 0.2
 }

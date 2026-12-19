@@ -123,7 +123,7 @@
  "gancho_pantalla": "2035 ya no es el 100 %",
  "acento": "#FFD400",
  "grade": "actualidad",
- "musica_vol": 0.18,
+ "musica_vol": 0.2,
  "planos": [
   {
    "en": "Te vas",
@@ -312,11 +312,13 @@
    "noventa y cinco",
    "Trescientos"
   ],
-  "bpm": 100,
-  "tono": "la"
+  "bpm": 118,
+  "tono": "la",
+  "estilo": "animado"
  },
  "musica": {
   "_": "banda.py"
  },
- "_montaje": "Transiciones: corte seco (montaje de informativo); el énfasis lo ponen la música y los gráficos, no los efectos."
+ "_montaje": "Transiciones: corte seco (montaje de informativo); el énfasis lo ponen la música y los gráficos, no los efectos.",
+ "musica_archivo": "musica-b.wav"
 }
