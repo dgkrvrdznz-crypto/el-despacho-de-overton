@@ -115,25 +115,25 @@
  "planos": [
   {
    "en": "Te vas",
-   "medio": "llaves-1.jpg",
-   "paralaje": true,
+   "medio": "concesionario-3.jpg",
    "titular": {
     "t": "¿COCHE NUEVO?",
     "estilo": "impacto",
     "y": 620
    },
-   "trans": "corte"
+   "trans": "corte",
+   "paralaje": true
   },
   {
    "en": "Espera",
-   "medio": "concesionario-1.jpg",
+   "medio": "llaves-3.jpg",
    "mov": "acercar",
    "trans": "latigo",
    "sonido": "whoosh"
   },
   {
    "en": "El Parlamento Europeo",
-   "medio": "parlamento.jpg",
+   "medio": "pleno-1.jpg",
    "paralaje": true,
    "titular": {
     "t": "ESTRASBURGO · 15-12-2026",
@@ -144,20 +144,20 @@
   },
   {
    "en": "suavizar",
-   "medio": "gasolinera-1.jpg",
+   "medio": "escape-1.jpg",
    "mov": "der",
    "trans": "corte"
   },
   {
    "en": "La norma",
-   "medio": "escape-1.jpg",
+   "medio": "contaminacion-2.jpg",
    "paralaje": true,
    "grade": "frio",
    "trans": "corte"
   },
   {
    "en": "un recorte",
-   "medio": "escape-2.jpg",
+   "medio": "contaminacion-1.jpg",
    "mov": "alejar",
    "grade": "frio",
    "cifra": {
@@ -170,7 +170,7 @@
   },
   {
    "en": "El Parlamento lo baja",
-   "medio": "atasco-1.jpg",
+   "medio": "atasco-3.jpg",
    "paralaje": true,
    "cifra": {
     "de": 100,
@@ -184,7 +184,7 @@
   },
   {
    "en": "Parece poco",
-   "medio": "atasco-2.jpg",
+   "medio": "atasco-4.jpg",
    "mov": "alejar",
    "titular": {
     "t": "PARECE POCO",
@@ -201,11 +201,15 @@
     "nombre": "Massimiliano Salini",
     "cargo": "Eurodiputado, ponente del texto"
    },
-   "trans": "corte"
+   "trans": "corte",
+   "foco": [
+    0.5,
+    0.3
+   ]
   },
   {
    "en": "seguir matriculando",
-   "medio": "fabrica-1.jpg",
+   "medio": "fabrica-3.jpg",
    "paralaje": true,
    "titular": {
     "t": "COMBUSTIÓN, TAMBIÉN",
@@ -267,7 +271,7 @@
   },
   {
    "en": "mándale esto",
-   "medio": "llaves-2.jpg",
+   "medio": "atasco-1.jpg",
    "mov": "acercar",
    "titular": {
     "t": "MÁNDASELO",
