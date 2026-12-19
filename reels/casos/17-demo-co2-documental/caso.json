@@ -244,7 +244,10 @@
     "sello": "AÚN NO ES LEY"
    },
    "trans": "flash",
-   "sonido": "golpe"
+   "sonido": "golpe",
+   "medio": "pleno-1.jpg",
+   "grade": "noche",
+   "mov": "acercar"
   },
   {
    "en": "Ahora lo negocian",

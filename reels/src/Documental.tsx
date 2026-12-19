@@ -173,11 +173,11 @@ const Circulo: React.FC<{ m: NonNullable<PlanoDoc['marca']>; acento: string }> =
 const Documento: React.FC<{ d: NonNullable<PlanoDoc['documento']>; acento: string }> = ({ d, acento }) => {
   const f = useCurrentFrame(); const e = ease(f, 0, 10);
   return (
-    <div style={{ position: 'absolute', left: 90, width: 760, top: 300, transform: `translateY(${(1 - e) * 200}px) rotate(${-2 + e}deg)`, opacity: e, background: '#f6f3ea', boxShadow: '0 40px 90px rgba(0,0,0,.6)', padding: '46px 50px', fontFamily: 'Instrument Serif' }}>
+    <div style={{ position: 'absolute', left: 60, width: 900, top: 380, transform: `translateY(${(1 - e) * 200}px) rotate(${-2 + e}deg)`, opacity: e, background: '#f6f3ea', boxShadow: '0 40px 90px rgba(0,0,0,.6)', padding: '46px 50px', fontFamily: 'Instrument Serif' }}>
       <div style={{ fontFamily: 'Geist Mono', fontSize: 26, color: '#555', letterSpacing: '0.12em', textTransform: 'uppercase' }}>En resumen</div>
-      <div style={{ fontSize: 60, color: '#111', lineHeight: 1.05, margin: '10px 0 24px' }}>{d.titulo}</div>
+      <div style={{ fontSize: 76, color: '#111', lineHeight: 1.05, margin: '10px 0 28px' }}>{d.titulo}</div>
       {d.lineas.map((l, i) => (
-        <div key={i} style={{ fontSize: 44, lineHeight: 1.25, color: '#222', position: 'relative', marginBottom: 8 }}>
+        <div key={i} style={{ fontSize: 54, lineHeight: 1.3, color: '#222', position: 'relative', marginBottom: 8 }}>
           {i === d.resalta && <div style={{ position: 'absolute', left: -8, right: -8, top: 6, bottom: 2, background: acento, opacity: 0.55, transformOrigin: 'left', transform: `scaleX(${ease(f, 12, 24)})` }} />}
           <span style={{ position: 'relative' }}>{l}</span>
         </div>
@@ -233,7 +233,7 @@ const Subs: React.FC<{ palabras: Palabra[]; resaltar: string[]; acento: string }
   return (
     <div style={{ position: 'absolute', left: 70, right: 230, top: 1190, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 18px', transform: `scale(${pop})` }}>
       {g.map((p, k) => {
-        const ahora = t >= p.s - 0.03 && t < p.e + 0.05; const dicha = t >= p.s - 0.03; const esClave = marcadas.has(palabras.indexOf(p));
+        const ahora = t >= p.s - 0.03 && t < p.e + 0.05; const dicha = t >= p.s - 0.03; const esClave = (p as Palabra & { k?: boolean }).k ?? marcadas.has(palabras.indexOf(p));
         return <span key={k} style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: esClave ? 86 : 72, lineHeight: 1.08, color: esClave && dicha ? acento : ahora ? '#fff' : 'rgba(255,255,255,.82)', textTransform: esClave ? 'uppercase' : 'none', WebkitTextStroke: '3px rgba(0,0,0,.9)', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.65)', transform: ahora ? 'translateY(-4px)' : 'none' }}>{p.w.replace(/[.,:;]$/, '')}</span>;
       })}
     </div>
@@ -274,7 +274,7 @@ export const Documental: React.FC<DocProps> = ({ caso, palabras, creditos = {} }
       })}
       <MarcaDeAgua total={total} />
       {caso.gancho_pantalla && <Gancho texto={caso.gancho_pantalla} acento={acento} />}
-      <Subs palabras={palabras.palabras} resaltar={caso.resaltar} acento={acento} />
+      <Subs palabras={(palabras as { subs?: Palabra[] }).subs ?? palabras.palabras} resaltar={caso.resaltar} acento={acento} />
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
       {(caso.musica_archivo || caso.musica) && <Audio src={staticFile(caso.musica_archivo ? `${caso.id}/medios/${caso.musica_archivo}` : `${caso.id}/musica.wav`)} volume={(f) => interpolate(f, [0, 8, total * FPS - 15, total * FPS], [0, caso.musica_vol ?? 0.22, caso.musica_vol ?? 0.22, 0], clamp)} />}
       {caso.planos.map((pl, k) => pl.sonido && (
