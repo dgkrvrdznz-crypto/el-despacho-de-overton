@@ -43,7 +43,7 @@ def para_voz(t):
 if caso['voz'].get('frases'):
     frases = [x['t'] for x in caso['voz']['frases']]
     direccion = [(x.get('vel'), x.get('pausa')) for x in caso['voz']['frases']]
-    caso['voz']['texto'] = ' '.join(frases)
+    caso['voz']['texto'] = ' '.join(frases).replace('‖', '').replace('  ', ' ')
 else:
     frases = [f.strip() for f in re.findall(r'[^.!?]+[.!?]+', caso['voz']['texto'])]
     direccion = [(None, None)] * len(frases)
@@ -89,47 +89,62 @@ if modo == 'continuo' and a.motor == 'google':
             if k in usados: continue
             t = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', v, t)
         return t
-    markup = ''.join(aplica_dic(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))
-    markup = re.sub(r'\s+', ' ', markup).strip()
-    vels = [d[0] for d in direccion if d[0]]
-    # Una sola velocidad para todo el guion (la entonación natural ya marca remates). Fenrir a 1,12 ≈ 175-185 palabras/min.
-    vel = caso['voz'].get('velocidad') or 1.12
-    bruto = tmp / 'continuo.wav'
-    entrada = {'markup': markup}
-    if usados:
-        entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in usados.items()]}
-    # Si Google rechaza alguna pronunciación, se prueba una versión simplificada (sin acentos de intensidad ni
-    # fonemas raros) y, si tampoco vale, esa palabra vuelve al diccionario ortográfico. Se registra todo.
+    # «‖» dentro de una frase = pausa corta dramática (p. ej. «la trampa: ‖ esto aún no es ley»).
+    def arma(idx):
+        m = ''.join(aplica_dic(frases[i]).replace('‖', ' [pause short] ') + (marca(pausa_de(i, frases[i])) if i != idx[-1] else '') for i in idx)
+        return re.sub(r'\s+', ' ', m).strip()
     def simple(v):
         for x, y in (('ˈ', ''), ('ˌ', ''), ('.', ''), ('ɾ', 'r'), ('ð', 'd'), ('ʝ', 'j'), ('ŋ', 'n'), ('β', 'b'), ('ɣ', 'g')): v = v.replace(x, y)
         return v
-    nota_ipa = ''; quitados = []
-    for intento in range(6):
-        entrada = {'markup': markup}
-        if usados:
-            entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in usados.items()]}
-        try:
-            sintetiza(entrada, vel, bruto); break
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode('utf8', 'replace')
-            malos = re.findall(r'phrases are invalid: ([^.]+)\.', msg)
-            if e.code != 400 or not malos: raise
-            for m in [x.strip() for x in malos[0].split(',')]:
-                if m in usados and usados[m] != simple(usados[m]): usados[m] = simple(usados[m]); print(f'IPA simplificada para «{m}»: {usados[m]}')
-                elif m in usados:
-                    del usados[m]; quitados.append(m); print(f'IPA rechazada para «{m}»: vuelve al diccionario ortográfico')
-                    markup = re.sub(r'\s+', ' ', ''.join(aplica_dic(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))).strip()
+    quitados = []
+    def locuta(idx, vel, salida):
+        # Si Google rechaza alguna pronunciación, se prueba una versión simplificada y, si tampoco vale,
+        # esa palabra vuelve al diccionario ortográfico. Se registra todo.
+        for intento in range(6):
+            texto_b = ' '.join(frases[i] for i in idx)
+            uso = {k: v for k, v in usados.items() if re.search(r'(?<!\w)' + re.escape(k) + r'(?!\w)', texto_b)}
+            entrada = {'markup': arma(idx)}
+            if uso:
+                entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in uso.items()]}
+            try:
+                sintetiza(entrada, vel, salida); return entrada['markup']
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode('utf8', 'replace')
+                malos = re.findall(r'phrases are invalid: ([^.]+)\.', msg)
+                if e.code != 400 or not malos: raise
+                for m in [x.strip() for x in malos[0].split(',')]:
+                    if m in usados and usados[m] != simple(usados[m]): usados[m] = simple(usados[m]); print(f'IPA simplificada para «{m}»: {usados[m]}')
+                    elif m in usados: del usados[m]; quitados.append(m); print(f'IPA rechazada para «{m}»: vuelve al diccionario ortográfico')
+        raise RuntimeError('No se pudo locutar el bloque')
+    # Ritmo por bloques: frases seguidas con la misma «vel» van en UNA llamada (entonación continua); al cambiar de
+    # velocidad empieza otro bloque. Así el gancho puede ir ágil y el giro más pausado sin perder naturalidad.
+    base = caso['voz'].get('velocidad') or 1.12
+    bloques = []
+    for i in range(len(frases)):
+        v = direccion[i][0] or base
+        if bloques and abs(bloques[-1][1] - v) < 1e-6: bloques[-1][0].append(i)
+        else: bloques.append(([i], v))
+    partes, markups = [], []
+    for j, (idx, v) in enumerate(bloques):
+        crudo = tmp / f'bloque{j}.wav'; limpio = tmp / f'bloque{j}l.wav'
+        markups.append(locuta(idx, v, crudo))
+        pausa = pausa_de(idx[-1], frases[idx[-1]]) if j + 1 < len(bloques) else 0.01
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(crudo), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa}', '-ar', '48000', '-ac', '1', str(limpio)], check=True)
+        partes.append(limpio)
+    (tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
+    markup = '\n'.join(f'[{v}] {m}' for (_, v), m in zip(bloques, markups))
+    vel = ' / '.join(f'{v:g}' for _, v in bloques)
     nota_ipa = f'IPA aceptada: {", ".join(f"{k}=/{v}/" for k, v in usados.items()) or "ninguna"}' + (f' · rechazada: {", ".join(quitados)}' if quitados else '')
     (tmp / 'markup.txt').write_text(markup)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(bruto), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
     print(f'Modo continuo · velocidad {vel} · {nota_ipa}')
 else:
     # 1. Sistema anterior: locución frase a frase, normalizada a 24 kHz mono
     partes = []
     for i, fr in enumerate(frases):
         f = tmp / f'f{i:02d}.wav'
-        if a.motor == 'piper': piper(para_voz(fr), f)
-        else: google(para_voz(fr), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
+        if a.motor == 'piper': piper(para_voz(fr.replace('‖', '')), f)
+        else: google(para_voz(fr.replace('‖', '')), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
         g = tmp / f'g{i:02d}.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa_de(i, fr)}',
                         '-ar', str(SR), '-ac', '1', str(g)], check=True)

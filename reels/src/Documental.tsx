@@ -21,6 +21,7 @@ export type PlanoDoc = {
   cifra?: { de: number; a: number; suf?: string; pie?: string; y?: number; color?: string };
   marca?: { x: number; y: number; r?: number; color?: string };
   documento?: { titulo: string; lineas: string[]; resalta?: number; sello?: string };
+  proceso?: { titulo: string; pasos: { t: string; quien?: string; fecha?: string; estado: 'hecho' | 'ahora' | 'pendiente'; nota?: string }[]; sello?: string };
   recurso?: string; props?: Record<string, unknown>;
   trans?: 'corte' | 'flash' | 'latigo' | 'zoom' | 'fundido'; sonido?: string;
 };
@@ -169,6 +170,50 @@ const Circulo: React.FC<{ m: NonNullable<PlanoDoc['marca']>; acento: string }> =
   return <svg style={{ position: 'absolute', left: 0, top: 0 }} width={W} height={H}><ellipse cx={m.x} cy={m.y} rx={r * 1.15} ry={r} fill="none" stroke={m.color || acento} strokeWidth={10} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={interpolate(f, [2, 14], [L, 0], clamp)} transform={`rotate(-8 ${m.x} ${m.y})`} /></svg>;
 };
 
+
+// Procedimiento legislativo como línea de tiempo vertical: lo hecho en firme, el punto actual latiendo,
+// lo pendiente en gris discontinuo. Sirve para «aún no es ley», plazos y quién decide.
+const Proceso: React.FC<{ d: NonNullable<PlanoDoc['proceso']>; acento: string; dur: number }> = ({ d, acento, dur }) => {
+  const f = useCurrentFrame();
+  const n = d.pasos.length; const paso = Math.max(6, Math.min(14, (dur - 24) / n));
+  const top = 470, alto = 160, x = 120;
+  const iAhora = d.pasos.findIndex((p) => p.estado === 'ahora');
+  const hasta = iAhora < 0 ? n - 1 : iAhora;
+  const prog = interpolate(f, [6, 6 + paso * (hasta + 0.6)], [0, hasta], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const late = 0.5 + 0.5 * Math.sin(f / 4);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(6,10,20,.82), rgba(6,10,20,.93))' }} />
+      <div style={{ position: 'absolute', left: 80, right: 230, top: 300, opacity: ease(f, 0, 8), transform: `translateY(${(1 - ease(f, 0, 8)) * 30}px)` }}>
+        <div style={{ fontFamily: 'Geist Mono', fontSize: 26, letterSpacing: '0.16em', color: acento, textTransform: 'uppercase' }}>Procedimiento legislativo</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: 66, color: '#fff', lineHeight: 1.05, marginTop: 8 }}>{d.titulo}</div>
+      </div>
+      {/* raíl: gris discontinuo de fondo, color hasta el punto actual */}
+      <div style={{ position: 'absolute', left: x - 3, top: top + 20, width: 6, height: alto * (n - 1), backgroundImage: 'repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 14px, transparent 14px 26px)' }} />
+      <div style={{ position: 'absolute', left: x - 3, top: top + 20, width: 6, height: alto * prog, background: acento, boxShadow: `0 0 18px ${acento}` }} />
+      {d.pasos.map((p, i) => {
+        const e = ease(f, 6 + paso * i, 14 + paso * i);
+        const hecho = p.estado === 'hecho', ahora = p.estado === 'ahora';
+        const col = hecho ? acento : ahora ? '#fff' : 'rgba(255,255,255,.38)';
+        return (
+          <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: top + alto * i, opacity: e, transform: `translateX(${(1 - e) * 40}px)` }}>
+            <div style={{ position: 'absolute', left: x - 22, top: 0, width: 44, height: 44, borderRadius: 22, background: hecho ? acento : 'rgba(10,14,24,1)', border: `5px solid ${col}`, boxShadow: ahora ? `0 0 ${20 + 26 * late}px rgba(255,255,255,${0.35 + 0.4 * late})` : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontWeight: 800, fontSize: 26, color: '#0b0b0b' }}>{hecho ? '✓' : ''}</div>
+            <div style={{ position: 'absolute', left: x + 50, right: 70, top: -6 }}>
+              <div style={{ fontFamily: 'Geist Mono', fontSize: 24, color: hecho ? acento : 'rgba(255,255,255,.55)', letterSpacing: '0.06em' }}>{[p.fecha, p.quien].filter(Boolean).join(' · ')}</div>
+              <div style={{ fontFamily: 'Outfit', fontWeight: ahora ? 700 : 600, fontSize: ahora ? 50 : 44, color: hecho || ahora ? '#fff' : 'rgba(255,255,255,.45)', lineHeight: 1.08, textDecoration: p.estado === 'pendiente' ? 'none' : 'none' }}>{p.t}</div>
+              {p.nota && <div style={{ fontFamily: 'Outfit', fontSize: 30, color: ahora ? acento : 'rgba(255,255,255,.6)', marginTop: 4 }}>{p.nota}</div>}
+            </div>
+          </div>
+        );
+      })}
+      {d.sello && (() => { const a = 6 + paso * (hasta + 1.2); return (
+        <div style={{ position: 'absolute', left: 600, top: top + alto * (n - 1) - 4 }}>
+          <div style={{ border: '7px solid #E63946', color: '#E63946', fontFamily: 'Outfit', fontWeight: 800, fontSize: 58, padding: '4px 22px', letterSpacing: '0.04em', background: 'rgba(6,10,20,.7)', transform: `rotate(-6deg) scale(${interpolate(f, [a, a + 6], [2.2, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) })})`, opacity: interpolate(f, [a, a + 3], [0, 1], clamp) }}>{d.sello}</div>
+        </div>); })()}
+    </AbsoluteFill>
+  );
+};
+
 // Documento real resumido (no cita literal): hoja que entra, línea clave subrayada y sello
 const Documento: React.FC<{ d: NonNullable<PlanoDoc['documento']>; acento: string }> = ({ d, acento }) => {
   const f = useCurrentFrame(); const e = ease(f, 0, 10);
@@ -212,9 +257,22 @@ const Entrada: React.FC<{ tipo: PlanoDoc['trans']; children: React.ReactNode }> 
 };
 
 // Subtítulos de documental: sin banda, 2-4 palabras, palabra activa en color, cifras y claves más grandes.
+// Cortes por sentido: máx. 4 palabras y ~24 caracteres; se corta en la puntuación o en una pausa de la voz,
+// y nunca se deja colgando al final una palabra de enlace («de», «el», «y»...): pasa al grupo siguiente.
+const ENLACE = new Set(['de', 'del', 'el', 'la', 'los', 'las', 'un', 'una', 'y', 'o', 'a', 'al', 'en', 'que', 'se', 'lo', 'por', 'con', 'su', 'sus', 'ese', 'esa', 'si']);
 const grupos = (ps: Palabra[]) => {
   const g: Palabra[][] = []; let cur: Palabra[] = [];
-  ps.forEach((p, i) => { cur.push(p); if (/[.,:;!?]$/.test(p.w) || cur.length === 4 || (ps[i + 1] && ps[i + 1].s - p.e > 0.3)) { g.push(cur); cur = []; } });
+  const largo = (x: Palabra[]) => x.reduce((n, p) => n + p.w.length + 1, 0);
+  ps.forEach((p, i) => {
+    cur.push(p);
+    const sig = ps[i + 1];
+    const fin = /[.,:;!?]$/.test(p.w) || !sig || sig.s - p.e > 0.28;
+    const lleno = cur.length >= 4 || largo(cur) + (sig ? sig.w.length : 0) > 24;
+    if (fin || lleno) {
+      if (!fin && cur.length > 1 && ENLACE.has(norm(cur[cur.length - 1].w))) { const x = cur.pop()!; g.push(cur); cur = [x]; }
+      else { g.push(cur); cur = []; }
+    }
+  });
   if (cur.length) g.push(cur); return g;
 };
 const Subs: React.FC<{ palabras: Palabra[]; resaltar: string[]; acento: string }> = ({ palabras, resaltar, acento }) => {
@@ -234,7 +292,7 @@ const Subs: React.FC<{ palabras: Palabra[]; resaltar: string[]; acento: string }
     <div style={{ position: 'absolute', left: 70, right: 230, top: 1190, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 18px', transform: `scale(${pop})` }}>
       {g.map((p, k) => {
         const ahora = t >= p.s - 0.03 && t < p.e + 0.05; const dicha = t >= p.s - 0.03; const esClave = (p as Palabra & { k?: boolean }).k ?? marcadas.has(palabras.indexOf(p));
-        return <span key={k} style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: esClave ? 86 : 72, lineHeight: 1.08, color: esClave && dicha ? acento : ahora ? '#fff' : 'rgba(255,255,255,.82)', textTransform: esClave ? 'uppercase' : 'none', WebkitTextStroke: '3px rgba(0,0,0,.9)', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.65)', transform: ahora ? 'translateY(-4px)' : 'none' }}>{p.w.replace(/[.,:;]$/, '')}</span>;
+        return <span key={k} style={{ fontFamily: 'Outfit', fontWeight: 700, fontSize: esClave ? 80 : 72, lineHeight: 1.08, color: esClave && dicha ? acento : ahora ? '#fff' : 'rgba(255,255,255,.82)', WebkitTextStroke: '3px rgba(0,0,0,.9)', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.65)', transform: ahora ? 'translateY(-4px)' : 'none' }}>{p.w.replace(/[.,:;]$/, '').replace(/CO2/g, 'CO₂')}</span>;
       })}
     </div>
   );
@@ -263,6 +321,7 @@ export const Documental: React.FC<DocProps> = ({ caso, palabras, creditos = {} }
           <Sequence key={k} from={ini(k)} durationInFrames={d}>
             <Entrada tipo={pl.trans}><Escena caso={caso} pl={pl} dur={d} k={k} /></Entrada>
             {pl.documento && <Documento d={pl.documento} acento={acento} />}
+            {pl.proceso && <Proceso d={pl.proceso} acento={acento} dur={d} />}
             {pl.marca && <Circulo m={pl.marca} acento={acento} />}
             {pl.cifra && <Cifra c={pl.cifra} dur={d} acento={acento} />}
             {pl.titular && <Titular t={pl.titular} acento={acento} />}

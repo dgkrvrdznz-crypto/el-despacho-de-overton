@@ -15,8 +15,9 @@ const comp = await selectComposition({ serveUrl, id: caso.tipo === 'personajes' 
 mkdirSync(path.join(RAIZ, 'salida'), { recursive: true });
 if (process.argv.includes('--fotogramas')) {
   const n = Number(process.env.N || 24); const esc = Number(process.env.ESCALA || 0.25);
-  for (let k = 0; k < n; k++) {
-    const frame = Math.round((k + 0.5) * comp.durationInFrames / n);
+  const T = process.env.T ? process.env.T.split(',').map(Number) : null; // segundos concretos: T=27.6,29,31
+  for (let k = 0; k < (T ? T.length : n); k++) {
+    const frame = T ? Math.round(T[k] * comp.fps) : Math.round((k + 0.5) * comp.durationInFrames / n);
     await renderStill({ composition: comp, serveUrl, inputProps, frame, output: path.join(RAIZ, 'salida', `f-${String(k).padStart(2, '0')}.jpg`), imageFormat: 'jpeg', browserExecutable, scale: esc });
   }
 } else {
