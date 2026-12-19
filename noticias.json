@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:25:37.476Z",
+ "updated": "2026-12-19T12:34:00.035Z",
  "sources": [
   {
    "id": "tjue",
@@ -23,6 +23,286 @@
   }
  ],
  "items": [
+  {
+   "t": "Three ships hit by drones off Romania’s Black Sea coast",
+   "url": "https://www.politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-19T10:05:15.000Z",
+   "src": "politico",
+   "pais": "ro"
+  },
+  {
+   "t": "Kosovo risks losing 2030 Games, Pristina mayor warns",
+   "url": "https://www.rapporteur.com/news/kosovo-risks-losing-2030-games-pristina-mayor-warns/",
+   "date": "2026-12-19T07:00:09.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "ECONOMY BRIEF: Who stole Christmas?",
+   "url": "https://www.rapporteur.com/news/economy-brief-who-stole-christmas/",
+   "date": "2026-12-19T07:00:09.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Ein Spaziergang mit Jette Nietzard",
+   "url": "https://www.politico.eu/podcast/berlin-playbook-podcast/ein-spaziergang-mit-jette-nietzard/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-19T04:05:00.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "France passes 2027 budget, but specter of financial crisis remains",
+   "url": "https://www.politico.eu/article/france-passes-2027-budget-but-specter-of-financial-crisis-remains/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T20:29:27.000Z",
+   "src": "politico",
+   "tema": "economia",
+   "pais": "fr"
+  },
+  {
+   "t": "Clean ammonia’s cost gap puts EU climate rules to the test [Partner Content]",
+   "url": "https://www.rapporteur.com/news/clean-ammonias-cost-gap-puts-eu-climate-rules-to-the-test/",
+   "date": "2026-12-18T18:12:19.000Z",
+   "src": "euractiv",
+   "tema": "energia"
+  },
+  {
+   "t": "EU can’t be ‘kept in the dark’ about AI risks, new finance watchdog boss warns",
+   "url": "https://www.politico.eu/article/eu-ai-risks-new-finance-watchdog-boss-warning/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T17:42:50.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Berlin acquires half of Franco-German defence group KNDS",
+   "url": "https://www.rapporteur.com/news/berlin-acquires-half-of-franco-german-defence-group-knds/",
+   "date": "2026-12-18T17:42:45.000Z",
+   "src": "euractiv",
+   "pais": "de"
+  },
+  {
+   "t": "EU lawmakers call on Commission to act after spyware targets 2 POLITICO journalists",
+   "url": "https://www.politico.eu/article/lawmakers-european-commission-spyware-politico-journalists/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T17:39:54.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Last-minute deal gives UN mission in Lebanon a extra year to withdraw",
+   "url": "https://www.rapporteur.com/news/last-minute-deal-gives-un-mission-in-lebanon-a-extra-year-to-withdraw/",
+   "date": "2026-12-18T17:31:59.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Editors’ Choice: An Irish goodbye",
+   "url": "https://www.rapporteur.com/news/editors-choice-an-irish-goodbye/",
+   "date": "2026-12-18T17:02:44.000Z",
+   "src": "euractiv",
+   "pais": "ie"
+  },
+  {
+   "t": "Diplomats pour doubt on Andy Burnham’s ‘new options’ for EU relationship",
+   "url": "https://www.politico.eu/article/diplomats-doubt-andy-burnham-new-option-eu-relationship/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T16:22:31.000Z",
+   "src": "politico",
+   "tema": "diplomacia"
+  },
+  {
+   "t": "REACH overhaul shelved, but campaigners see room to cut animal testing now [Partner Content]",
+   "url": "https://www.rapporteur.com/news/reach-overhaul-shelved-but-campaigners-see-room-to-cut-animal-testing-now/",
+   "date": "2026-12-18T15:40:08.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Mauritius pushes for Chagos Islands deal early in new year",
+   "url": "https://www.politico.eu/article/mauritius-push-chagos-islands-deal-2027/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T15:35:12.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Moldova set to overtake Ukraine on EU membership path",
+   "url": "https://www.rapporteur.com/news/moldova-set-to-overtake-ukraine-on-eu-membership-path/",
+   "date": "2026-12-18T15:02:23.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "EDIRPA is successful and we should build on it, Commission says",
+   "url": "https://www.rapporteur.com/news/edirpa-is-successful-and-we-should-build-on-it-commission-says/",
+   "date": "2026-12-18T14:45:29.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Europe grows flax; Portugal shows how to close the cycle [Promoted Content]",
+   "url": "https://www.rapporteur.com/opinion/europe-grows-flax-portugal-shows-how-to-close-the-cycle/",
+   "date": "2026-12-18T13:00:19.000Z",
+   "src": "euractiv",
+   "pais": "pt"
+  },
+  {
+   "t": "Sweden says it beat tobacco, but EU’s goal is nicotine too",
+   "url": "https://www.rapporteur.com/news/sweden-says-it-beat-tobacco-but-eus-goal-is-nicotine-too/",
+   "date": "2026-12-18T12:58:05.000Z",
+   "src": "euractiv",
+   "pais": "se"
+  },
+  {
+   "t": "EU countries delay talks on ‘Made in Europe’, auto emission rules",
+   "url": "https://www.rapporteur.com/news/eu-countries-delay-talks-on-made-in-europe-auto-emission-rules/",
+   "date": "2026-12-18T12:31:12.000Z",
+   "src": "euractiv",
+   "tema": "energia"
+  },
+  {
+   "t": "German states approve step toward possible ban of far-right AfD",
+   "url": "https://www.politico.eu/article/german-states-approve-step-toward-a-possible-ban-of-far-right-afd-intensifying-long-running-debate/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T12:25:32.000Z",
+   "src": "politico",
+   "pais": "de"
+  },
+  {
+   "t": "Greek court acquits ex-minister in farm funds scandal, defying EU prosecutor",
+   "url": "https://www.rapporteur.com/news/greek-court-acquits-ex-minister-in-farm-funds-scandal-defying-eu-prosecutor/",
+   "date": "2026-12-18T12:01:29.000Z",
+   "src": "euractiv",
+   "pais": "gr"
+  },
+  {
+   "t": "EPP gets lead negotiator role on EU’s quantum law",
+   "url": "https://www.rapporteur.com/news/epp-gets-lead-negotiator-role-on-eus-quantum-law/",
+   "date": "2026-12-18T12:00:49.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Conservatives take charge of EU oil security overhaul",
+   "url": "https://www.rapporteur.com/news/conservatives-take-charge-of-eu-oil-security-overhaul/",
+   "date": "2026-12-18T11:49:13.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Copenhagen, Paris explore Aster missile production",
+   "url": "https://www.rapporteur.com/news/copenhagen-paris-explore-aster-missile-production/",
+   "date": "2026-12-18T11:42:39.000Z",
+   "src": "euractiv",
+   "pais": "fr"
+  },
+  {
+   "t": "The European Commission waited eight years to end the cage age. Hens should not wait twelve more. [Promoted Content]",
+   "url": "https://www.rapporteur.com/opinion/the-european-commission-waited-eight-years-to-end-the-cage-age-hens-should-not-wait-twelve-more/",
+   "date": "2026-12-18T11:00:56.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Ireland braces for up to 1,000 flu admissions a week as winter peak nears [Partner Content]",
+   "url": "https://www.rapporteur.com/news/ireland-braces-for-up-to-1000-flu-admissions-a-week-as-winter-peak-nears/",
+   "date": "2026-12-18T10:53:00.000Z",
+   "src": "euractiv",
+   "pais": "ie"
+  },
+  {
+   "t": "Ukraine hits Crimea bridge to Russia with fresh strike",
+   "url": "https://www.rapporteur.com/news/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/",
+   "date": "2026-12-18T10:45:44.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Belgium’s government crisis puts €4bn F-35 purchase at risk",
+   "url": "https://www.rapporteur.com/news/belgiums-government-crisis-puts-e4bn-f-35-purchase-at-risk/",
+   "date": "2026-12-18T10:31:53.000Z",
+   "src": "euractiv",
+   "pais": "be"
+  },
+  {
+   "t": "Ukraine strikes Crimean Bridge again, Russian authorities say",
+   "url": "https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T08:50:33.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "EU’s palm oil suppliers face human rights and deforestation complaints as new rules loom",
+   "url": "https://www.politico.eu/article/eu-palm-oil-human-rights-deforestation-complaints-new-rules/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
+   "date": "2026-12-18T05:00:00.000Z",
+   "src": "politico"
+  },
+  {
+   "t": "Human rights violations in Tunisia, the West Bank and Afghanistan",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/",
+   "date": "2026-12-17T12:54:37.000Z",
+   "src": "pe",
+   "tema": "economia"
+  },
+  {
+   "t": "From online shopping to cloud services: EU and South Korea cut digital barriers",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/",
+   "date": "2026-12-17T11:23:11.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Made in Europe: MEPs ready to start negotiations",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/",
+   "date": "2026-12-17T11:23:01.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "187/2026 : 17 diciembre 2026 - Conclusiones de la Abogada General ante el Tribunal de Justicia Tamara Ćapeta en el asunto C-529/25",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091321",
+   "date": "2026-12-17T09:21:17.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "188/2026 : 17 diciembre 2026 - Conclusiones del Abogado General del Tribunal de Justicia Dean Spielmann en el asunto C-751/22 P",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091320",
+   "date": "2026-12-17T09:21:16.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "186/2026 : 17 diciembre 2026 - Conclusiones de la Abogada General ante el Tribunal de Justicia Stéphanie Laulhé Shaelou en el asunto C-892/24",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091301",
+   "date": "2026-12-17T09:09:20.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "185/2026 : 17 diciembre 2026 - Sentencia del Tribunal de Justicia en los asuntos acumulados",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091286",
+   "date": "2026-12-17T08:58:36.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "Regional funds post-2028: MEPs want funding in housing, urban and rural areas",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49240/",
+   "date": "2026-12-17T08:57:23.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "183/2026 : 17 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-308/25",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091272",
+   "date": "2026-12-17T08:47:53.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "184/2026 : 17 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-291/25 P",
+   "url": "https://curia.europa.eu/site/jcms/p1_1000091271",
+   "date": "2026-12-17T08:47:52.000Z",
+   "src": "tjue",
+   "tema": "sentencia"
+  },
+  {
+   "t": "EP TODAY",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49324/",
+   "date": "2026-12-17T07:33:00.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "Metsola to EU leaders: “Our resolve and support to Ukraine must continue”",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261216IPR49438/",
+   "date": "2026-12-16T22:33:00.000Z",
+   "src": "pe"
+  },
+  {
+   "t": "EU priorities for 2027: competitiveness, resilience and affordability",
+   "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49385/",
+   "date": "2026-12-16T21:33:00.000Z",
+   "src": "pe"
+  },
   {
    "t": "A meatless EU summit",
    "url": "https://www.rapporteur.com/news/a-meatless-eu-summit/",
@@ -265,294 +545,6 @@
    "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49334/",
    "date": "2026-12-15T13:03:01.000Z",
    "src": "pe"
-  },
-  {
-   "t": "Notas de prensa - Objetivos de CO₂ revisados y más incentivos para vehículos menos contaminantes",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49328/",
-   "date": "2026-12-15T12:36:22.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Notas de prensa - El Premio Sájarov 2026 distingue a la Corte Penal Internacional y sus miembros",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49327/",
-   "date": "2026-12-15T12:33:18.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Notas de prensa - Nuevas normas sobre servicios de pago para atajar el fraude y las tasas ocultas",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49330/",
-   "date": "2026-12-15T12:03:02.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Notas de prensa - El PE aprueba una nueva ley para combatir el abuso sexual a menores",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49331/",
-   "date": "2026-12-15T11:53:02.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Notas de prensa - El Parlamento respalda el nombramiento de Pablo Hernández de Cos como presidente del BCE",
-   "url": "https://www.europarl.europa.eu/news/es/press-room/20261210IPR49332/",
-   "date": "2026-12-15T11:53:00.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "181/2026 : 15 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-553/24",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000090886",
-   "date": "2026-12-15T08:50:36.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "179/2026 : 15 diciembre 2026 - Sentencia del Tribunal de Justicia en el asunto C-799/23",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000090887",
-   "date": "2026-12-15T08:50:36.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
-  },
-  {
-   "t": "EP TODAY",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49322/",
-   "date": "2026-12-15T07:33:00.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Securing EU budget deal will be ‘a challenge,’ says Lithuania",
-   "url": "https://www.politico.eu/article/eu-budget-talks-challenges-lithuanian-council-presidency/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T21:25:41.000Z",
-   "src": "politico",
-   "tema": "economia",
-   "pais": "lt"
-  },
-  {
-   "t": "World leaders warn of AI-driven catastrophe within months, possibly weeks",
-   "url": "https://www.politico.eu/article/finland-alexander-stubb-predicts-ai-catastrophe-within-next-6-months/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T20:05:51.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "European Parliament agrees ‘Made in Europe’ rules",
-   "url": "https://www.rapporteur.com/news/european-parliament-agrees-made-in-europe-rules/",
-   "date": "2026-12-14T19:34:21.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Fisheries Committee insists on future EU budget support for small-scale fishing",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261123IPR49036/",
-   "date": "2026-12-14T18:53:01.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "Made in EU: MEPs propose changes to landmark EU industry protection law",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49384/",
-   "date": "2026-12-14T18:33:00.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "Industrial Accelerator Act: quotes from key MEPs",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49398/",
-   "date": "2026-12-14T18:33:00.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "Pretty fly: Birds beat cultural icons for new euro banknotes",
-   "url": "https://www.politico.eu/article/pretty-fly-birds-beat-cultural-icons-new-euro-banknotes-ecb/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T18:15:14.000Z",
-   "src": "politico",
-   "tema": "economia"
-  },
-  {
-   "t": "French MEP Rima Hassan sanctioned over Israeli flag incident",
-   "url": "https://www.rapporteur.com/news/french-mep-rima-hassan-sanctioned-over-israeli-flag-incident/",
-   "date": "2026-12-14T18:11:01.000Z",
-   "src": "euractiv",
-   "pais": "fr"
-  },
-  {
-   "t": "Green MEP sees sop to India in EU shipbreaking decision",
-   "url": "https://www.rapporteur.com/news/green-mep-sees-sop-to-india-in-eu-shipbreaking-decision/",
-   "date": "2026-12-14T18:09:58.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Opening: 14-17 December plenary session",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49326/",
-   "date": "2026-12-14T17:53:00.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Mercosur leaves new EU farm quotas largely underused",
-   "url": "https://www.rapporteur.com/news/mercosur-leaves-new-eu-farm-quotas-largely-underused/",
-   "date": "2026-12-14T17:30:47.000Z",
-   "src": "euractiv",
-   "tema": "comercio"
-  },
-  {
-   "t": "ETS talks on hold pending EU budget agreement",
-   "url": "https://www.rapporteur.com/news/ets-talks-on-hold-pending-eu-budget-agreement/",
-   "date": "2026-12-14T17:24:46.000Z",
-   "src": "euractiv",
-   "tema": "energia"
-  },
-  {
-   "t": "Sakharov Prize 2026: press conference on Tuesday at 11.15",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261214IPR49389/",
-   "date": "2026-12-14T17:06:24.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Russia’s tourist victims",
-   "url": "https://www.rapporteur.com/news/russias-tourist-victims/",
-   "date": "2026-12-14T17:00:57.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Burnham hopeful he can get US and China to accept global AI agenda",
-   "url": "https://www.politico.eu/article/burnham-hopeful-he-can-get-us-and-china-to-accept-global-ai-agenda/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T17:00:05.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "UK would ‘never’ join euro as price of reversing Brexit, says Andy Burnham",
-   "url": "https://www.politico.eu/article/uk-would-never-join-euro-as-price-of-reversing-brexit-says-andy-burnham/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T17:00:00.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "Attaques hybrides : l’UE et le Royaume-Uni imposent des sanctions à la Russie",
-   "url": "https://www.politico.eu/article/attaques-hybrides-lue-et-le-royaume-uni-imposent-des-sanctions-a-la-russie/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T16:57:19.000Z",
-   "src": "politico",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "Cheep, cheep: ECB unveils new euro notes",
-   "url": "https://www.rapporteur.com/news/cheep-cheep-ecb-unveils-new-euro-notes/",
-   "date": "2026-12-14T16:35:02.000Z",
-   "src": "euractiv",
-   "tema": "economia"
-  },
-  {
-   "t": "Union avec LFI : Les Écologistes, sauvés ou enterrés ?",
-   "url": "https://www.politico.eu/podcast/playbook-paris-podcast/union-avec-lfi-les-ecologistes-sauves-ou-enterres/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T15:51:33.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "Russia summons EU envoy over frozen assets",
-   "url": "https://www.rapporteur.com/news/russia-summons-eu-envoy-over-frozen-assets/",
-   "date": "2026-12-14T15:28:32.000Z",
-   "src": "euractiv",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "Dutch PM urges Trump to fight US chip export bill",
-   "url": "https://www.rapporteur.com/news/dutch-pm-urges-trump-to-fight-us-chip-export-bill/",
-   "date": "2026-12-14T15:27:35.000Z",
-   "src": "euractiv",
-   "tema": "comercio",
-   "pais": "nl"
-  },
-  {
-   "t": "Legal challenge hits bid to block Montenegro’s future veto",
-   "url": "https://www.rapporteur.com/news/legal-challenge-hits-bid-to-block-montenegros-future-veto/",
-   "date": "2026-12-14T15:24:50.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Dutch leader Jetten will lobby Trump to block chip export control bill",
-   "url": "https://www.politico.eu/article/dutch-pm-to-ask-trump-for-help-blocking-the-match-act/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T15:14:31.000Z",
-   "src": "politico",
-   "tema": "comercio",
-   "pais": "nl"
-  },
-  {
-   "t": "Greece heading to snap elections",
-   "url": "https://www.rapporteur.com/news/greece-heading-to-snap-elections/",
-   "date": "2026-12-14T14:45:20.000Z",
-   "src": "euractiv",
-   "tema": "elecciones",
-   "pais": "gr"
-  },
-  {
-   "t": "Poland looks to capitalise on EU pharmaceutical reforms [Partner Content]",
-   "url": "https://www.rapporteur.com/news/poland-looks-to-capitalise-on-eu-pharmaceutical-reforms/",
-   "date": "2026-12-14T14:42:10.000Z",
-   "src": "euractiv",
-   "pais": "pl"
-  },
-  {
-   "t": "‘Until spring’: Serbian factory blast survivors brace for long haul away from home",
-   "url": "https://www.rapporteur.com/news/until-spring-serbian-factory-blast-survivors-brace-for-long-haul-away-from-home/",
-   "date": "2026-12-14T14:13:28.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "EU drops Russian tourist ban from sanctions package to Denmark’s dismay",
-   "url": "https://www.politico.eu/article/italy-and-others-resist-danish-push-to-ban-russian-tourists/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T14:10:59.000Z",
-   "src": "politico",
-   "tema": "diplomacia",
-   "pais": "dk"
-  },
-  {
-   "t": "EP TODAY",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49321/",
-   "date": "2026-12-14T14:03:00.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Burnham digs in against UAE candidate for UN secretary general",
-   "url": "https://www.politico.eu/article/burnham-digs-in-against-uae-candidate-un-secretary-general-g20-summit/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T14:00:38.000Z",
-   "src": "politico",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "Commission greenlights French kids social media ban",
-   "url": "https://www.rapporteur.com/news/commission-greenlights-french-kids-social-media-ban/",
-   "date": "2026-12-14T13:50:55.000Z",
-   "src": "euractiv",
-   "pais": "fr"
-  },
-  {
-   "t": "Trump hosts G20, Kremlin says Putin’s virtual attendance ‘positive’",
-   "url": "https://www.rapporteur.com/news/trump-hosts-g20-kremlin-says-putins-virtual-attendance-positive/",
-   "date": "2026-12-14T13:43:01.000Z",
-   "src": "euractiv",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "EU, UK sanction Russia over hybrid attacks",
-   "url": "https://www.politico.eu/article/eu-uk-sanction-russia-hybrid-attacks/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T13:03:31.000Z",
-   "src": "politico",
-   "tema": "diplomacia"
-  },
-  {
-   "t": "Spanish far right pushes for ‘new Europe’",
-   "url": "https://www.rapporteur.com/news/spanish-far-right-pushes-for-new-europe/",
-   "date": "2026-12-14T13:03:19.000Z",
-   "src": "euractiv",
-   "pais": "es"
-  },
-  {
-   "t": "Europe’s greatest breakthroughs are still ahead of us [Promoted Content]",
-   "url": "https://www.rapporteur.com/opinion/europes-greatest-breakthroughs-are-still-ahead-of-us/",
-   "date": "2026-12-14T13:00:23.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Brussels says France can press ahead with under-15 social media ban proposal",
-   "url": "https://www.politico.eu/article/brussels-says-france-can-press-ahead-with-under-15-social-media-bill/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-14T12:43:15.000Z",
-   "src": "politico",
-   "pais": "fr"
   }
  ]
 }
