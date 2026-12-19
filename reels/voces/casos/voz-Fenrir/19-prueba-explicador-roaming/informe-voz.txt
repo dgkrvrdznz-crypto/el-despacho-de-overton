@@ -1,3 +1,2 @@
-Duración: 44.0 s · motor: google · modo: continuo · IPA aceptada: ninguna
-Palabras: 142 · diferencias detectadas: 1
-  guion «uno uno dos» → se oye «ciento doce»
+Duración: 45.4 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 142 · diferencias detectadas: 0
