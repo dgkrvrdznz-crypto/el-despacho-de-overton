@@ -7,7 +7,7 @@ Salida: public/<id>/voz.wav, public/<id>/palabras.json, public/<id>/informe-voz.
 Motores: piper (gratis, local), google (Chirp 3 HD, clave en GOOGLE_TTS_KEY),
 gemini (Gemini-TTS con instrucciones de tono, misma clave).
 """
-import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, urllib.request, wave
+import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, urllib.error, urllib.request, wave
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -15,11 +15,17 @@ ap = argparse.ArgumentParser()
 ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'google'))
 ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.15)
 ap.add_argument('--velocidad', type=float, default=float(os.environ.get('VOZ_VELOCIDAD', '1.15')))
+ap.add_argument('--modo', default=None, help='continuo (guion entero en una llamada, por defecto) | frases (una llamada por frase, sistema anterior)')
 a = ap.parse_args()
 caso = json.loads((RAIZ / 'casos' / a.id / 'caso.json').read_text())
 if a.motor == 'gemini':
     sys.exit('Gemini-TTS solo se usa en vídeos de personajes, con pipeline/dialogo.py y su tope (Bitan, 17-12-2026). Los Reels van con Chirp.')
 dic = {k: v for k, v in json.loads((RAIZ / 'pronunciacion.json').read_text()).items() if not k.startswith('_')}
+# Pronunciaciones en IPA (Chirp 3 HD las acepta con input.customPronunciations): sustituyen a los apaños ortográficos
+IPA_F = RAIZ / 'pronunciacion-ipa.json'
+ipa = {k: v for k, v in json.loads(IPA_F.read_text()).items() if not k.startswith('_')} if IPA_F.exists() else {}
+modo = a.modo or caso['voz'].get('modo') or 'continuo'
+if a.motor == 'piper': modo = 'frases'
 sal = RAIZ / 'public' / a.id; sal.mkdir(parents=True, exist_ok=True)
 tmp = sal / 'tmp'; tmp.mkdir(exist_ok=True)
 SR = 24000
@@ -57,21 +63,61 @@ def google(texto, f, gemini=False, vel=None):
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=120))['audioContent']))
 
-# 1. Locución frase a frase, normalizada a 24 kHz mono
-partes = []
-for i, fr in enumerate(frases):
-    f = tmp / f'f{i:02d}.wav'
-    if a.motor == 'piper': piper(para_voz(fr), f)
-    else: google(para_voz(fr), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
-    g = tmp / f'g{i:02d}.wav'
-    pausa = direccion[i][1] if direccion[i][1] is not None else a.pausa * (1.8 if fr.endswith('?') else 1)
-    pausa = max(pausa, 0.01)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa}',
-                    '-ar', str(SR), '-ac', '1', str(g)], check=True)
-    partes.append(g)
-(tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+def pausa_de(i, fr):
+    p = direccion[i][1] if direccion[i][1] is not None else a.pausa * (1.8 if fr.endswith('?') else 1)
+    return max(p, 0.01)
+
+def sintetiza(cuerpo_input, vel, f):
+    """Chirp 3 HD. Devuelve True si fue bien con lo pedido."""
+    clave = os.environ.get('GOOGLE_TTS_KEY')
+    voz = {'languageCode': 'es-ES', 'name': a.voz or 'es-ES-Chirp3-HD-Fenrir'}
+    cuerpo = {'input': cuerpo_input, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': vel}}
+    cab = {'Content-Type': 'application/json', **({'X-Goog-Api-Key': clave} if clave else {})}
+    req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
+    f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=180))['audioContent']))
+
 voz = sal / 'voz.wav'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
+if modo == 'continuo' and a.motor == 'google':
+    # 1. Guion ENTERO en una sola llamada: la entonación fluye de una frase a otra (antes cada frase arrancaba de cero).
+    #    Pausas con las marcas oficiales de Chirp 3 HD en el campo markup; nombres difíciles en IPA (customPronunciations).
+    def marca(p):
+        return '' if p < 0.22 else (' [pause short] ' if p < 0.42 else (' [pause] ' if p < 0.62 else ' [pause long] '))
+    usados = {k: v for k, v in ipa.items() if re.search(r'(?<!\w)' + re.escape(k) + r'(?!\w)', caso['voz']['texto'])}
+    def aplica_dic(t):  # el diccionario ortográfico solo para lo que no tiene IPA
+        for k, v in sorted(dic.items(), key=lambda kv: -len(kv[0])):
+            if k in usados: continue
+            t = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', v, t)
+        return t
+    markup = ''.join(aplica_dic(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))
+    markup = re.sub(r'\s+', ' ', markup).strip()
+    vels = [d[0] for d in direccion if d[0]]
+    vel = caso['voz'].get('velocidad') or (sorted(vels)[len(vels) // 2] if vels else a.velocidad)
+    bruto = tmp / 'continuo.wav'
+    entrada = {'markup': markup}
+    if usados:
+        entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in usados.items()]}
+    try:
+        sintetiza(entrada, vel, bruto); nota_ipa = f'IPA: {len(usados)} nombres'
+    except urllib.error.HTTPError as e:
+        print('Aviso: la API rechazó las pronunciaciones IPA (', e.code, e.read()[:300], '); repito con el diccionario ortográfico')
+        markup2 = re.sub(r'\s+', ' ', ''.join(para_voz(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))).strip()
+        sintetiza({'markup': markup2}, vel, bruto); nota_ipa = 'IPA rechazada: diccionario ortográfico'
+    (tmp / 'markup.txt').write_text(markup)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(bruto), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
+    print(f'Modo continuo · velocidad {vel} · {nota_ipa}')
+else:
+    # 1. Sistema anterior: locución frase a frase, normalizada a 24 kHz mono
+    partes = []
+    for i, fr in enumerate(frases):
+        f = tmp / f'f{i:02d}.wav'
+        if a.motor == 'piper': piper(para_voz(fr), f)
+        else: google(para_voz(fr), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
+        g = tmp / f'g{i:02d}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa_de(i, fr)}',
+                        '-ar', str(SR), '-ac', '1', str(g)], check=True)
+        partes.append(g)
+    (tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
 
 # 2. Whisper: tiempos por palabra y control de pronunciación
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
@@ -79,11 +125,29 @@ import numpy as np
 from faster_whisper import WhisperModel
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voz), '-ar', '16000', '-ac', '1', str(tmp / 'w16.wav')], check=True)
 w = wave.open(str(tmp / 'w16.wav')); audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-modelo = WhisperModel(os.environ.get('WHISPER_MODELO', 'small'), device='cpu', compute_type='int8')
+modelo = WhisperModel(os.environ.get('WHISPER_MODELO', 'medium'), device='cpu', compute_type='int8')
 segs, _ = modelo.transcribe(audio, language='es', word_timestamps=True)
 oidas = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
 
 guion = caso['voz']['texto'].split()
+# Whisper escribe las cifras con números («29 %») y el guion en letra: se pasan a letra antes de comparar,
+# para que el informe solo marque fallos de verdad (antes 4 de cada 6 «fallos» eran cifras bien dichas).
+try:
+    from num2words import num2words
+except ImportError:
+    num2words = None
+def a_letra(w):
+    t = w.replace('%', ' por ciento').replace('€', ' euros')
+    if num2words:
+        t = re.sub(r'\d+(?:[.,]\d+)?', lambda m: ' ' + num2words(int(m.group().replace('.', '').replace(',', '')) if ',' not in m.group() else float(m.group().replace('.', '').replace(',', '.')), lang='es') + ' ', t)
+    return t.split() or [w]
+oidas2 = []
+for (w, s0, e0) in oidas:
+    partes_w = a_letra(w)
+    if len(partes_w) == 1: oidas2.append((partes_w[0], s0, e0)); continue
+    paso = (e0 - s0) / len(partes_w)
+    oidas2 += [(pw, s0 + k * paso, s0 + (k + 1) * paso) for k, pw in enumerate(partes_w)]
+oidas = oidas2
 A = [norm(x) for x in guion]; B = [norm(x[0]) for x in oidas]
 sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
 tiempos = [None] * len(guion); fallos = []
@@ -104,7 +168,7 @@ for k, t in enumerate(tiempos):
 palabras = [{'w': g, 's': round(t[0], 3), 'e': round(t[1], 3)} for g, t in zip(guion, tiempos)]
 dur = len(audio) / 16000
 (sal / 'palabras.json').write_text(json.dumps({'duracion': round(dur, 3), 'palabras': palabras}, ensure_ascii=False, indent=1))
-informe = [f'Duración: {dur:.1f} s · motor: {a.motor}', f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
+informe = [f'Duración: {dur:.1f} s · motor: {a.motor} · modo: {modo}', f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
 informe += [f'  guion «{x}» → se oye «{y}»' for x, y in fallos]
 (sal / 'informe-voz.txt').write_text('\n'.join(informe) + '\n')
 print('\n'.join(informe))

@@ -1,0 +1,16 @@
+{
+ "_nota": "Pronunciación en IPA de nombres propios para Chirp 3 HD (input.customPronunciations, solo en modo continuo). Sustituye al apaño ortográfico de pronunciacion.json para esas palabras; los subtítulos siguen mostrando la ortografía real. Si Whisper marca un nombre, se corrige aquí.",
+ "Francovich": "ˈfɾaŋkobitʃ",
+ "Feijóo": "fejˈxo.o",
+ "Schrems": "ʃɾems",
+ "Bosman": "ˈbosman",
+ "Van Gend en Loos": "fan ˈxent en ˈlos",
+ "Frederiksen": "ˈfɾeðeɾiksen",
+ "Cassis de Dijon": "kaˈsis ðe ðiˈʝon",
+ "Aziz": "aˈθis",
+ "Frontex": "ˈfɾonteks",
+ "ENEL": "ˈenel",
+ "Dunkerque": "dunˈkeɾk",
+ "Jean-Marc": "ʝan ˈmaɾk",
+ "Salini": "saˈlini"
+}
