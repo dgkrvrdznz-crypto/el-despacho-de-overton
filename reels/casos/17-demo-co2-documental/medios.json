@@ -1,0 +1,14 @@
+{"_nota": "Fotos reales con licencia libre. commons_web lee categorías de Wikimedia Commons (la API da 429 desde aquí); buscar = Openverse/NASA cuando haya cupo.",
+ "pedidos": [
+ {"clave": "escape", "categorias": ["Exhaust fumes", "Automobile exhausts"], "n": 4, "min_ancho": 1600},
+ {"clave": "atasco", "categorias": ["Traffic congestion in Spain", "Traffic congestion in Germany"], "n": 4, "min_ancho": 1600},
+ {"clave": "concesionario", "categorias": ["Automobile dealerships", "Automobile dealerships at night"], "n": 3, "min_ancho": 1600},
+ {"clave": "salini", "categorias": ["Massimiliano Salini"], "n": 4, "min_ancho": 600},
+ {"clave": "carga", "categorias": ["Electric vehicle charging stations in Spain", "Electric vehicle charging stations in Germany"], "n": 4, "min_ancho": 1600},
+ {"clave": "gasolinera", "categorias": ["Fuel pumps"], "n": 3, "min_ancho": 1600},
+ {"clave": "fabrica", "categorias": ["Automobile assembly lines"], "n": 4, "min_ancho": 1600},
+ {"clave": "consejo", "categorias": ["Justus Lipsius building", "Europa building"], "n": 3, "min_ancho": 1600},
+ {"clave": "llaves", "categorias": ["Automobile keys with remote control", "Automobile keys"], "n": 3, "min_ancho": 1600},
+ {"clave": "contaminacion", "categorias": ["Air pollution in Madrid", "Smog"], "n": 4, "min_ancho": 1600},
+ {"clave": "electrico", "categorias": ["Renault Zoe"], "n": 3, "min_ancho": 1600}
+]}

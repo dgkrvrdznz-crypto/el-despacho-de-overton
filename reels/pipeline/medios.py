@@ -9,28 +9,47 @@ public/<id>/medios/creditos.json: título, autor, licencia, enlace de origen y f
 
 Solo se aceptan licencias que permiten uso comercial y modificación (dominio público, CC0, CC BY, CC BY-SA):
 nunca NC ni ND. Las fotos con «derechos de imagen» marcados en Commons se apuntan para revisión.
-Se ejecuta en GitHub Actions (workflow reel-medios.yml) porque el entorno de trabajo no puede salir a estas webs.
+Openverse: con app registrada (credenciales en ~/.config/overton/openverse.json, fuera del repo) el límite pasa de 10 a
+~1000 búsquedas al día; sin ellas va anónimo. Commons suele dar 429 desde aquí: Openverse ya indexa Commons y Flickr.
 """
-import json, re, subprocess, sys, time, urllib.parse, urllib.request
+import json, re, urllib.error, subprocess, sys, time, urllib.parse, urllib.request
 from html import unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-UA = 'OvertonReelsMedia/1.0 (+https://github.com/dgkrvrdznz-crypto/el-despacho-de-overton; documentary short videos) python-urllib'
+UA = 'EduReelsMediaSearch/1.0 (automated search of freely licensed media for short educational videos) python-urllib'
+CRED_OV = Path.home() / '.config' / 'overton' / 'openverse.json'  # client_id/secret de la app registrada (fuera del repo)
+_TOKEN = {}
 LIC_OK = re.compile(r'^(cc0|cc[- ]?zero|pdm|public domain|dominio público|pd|cc[- ]?by(?:[- ]sa)?(?:[- ][\d.]+)?)', re.I)
 LIC_NO = re.compile(r'\b(nc|nd|non-?commercial|no ?deriv)', re.I)
 
 
-def get(url, binario=False, intentos=4):
+def token_openverse():
+    if 'v' in _TOKEN or not CRED_OV.exists(): return _TOKEN.get('v')
+    c = json.loads(CRED_OV.read_text())
+    d = urllib.parse.urlencode({'grant_type': 'client_credentials', 'client_id': c['client_id'], 'client_secret': c['client_secret']}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request('https://api.openverse.org/v1/auth_tokens/token/', d, {'User-Agent': UA}), timeout=30) as r:
+            _TOKEN['v'] = json.load(r)['access_token']
+    except Exception as e:
+        print('Openverse sin token (va anónimo):', str(e)[:80]); _TOKEN['v'] = None
+    return _TOKEN['v']
+
+
+def get(url, binario=False, intentos=7):
     for k in range(intentos):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'})
+            cab = {'User-Agent': UA, 'Accept': '*/*'}
+            if url.startswith('https://api.openverse.org/') and token_openverse(): cab['Authorization'] = 'Bearer ' + token_openverse()
+            req = urllib.request.Request(url, headers=cab)
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read()
             return data if binario else json.loads(data)
         except urllib.error.HTTPError as e:
             if e.code in (429, 503) and k + 1 < intentos:
-                time.sleep(5 * (k + 1)); continue
+                espera = int(e.headers.get('Retry-After') or 0) or 6 * (k + 1)
+                if espera > 120: raise  # cupo diario agotado: no tiene sentido esperar
+                time.sleep(espera + 2); continue
             raise
 
 
@@ -120,7 +139,42 @@ def archive(q, tipo, n):
     return out
 
 
-FUENTES = {'commons': commons, 'openverse': openverse, 'nasa': nasa, 'archive': archive}
+def _pagina(url):
+    time.sleep(1.0)  # educado: una página por segundo
+    return get(url, binario=True).decode('utf-8', 'replace')
+
+
+def commons_web(cat, tipo, n):
+    """Commons sin API (la API da 429 desde aquí): lee la página de la CATEGORÍA y la ficha HTML de cada archivo.
+    Licencia, autor y tamaño salen de las plantillas legibles por máquina (licensetpl_*, fileinfotpl_aut)."""
+    if tipo != 'imagen': return []
+    base = 'https://commons.wikimedia.org'
+    try:
+        html = unescape(_pagina(f"{base}/wiki/Category:{urllib.parse.quote(cat.replace(' ', '_'))}"))
+    except urllib.error.HTTPError:
+        return []
+    fichas = list(dict.fromkeys(re.findall(r'href="(/wiki/File:[^"#?]+\.(?:jpe?g|png|webp|tiff?))"', html, re.I)))
+    out = []
+    for f in fichas[: n * 4]:
+        try:
+            h = unescape(_pagina(base + f))
+        except Exception:
+            continue
+        lic = limpio((re.search(r'class="licensetpl_short"[^>]*>(.*?)</span>', h, re.S) or [None, ''])[1])
+        aut = re.search(r'id="fileinfotpl_aut"[^>]*>.*?</td>\s*<td[^>]*>(.*?)</td>', h, re.S)
+        tam = re.search(r'\(([\d,.]+) × ([\d,.]+) pixels', h)
+        orig = re.search(r'href="(https://upload\.wikimedia\.org/wikipedia/commons/([0-9a-f])/([0-9a-f]{2})/([^"?]+))', h)
+        if not (lic and tam and orig): continue
+        ancho, alto = (int(re.sub(r'\D', '', x)) for x in tam.groups())
+        nombre = orig.group(4)
+        url = orig.group(1) if ancho <= 1920 else f"https://upload.wikimedia.org/wikipedia/commons/thumb/{orig.group(2)}/{orig.group(3)}/{nombre}/1920px-{nombre}" + ('.jpg' if nombre.lower().endswith(('.tif', '.tiff')) else '')
+        aviso = 'derechos de imagen: revisar' if re.search(r'Personality rights|identifiable person', h) else ''
+        out.append({'fuente': 'Wikimedia Commons', 'titulo': urllib.parse.unquote(f[11:]).replace('_', ' '), 'autor': limpio(aut.group(1))[:120] if aut else '',
+                    'licencia': lic, 'origen': base + f, 'url': url, 'ancho': ancho, 'alto': alto, 'restricciones': aviso})
+    return out
+
+
+FUENTES = {'commons_web': commons_web, 'commons': commons, 'openverse': openverse, 'nasa': nasa, 'archive': archive}
 
 
 def baja(c, destino, tipo):
@@ -151,8 +205,9 @@ def main(cid):
         if any(k.startswith(clave + '-') for k in creditos) and not p.get('rehacer'):
             informe.append(f'{clave}: ya descargado'); continue
         vistos, elegidos = set(), []
-        for q in p['buscar']:
-            for fu in p.get('fuentes', ['openverse', 'nasa']):
+        fuentes = p.get('fuentes') or (['commons_web'] if p.get('categorias') else []) + (['openverse', 'nasa'] if p.get('buscar') else [])
+        for fu in fuentes:
+            for q in (p.get('categorias', []) if fu == 'commons_web' else p.get('buscar', [])):
                 try:
                     cands = FUENTES[fu](q, tipo, n)
                 except Exception as e:
@@ -170,7 +225,8 @@ def main(cid):
                         informe.append(f'{clave}: no se pudo bajar {c["url"][:80]} ({str(e)[:60]})'); continue
                     c['archivo'] = f'medios/{f.name}'; c['busqueda'] = q
                     creditos[f.stem] = c; elegidos.append(c)
-                    time.sleep(0.5)
+                    time.sleep(8 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
+        print(f'{clave}: {len(elegidos)}/{n}', flush=True)
         informe.append(f'{clave}: {len(elegidos)} de {n} ({", ".join(c["fuente"] + " · " + c["licencia"] for c in elegidos)})')
     cred_f.write_text(json.dumps(creditos, ensure_ascii=False, indent=1))
     (sal / 'informe.txt').write_text('\n'.join(informe) + '\n')

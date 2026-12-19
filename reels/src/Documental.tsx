@@ -60,17 +60,9 @@ const Medio: React.FC<{ id: string; m: string; foco?: [number, number]; estilo?:
   return esVideo(m) ? <OffthreadVideo src={src(id, m)} muted startFrom={Math.round(desde * FPS)} style={st} /> : <Img src={src(id, m)} style={st} />;
 };
 
-// Paralaje 2.5D: si existe <medio>.fondo.jpg y <medio>.figura.png (pipeline/profundidad.py), la figura se mueve más que el fondo.
-const Paralaje: React.FC<{ id: string; m: string; foco?: [number, number]; t: number; k: number; mov?: PlanoDoc['mov'] }> = ({ id, m, foco, t, k, mov }) => {
-  const base = m.replace(/\.[a-z]+$/i, '');
-  const c = mover(mov || (k % 2 ? 'acercar' : 'der'), t, k);
-  return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ transform: `translate(${c.x * 0.5}px, ${c.y * 0.5}px) scale(${1 + (c.s - 1) * 0.5})` }}><Medio id={id} m={`${base}.fondo.jpg`} foco={foco} /></AbsoluteFill>
-      <AbsoluteFill style={{ transform: `translate(${c.x * 1.6}px, ${c.y * 1.6}px) scale(${1 + (c.s - 1) * 1.5})` }}><Medio id={id} m={`${base}.figura.png`} foco={foco} /></AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
+// Cámara 3D: pipeline/profundidad.py genera <medio>.3d.mp4 (profundidad estimada con IA y paralaje por píxel).
+// El clip ya trae el movimiento, así que aquí no se añade ninguno; dura 5 s por defecto.
+const Paralaje: React.FC<{ id: string; m: string }> = ({ id, m }) => <Medio id={id} m={`${m.replace(/\.[a-z]+$/i, '')}.3d.mp4`} />;
 
 const Grano: React.FC = () => {
   const f = useCurrentFrame();
@@ -115,7 +107,7 @@ const Escena: React.FC<{ caso: CasoDoc; pl: PlanoDoc; dur: number; k: number }> 
       </AbsoluteFill>
     );
   } else if (pl.paralaje) {
-    capa = <Paralaje id={caso.id} m={pl.medio} foco={pl.foco} t={t} k={k} mov={pl.mov} />;
+    capa = <Paralaje id={caso.id} m={pl.medio} />;
   } else {
     capa = <AbsoluteFill style={{ transform: `translate(${c.x}px, ${c.y}px) scale(${c.s})` }}><Medio id={caso.id} m={pl.medio} foco={pl.foco} desde={pl.desde} /></AbsoluteFill>;
   }
