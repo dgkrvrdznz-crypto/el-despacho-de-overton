@@ -62,9 +62,13 @@ def commons(q, tipo, n):
 def openverse(q, tipo, n):
     ruta = 'audio' if tipo == 'audio' else 'images'
     if tipo == 'video': return []
-    u = f'https://api.openverse.org/v1/{ruta}/?' + urllib.parse.urlencode({'q': q, 'license_type': 'commercial,modification', 'page_size': max(n * 4, 12), 'mature': 'false'})
+    par = {'q': q, 'license_type': 'commercial,modification', 'page_size': max(n * 5, 20), 'mature': 'false'}
+    if tipo == 'imagen': par['size'] = 'large'
+    u = f'https://api.openverse.org/v1/{ruta}/?' + urllib.parse.urlencode(par)
     d = get(u); out = []
-    for r in d.get('results', []):
+    res = d.get('results', [])
+    res = sorted(res[: n * 3], key=lambda r: -(r.get('width') or 0) * (r.get('height') or 0))  # de las más relevantes, las de más resolución primero
+    for r in res:
         lic = ('CC0' if r['license'] == 'cc0' else 'Public domain' if r['license'] == 'pdm' else f"CC {r['license'].upper()} {r.get('license_version') or ''}").strip()
         out.append({'fuente': f"Openverse / {r.get('source')}", 'titulo': r.get('title') or '', 'autor': r.get('creator') or '', 'licencia': lic,
                     'licencia_url': r.get('license_url', ''), 'origen': r.get('foreign_landing_url'), 'url': r.get('url'),
@@ -148,7 +152,7 @@ def main(cid):
             informe.append(f'{clave}: ya descargado'); continue
         vistos, elegidos = set(), []
         for q in p['buscar']:
-            for fu in p.get('fuentes', ['commons', 'openverse', 'nasa', 'archive']):
+            for fu in p.get('fuentes', ['openverse', 'nasa']):
                 try:
                     cands = FUENTES[fu](q, tipo, n)
                 except Exception as e:

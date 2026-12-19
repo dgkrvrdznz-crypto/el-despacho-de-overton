@@ -77,11 +77,12 @@ def sintetiza(cuerpo_input, vel, f):
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=180))['audioContent']))
 
 voz = sal / 'voz.wav'
+nota_ipa = ''
 if modo == 'continuo' and a.motor == 'google':
     # 1. Guion ENTERO en una sola llamada: la entonación fluye de una frase a otra (antes cada frase arrancaba de cero).
     #    Pausas con las marcas oficiales de Chirp 3 HD en el campo markup; nombres difíciles en IPA (customPronunciations).
     def marca(p):
-        return '' if p < 0.22 else (' [pause short] ' if p < 0.42 else (' [pause] ' if p < 0.62 else ' [pause long] '))
+        return '' if p < 0.3 else (' [pause short] ' if p < 0.5 else ' [pause] ')
     usados = {k: v for k, v in ipa.items() if re.search(r'(?<!\w)' + re.escape(k) + r'(?!\w)', caso['voz']['texto'])}
     def aplica_dic(t):  # el diccionario ortográfico solo para lo que no tiene IPA
         for k, v in sorted(dic.items(), key=lambda kv: -len(kv[0])):
@@ -91,17 +92,34 @@ if modo == 'continuo' and a.motor == 'google':
     markup = ''.join(aplica_dic(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))
     markup = re.sub(r'\s+', ' ', markup).strip()
     vels = [d[0] for d in direccion if d[0]]
-    vel = caso['voz'].get('velocidad') or (sorted(vels)[len(vels) // 2] if vels else a.velocidad)
+    # Una sola velocidad para todo el guion (la entonación natural ya marca remates). Fenrir a 1,12 ≈ 175-185 palabras/min.
+    vel = caso['voz'].get('velocidad') or 1.12
     bruto = tmp / 'continuo.wav'
     entrada = {'markup': markup}
     if usados:
         entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in usados.items()]}
-    try:
-        sintetiza(entrada, vel, bruto); nota_ipa = f'IPA: {len(usados)} nombres'
-    except urllib.error.HTTPError as e:
-        print('Aviso: la API rechazó las pronunciaciones IPA (', e.code, e.read()[:300], '); repito con el diccionario ortográfico')
-        markup2 = re.sub(r'\s+', ' ', ''.join(para_voz(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))).strip()
-        sintetiza({'markup': markup2}, vel, bruto); nota_ipa = 'IPA rechazada: diccionario ortográfico'
+    # Si Google rechaza alguna pronunciación, se prueba una versión simplificada (sin acentos de intensidad ni
+    # fonemas raros) y, si tampoco vale, esa palabra vuelve al diccionario ortográfico. Se registra todo.
+    def simple(v):
+        for x, y in (('ˈ', ''), ('ˌ', ''), ('.', ''), ('ɾ', 'r'), ('ð', 'd'), ('ʝ', 'j'), ('ŋ', 'n'), ('β', 'b'), ('ɣ', 'g')): v = v.replace(x, y)
+        return v
+    nota_ipa = ''; quitados = []
+    for intento in range(6):
+        entrada = {'markup': markup}
+        if usados:
+            entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in usados.items()]}
+        try:
+            sintetiza(entrada, vel, bruto); break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode('utf8', 'replace')
+            malos = re.findall(r'phrases are invalid: ([^.]+)\.', msg)
+            if e.code != 400 or not malos: raise
+            for m in [x.strip() for x in malos[0].split(',')]:
+                if m in usados and usados[m] != simple(usados[m]): usados[m] = simple(usados[m]); print(f'IPA simplificada para «{m}»: {usados[m]}')
+                elif m in usados:
+                    del usados[m]; quitados.append(m); print(f'IPA rechazada para «{m}»: vuelve al diccionario ortográfico')
+                    markup = re.sub(r'\s+', ' ', ''.join(aplica_dic(fr) + (marca(pausa_de(i, fr)) if i + 1 < len(frases) else '') for i, fr in enumerate(frases))).strip()
+    nota_ipa = f'IPA aceptada: {", ".join(f"{k}=/{v}/" for k, v in usados.items()) or "ninguna"}' + (f' · rechazada: {", ".join(quitados)}' if quitados else '')
     (tmp / 'markup.txt').write_text(markup)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(bruto), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
     print(f'Modo continuo · velocidad {vel} · {nota_ipa}')
@@ -168,7 +186,7 @@ for k, t in enumerate(tiempos):
 palabras = [{'w': g, 's': round(t[0], 3), 'e': round(t[1], 3)} for g, t in zip(guion, tiempos)]
 dur = len(audio) / 16000
 (sal / 'palabras.json').write_text(json.dumps({'duracion': round(dur, 3), 'palabras': palabras}, ensure_ascii=False, indent=1))
-informe = [f'Duración: {dur:.1f} s · motor: {a.motor} · modo: {modo}', f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
+informe = [f'Duración: {dur:.1f} s · motor: {a.motor} · modo: {modo}' + (f' · {nota_ipa}' if nota_ipa else ''), f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
 informe += [f'  guion «{x}» → se oye «{y}»' for x, y in fallos]
 (sal / 'informe-voz.txt').write_text('\n'.join(informe) + '\n')
 print('\n'.join(informe))
