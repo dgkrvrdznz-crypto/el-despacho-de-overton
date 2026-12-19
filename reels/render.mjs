@@ -11,7 +11,7 @@ const creditos = existsSync(credF) ? JSON.parse(readFileSync(credF, 'utf8')) : {
 const inputProps = { caso, palabras, creditos };
 const browserExecutable = process.env.CHROME_PATH || undefined;
 const serveUrl = await bundle({ entryPoint: path.join(RAIZ, 'src/index.ts'), publicDir: path.join(RAIZ, 'public') });
-const comp = await selectComposition({ serveUrl, id: caso.tipo === 'personajes' ? 'Dialogo' : caso.formato === 'documental' ? 'Documental' : 'Reel', inputProps, browserExecutable });
+const comp = await selectComposition({ serveUrl, id: caso.tipo === 'personajes' ? 'Dialogo' : caso.formato === 'documental' ? 'Documental' : caso.formato === 'explicador' ? 'Explicador' : 'Reel', inputProps, browserExecutable });
 mkdirSync(path.join(RAIZ, 'salida'), { recursive: true });
 if (process.argv.includes('--fotogramas')) {
   const n = Number(process.env.N || 24); const esc = Number(process.env.ESCALA || 0.25);

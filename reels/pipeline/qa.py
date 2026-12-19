@@ -5,7 +5,7 @@ Mide con ffmpeg (sin servicios externos) lo que un revisor humano tardaría en c
   · sonoridad integrada (-16 a -13 LUFS) y pico real (≤ -1 dBTP), según el estándar de mezcla del proyecto
   · fotogramas negros (> 0,15 s) y planos congelados (> 2,5 s sin cambio: «diapositiva»)
   · cortes de plano: número, plano más largo y media (objetivo: ningún plano > 4 s salvo el final)
-  · formato: 1080x1920, 30 fps, yuv420p (lo que exige Instagram)
+  · formato: 1080x1920, 30 o 60 fps, yuv420p (lo que exige Instagram)
 Devuelve código 1 si algún bloqueo falla.
 """
 import json, re, subprocess, sys
@@ -49,7 +49,7 @@ def main(v, como_json=False):
     }
     chequeos = [
         ('Duración 30-50 s', 30 <= dur <= 50, False),
-        ('Formato 1080x1920 · 30 fps · yuv420p', vs['width'] == 1080 and vs['height'] == 1920 and round(fps) == 30 and vs.get('pix_fmt') == 'yuv420p', True),
+        ('Formato 1080x1920 · 30 o 60 fps · yuv420p', vs['width'] == 1080 and vs['height'] == 1920 and round(fps) in (30, 60) and vs.get('pix_fmt') == 'yuv420p', True),
         ('Sonoridad -16 a -13 LUFS', -16.5 <= lufs <= -12.5, False),
         ('Pico real ≤ -1 dBTP', tp <= -1.0, True),
         ('Sin negros a mitad', not neg_fin, True),

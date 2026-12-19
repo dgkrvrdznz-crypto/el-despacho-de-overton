@@ -131,5 +131,129 @@
   "bpm": 116,
   "tono": "la",
   "estilo": "animado"
- }
+ },
+ "subtitulos": {
+  "modo": "pill"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "¿Te vas",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "props": {
+    "modo": "gancho",
+    "foco": "Andorra"
+   }
+  },
+  {
+   "en": "En la Unión",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "beats": {
+    "metrica": "cuesta lo mismo"
+   },
+   "props": {
+    "modo": "red",
+    "eee": false
+   }
+  },
+  {
+   "en": "Llamadas",
+   "tipo": "breakdown",
+   "preset": "geo_metrics",
+   "trans": "barrido",
+   "beats": {
+    "calendario": "garantizado",
+    "extra": "Vale también"
+   },
+   "props": {
+    "categorias": [
+     "Llamadas",
+     "Mensajes",
+     "Datos"
+    ],
+    "anios": [
+     2017,
+     2022,
+     2027,
+     2032
+    ],
+    "meta": 2032,
+    "extra": [
+     "Noruega",
+     "Islandia",
+     "Liechtenstein"
+    ],
+    "extraTitulo": "TAMBIÉN EN"
+   }
+  },
+  {
+   "en": "Pero Andorra",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "beats": {
+    "etiqueta": "ahí depende"
+   },
+   "props": {
+    "modo": "fuera"
+   }
+  },
+  {
+   "en": "Ojo también",
+   "tipo": "tactile",
+   "preset": "postal_dossier",
+   "trans": "barrido",
+   "beats": {
+    "sello": "dejan de aplicarse",
+    "nota": "Modo avión"
+   },
+   "props": {
+    "uno": "Avión",
+    "dos": "Barco",
+    "tres": "satélite",
+    "sello": "SIN NORMAS UE",
+    "nota": "Modo avión ✈"
+   }
+  },
+  {
+   "en": "Si tu tarifa",
+   "tipo": "comparison",
+   "preset": "geo_metrics",
+   "trans": "barrido",
+   "beats": {
+    "contador": "Y si los cargos"
+   },
+   "props": {
+    "medidor": "Tarifa ilimitada",
+    "zona": "USO RAZONABLE",
+    "tope": 50,
+    "contador": "de cargos extra",
+    "pregunta": "¿Seguir? Tú decides"
+   }
+  },
+  {
+   "en": "Ah, y llamar",
+   "tipo": "product_ui",
+   "preset": "institutional_map",
+   "props": {
+    "numero": "112",
+    "aviso": "Bienvenido. Emergencias: 112, gratis.",
+    "pill": "Gratis en toda la UE"
+   }
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "outro",
+   "preset": "postal_dossier",
+   "props": {
+    "frase": [
+     "Europa, contada claro.",
+     "Más en"
+    ],
+    "dominio": "eldespachodeoverton.es",
+    "usuario": "eldespachodeoverton"
+   }
+  }
+ ]
 }
