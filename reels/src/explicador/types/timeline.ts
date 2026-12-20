@@ -1,7 +1,8 @@
 // Tipos del sistema «explicador» (vídeo vertical programático, 1080x1920 a 60 fps).
 export type Preset = 'institutional_map' | 'postal_dossier' | 'geo_metrics';
 export type Fondo = 'navy' | 'carbon' | 'cream' | 'slate' | 'grid';
-export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | 'product_ui' | 'outro';
+export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | 'product_ui' | 'outro'
+  | 'ref_mapa' | 'ref_ciudad' | 'ref_explosion' | 'ref_movil' | 'ref_mesa' | 'ref_filtros' | 'ref_enlace' | 'ref_cierre';
 export type Transicion = 'corte' | 'barrido' | 'zoom';
 
 export type Camara = { t: number; x?: number; y?: number; scale?: number; rot?: number; tiltX?: number; tiltY?: number };
@@ -21,7 +22,7 @@ export type CasoExplicador = {
   id: string;
   escenas: EscenaSpec[];
   resaltar: string[];
-  subtitulos?: { modo?: 'pill' | 'frame' | 'underline' };
+  subtitulos?: { modo?: 'pill' | 'frame' | 'underline' | 'acumula' };
   outro?: { frase: [string, string]; dominio: string; usuario: string };
   musica_vol?: number;
 };

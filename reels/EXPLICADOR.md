@@ -39,3 +39,23 @@ El mapa usa fronteras reales (Natural Earth 1:50m, dominio público) precalculad
 7. **Mezcla final:** `loudnorm I=-15 TP=-2` + `alimiter` a 192 kHz (ver `auditoria`). `qa.py` debe salir sin bloqueos (30 o 60 fps).
 8. **Revisión antes de dar nota:** hoja de fotogramas (`T=… node render.mjs <id> --fotogramas`) de cada escena y beat. Corregir solapes, textos cortados y huecos vacíos. La nota se da con defectos concretos; nunca se pone un 10 automático.
 9. **No publicar** sin el sí de Bitan en tarjeta.
+
+## 4. Variante «referencia» (20-12-2026): recreación del Reel de prueba
+Análisis plano a plano en project-files `videos/referencias/reel-prueba-2026-12-20/ANALISIS.md`. Los fotogramas de esa carpeta son solo referencia: las imágenes, la interfaz y la marca del original no se usan nunca. Todo se rehace con recursos propios. Caso de ejemplo: `20-overton-recreacion-referencia`. Se activa con `"subtitulos": {"modo": "acumula"}` y las escenas `ref_*`:
+
+| tipo | qué hace | beats |
+|---|---|---|
+| `ref_mapa` | tarjeta blanca → mapa de Europa en puntos que se enciende desde Bruselas, contador grande (países → millones) | `paises`, `personas` |
+| `ref_ciudad` | fila de instituciones isométricas (Comisión, Parlamento, Consejo, Tribunal) con paneo largo, etiqueta + píldora verde, pájaros; al final zoom atrás y saltan sus documentos | `comision`, `parlamento`, `consejo`, `tribunal`, `boletines` |
+| `ref_explosion` | explosión de papeles con sacudida («te enteras tarde») | — |
+| `ref_movil` | móvil que gira entre papeles en órbita y los absorbe; pantalla con capturas reales de nuestra web (`public/<id>/web/*.png`, hechas con Playwright) | `juntamos` |
+| `ref_mesa` | mesa de madera desde arriba, hoja «Temas», tijeras que recortan y levantan cada tema | `t1`, `t2`, `t3` |
+| `ref_filtros` | panel «Noticias de la UE» con chips de fuente que se seleccionan y tarjetas con «Fuente original ↗» | `tribunal`, `parlamento`, `prensa`, `enlace` |
+| `ref_enlace` | tarjeta con borde grueso → línea → buscador que teclea → perfil | `google`, `perfil` |
+| `ref_cierre` | el símbolo se construye + «El Despacho de Overton» + frase con la web en amarillo → pantalla oscura de búsqueda «@eldespachodeoverton» | — |
+
+Reglas de la variante:
+- Cortes secos solo al cambiar de registro (cada 6-10 s). Dentro de cada bloque, cámara en movimiento continuo y algo que entra o sale cada 1-2 s.
+- Subtítulos arriba (y=330), con lo ya dicho en tono suave, la palabra que suena en negrita y las claves en caja verde #1E8E3E.
+- Pronunciación: «Overton» lleva IPA /ˈobeɾton/ en `pronunciacion-ipa.json`.
+- Cifras enormes en subtítulos: `subtitulos.py` convierte 450000000 en «450 millones».

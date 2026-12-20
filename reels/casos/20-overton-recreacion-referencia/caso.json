@@ -165,7 +165,10 @@
     "parlamento": "El Parlamento",
     "consejo": "Consejo",
     "tribunal": "El Tribunal",
-    "boletines": "el Diario Oficial"
+    "boletines": "Y cada una",
+    "doc1": "Diario Oficial",
+    "doc2": "notas de prensa",
+    "doc3": "sentencias"
    },
    "sonidos": [
     {

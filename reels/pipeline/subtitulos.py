@@ -48,6 +48,11 @@ def main(cid):
         if re.fullmatch(r'\d+', a['w']) and norm(b['w']) == 'por' and re.fullmatch(r'(ciento|cien|100)[.,:;]?', c['w'].lower()):
             subs[k:k + 3] = [{'w': a['w'] + ' %' + c['w'][len(c['w'].rstrip('.,:;')):], 's': a['s'], 'e': c['e'], 'k': a['k'] or c['k']}]
         k += 1
+    # 450000000 → «450 millones» (las cifras enormes se leen mal en dígitos)
+    for x in subs:
+        m = re.fullmatch(r'(\d{7,})([.,:;]?)', x['w'])
+        if m and int(m.group(1)) % 1_000_000 == 0:
+            x['w'] = f"{int(m.group(1)) // 1_000_000} millones{m.group(2)}"
     d['subs'] = subs
     f.write_text(json.dumps(d, ensure_ascii=False))
     print(' '.join(s['w'] for s in subs if re.search(r'\d', s['w'])))
