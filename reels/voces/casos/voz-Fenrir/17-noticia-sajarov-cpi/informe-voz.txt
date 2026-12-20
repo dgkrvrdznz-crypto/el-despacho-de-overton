@@ -1,4 +1,6 @@
-Duración: 36.9 s · motor: google
-Palabras: 121 · diferencias detectadas: 2
+Duración: 36.8 s · motor: google
+Palabras: 125 · diferencias detectadas: 4
+  guion «Sájarov,» → se oye «Saharov,»
+  guion «Ese» → se oye «Es»
   guion «dos mil veinticinco» → se oye «2025»
   guion «cincuenta mil» → se oye «50 .000»
