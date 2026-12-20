@@ -1,4 +1,2 @@
-Duración: 47.9 s · motor: google · modo: continuo · IPA aceptada: ninguna
-Palabras: 141 · diferencias detectadas: 2
-  guion «¿Te» → se oye «(nada)»
-  guion «Overton.» → se oye «Obertón.»
+Duración: 47.3 s · motor: google · modo: continuo · IPA aceptada: Overton=/ˈobeɾton/
+Palabras: 141 · diferencias detectadas: 0
