@@ -6,9 +6,9 @@ La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO,
 |---|---|---|---|---|
 | 18-12 · PREPARADO (`13-noticia-bce-silla-vacia`, versión reconstruida; la 10 queda descartada) | Noticia | El Parlamento respalda a Pablo Hernández de Cos para presidir el BCE | PE, nota de prensa 15-12 | «Un español va a influir en lo que pagas de hipoteca». Comprobar: si sería el primer español presidente del BCE, quién nombra (Consejo Europeo) y cuándo empieza. |
 | 19-12 · PREPARADO (`14-francovich-pais-que-no-pago`, versión reconstruida con skills y directiva visual, + carrusel `11-francovich`) | Análisis | Francovich (1991) | análisis de la web | «Tu país no cumple una ley europea… y te tiene que pagar». Caso breve: trabajadores sin cobrar → Estado condenado a indemnizar. |
-| 20-12 · PREPARADO (`15-noticia-co2-tu-coche-2036`, versión reconstruida) | Noticia | Objetivos de CO₂ revisados para coches | PE, nota de prensa 15-12 | «¿Se acaba el coche de gasolina en 2035?» Mito/realidad; decir solo lo aprobado y sus plazos. |
+| 20-12 | Noticia | Premio Sájarov 2026 a la Corte Penal Internacional (adelantado del 22-12) | PE, nota de prensa 15-12 | «El Parlamento premia a un tribunal. ¿Por qué?» Qué es la CPI y en qué se diferencia del Tribunal de Justicia de la UE. NO usar `15-noticia-co2-tu-coche-2036`: el tema CO₂ ya se publicó el 19-12 (https://www.instagram.com/reel/DhJLdXzhoib/). |
 | 21-12 | Análisis | Superliga (C-333/21) + carrusel | análisis 10-superliga | Aniversario: «Hace 3 años, un tribunal dejó a la UEFA en fuera de juego». |
-| 22-12 | Noticia | Premio Sájarov 2026 a la Corte Penal Internacional | PE, nota de prensa 15-12 | «El Parlamento premia a un tribunal. ¿Por qué?» Qué es la CPI y en qué se diferencia del Tribunal de Justicia de la UE. |
+| 22-12 | Noticia | La oficial que más interese de la semana | noticias.json | (el Sájarov pasó al 20-12) |
 | 23-12 | Análisis | Google Spain (derecho al olvido) | análisis de la web | «Un abogado gallego le ganó a Google». |
 | 24-12 | Noticia | La que más interese de la semana (oficial) | noticias.json | Ligero por Nochebuena. |
 | 25-12 | Análisis | Schrems II | análisis de la web | «Un estudiante austriaco contra Facebook… y ganó dos veces». |
