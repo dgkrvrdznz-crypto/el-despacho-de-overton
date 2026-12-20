@@ -1,0 +1,162 @@
+{
+  "id": "17-noticia-sajarov-cpi",
+  "estetica": "cumbre",
+  "tipo": "noticia",
+  "gancho_pantalla": "Un premio para un tribunal",
+  "ficha": {
+    "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49327 «El Premio Sájarov 2026 distingue a la Corte Penal Internacional y sus miembros» (15-12-2026)",
+    "afirmaciones": [
+      [
+        "El Premio Sájarov 2026 es para la Corte Penal Internacional y sus miembros",
+        "PE 20261210IPR49327",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Es el premio del PE a la libertad de conciencia y los derechos humanos (creado en 1988)",
+        "misma nota, apartado final",
+        "confirmada",
+        "mantener («premio de derechos humanos»)"
+      ],
+      [
+        "El Tribunal de Justicia de la UE está en Luxemburgo y garantiza el respeto del derecho de la UE",
+        "art. 19 TUE",
+        "confirmada",
+        "mantener («vigila que se cumpla el derecho europeo»)"
+      ],
+      [
+        "La CPI tiene sede en La Haya y juzga a personas por genocidio, lesa humanidad, crímenes de guerra y agresión",
+        "Estatuto de Roma, arts. 1, 3, 5 y 25",
+        "confirmada",
+        "simplificar a «por genocidio o crímenes de guerra» (ejemplos, no lista cerrada)"
+      ],
+      [
+        "Sanciones desde 2025, en particular de EE. UU., contra la CPI, fiscales, jueces y funcionarios",
+        "misma nota",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "El PE las considera graves ataques contra el sistema de justicia internacional",
+        "misma nota",
+        "valoración del PE",
+        "atribuir: «el Parlamento lo llama»"
+      ],
+      [
+        "Los 50 000 euros irán al Fondo para las víctimas de la CPI",
+        "misma nota (declaración del juez Aitala)",
+        "declaración",
+        "mantener"
+      ],
+      [
+        "La Corte pide incluir las sanciones de EE. UU. en el estatuto de bloqueo de la UE",
+        "misma nota (Aitala)",
+        "declaración",
+        "simplificar a «pide a la UE un escudo», detalle en el pie"
+      ]
+    ],
+    "simplificaciones": [
+      "«Escudo» = estatuto de bloqueo de la UE (y acuerdos bancarios propios), explicado en el pie.",
+      "Finalistas (Tundu Lissu y hermanas Rahimi) solo en el pie."
+    ]
+  },
+  "voz": {
+    "instrucciones": "Narrador cercano, con sorpresa al principio y aplomo al final.",
+    "frases": [
+      {
+        "t": "Europa ha dado su premio de derechos humanos a un tribunal.",
+        "vel": 1.0,
+        "pausa": 0.25
+      },
+      {
+        "t": "Y seguro que no sabes a cuál.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "Es el Premio Sájarov, del Parlamento Europeo,",
+        "vel": 1.05,
+        "pausa": 0.1
+      },
+      {
+        "t": "y se lo lleva la Corte Penal Internacional.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "No, no es el tribunal de la UE.",
+        "vel": 1.0,
+        "pausa": 0.25
+      },
+      {
+        "t": "Ese está en Luxemburgo y vela por el derecho europeo.",
+        "vel": 1.05,
+        "pausa": 0.2
+      },
+      {
+        "t": "Esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra.",
+        "vel": 1.05,
+        "pausa": 0.4
+      },
+      {
+        "t": "¿Por qué premiarla ahora?",
+        "vel": 1.0,
+        "pausa": 0.3
+      },
+      {
+        "t": "Porque desde dos mil veinticinco recibe sanciones, sobre todo de Estados Unidos.",
+        "vel": 1.05,
+        "pausa": 0.35
+      },
+      {
+        "t": "Los cincuenta mil euros del premio irán a su fondo para las víctimas.",
+        "vel": 1.05,
+        "pausa": 0.25
+      },
+      {
+        "t": "Y la Corte pide a la UE un escudo contra esas sanciones.",
+        "vel": 1.05,
+        "pausa": 0.4
+      },
+      {
+        "t": "Mándaselo a quien confunda los dos tribunales.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Porque ahora ya sabes a qué tribunal.",
+        "vel": 1.0,
+        "pausa": 0.0
+      }
+    ],
+    "texto": "Europa ha dado su premio de derechos humanos a un tribunal. Y seguro que no sabes a cuál. Es el Premio Sájarov, del Parlamento Europeo, y se lo lleva la Corte Penal Internacional. No, no es el tribunal de la UE. Ese está en Luxemburgo y vela por el derecho europeo. Esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra. ¿Por qué premiarla ahora? Porque desde dos mil veinticinco recibe sanciones, sobre todo de Estados Unidos. Los cincuenta mil euros del premio irán a su fondo para las víctimas. Y la Corte pide a la UE un escudo contra esas sanciones. Mándaselo a quien confunda los dos tribunales. Porque ahora ya sabes a qué tribunal."
+  },
+  "resaltar": [
+    "derechos humanos",
+    "tribunal",
+    "Sájarov",
+    "Corte Penal Internacional",
+    "no es",
+    "Luxemburgo",
+    "La Haya",
+    "personas",
+    "genocidio",
+    "ahora",
+    "sanciones",
+    "Estados Unidos",
+    "cincuenta mil",
+    "víctimas",
+    "escudo",
+    "Mándaselo",
+    "qué tribunal"
+  ],
+  "musica": {
+    "giro": "No, no es",
+    "golpe": "Porque desde",
+    "calma": "Mándaselo",
+    "final": "Porque ahora"
+  },
+  "planos": [],
+  "pie": "",
+  "arte": {}
+}
