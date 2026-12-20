@@ -2066,11 +2066,10 @@ const TarjetaDenegada: React.FC<RecursoProps> = ({ p }) => {
     return (
       <AbsoluteFill style={{ background: '#FFE9E0' }}>
         {roles.map((r, i) => { const a = i * 5; const sello = ease(f, a + 6, a + 9, 2.2, 1, Easing.out(Easing.cubic)); return (
-          <div key={r} style={{ position: 'absolute', left: 110, top: 370 + i * 225, width: 680, height: 190, background: '#fff', borderRadius: 22, boxShadow: '0 18px 36px rgba(0,0,0,.16)', opacity: ease(f, a, a + 4), transform: `translateX(${ease(f, a, a + 6, -200, 0)}px)` }}>
+          <div key={r} style={{ position: 'absolute', left: 110, top: 410 + i * 215, width: 680, height: 180, background: '#fff', borderRadius: 22, boxShadow: '0 18px 36px rgba(0,0,0,.16)', opacity: ease(f, a, a + 4), transform: `translateX(${ease(f, a, a + 6, -200, 0)}px)` }}>
             <svg width={200} height={220} style={{ position: 'absolute', left: 20 }}><circle cx={100} cy={80} r={46} fill="#101935" /><path d="M30 210 C35 140 60 125 100 125 C140 125 165 140 170 210Z" fill="#101935" /></svg>
-            <div style={{ position: 'absolute', left: 230, top: 44, fontFamily: 'Outfit', fontWeight: 900, fontSize: 58, color: '#101935' }}>{r}</div>
-            <div style={{ position: 'absolute', left: 230, top: 120, fontFamily: 'Geist Mono', fontSize: 28, color: '#6b6f80' }}>Corte Penal Internacional</div>
-            {f >= a + 6 && <div style={{ position: 'absolute', right: 26, top: 60, border: '7px solid #E4572E', color: '#E4572E', fontFamily: 'Outfit', fontWeight: 900, fontSize: 40, padding: '6px 14px', borderRadius: 10, transform: `rotate(-10deg) scale(${sello})`, background: 'rgba(255,255,255,.85)' }}>SANCIONADO</div>}
+            <div style={{ position: 'absolute', left: 230, top: 26, fontFamily: 'Outfit', fontWeight: 900, fontSize: 58, color: '#101935' }}>{r}</div>
+                        {f >= a + 6 && <div style={{ position: 'absolute', left: 230, top: 104, border: '7px solid #E4572E', color: '#E4572E', fontFamily: 'Outfit', fontWeight: 900, fontSize: 34, padding: '2px 12px', borderRadius: 10, transform: `rotate(-4deg) scale(${sello})`, transformOrigin: 'left center', background: 'rgba(255,255,255,.85)' }}>CON SANCIONES</div>}
           </div>); })}
       </AbsoluteFill>
     );
