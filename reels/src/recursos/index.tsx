@@ -1981,6 +1981,146 @@ const Propuesta: React.FC<RecursoProps> = ({ p }) => {
   );
 };
 
+
+// ===== Sájarov a la CPI (17) =====
+const ORO = '#E9B419', ORO2 = '#B8860B';
+const Medalla: React.FC<{ x: number; y: number; s?: number; t1?: string; t2?: string; rot?: number }> = ({ x, y, s = 1, t1 = 'PREMIO', t2 = '2026', rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M-70 -250 L-20 -90 L20 -90 L70 -250Z" fill="#3D5AFE" /><path d="M-30 -250 L0 -90 L30 -250Z" fill="#FFC800" />
+    <circle r={150} fill={ORO2} /><circle r={135} fill={ORO} /><circle r={112} fill="none" stroke={ORO2} strokeWidth={6} />
+    <text y={-14} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={44} fill="#5a3d00">{t1}</text>
+    <text y={44} textAnchor="middle" fontFamily="Instrument Serif" fontSize={58} fill="#5a3d00">{t2}</text>
+  </g>
+);
+const Mazo2: React.FC<{ x: number; y: number; s?: number; golpe?: number }> = ({ x, y, s = 1, golpe = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-210} y={40} width={420} height={60} rx={14} fill="#6B3F1D" /><rect x={-170} y={20} width={340} height={30} rx={10} fill="#8B5A2B" />
+    <g transform={`rotate(${-35 + golpe * 35} 150 -40)`}><rect x={-40} y={-60} width={250} height={34} rx={14} fill="#8B5A2B" /><rect x={-130} y={-120} width={110} height={150} rx={22} fill="#5C3317" /><rect x={-140} y={-92} width={130} height={22} fill="#C99A5B" /></g>
+  </g>
+);
+const Galardon: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'entra';
+  const cae = interpolate(f, [0, 12], [-700, 0], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+  const vaiven = Math.sin(f / 7) * 6 * Math.max(0, 1 - f / 60);
+  const t1 = (p.t1 as string) || 'PREMIO', t2 = (p.t2 as string) || '2026';
+  return (
+    <AbsoluteFill style={{ background: '#E8F0FF' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {modo === 'mazo' && <g transform={`translate(${f >= 6 && f < 16 ? (rnd(f) - 0.5) * 20 * (1 - (f - 6) / 10) : 0} 0)`}><Mazo2 x={500} y={850} s={1.25} golpe={ease(f, 0, 6, 0, 1, Easing.in(Easing.cubic))} /></g>}
+        <Medalla x={modo === 'mazo' ? 470 : 470} y={(modo === 'mazo' ? 480 : 620) + (modo === 'entra' || modo === 'final' ? cae : 0)} s={modo === 'mazo' ? 0.85 : modo === 'final' ? 0.9 : 1.05} rot={vaiven} t1={t1} t2={t2} />
+      </svg>
+      {!!p.etiqueta && <div style={{ position: 'absolute', left: 90, width: 720, top: 830, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 54, lineHeight: 1.1, color: '#101935', opacity: ease(f, 6, 12), transform: `translateY(${ease(f, 6, 12, 30, 0)}px)` }}>{p.etiqueta as string}{!!p.sub && <div style={{ fontFamily: 'Geist Mono', fontWeight: 400, fontSize: 32, marginTop: 14, color: '#3b4566' }}>{p.sub as string}</div>}</div>}
+    </AbsoluteFill>
+  );
+};
+const Edificio: React.FC<{ x: number; y: number; color: string; techo: 'cupula' | 'plano'; on: number; tachado?: number; estrellas?: boolean }> = ({ x, y, color, techo, on, tachado = 0, estrellas }) => (
+  <g transform={`translate(${x} ${y}) scale(${0.9 + on * 0.15})`} opacity={0.45 + on * 0.55}>
+    {techo === 'cupula' ? <path d="M-150 -170 Q0 -330 150 -170Z" fill={color} /> : <path d="M-170 -170 L0 -260 L170 -170Z" fill={color} />}
+    <rect x={-170} y={-170} width={340} height={30} fill={color} />
+    {[-120, -60, 0, 60, 120].map((cx) => <rect key={cx} x={cx - 16} y={-130} width={32} height={200} fill={color} opacity={0.85} />)}
+    <rect x={-190} y={70} width={380} height={34} fill={color} />
+    {estrellas && <Estrellas cx={0} cy={-205} r={40} tam={9} color="#FFC800" />}
+    {tachado > 0 && <g stroke="#E4572E" strokeWidth={26} strokeLinecap="round"><line x1={-190} y1={-250} x2={-190 + 380 * tachado} y2={-250 + 360 * tachado} /><line x1={190} y1={-250} x2={190 - 380 * Math.max(0, tachado * 2 - 1)} y2={-250 + 360 * Math.max(0, tachado * 2 - 1)} /></g>}
+  </g>
+);
+const DosSedes: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'ambos';
+  const L = modo === 'izq' ? 1 : modo === 'der' ? 0.2 : modo === 'tachar' ? 1 : modo === 'incognita' ? 0.5 : 0.85;
+  const R = modo === 'der' ? 1 : modo === 'izq' ? 0.2 : modo === 'tachar' ? 0.2 : modo === 'incognita' ? 0.5 : 0.85;
+  const solo = modo === 'tachar';
+  const Ficha = ({ x, titulo, lugar, que, on, color }: any) => <div style={{ position: 'absolute', left: x, top: 700, width: 330, textAlign: 'center', opacity: modo === 'incognita' ? 0 : 0.35 + on * 0.65, transform: `scale(${0.92 + on * 0.1})` }}>
+    <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 50, color }}>{lugar}</div>
+    <div style={{ fontFamily: 'Geist Mono', fontSize: 27, color: '#101935', marginTop: 8 }}>{titulo}</div>
+    <div style={{ display: 'inline-block', marginTop: 18, background: color, color: '#fff', fontFamily: 'Outfit', fontWeight: 800, fontSize: 36, padding: '8px 18px', borderRadius: 10 }}>{que}</div></div>;
+  return (
+    <AbsoluteFill style={{ background: '#E6FFF4' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <Edificio x={solo ? 450 : 260} y={520} color="#3D5AFE" techo="cupula" on={L} estrellas tachado={solo ? ease(f, 3, 14, 0, 1, (x) => x) : 0} />
+        {!solo && <Edificio x={640} y={520} color="#00A878" techo="plano" on={R} />}
+        {modo === 'incognita' && [260, 640].map((x, i) => <text key={x} x={x} y={440} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={200} fill="#101935" opacity={ease(f, 2 + i * 4, 8 + i * 4)}>?</text>)}
+      </svg>
+      {!solo && <><Ficha x={95} lugar="Luxemburgo" titulo="Tribunal de Justicia de la UE" que="Derecho de la UE" on={L} color="#3D5AFE" /><Ficha x={475} lugar="La Haya" titulo="Corte Penal Internacional" que="Personas" on={R} color="#00A878" /></>}
+      {solo && <div style={{ position: 'absolute', left: 90, width: 720, top: 720, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 56, color: '#101935' }}>Tribunal de Justicia de la UE</div>}
+    </AbsoluteFill>
+  );
+};
+const Banquillo: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const cargos = (p.cargos as string[]) || ['GENOCIDIO', 'CRÍMENES DE GUERRA'];
+  return (
+    <AbsoluteFill style={{ background: '#E6FFF4' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute', top: -160 }}>
+        <rect x={150} y={900} width={640} height={230} rx={10} fill="#5C3317" /><rect x={130} y={880} width={680} height={36} rx={8} fill="#8B5A2B" />
+        {[230, 350, 470, 590, 710].map((x) => <rect key={x} x={x} y={760} width={16} height={130} fill="#8B5A2B" />)}<rect x={200} y={750} width={540} height={20} rx={8} fill="#8B5A2B" />
+        <g opacity={0.9}><circle cx={470} cy={640} r={70} fill="#101935" /><path d="M350 880 C355 760 400 715 470 712 C540 715 585 760 590 880Z" fill="#101935" /></g>
+      </svg>
+      {cargos.map((c, i) => { const a = 4 + i * 7; const y = interpolate(f, [a, a + 8], [-300, 280 + i * 140], { ...clamp, easing: Easing.out(Easing.back(1.6)) }); return (
+        <div key={c} style={{ position: 'absolute', left: 120 + (i % 2) * 120, top: y, width: 560, padding: '18px 26px', background: '#fff', borderLeft: '16px solid #E4572E', boxShadow: '0 16px 30px rgba(0,0,0,.18)', transform: `rotate(${i % 2 ? 2.5 : -2.5}deg)`, fontFamily: 'Outfit', fontWeight: 900, fontSize: 54, color: '#101935', opacity: f >= a ? 1 : 0 }}>{c}</div>); })}
+      <div style={{ position: 'absolute', left: 150, width: 640, top: 800, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 34, color: '#FFE9C9', letterSpacing: '.06em' }}>JUZGA A PERSONAS</div>
+    </AbsoluteFill>
+  );
+};
+const TarjetaDenegada: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'tarjeta';
+  if (modo === 'personas') {
+    const roles = ['JUEZA', 'FISCAL', 'PERSONAL'];
+    return (
+      <AbsoluteFill style={{ background: '#FFE9E0' }}>
+        {roles.map((r, i) => { const a = i * 5; const sello = ease(f, a + 6, a + 9, 2.2, 1, Easing.out(Easing.cubic)); return (
+          <div key={r} style={{ position: 'absolute', left: 110, top: 370 + i * 225, width: 680, height: 190, background: '#fff', borderRadius: 22, boxShadow: '0 18px 36px rgba(0,0,0,.16)', opacity: ease(f, a, a + 4), transform: `translateX(${ease(f, a, a + 6, -200, 0)}px)` }}>
+            <svg width={200} height={220} style={{ position: 'absolute', left: 20 }}><circle cx={100} cy={80} r={46} fill="#101935" /><path d="M30 210 C35 140 60 125 100 125 C140 125 165 140 170 210Z" fill="#101935" /></svg>
+            <div style={{ position: 'absolute', left: 230, top: 44, fontFamily: 'Outfit', fontWeight: 900, fontSize: 58, color: '#101935' }}>{r}</div>
+            <div style={{ position: 'absolute', left: 230, top: 120, fontFamily: 'Geist Mono', fontSize: 28, color: '#6b6f80' }}>Corte Penal Internacional</div>
+            {f >= a + 6 && <div style={{ position: 'absolute', right: 26, top: 60, border: '7px solid #E4572E', color: '#E4572E', fontFamily: 'Outfit', fontWeight: 900, fontSize: 40, padding: '6px 14px', borderRadius: 10, transform: `rotate(-10deg) scale(${sello})`, background: 'rgba(255,255,255,.85)' }}>SANCIONADO</div>}
+          </div>); })}
+      </AbsoluteFill>
+    );
+  }
+  const entra = interpolate(f, [0, 10], [500, 0], { ...clamp, easing: Easing.out(Easing.cubic) }); const no = f >= 14;
+  return (
+    <AbsoluteFill style={{ background: '#FFE9E0' }}>
+      <Temblor desde={14} fuerza={22}>
+        <div style={{ position: 'absolute', left: 260, top: 290, width: 400, height: 560, background: '#101935', borderRadius: 40, boxShadow: '0 30px 60px rgba(0,0,0,.3)' }}>
+          <div style={{ position: 'absolute', left: 30, right: 30, top: 40, height: 200, borderRadius: 16, background: no ? '#E4572E' : '#2a3560', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: no ? 66 : 44, color: '#fff' }}>{no ? 'DENEGADA' : 'PROCESANDO…'}</div>
+          {[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => <div key={`${r}${c}`} style={{ position: 'absolute', left: 50 + c * 105, top: 290 + r * 80, width: 90, height: 60, borderRadius: 10, background: '#2a3560' }} />))}
+        </div>
+        <div style={{ position: 'absolute', left: 160, top: 690 + entra, width: 600, height: 360, borderRadius: 30, background: 'linear-gradient(135deg,#00A878,#3D5AFE)', boxShadow: '0 20px 40px rgba(0,0,0,.25)', transform: 'rotate(-6deg)' }}>
+          <div style={{ position: 'absolute', left: 40, top: 60, width: 110, height: 80, borderRadius: 12, background: '#FFC800' }} />
+          <div style={{ position: 'absolute', left: 40, bottom: 50, fontFamily: 'Geist Mono', fontSize: 34, color: '#fff' }}>CORTE PENAL INTERNACIONAL</div>
+        </div>
+      </Temblor>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 230, textAlign: 'center', fontFamily: 'Geist Mono', fontSize: 34, color: '#101935', opacity: ease(f, 14, 18) }}>{(p.texto as string) || 'SANCIONES · DESDE 2025'}</div>
+    </AbsoluteFill>
+  );
+};
+const FondoVictimas: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame() + (p.lleno ? 40 : 0); const n = Math.round(ease(f, 4, 34, 0, 50000, (x) => x));
+  return (
+    <AbsoluteFill style={{ background: '#FFE9E0' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute', top: -170 }}>
+        <path d="M250 700 L690 700 L650 1120 L290 1120Z" fill="#fff" stroke="#101935" strokeWidth={10} /><rect x={230} y={670} width={480} height={44} rx={12} fill="#101935" />
+        <rect x={280} y={1120 - ease(f, 4, 34, 0, 380)} width={380} height={ease(f, 4, 34, 0, 380)} fill={ORO} opacity={0.9} />
+        {Array.from({ length: 10 }).map((_, i) => { const a = 2 + i * 3; const y = interpolate(f, [a, a + 8], [260, 760 + (i % 3) * 40], clamp); return f >= a && f < a + 9 ? <g key={i}><circle cx={380 + (i * 53) % 200} cy={y} r={36} fill={ORO} stroke={ORO2} strokeWidth={6} /><text x={380 + (i * 53) % 200} y={y + 14} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={38} fill="#5a3d00">€</text></g> : null; })}
+      </svg>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 290, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 120, color: '#101935' }}>{n.toLocaleString('es-ES').replace(/\./g, ' ')} €</div>
+      <div style={{ position: 'absolute', left: 260, width: 420, top: 730, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 40, lineHeight: 1.1, color: '#101935' }}>FONDO PARA LAS VÍCTIMAS</div>
+    </AbsoluteFill>
+  );
+};
+const Paraguas: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const abre = ease(f, 2, 12, 0.15, 1, Easing.out(Easing.back(1.5)));
+  return (
+    <AbsoluteFill style={{ background: '#FFE9E0' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute', top: -130 }}>
+        {Array.from({ length: 6 }).map((_, i) => { const a = 10 + i * 4; const t = ease(f, a, a + 6, 0, 1, (x) => x); const x = 180 + i * 110; const y = 260 + t * 330; const reb = f > a + 6 ? ease(f, a + 6, a + 12, 0, 1) : 0; return f >= a ? <g key={i} transform={`translate(${x + reb * (i % 2 ? 160 : -160)} ${y - reb * 140}) rotate(${reb * (i % 2 ? 60 : -60)})`} opacity={1 - reb * 0.6}><path d="M0 -60 L0 30 M-18 10 L0 34 L18 10" stroke="#E4572E" strokeWidth={12} fill="none" strokeLinecap="round" /></g> : null; })}
+        <g transform={`translate(470 700) scale(${abre} 1)`}><path d="M-300 0 Q-300 -260 0 -270 Q300 -260 300 0 Q250 -40 200 0 Q150 -40 100 0 Q50 -40 0 0 Q-50 -40 -100 0 Q-150 -40 -200 0 Q-250 -40 -300 0Z" fill="#3D5AFE" /><Estrellas cx={0} cy={-140} r={70} tam={14} color="#FFC800" /></g>
+        <path d="M470 700 L470 1000 Q470 1050 420 1050" stroke="#101935" strokeWidth={18} fill="none" strokeLinecap="round" />
+        <g transform="translate(470 860)"><path d="M-120 140 L-90 -40 L90 -40 L120 140Z" fill="#00A878" /><rect x={-70} y={-120} width={140} height={90} fill="#00A878" /><text y={70} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={60} fill="#fff">CPI</text></g>
+      </svg>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 910, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 46, color: '#101935', opacity: ease(f, 8, 14) }}>{(p.texto as string) || 'Lo que pide la Corte a la UE'}</div>
+    </AbsoluteFill>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   paleta: Paleta, ruta: Ruta, libro: Libro, escaner: Escaner, atril: Atril, centrofuera: CentroFuera, carta: Carta, reglamento: Reglamento, avion: Avion, propuesta: Propuesta,
   llave: Llave, expositor: Expositor, escape: Escape, flota: Flota, puerta5: PuertaCinco, votos: ContadorVotos, obra: Obra, negocia: Negocia, etiqueta: Etiqueta,
@@ -1997,4 +2137,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   torre: Torre, galeria: Galeria, barras: Barras, flujo: Flujo, dial: Dial, mandato: Mandato, credencial: Credencial,
   nominas: Nominas, red: Red, plazo: Plazo, hilos: Hilos, columnas: Columnas, cheque: Cheque, semaforo: Semaforo,
   surtidor: Surtidor, anillo: Anillo, matricula: Matricula, multiplica: Multiplica, escanos: Escanos, valla: Valla,
+  galardon: Galardon, dossedes: DosSedes, banquillo: Banquillo, denegada: TarjetaDenegada, fondovictimas: FondoVictimas, paraguas: Paraguas,
 };

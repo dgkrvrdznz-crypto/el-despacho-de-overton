@@ -74,13 +74,8 @@
         "pausa": 0.35
       },
       {
-        "t": "Es el Premio Sájarov, del Parlamento Europeo,",
+        "t": "Es el Premio Sájarov, del Parlamento Europeo, y se lo lleva la Corte Penal Internacional.",
         "vel": 1.05,
-        "pausa": 0.1
-      },
-      {
-        "t": "y se lo lleva la Corte Penal Internacional.",
-        "vel": 1.0,
         "pausa": 0.35
       },
       {
@@ -89,13 +84,8 @@
         "pausa": 0.25
       },
       {
-        "t": "Ese está en Luxemburgo y vela por el derecho europeo.",
-        "vel": 1.05,
-        "pausa": 0.2
-      },
-      {
-        "t": "Esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra.",
-        "vel": 1.05,
+        "t": "Ese está en Luxemburgo y vela por el derecho europeo, mientras que esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra.",
+        "vel": 1.08,
         "pausa": 0.4
       },
       {
@@ -104,18 +94,18 @@
         "pausa": 0.3
       },
       {
-        "t": "Porque desde dos mil veinticinco recibe sanciones, sobre todo de Estados Unidos.",
+        "t": "Por las sanciones.",
+        "vel": 1.0,
+        "pausa": 0.2
+      },
+      {
+        "t": "Desde dos mil veinticinco las recibe, sobre todo de Estados Unidos.",
         "vel": 1.05,
         "pausa": 0.35
       },
       {
-        "t": "Los cincuenta mil euros del premio irán a su fondo para las víctimas.",
-        "vel": 1.05,
-        "pausa": 0.25
-      },
-      {
-        "t": "Y la Corte pide a la UE un escudo contra esas sanciones.",
-        "vel": 1.05,
+        "t": "Los cincuenta mil euros del premio irán a su fondo para las víctimas, y la Corte pide a la UE un escudo contra esas sanciones.",
+        "vel": 1.08,
         "pausa": 0.4
       },
       {
@@ -129,7 +119,7 @@
         "pausa": 0.0
       }
     ],
-    "texto": "Europa ha dado su premio de derechos humanos a un tribunal. Y seguro que no sabes a cuál. Es el Premio Sájarov, del Parlamento Europeo, y se lo lleva la Corte Penal Internacional. No, no es el tribunal de la UE. Ese está en Luxemburgo y vela por el derecho europeo. Esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra. ¿Por qué premiarla ahora? Porque desde dos mil veinticinco recibe sanciones, sobre todo de Estados Unidos. Los cincuenta mil euros del premio irán a su fondo para las víctimas. Y la Corte pide a la UE un escudo contra esas sanciones. Mándaselo a quien confunda los dos tribunales. Porque ahora ya sabes a qué tribunal."
+    "texto": "Europa ha dado su premio de derechos humanos a un tribunal. Y seguro que no sabes a cuál. Es el Premio Sájarov, del Parlamento Europeo, y se lo lleva la Corte Penal Internacional. No, no es el tribunal de la UE. Ese está en Luxemburgo y vela por el derecho europeo, mientras que esta está en La Haya y juzga a personas, por genocidio o crímenes de guerra. ¿Por qué premiarla ahora? Por las sanciones. Desde dos mil veinticinco las recibe, sobre todo de Estados Unidos. Los cincuenta mil euros del premio irán a su fondo para las víctimas, y la Corte pide a la UE un escudo contra esas sanciones. Mándaselo a quien confunda los dos tribunales. Porque ahora ya sabes a qué tribunal."
   },
   "resaltar": [
     "derechos humanos",
@@ -152,11 +142,306 @@
   ],
   "musica": {
     "giro": "No, no es",
-    "golpe": "Porque desde",
+    "golpe": "Por las",
     "calma": "Mándaselo",
     "final": "Porque ahora"
   },
-  "planos": [],
-  "pie": "",
-  "arte": {}
+  "planos": [
+    {
+      "en": "Europa ha",
+      "recurso": "galardon",
+      "props": {
+        "modo": "entra",
+        "t1": "PREMIO",
+        "t2": "2026",
+        "etiqueta": "Derechos humanos"
+      },
+      "sonido": "whoosh"
+    },
+    {
+      "en": "a un tribunal",
+      "recurso": "galardon",
+      "props": {
+        "modo": "mazo",
+        "t1": "PREMIO",
+        "t2": "2026"
+      },
+      "sonido": "golpe",
+      "impacto": true
+    },
+    {
+      "en": "Y seguro",
+      "recurso": "dossedes",
+      "props": {
+        "modo": "incognita"
+      },
+      "sonido": "acorde"
+    },
+    {
+      "en": "Es el Premio",
+      "recurso": "galardon",
+      "props": {
+        "modo": "entra",
+        "t1": "SÁJAROV",
+        "t2": "2026",
+        "etiqueta": "Parlamento Europeo",
+        "sub": "Premio a la Libertad de Conciencia"
+      },
+      "sonido": "papel",
+      "marcas": [
+        {
+          "tipo": "subrayado",
+          "x": 450,
+          "y": 900,
+          "w": 460,
+          "c": 0,
+          "en": 8
+        }
+      ]
+    },
+    {
+      "en": "y se lo lleva",
+      "recurso": "galardon",
+      "props": {
+        "modo": "final",
+        "t1": "SÁJAROV",
+        "t2": "2026",
+        "etiqueta": "Corte Penal Internacional",
+        "sub": "y sus miembros"
+      },
+      "sonido": "acorde",
+      "impacto": true,
+      "titular": {
+        "t": "LA CPI",
+        "estilo": "cinta",
+        "y": 300,
+        "tam": 96,
+        "c": 2,
+        "en": 4
+      }
+    },
+    {
+      "en": "No, no es",
+      "recurso": "dossedes",
+      "props": {
+        "modo": "tachar"
+      },
+      "sonido": "corte",
+      "trans": "barrido"
+    },
+    {
+      "en": "Ese está",
+      "recurso": "dossedes",
+      "props": {
+        "modo": "izq"
+      },
+      "sonido": "whoosh",
+      "marcas": [
+        {
+          "tipo": "circulo",
+          "x": 260,
+          "y": 870,
+          "w": 330,
+          "h": 110,
+          "c": 3,
+          "en": 10
+        }
+      ]
+    },
+    {
+      "en": "Esta está",
+      "recurso": "dossedes",
+      "props": {
+        "modo": "der"
+      },
+      "sonido": "whoosh",
+      "marcas": [
+        {
+          "tipo": "flecha",
+          "x": 640,
+          "y": 870,
+          "w": 200,
+          "c": 0,
+          "en": 6
+        }
+      ]
+    },
+    {
+      "en": "por genocidio",
+      "recurso": "banquillo",
+      "props": {
+        "cargos": [
+          "GENOCIDIO",
+          "CRÍMENES DE GUERRA"
+        ]
+      },
+      "sonido": "golpe",
+      "impacto": true
+    },
+    {
+      "en": "¿Por qué",
+      "recurso": "galardon",
+      "props": {
+        "modo": "mazo",
+        "t1": "SÁJAROV",
+        "t2": "2026"
+      },
+      "sonido": "acorde",
+      "trans": "barrido",
+      "titular": {
+        "t": "¿POR QUÉ AHORA?",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 88,
+        "c": 1
+      }
+    },
+    {
+      "en": "Por las",
+      "recurso": "denegada",
+      "props": {
+        "texto": "SANCIONES · DESDE 2025"
+      },
+      "sonido": "corte",
+      "impacto": true
+    },
+    {
+      "en": "sobre todo",
+      "recurso": "denegada",
+      "props": {
+        "modo": "personas"
+      },
+      "sonido": "maquina",
+      "titular": {
+        "t": "EE. UU.",
+        "estilo": "bloque",
+        "y": 280,
+        "tam": 80,
+        "c": 1,
+        "en": 4
+      }
+    },
+    {
+      "en": "Los cincuenta",
+      "recurso": "fondovictimas",
+      "props": {},
+      "sonido": "maquina",
+      "marcas": [
+        {
+          "tipo": "caja",
+          "x": 470,
+          "y": 370,
+          "w": 620,
+          "h": 150,
+          "c": 0,
+          "en": 20
+        }
+      ]
+    },
+    {
+      "en": "su fondo",
+      "recurso": "fondovictimas",
+      "props": {
+        "lleno": true
+      },
+      "sonido": "acorde",
+      "marcas": [
+        {
+          "tipo": "subrayado",
+          "x": 470,
+          "y": 820,
+          "w": 420,
+          "c": 2,
+          "en": 3
+        }
+      ]
+    },
+    {
+      "en": "Y la Corte",
+      "recurso": "paraguas",
+      "props": {
+        "texto": "Lo que pide la Corte a la UE"
+      },
+      "sonido": "whoosh",
+      "titular": {
+        "t": "UN ESCUDO",
+        "estilo": "cinta",
+        "y": 300,
+        "tam": 96,
+        "c": 2,
+        "en": 6
+      }
+    },
+    {
+      "en": "Mándaselo",
+      "recurso": "dossedes",
+      "props": {
+        "modo": "ambos"
+      },
+      "sonido": "whoosh",
+      "titular": {
+        "t": "MÁNDASELO",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 110,
+        "c": 1
+      }
+    },
+    {
+      "en": "Porque ahora",
+      "recurso": "galardon",
+      "props": {
+        "modo": "final",
+        "t1": "SÁJAROV",
+        "t2": "2026",
+        "etiqueta": "Corte Penal Internacional",
+        "sub": "La Haya"
+      },
+      "sonido": "acorde"
+    }
+  ],
+  "pie": "Un premio de derechos humanos… para un tribunal. El Parlamento Europeo ha entregado el Premio Sájarov 2026 a la Corte Penal Internacional (CPI) y sus miembros.\n\nOjo: no es el Tribunal de Justicia de la UE. Ese está en Luxemburgo y vela por el derecho de la UE. La CPI está en La Haya y juzga a personas por genocidio, crímenes de lesa humanidad, crímenes de guerra y agresión (Estatuto de Roma).\n\n¿Por qué ahora? Desde 2025 hay sanciones, en particular de Estados Unidos, contra la Corte, sus fiscales, jueces y personal. El Parlamento las considera graves ataques contra la justicia internacional. Los 50 000 € del premio irán al Fondo para las víctimas de la CPI, y la Corte pide a la UE acuerdos bancarios propios y que su «estatuto de bloqueo» cubra esas sanciones. Finalistas: Tundu Lissu (Tanzania) y las hermanas Taraneh y Romina Rahimi (Irán).\n\nFuente: Parlamento Europeo, nota de prensa del 15-12-2026. Contado con nuestras palabras.\n\nMándaselo a quien confunda los dos tribunales.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #PremioSájarov #CortePenalInternacional #DerechosHumanos #Europa",
+  "arte": {
+    "paleta": {
+      "escenas": [
+        [
+          "#E8F0FF",
+          "#3D5AFE"
+        ],
+        [
+          "#E6FFF4",
+          "#00A878"
+        ],
+        [
+          "#FFE9E0",
+          "#E4572E"
+        ]
+      ],
+      "acentos": [
+        "#FFC800",
+        "#FF6B9A",
+        "#2EE6C2",
+        "#B69CFF"
+      ],
+      "tinta": "#101935",
+      "claro": "#FFFFFF"
+    },
+    "secciones": [
+      {
+        "desde": "Europa ha",
+        "nombre": "El premio",
+        "tono": 0
+      },
+      {
+        "desde": "No, no es",
+        "nombre": "Dos tribunales",
+        "tono": 1
+      },
+      {
+        "desde": "¿Por qué",
+        "nombre": "¿Por qué ahora?",
+        "tono": 2
+      }
+    ]
+  }
 }
