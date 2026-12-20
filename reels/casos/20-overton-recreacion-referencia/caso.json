@@ -127,5 +127,198 @@
   "bpm": 112,
   "tono": "re",
   "estilo": "animado"
- }
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "¿Te enteras",
+   "tipo": "ref_mapa",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "paises": "veintisiete",
+    "personas": "cuatrocientos"
+   },
+   "sonidos": [
+    {
+     "en": "paises",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "personas",
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Y no las hace",
+   "tipo": "ref_ciudad",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "comision": "La Comisión",
+    "parlamento": "El Parlamento",
+    "consejo": "Consejo",
+    "tribunal": "El Tribunal",
+    "boletines": "el Diario Oficial"
+   },
+   "sonidos": [
+    {
+     "en": "comision",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "parlamento",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "tribunal",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "boletines",
+     "s": "papel",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "Y por eso",
+   "tipo": "ref_explosion",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.6
+    },
+    {
+     "en": 0.15,
+     "s": "whoosh",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Eso es lo que",
+   "tipo": "ref_movil",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "juntamos": "Juntamos"
+   },
+   "props": {
+    "carpeta": "20-overton-recreacion-referencia"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "en": "Las encuentras",
+   "tipo": "ref_mesa",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "beats": {
+    "t1": "derecho digital",
+    "t2": "mercado interior",
+    "t3": "tutela judicial"
+   },
+   "sonidos": [
+    {
+     "en": "t1",
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "t2",
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "t3",
+     "s": "papel",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Y las noticias",
+   "tipo": "ref_filtros",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "tribunal": "el Tribunal",
+    "parlamento": "el Parlamento",
+    "prensa": "la prensa",
+    "enlace": "enlace original"
+   },
+   "sonidos": [
+    {
+     "en": "tribunal",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "parlamento",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "prensa",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "enlace",
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Para que no",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "google": "búscanos",
+    "perfil": "perfil"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Europa, explicada",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ]
 }
