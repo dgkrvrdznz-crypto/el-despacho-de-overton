@@ -1,0 +1,4 @@
+Duración: 36.9 s · motor: google
+Palabras: 121 · diferencias detectadas: 2
+  guion «dos mil veinticinco» → se oye «2025»
+  guion «cincuenta mil» → se oye «50 .000»
