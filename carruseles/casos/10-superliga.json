@@ -3,14 +3,47 @@
   "seccion": "Sentencia del TJUE",
   "referencia": "Asunto C-333/21 · 21-12-2023",
   "diapositivas": [
-    { "tipo": "portada", "titulo": "Un juzgado de Madrid sentó a la FIFA y a la UEFA ante el Tribunal de la UE.", "texto": "Y perdieron. Hoy se cumplen dos años." },
-    { "etiqueta": "El caso", "titulo": "Doce clubes y una liga nueva", "texto": "European Superleague Company, una sociedad española, presentó una competición europea con doce clubes: tres españoles, tres italianos y seis ingleses." },
-    { "etiqueta": "El choque", "titulo": "«No la reconoceremos»", "texto": "La FIFA y la UEFA anunciaron que no la reconocerían y que podrían sancionar a los clubes y jugadores que participaran." },
-    { "etiqueta": "La pregunta", "titulo": "¿Puede una federación vetar a la competencia?", "texto": "El Juzgado de lo Mercantil n.º 17 de Madrid preguntó al Tribunal de Justicia si esas reglas respetaban el Derecho europeo de la competencia." },
-    { "etiqueta": "Lo que dijo el Tribunal", "titulo": "Abuso de posición dominante", "texto": "Organizar competiciones es una actividad económica. Vetar torneos y sancionar sin criterios transparentes, objetivos, no discriminatorios y proporcionados es ilegal." },
-    { "etiqueta": "El giro", "titulo": "No dijo «sí» a la Superliga", "texto": "El Tribunal no se pronunció sobre el proyecto concreto. Dijo que las reglas para autorizar una competición deben ser claras y justas." },
-    { "etiqueta": "Por qué te importa", "titulo": "La heredera de Bosman", "texto": "Cuando el deporte es negocio, las federaciones cumplen las mismas reglas que cualquier empresa. Y un juez español puede llevar a organizaciones mundiales ante el Tribunal de la UE." },
-    { "tipo": "cierre", "titulo": "¿Deberían las federaciones decidir quién puede organizar un torneo?", "texto": "Análisis completo con fuentes: enlace en el perfil.", "fuente": "TJ, 21-12-2023, European Superleague Company, C-333/21, ECLI:EU:C:2023:1011" }
+    {
+      "tipo": "portada",
+      "titulo": "Un juzgado de Madrid sentó a la FIFA y a la UEFA ante el Tribunal de la UE.",
+      "texto": "Y perdieron. Hoy se cumplen tres años."
+    },
+    {
+      "etiqueta": "El caso",
+      "titulo": "Doce clubes y una liga nueva",
+      "texto": "European Superleague Company, una sociedad española, presentó una competición europea con doce clubes: tres españoles, tres italianos y seis ingleses."
+    },
+    {
+      "etiqueta": "El choque",
+      "titulo": "«No la reconoceremos»",
+      "texto": "La FIFA y la UEFA anunciaron que no la reconocerían y que podrían sancionar a los clubes y jugadores que participaran."
+    },
+    {
+      "etiqueta": "La pregunta",
+      "titulo": "¿Puede una federación vetar a la competencia?",
+      "texto": "El Juzgado de lo Mercantil n.º 17 de Madrid preguntó al Tribunal de Justicia si esas reglas respetaban el Derecho europeo de la competencia."
+    },
+    {
+      "etiqueta": "Lo que dijo el Tribunal",
+      "titulo": "Abuso de posición dominante",
+      "texto": "Organizar competiciones es una actividad económica. Vetar torneos y sancionar sin criterios transparentes, objetivos, no discriminatorios y proporcionados es ilegal."
+    },
+    {
+      "etiqueta": "El giro",
+      "titulo": "No dijo «sí» a la Superliga",
+      "texto": "El Tribunal no se pronunció sobre el proyecto concreto. Dijo que las reglas para autorizar una competición deben ser claras y justas."
+    },
+    {
+      "etiqueta": "Por qué te importa",
+      "titulo": "La heredera de Bosman",
+      "texto": "Cuando el deporte es negocio, las federaciones cumplen las mismas reglas que cualquier empresa. Y un juez español puede llevar a organizaciones mundiales ante el Tribunal de la UE."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "¿Deberían las federaciones decidir quién puede organizar un torneo?",
+      "texto": "Análisis completo con fuentes: enlace en el perfil.",
+      "fuente": "TJ, 21-12-2023, European Superleague Company, C-333/21, ECLI:EU:C:2023:1011"
+    }
   ],
-  "pie": "La sentencia que sentó a la FIFA y a la UEFA ante el Tribunal de Justicia de la UE cumple dos años. Qué dijo de verdad (y qué no dijo) sobre la Superliga, en 8 diapositivas.\n\nAnálisis completo con fuentes oficiales: enlace en el perfil.\n\n#DerechoEuropeo #TJUE #Superliga #DerechoDeLaCompetencia #EstudiantesDeDerecho"
+  "pie": "La sentencia que sentó a la FIFA y a la UEFA ante el Tribunal de Justicia de la UE cumple tres años. Qué dijo de verdad (y qué no dijo) sobre la Superliga, en 8 diapositivas.\n\nAnálisis completo con fuentes oficiales: enlace en el perfil.\n\n#DerechoEuropeo #TJUE #Superliga #DerechoDeLaCompetencia #EstudiantesDeDerecho"
 }

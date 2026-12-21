@@ -2120,6 +2120,103 @@ const Paraguas: React.FC<RecursoProps> = ({ p }) => {
   );
 };
 
+
+// ===== Superliga, tres años (18) =====
+const TINTA18 = '#1A1030';
+const Mito: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const sello = f >= 8 ? ease(f, 8, 12, 2.4, 1) : 0;
+  return (
+    <AbsoluteFill style={{ background: '#F2FFE0' }}>
+      <div style={{ position: 'absolute', left: 110, top: 270, width: 680, padding: '40px 44px', background: '#fff', borderRadius: 28, boxShadow: '0 24px 50px rgba(0,0,0,.18)', transform: `rotate(-2deg) translateY(${ease(f, 0, 8, 300, 0)}px)`, opacity: ease(f, 0, 5) }}>
+        <div style={{ fontFamily: 'Geist Mono', fontSize: 30, color: '#6b6380' }}>LO QUE MUCHOS CREEN</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 74, lineHeight: 1.05, color: TINTA18, marginTop: 18 }}>«La UE aprobó la Superliga»</div>
+      </div>
+      {sello > 0 && <div style={{ position: 'absolute', left: 300, top: 520, border: '14px solid #FF2E63', color: '#FF2E63', fontFamily: 'Outfit', fontWeight: 900, fontSize: 150, padding: '0 40px', borderRadius: 24, transform: `rotate(-12deg) scale(${sello})`, background: 'rgba(255,255,255,.8)' }}>NO</div>}
+    </AbsoluteFill>
+  );
+};
+const Calendario: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const anios = ['2023', '2024', '2025', '2026'];
+  const k = Math.min(3, Math.floor(ease(f, 4, 22, 0, 3.99, (x) => x)));
+  return (
+    <AbsoluteFill style={{ background: '#F2FFE0' }}>
+      <div style={{ position: 'absolute', left: 190, top: 380, width: 520, height: 520, background: '#fff', borderRadius: 26, boxShadow: '0 26px 50px rgba(0,0,0,.2)', overflow: 'hidden' }}>
+        <div style={{ height: 150, background: '#7BC639', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 80, textAlign: 'center', lineHeight: '150px' }}>DICIEMBRE</div>
+        <div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 220, color: TINTA18, textAlign: 'center', lineHeight: '240px' }}>21</div>
+        <div key={k} style={{ fontFamily: 'Geist Mono', fontSize: 70, color: '#7B3FE4', textAlign: 'center', transform: `translateY(${ease(f % 6, 0, 3, -30, 0)}px)` }}>{anios[k]}</div>
+      </div>
+      <div style={{ position: 'absolute', left: 60, width: 780, top: 925, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 38, color: TINTA18, opacity: ease(f, 6, 12) }}>{(p.texto as string) || 'Juzgado de lo Mercantil n.º 17 · Madrid'}</div>
+    </AbsoluteFill>
+  );
+};
+const Escudo12: React.FC<{ x: number; y: number; c: string[]; s: number }> = ({ x, y, c, s }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-50 -60 L50 -60 L50 10 C50 50 0 70 0 70 C0 70 -50 50 -50 10Z" fill={c[0]} stroke={TINTA18} strokeWidth={6} /><path d="M-50 -20 L50 -20 L50 5 L-50 5Z" fill={c[1]} /><circle cy={30} r={12} fill={c[2]} /></g>
+);
+const Escudos12: React.FC<RecursoProps> = () => {
+  const f = useCurrentFrame();
+  const paises = [['#AA151B', '#F1BF00', '#fff'], ['#AA151B', '#F1BF00', '#fff'], ['#AA151B', '#F1BF00', '#fff'], ['#009246', '#fff', '#CE2B37'], ['#009246', '#fff', '#CE2B37'], ['#009246', '#fff', '#CE2B37'], ['#fff', '#CE1124', '#CE1124'], ['#fff', '#CE1124', '#CE1124'], ['#fff', '#CE1124', '#CE1124'], ['#fff', '#CE1124', '#CE1124'], ['#fff', '#CE1124', '#CE1124'], ['#fff', '#CE1124', '#CE1124']];
+  return (
+    <AbsoluteFill style={{ background: '#F2FFE0' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        {paises.map((c, i) => { const a = 2 + i * 1.5; return <Escudo12 key={i} x={170 + (i % 4) * 180} y={430 + Math.floor(i / 4) * 180} c={c} s={ease(f, a, a + 5, 0, 1.2, Easing.out(Easing.back(2)))} />; })}
+      </svg>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 935, display: 'flex', justifyContent: 'space-around', fontFamily: 'Geist Mono', fontSize: 34, color: TINTA18, opacity: ease(f, 18, 24) }}><span>3 ESPAÑA</span><span>3 ITALIA</span><span>6 INGLATERRA</span></div>
+    </AbsoluteFill>
+  );
+};
+const Barrera: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const modo = (p.modo as string) || 'cierra';
+  const baja = ease(f, 2, 10, -70, 0, Easing.out(Easing.back(1.5)));
+  return (
+    <AbsoluteFill style={{ background: '#EFE6FF' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <rect x={110} y={560} width={110} height={420} rx={14} fill={TINTA18} /><rect x={680} y={560} width={110} height={420} rx={14} fill={TINTA18} />
+        <g transform={`rotate(${baja} 165 600)`}>{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={165 + i * 70} y={575} width={70} height={50} fill={i % 2 ? '#fff' : '#FF2E63'} />)}</g>
+        {modo === 'tarjetas' && Array.from({ length: 7 }).map((_, i) => { const a = 3 + i * 2.5; const y = interpolate(f, [a, a + 10], [180, 700 + (i % 3) * 60], clamp); return f >= a ? <rect key={i} x={170 + i * 85} y={y} width={70} height={100} rx={8} fill="#E8112D" transform={`rotate(${(i % 2 ? 14 : -14) + f} ${205 + i * 85} ${y + 50})`} /> : null; })}
+      </svg>
+      <div style={{ position: 'absolute', left: 230, width: 440, top: 640, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 62, color: TINTA18 }}>FIFA · UEFA</div>
+      {!p.sintexto && <div style={{ position: 'absolute', left: 90, width: 720, top: 300, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 64, color: '#7B3FE4', opacity: ease(f, 6, 12) }}>{modo === 'tarjetas' ? 'SANCIONES' : '«NO LA RECONOCEREMOS»'}</div>}
+    </AbsoluteFill>
+  );
+};
+const BalonNegocio: React.FC<RecursoProps> = () => {
+  const f = useCurrentFrame(); const r = f * 4;
+  return (
+    <AbsoluteFill style={{ background: '#EFE6FF' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <g transform={`translate(450 620) rotate(${r})`}><circle r={210} fill="#fff" stroke={TINTA18} strokeWidth={10} />{[0, 72, 144, 216, 288].map((a) => <polygon key={a} transform={`rotate(${a}) translate(0 -130)`} points="0,-45 43,-14 27,36 -27,36 -43,-14" fill={TINTA18} />)}<polygon points="0,-55 52,-17 32,45 -32,45 -52,-17" fill={TINTA18} /></g>
+        <g transform={`translate(${560 + ease(f, 6, 14, 300, 0)} 470) rotate(18)`}><path d="M0 0 L190 0 L230 50 L190 100 L0 100Z" fill="#FFE600" stroke={TINTA18} strokeWidth={6} /><circle cx={200} cy={50} r={12} fill={TINTA18} /><text x={90} y={70} textAnchor="middle" fontFamily="Outfit" fontWeight={900} fontSize={64} fill={TINTA18}>€</text></g>
+      </svg>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 900, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 60, color: TINTA18, opacity: ease(f, 8, 14) }}>ACTIVIDAD ECONÓMICA</div>
+    </AbsoluteFill>
+  );
+};
+const Criterios: React.FC<RecursoProps> = ({ p }) => {
+  const f = useCurrentFrame(); const items = ['Transparentes', 'Objetivos', 'No discriminatorios', 'Proporcionados']; const ok = !!p.ok;
+  return (
+    <AbsoluteFill style={{ background: ok ? '#FFF0D6' : '#EFE6FF' }}>
+      <div style={{ position: 'absolute', left: 100, top: 290, width: 700, padding: '40px 46px', background: '#fff', borderRadius: 26, boxShadow: '0 24px 50px rgba(0,0,0,.16)' }}>
+        <div style={{ fontFamily: 'Geist Mono', fontSize: 30, color: '#6b6380', borderBottom: `4px solid ${TINTA18}`, paddingBottom: 14 }}>{ok ? 'LO QUE EXIGE EL TRIBUNAL' : 'CRITERIOS PARA VETAR'}</div>
+        {items.map((t, i) => { const a = 3 + i * 4; const on = f >= a; return (
+          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 26, marginTop: 40, opacity: ease(f, a - 2, a + 2, 0.25, 1) }}>
+            <div style={{ width: 80, height: 80, borderRadius: 16, background: on ? (ok ? '#7BC639' : '#FF2E63') : '#e6e2ee', color: '#fff', fontFamily: 'Outfit', fontWeight: 900, fontSize: 60, textAlign: 'center', lineHeight: '80px', transform: `scale(${on ? ease(f, a, a + 4, 1.6, 1) : 1})` }}>{on ? (ok ? '✓' : '✗') : ''}</div>
+            <div style={{ fontFamily: 'Outfit', fontWeight: 800, fontSize: 56, color: TINTA18 }}>{t}</div></div>); })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+const Relevo: React.FC<RecursoProps> = () => {
+  const f = useCurrentFrame(); const x = ease(f, 6, 20, 0, 1, Easing.inOut(Easing.cubic));
+  const Tarj = ({ left, anio, nombre, on }: any) => <div style={{ position: 'absolute', left, top: 520, width: 300, height: 360, borderRadius: 24, background: '#fff', boxShadow: '0 20px 40px rgba(0,0,0,.18)', textAlign: 'center', opacity: 0.75 + on * 0.25, transform: `scale(${0.95 + on * 0.15})` }}><div style={{ fontFamily: 'Geist Mono', fontSize: 46, color: '#FF8A00', marginTop: 60 }}>{anio}</div><div style={{ fontFamily: 'Outfit', fontWeight: 900, fontSize: 60, color: TINTA18, marginTop: 40 }}>{nombre}</div></div>;
+  return (
+    <AbsoluteFill style={{ background: '#FFF0D6' }}>
+      <Tarj left={90} anio="1995" nombre="Bosman" on={1 - x} /><Tarj left={510} anio="2023" nombre="Superliga" on={x} />
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}><g transform={`translate(${240 + x * 420} ${480 - Math.sin(x * Math.PI) * 160})`}><circle r={46} fill="#fff" stroke={TINTA18} strokeWidth={8} /><polygon points="0,-20 19,-6 12,16 -12,16 -19,-6" fill={TINTA18} /></g></svg>
+      <div style={{ position: 'absolute', left: 90, width: 720, top: 930, textAlign: 'center', fontFamily: 'Outfit', fontWeight: 900, fontSize: 48, color: TINTA18, opacity: ease(f, 14, 20) }}>Si es negocio, se aplican las normas europeas</div>
+    </AbsoluteFill>
+  );
+};
+
 export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   paleta: Paleta, ruta: Ruta, libro: Libro, escaner: Escaner, atril: Atril, centrofuera: CentroFuera, carta: Carta, reglamento: Reglamento, avion: Avion, propuesta: Propuesta,
   llave: Llave, expositor: Expositor, escape: Escape, flota: Flota, puerta5: PuertaCinco, votos: ContadorVotos, obra: Obra, negocia: Negocia, etiqueta: Etiqueta,
@@ -2137,4 +2234,5 @@ export const RECURSOS: Record<string, React.FC<RecursoProps>> = {
   nominas: Nominas, red: Red, plazo: Plazo, hilos: Hilos, columnas: Columnas, cheque: Cheque, semaforo: Semaforo,
   surtidor: Surtidor, anillo: Anillo, matricula: Matricula, multiplica: Multiplica, escanos: Escanos, valla: Valla,
   galardon: Galardon, dossedes: DosSedes, banquillo: Banquillo, denegada: TarjetaDenegada, fondovictimas: FondoVictimas, paraguas: Paraguas,
+  mito: Mito, calendario: Calendario, escudos12: Escudos12, barrera: Barrera, balonnegocio: BalonNegocio, criterios: Criterios, relevo: Relevo,
 };

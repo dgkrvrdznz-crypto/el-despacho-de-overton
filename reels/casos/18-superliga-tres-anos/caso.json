@@ -151,7 +151,246 @@
     "calma": "Mándaselo",
     "final": "Porque lo"
   },
-  "planos": [],
-  "pie": "",
-  "arte": {}
+  "planos": [
+    {
+      "en": "El Tribunal de la UE",
+      "recurso": "mito",
+      "props": {},
+      "sonido": "golpe",
+      "impacto": true
+    },
+    {
+      "en": "Hizo algo",
+      "recurso": "criterios",
+      "props": {
+        "ok": true
+      },
+      "sonido": "acorde",
+      "titular": {
+        "t": "ALGO MÁS GRANDE",
+        "estilo": "cinta",
+        "y": 300,
+        "tam": 84,
+        "c": 3
+      }
+    },
+    {
+      "en": "Hace tres",
+      "recurso": "calendario",
+      "props": {},
+      "sonido": "papel",
+      "titular": {
+        "t": "3 AÑOS",
+        "estilo": "bloque",
+        "y": 290,
+        "tam": 100,
+        "c": 1,
+        "en": 14
+      }
+    },
+    {
+      "en": "respondió a",
+      "recurso": "calendario",
+      "props": {
+        "texto": "Juzgado de lo Mercantil n.º 17 · Madrid"
+      },
+      "sonido": "whoosh",
+      "marcas": [
+        {
+          "tipo": "subrayado",
+          "x": 450,
+          "y": 975,
+          "w": 600,
+          "c": 2,
+          "en": 6
+        }
+      ]
+    },
+    {
+      "en": "Doce clubes",
+      "recurso": "escudos12",
+      "props": {},
+      "sonido": "maquina",
+      "titular": {
+        "t": "12 CLUBES",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 100,
+        "c": 0,
+        "en": 4
+      }
+    },
+    {
+      "en": "La FIFA",
+      "recurso": "barrera",
+      "props": {
+        "modo": "cierra"
+      },
+      "sonido": "golpe",
+      "trans": "barrido",
+      "impacto": true
+    },
+    {
+      "en": "podrían sancionar",
+      "recurso": "barrera",
+      "props": {
+        "modo": "tarjetas"
+      },
+      "sonido": "corte"
+    },
+    {
+      "en": "Puede quien",
+      "recurso": "barrera",
+      "props": {
+        "modo": "cierra",
+        "sintexto": true
+      },
+      "sonido": "acorde",
+      "titular": {
+        "t": "¿PUEDE VETAR?",
+        "estilo": "bloque",
+        "y": 330,
+        "tam": 96,
+        "c": 1
+      }
+    },
+    {
+      "en": "El Tribunal dijo",
+      "recurso": "balonnegocio",
+      "props": {},
+      "sonido": "maquina",
+      "titular": {
+        "t": "NEGOCIO",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 104,
+        "c": 0,
+        "en": 10
+      }
+    },
+    {
+      "en": "y que vetar",
+      "recurso": "criterios",
+      "props": {},
+      "sonido": "papel"
+    },
+    {
+      "en": "abusar",
+      "recurso": "criterios",
+      "props": {},
+      "sonido": "golpe",
+      "impacto": true,
+      "titular": {
+        "t": "ABUSO",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 104,
+        "c": 1
+      }
+    },
+    {
+      "en": "Ojo",
+      "recurso": "mito",
+      "props": {},
+      "sonido": "corte",
+      "trans": "barrido"
+    },
+    {
+      "en": "solo que",
+      "recurso": "criterios",
+      "props": {
+        "ok": true
+      },
+      "sonido": "acorde",
+      "marcas": [
+        {
+          "tipo": "caja",
+          "x": 450,
+          "y": 620,
+          "w": 700,
+          "h": 560,
+          "c": 2,
+          "en": 14
+        }
+      ]
+    },
+    {
+      "en": "Es la heredera",
+      "recurso": "relevo",
+      "props": {},
+      "sonido": "whoosh"
+    },
+    {
+      "en": "Mándaselo",
+      "recurso": "escudos12",
+      "props": {},
+      "sonido": "whoosh",
+      "titular": {
+        "t": "MÁNDASELO",
+        "estilo": "bloque",
+        "y": 300,
+        "tam": 110,
+        "c": 1
+      }
+    },
+    {
+      "en": "Porque lo",
+      "recurso": "criterios",
+      "props": {
+        "ok": true
+      },
+      "sonido": "acorde",
+      "titular": {
+        "t": "REGLAS CLARAS",
+        "estilo": "cinta",
+        "y": 300,
+        "tam": 84,
+        "c": 3
+      }
+    }
+  ],
+  "pie": "El Tribunal de Justicia de la UE nunca aprobó la Superliga. Hoy hace tres años (21-12-2023) respondió a un juzgado de Madrid con algo más grande.\n\nDoce clubes querían una liga nueva. La FIFA y la UEFA dijeron que no la reconocerían y que podrían sancionar a clubes y jugadores. El Tribunal dijo que organizar competiciones es una actividad económica y que exigir autorización previa y sancionar sin criterios transparentes, objetivos, no discriminatorios y proporcionados es abuso de posición dominante (y una restricción injustificada a la libre prestación de servicios).\n\nOjo: no dijo que la Superliga tuviera que autorizarse ni se pronunció sobre el proyecto concreto. Es la heredera de Bosman: cuando el deporte es negocio, se aplican las normas europeas. Después, la justicia española aplicó esa respuesta al caso concreto.\n\nFuente: TJ, 21-12-2023, European Superleague Company, C-333/21, ECLI:EU:C:2023:1011. Análisis completo en la web.\n\nMándaselo a quien crea que la Superliga ganó.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Superliga #TJUE #Fútbol #DerechoEuropeo",
+  "arte": {
+    "paleta": {
+      "escenas": [
+        [
+          "#F2FFE0",
+          "#7BC639"
+        ],
+        [
+          "#EFE6FF",
+          "#7B3FE4"
+        ],
+        [
+          "#FFF0D6",
+          "#FF8A00"
+        ]
+      ],
+      "acentos": [
+        "#FFE600",
+        "#FF6FB0",
+        "#2FE0FF",
+        "#C6FF3D"
+      ],
+      "tinta": "#1A1030",
+      "claro": "#FFFFFF"
+    },
+    "secciones": [
+      {
+        "desde": "El Tribunal de la UE",
+        "nombre": "El aniversario",
+        "tono": 0
+      },
+      {
+        "desde": "La FIFA",
+        "nombre": "El veto",
+        "tono": 1
+      },
+      {
+        "desde": "Ojo",
+        "nombre": "Lo que dijo",
+        "tono": 2
+      }
+    ]
+  }
 }
