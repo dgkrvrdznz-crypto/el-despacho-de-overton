@@ -1,0 +1,157 @@
+{
+  "id": "18-superliga-tres-anos",
+  "estetica": "estadio",
+  "tipo": "analisis",
+  "analisis": "10-superliga",
+  "gancho_pantalla": "Nunca aprobó la Superliga",
+  "ficha": {
+    "fuente": "TJ, sentencia de 21-12-2023, European Superleague Company, C-333/21, ECLI:EU:C:2023:1011; comunicado de prensa 203/23; análisis 10-superliga de la web",
+    "afirmaciones": [
+      [
+        "El Tribunal no se pronunció sobre el proyecto concreto ni dijo que deba autorizarse",
+        "C-333/21, apdo. 254 y comunicado 203/23",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Sentencia de 21-12-2023 (tres años el 21-12-2026)",
+        "C-333/21",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Cuestión prejudicial del Juzgado de lo Mercantil n.º 17 de Madrid",
+        "C-333/21",
+        "confirmada",
+        "mantener («respondió a un juzgado de Madrid»)"
+      ],
+      [
+        "Doce clubes fundadores (3 ES, 3 IT, 6 EN)",
+        "análisis de la web; C-333/21, contexto",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "FIFA y UEFA anunciaron que no la reconocerían y podrían sancionar",
+        "C-333/21, contexto",
+        "confirmada",
+        "mantener"
+      ],
+      [
+        "Organizar competiciones y explotar sus derechos es actividad económica",
+        "C-333/21 y comunicado",
+        "confirmada",
+        "mantener («también es un negocio»)"
+      ],
+      [
+        "Autorización previa y sanciones sin criterios transparentes, objetivos, no discriminatorios y proporcionados = abuso de posición dominante (art. 102 TFUE)",
+        "C-333/21, fallo",
+        "confirmada",
+        "simplificar a «reglas claras y justas»; los 4 criterios en pantalla"
+      ],
+      [
+        "Heredera de Bosman",
+        "valoración del análisis de la web",
+        "análisis propio",
+        "presentado como análisis"
+      ]
+    ],
+    "simplificaciones": [
+      "«Reglas claras y justas» = criterios transparentes, objetivos, no discriminatorios y proporcionados (en pantalla).",
+      "Libre prestación de servicios y derechos comerciales solo en el pie."
+    ]
+  },
+  "voz": {
+    "instrucciones": "Narrador de retransmisión, cercano.",
+    "frases": [
+      {
+        "t": "El Tribunal de la UE nunca aprobó la Superliga.",
+        "vel": 1.0,
+        "pausa": 0.25
+      },
+      {
+        "t": "Hizo algo más grande.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "Hace tres años, tal día como hoy, respondió a un juzgado de Madrid.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "Doce clubes querían una liga nueva.",
+        "vel": 1.0,
+        "pausa": 0.2
+      },
+      {
+        "t": "La FIFA y la UEFA avisaron: no la reconocerían, y podrían sancionar a clubes y jugadores.",
+        "vel": 1.05,
+        "pausa": 0.35
+      },
+      {
+        "t": "¿Puede quien organiza las competiciones vetar a su competencia?",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "El Tribunal dijo que organizar fútbol también es un negocio, y que vetar torneos y sancionar sin reglas claras y justas es abusar de su posición dominante.",
+        "vel": 1.08,
+        "pausa": 0.35
+      },
+      {
+        "t": "Ojo.",
+        "vel": 1.0,
+        "pausa": 0.15
+      },
+      {
+        "t": "No dijo que la Superliga tuviera que aprobarse, solo que las reglas para decidirlo deben ser claras.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Es la heredera de Bosman.",
+        "vel": 1.0,
+        "pausa": 0.35
+      },
+      {
+        "t": "Mándaselo a quien crea que la Superliga ganó.",
+        "vel": 1.05,
+        "pausa": 0.3
+      },
+      {
+        "t": "Porque lo que ganó fue algo más grande.",
+        "vel": 1.0,
+        "pausa": 0.0
+      }
+    ],
+    "texto": "El Tribunal de la UE nunca aprobó la Superliga. Hizo algo más grande. Hace tres años, tal día como hoy, respondió a un juzgado de Madrid. Doce clubes querían una liga nueva. La FIFA y la UEFA avisaron: no la reconocerían, y podrían sancionar a clubes y jugadores. ¿Puede quien organiza las competiciones vetar a su competencia? El Tribunal dijo que organizar fútbol también es un negocio, y que vetar torneos y sancionar sin reglas claras y justas es abusar de su posición dominante. Ojo. No dijo que la Superliga tuviera que aprobarse, solo que las reglas para decidirlo deben ser claras. Es la heredera de Bosman. Mándaselo a quien crea que la Superliga ganó. Porque lo que ganó fue algo más grande."
+  },
+  "resaltar": [
+    "nunca",
+    "más grande",
+    "tres años",
+    "Madrid",
+    "Doce clubes",
+    "no la reconocerían",
+    "sancionar",
+    "vetar",
+    "negocio",
+    "claras y justas",
+    "posición dominante",
+    "Ojo",
+    "claras",
+    "Bosman",
+    "Mándaselo",
+    "ganó"
+  ],
+  "musica": {
+    "giro": "Puede quien",
+    "golpe": "Ojo",
+    "calma": "Mándaselo",
+    "final": "Porque lo"
+  },
+  "planos": [],
+  "pie": "",
+  "arte": {}
+}
