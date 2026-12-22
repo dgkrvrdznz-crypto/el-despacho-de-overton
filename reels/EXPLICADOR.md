@@ -73,3 +73,25 @@ Bitan aprobó el formato, pero vio la primera prueba «vacía alrededor». Desde
 - **Las notas no adelantan** lo que la voz todavía no ha dicho. Los datos de las fichas salen de la fuente, igual que el guion.
 - **Auditoría**: hoja de 12 fotogramas. Se rehace la escena si queda vacía una zona de más de un tercio de la pantalla, si hay texto cortado o si la marca de agua (con placa) pisa información.
 - Dependencias de Python: `pip install scipy text2num`.
+
+### 4.2 Serie «Leyes raras de la UE» (22-12-2026, piloto: caso `22-leyes-raras-espana`)
+
+Un capítulo por país, con la misma estructura y el estilo de ESTILO.md. Escenas en `scenes/RefLeyes.tsx`, todas parametrizables:
+
+| tipo | qué hace | beats | props |
+|---|---|---|---|
+| `ref_leyes` | cuatro fichas de ley sobre la silueta del país en puntos + sello VIGENTES | `vigente` | `leyes` [{n, norma, art, idea, c}], `pais` (id numérico ISO de `europa-puntos.json`, España 724) |
+| `ref_corona` | libro de la norma abierto por el artículo + línea que cambia de orden | `articulo`, `leonor`, `salta` | (texto propio de España; copiarla y adaptarla para otro país) |
+| `ref_multa` | móvil con publicación, sello MULTA, ticket y carpeta de reforma «DECAÍDA» | `multa`, `cajon`, `decae` | — |
+| `ref_urna` | colegio electoral de noche, D-1, megáfono prohibido, rejas | `prohibido`, `carcel` | — |
+| `ref_palomas` | animales que cambian de dueño al cruzar de tejado, trampa con X, hoja del código | `tuyas`, `trampa`, `codigo` | — |
+| `ref_quitar` | las cuatro fichas en la mesa y rotulador: «¿cuál sobra?» | — | `leyes` |
+| `ref_serie` | mapa de la UE: país del capítulo encendido, contador 1/27 y «?» en el resto | `quedan` | `pais`, `nombre`, `capital` (nombre de `puntos`) |
+
+Estructura de cada capítulo (unos 43 s de voz): gancho con el número de leyes y «siguen vigentes» → 4 leyes, de la más polémica a la más absurda, con «uno, dos, tres, cuatro» en la voz → «¿Cuál quitarías tú?» → «Esto es solo <país>. Quedan N.» → «Mándaselo a alguien de…» (ref_enlace) → cierre que repite «leyes».
+
+Reglas de la serie:
+- **Solo normas vigentes y comprobadas en la fuente oficial** del país (boletín oficial, código consolidado). Las listas de «leyes absurdas» de internet son casi siempre bulos o normas derogadas: cada una se comprueba y las descartadas se anotan en `ficha.afirmaciones` como «descartada».
+- **Polémica por los hechos, no por la opinión:** se elige la norma que más choca hoy y se cuenta exacta; la valoración la hace el público con la pregunta. Sin caras ni fotos de personas reales (siluetas).
+- **Una escena nueva como mínimo por capítulo** para la ley más llamativa de ese país (los objetos del tema), además de las fijas.
+- Pie con cada ley, su artículo y la pregunta por el siguiente país.
