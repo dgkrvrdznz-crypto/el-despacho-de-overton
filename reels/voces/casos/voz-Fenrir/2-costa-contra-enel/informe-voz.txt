@@ -1,2 +1,4 @@
-Duración: 44.0 s · motor: google
-Palabras: 130 · diferencias detectadas: 0
+Duración: 43.9 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 130 · diferencias detectadas: 2
+  guion «1962:» → se oye «mil novecientos sesenta y dos .»
+  guion «saltarse lo» → se oye «saltárselo»
