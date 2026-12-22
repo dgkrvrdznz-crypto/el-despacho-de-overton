@@ -1,0 +1,164 @@
+{
+ "id": "21-google-spain-referencia",
+ "formato": "explicador",
+ "tipo": "analisis",
+ "analisis": "8-google-spain",
+ "estetica": "explicador",
+ "_nota": "Prueba del formato «referencia» pedida por Bitan el 22-12 (le encantó la recreación del Reel de prueba). No publicar sin su sí.",
+ "gancho_pantalla": "Busca tu nombre esta noche",
+ "ficha": {
+  "fuentes": [
+   "TJ, 13-05-2014, Google Spain y Google, C-131/12, ECLI:EU:C:2014:317",
+   "Comunicado de prensa TJ 70/14",
+   "RGPD art. 17",
+   "Análisis 8-google-spain de la web"
+  ],
+  "afirmaciones": [
+   [
+    "Al buscar su nombre salían dos páginas de La Vanguardia de 1998 con la subasta de inmuebles embargados por deudas con la Seguridad Social",
+    "C-131/12, apdo. 14",
+    "confirmada",
+    "mantener (sin nombrar el periódico en pantalla)"
+   ],
+   [
+    "El embargo estaba resuelto hacía años",
+    "C-131/12, apdo. 15",
+    "confirmada",
+    "mantener («el asunto estaba resuelto»)"
+   ],
+   [
+    "Reclamó ante la AEPD; Google recurrió ante la Audiencia Nacional, que preguntó al TJ (Luxemburgo)",
+    "C-131/12, apdos. 14-20",
+    "confirmada",
+    "simplificar a «viajó de Madrid a Luxemburgo»"
+   ],
+   [
+    "El gestor del buscador es responsable del tratamiento",
+    "C-131/12, fallo 1",
+    "confirmada",
+    "mantener («responde de lo que enseña»)"
+   ],
+   [
+    "Puede pedirse retirar enlaces a información inadecuada, no pertinente o ya no pertinente o excesiva, aunque la página siga publicada",
+    "C-131/12, fallo 3 y 4, apdo. 93-94",
+    "confirmada",
+    "simplificar a «ya no es pertinente»"
+   ],
+   [
+    "El papel en la vida pública puede hacer prevalecer el interés del público",
+    "C-131/12, fallo 4, apdo. 97",
+    "confirmada",
+    "mantener («se te protege menos»)"
+   ],
+   [
+    "Hoy: derecho de supresión («derecho al olvido»), art. 17 RGPD",
+    "RGPD art. 17",
+    "confirmada",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, seguro, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Busca tu nombre esta noche.",
+    "pausa": 0.2,
+    "vel": 1.08
+   },
+   {
+    "t": "Lo que sale podría ser de mil novecientos noventa y ocho.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "A Mario Costeja le salía un anuncio de ese año con la subasta de sus inmuebles por una deuda con la Seguridad Social, resuelta hacía mucho.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero Google lo seguía enseñando.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Reclamó, y su caso llegó a Luxemburgo.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "En dos mil catorce, el Tribunal de Justicia lo dejó claro: ‖ el buscador responde de lo que enseña.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Puedes pedirle que retire enlaces a información que ya no es pertinente.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Ojo: la noticia no se borra.",
+    "pausa": 0.2,
+    "vel": 1.08
+   },
+   {
+    "t": "Solo deja de salir al buscar tu nombre.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Con un papel público, se te protege menos.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Hoy es el derecho al olvido.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Mándaselo a quien nunca se haya buscado.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Porque lo que Google enseña de ti tiene límites.",
+    "pausa": 0.0,
+    "vel": 1.05
+   }
+  ],
+  "texto": "Busca tu nombre esta noche. Lo que sale podría ser de mil novecientos noventa y ocho. A Mario Costeja le salía un anuncio de ese año con la subasta de sus inmuebles por una deuda con la Seguridad Social, resuelta hacía mucho. Pero Google lo seguía enseñando. Reclamó, y su caso llegó a Luxemburgo. En dos mil catorce, el Tribunal de Justicia lo dejó claro: el buscador responde de lo que enseña. Puedes pedirle que retire enlaces a información que ya no es pertinente. Ojo: la noticia no se borra. Solo deja de salir al buscar tu nombre. Con un papel público, se te protege menos. Hoy es el derecho al olvido. Mándaselo a quien nunca se haya buscado. Porque lo que Google enseña de ti tiene límites."
+ },
+ "resaltar": [
+  "tu nombre",
+  "mil novecientos noventa y ocho",
+  "subasta",
+  "seguía enseñando",
+  "Luxemburgo",
+  "responde",
+  "retire enlaces",
+  "no se borra",
+  "papel público",
+  "derecho al olvido",
+  "Mándaselo",
+  "límites"
+ ],
+ "banda": {
+  "giro": "En dos mil",
+  "golpes": [
+   "Pero Google",
+   "Ojo"
+  ],
+  "bpm": 108,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": ""
+}
