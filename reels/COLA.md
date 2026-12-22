@@ -11,14 +11,16 @@ La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO,
 | 22-12 · PUBLICADOS `17` y `18` a mediodía | Noticia | — | — | Retomar la producción diaria cuando Bitan conteste. |
 | 22-12 (tarde) · PUBLICADO (`21-google-spain-referencia`) | Análisis | Google Spain (adelantado del 23-12), estilo definitivo | análisis de la web | «Busca tu nombre esta noche». |
 | 23-12 | Análisis | Schrems II (adelantado del 25-12: Google Spain ya se publicó el 22) | análisis de la web | «Un estudiante austriaco contra Facebook… y ganó dos veces». Estilo: ESTILO.md. |
-| 24-12 | Noticia | La que más interese de la semana (oficial) | noticias.json | Ligero por Nochebuena. |
-| 25-12 | Análisis | Cassis de Dijon (análisis; no confundir con el caso de personajes) | análisis de la web | |
-| 26-12 | Noticia | Oficial de la semana | noticias.json | |
-| 27-12 | Análisis | RGPD | análisis de la web | |
-| 28-12 | Noticia | Oficial de la semana | noticias.json | |
-| 29-12 | Análisis | Ley de IA | análisis de la web | |
-| 30-12 | Noticia | Oficial | noticias.json | |
-| 31-12 | Análisis | DSA (multa a X) | análisis de la web | |
-| Después | Análisis | Directiva de salario mínimo, Aziz | análisis de la web | |
+| 24-12 | Serie «Fracasos de la UE» (ENCARGO: con el sí de Bitan) | 1 de 5: el cambio de hora que la UE iba a suprimir y sigue ahí | Por documentar: fuente oficial y, si hace falta, prensa atribuida | Tema candidato: se confirma al documentarlo. Polémico en el tono, exacto en los datos. |
+| 25-12 | Serie «Fracasos de la UE» (ENCARGO: con el sí de Bitan) | 2 de 5: la Constitución europea que tumbaron Francia y Países Bajos (2005) | Por documentar: fuente oficial y, si hace falta, prensa atribuida | Tema candidato: se confirma al documentarlo. Polémico en el tono, exacto en los datos. |
+| 26-12 | Serie «Fracasos de la UE» (ENCARGO: con el sí de Bitan) | 3 de 5: el reparto de refugiados de 2015 | Por documentar: fuente oficial y, si hace falta, prensa atribuida | Tema candidato: se confirma al documentarlo. Polémico en el tono, exacto en los datos. |
+| 27-12 | Serie «Fracasos de la UE» (ENCARGO: con el sí de Bitan) | 4 de 5: la crisis de Grecia y el euro | Por documentar: fuente oficial y, si hace falta, prensa atribuida | Tema candidato: se confirma al documentarlo. Polémico en el tono, exacto en los datos. |
+| 28-12 | Serie «Fracasos de la UE» (ENCARGO: con el sí de Bitan) | 5 de 5: la Estrategia de Lisboa, ser la economía más competitiva en 2010 | Por documentar: fuente oficial y, si hace falta, prensa atribuida | Tema candidato: se confirma al documentarlo. Polémico en el tono, exacto en los datos. |
+| 29-12 | Tema especial (ENCARGO: con el sí de Bitan) | Ensayo reciente sobre los posibles finales de la UE | SIN IDENTIFICAR: buscar título, autor y fecha; si no aparece, preguntar a Bitan | Contarlo con palabras propias y citando al autor. |
+| 30-12, 31-12 y días seguidos de enero | Serie «Qué piensa cada partido de la UE» (ENCARGO: con el sí de Bitan) | Un partido español por vídeo, seguidos y por orden de escaños en el Congreso | Programas, votos en el Parlamento Europeo y declaraciones comprobadas | Igual de polémico con todos: misma estructura, mismas preguntas y misma duración. No recomendar el voto. |
+| Enero, tras los partidos | Análisis y noticias (automáticos) | Cassis, RGPD, Ley de IA, DSA, Directiva de salario mínimo, Aziz, alternando con noticias oficiales | análisis de la web y noticias.json | Movidos desde el 25-31 de diciembre por los encargos del 22-12. |
+| Sin fecha | Serie «Las leyes más raras de cada país de la UE» | España la hace el hilo «Contar las leyes más raras de España». Los otros 26 países dependen de cómo quede | Boletines oficiales | No producir otros países hasta que Bitan valore el de España. |
 
 Reglas: estilo visual de ESTILO.md en todos, neutralidad política, ≥4 recursos nuevos por vídeo (tabla Repertorio), publicación automática si supera el control (ESTANDAR.md, «PUBLICACIÓN AUTOMÁTICA»; Bitan, 22-12); si no lo supera, tarjeta.
+
+Encargos de Bitan del 22-12 (16:08): el orden y las fechas son propuesta de Claude, no suyos. Cada encargo se prepara la víspera y se manda con tarjeta. Si no hay respuesta a tiempo, ese día sale el siguiente análisis automático y el encargo pasa al día siguiente.
