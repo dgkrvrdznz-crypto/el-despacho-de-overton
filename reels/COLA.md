@@ -8,7 +8,7 @@ La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO,
 | 19-12 · PREPARADO (`14-francovich-pais-que-no-pago`, versión reconstruida con skills y directiva visual, + carrusel `11-francovich`) | Análisis | Francovich (1991) | análisis de la web | «Tu país no cumple una ley europea… y te tiene que pagar». Caso breve: trabajadores sin cobrar → Estado condenado a indemnizar. |
 | 20-12 · PREPARADO (`17-noticia-sajarov-cpi`) | Noticia | Premio Sájarov 2026 a la Corte Penal Internacional (adelantado del 22-12) | PE, nota de prensa 15-12 | «El Parlamento premia a un tribunal. ¿Por qué?» Qué es la CPI y en qué se diferencia del Tribunal de Justicia de la UE. NO usar `15-noticia-co2-tu-coche-2036`: el tema CO₂ ya se publicó el 19-12 (https://www.instagram.com/reel/DhJLdXzhoib/). |
 | 21-12 · PREPARADO (`18-superliga-tres-anos` + carrusel `10-superliga`) | Análisis | Superliga (C-333/21) + carrusel | análisis 10-superliga | Aniversario: «Hace 3 años, un tribunal dejó a la UEFA en fuera de juego». |
-| 22-12 | Noticia | La oficial que más interese de la semana | noticias.json | (el Sájarov pasó al 20-12) |
+| 22-12 · SIN VÍDEO NUEVO (cubre el Sájarov `17`, tarjeta pendiente; 2 vídeos esperando el sí de Bitan) | Noticia | — | — | Retomar la producción diaria cuando Bitan conteste. |
 | 23-12 | Análisis | Google Spain (derecho al olvido) | análisis de la web | «Un abogado gallego le ganó a Google». |
 | 24-12 | Noticia | La que más interese de la semana (oficial) | noticias.json | Ligero por Nochebuena. |
 | 25-12 | Análisis | Schrems II | análisis de la web | «Un estudiante austriaco contra Facebook… y ganó dos veces». |
