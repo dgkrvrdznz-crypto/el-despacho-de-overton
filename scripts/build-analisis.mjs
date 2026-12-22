@@ -19,10 +19,10 @@ export function artSlug(t) {
 const artDir = a => { const s = artSlug(a.title); return `${a.id}${s ? '-' + s : ''}`; };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fechaEs = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
-const TYPE = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Documento' };
+const TYPE = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Documento', ia: 'IA y Trabajo' };
 
 // Identidad gráfica (fase 2): símbolo de sección en la apertura, ventana de Overton y cronología.
-const TIPO = { sentencia: ['sala-de-vistas', 'sentencias'], directiva: ['diario-oficial', 'directivas'], medioambiente: ['tratado', 'medioambiente'], opinion: ['ponderacion', 'opinion'], otro: ['biblioteca', 'otros'] };
+const TIPO = { sentencia: ['sala-de-vistas', 'sentencias'], directiva: ['diario-oficial', 'directivas'], medioambiente: ['tratado', 'medioambiente'], opinion: ['ponderacion', 'opinion'], otro: ['biblioteca', 'otros'], ia: ['ia-y-trabajo', 'ia'] };
 const ico = (id, cls, label) => `<svg class="${cls}"${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}><use href="/identidad/simbolos.svg#id-${id}"/></svg>`;
 const GRADOS = ['Impensable', 'Radical', 'Aceptable', 'Sensata', 'Popular', 'Política'];
 function indicador(n) {
@@ -145,7 +145,7 @@ header{border-top:3px solid var(--acc)}.logo em{color:var(--acc2)}header nav a:h
 /* identidad gráfica (fase 2): mismas piezas que la web */
 :root{--id-papel:#EAE7DC;--id-oro:#CAA328;--id-lacre:#A3352E;--id-pizarra:#5B6B84;--id-verde:#2F5D50;--id-terracota:#B5553A;--id-burdeos:#6E2233;--id-azul-inst:#15286C}
 @media (prefers-color-scheme:dark){:root{--id-papel:#0B1838;--id-lacre:#D2675C;--id-pizarra:#9AA8C2;--id-verde:#6FAE96;--id-terracota:#D98666;--id-burdeos:#B8697A;--id-azul-inst:#EAE7DC}}
-main{--sec:var(--id-azul)}main[data-sec=directivas]{--sec:var(--id-pizarra)}main[data-sec=medioambiente]{--sec:var(--id-verde)}main[data-sec=opinion]{--sec:var(--id-terracota)}main[data-sec=otros]{--sec:var(--id-burdeos)}
+main{--sec:var(--id-azul)}main[data-sec=directivas]{--sec:var(--id-pizarra)}main[data-sec=medioambiente]{--sec:var(--id-verde)}main[data-sec=opinion]{--sec:var(--id-terracota)}main[data-sec=otros]{--sec:var(--id-burdeos)}main[data-sec=ia]{--sec:var(--id-silicio)}
 .simb{line-height:0;margin-bottom:22px}.id-simbolo{width:56px;height:56px}@media (min-width:700px){.id-simbolo{width:64px;height:64px}}
 .meta{display:flex;align-items:center;gap:10px}.meta::before{content:"";width:22px;height:3px;background:var(--sec)}
 .crumb,.meta,.lbl,.ref,.by,.ficha dt,header nav a,footer{font-size:.75rem!important}
@@ -230,7 +230,7 @@ for (const [v, type] of Object.entries(SECTIONS)) {
   const list = arts.filter(a => a.type === type);
   if (list.length) sm += url(`/${v}/`, maxDay(list));
 }
-for (const v of ['pregunta', 'glosario', 'comunidad', 'about']) sm += url(`/${v}/`);
+for (const v of ['ia', 'entrevistas', 'pregunta', 'glosario', 'comunidad', 'about']) sm += url(`/${v}/`);
 { // Convocatoria de colaboradores (17-12): página estática en español e inglés.
   const alt = `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/colabora/"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/colabora/en/"/>\n`;
   sm += url('/colabora/', '', alt) + url('/colabora/en/', '', alt);

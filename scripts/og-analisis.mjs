@@ -21,8 +21,8 @@ const TODAS = process.argv.includes('--todas');
 const ABSTRACTA = { 2: 'asimetria', 3: 'reforma', 4: 'interseccion', 5: 'friccion', 6: 'interseccion', 7: 'friccion', 8: 'asimetria',
   9: 'friccion', 10: 'asimetria', 11: 'interseccion', 12: 'reforma', 13: 'reforma', 14: 'interseccion' };
 const CUATRO = ['asimetria', 'friccion', 'interseccion', 'reforma'];
-const CAMPO = { sentencia: '#15286C', directiva: '#3B4A63', medioambiente: '#2F5D50', opinion: '#8C4430', otro: '#6E2233' };
-const TIPO = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Análisis' };
+const CAMPO = { sentencia: '#15286C', directiva: '#3B4A63', medioambiente: '#2F5D50', opinion: '#8C4430', otro: '#6E2233', ia: '#0E6B6F' };
+const TIPO = { sentencia: 'Sentencia del TJUE', directiva: 'Legislación UE', medioambiente: 'Medio ambiente UE', opinion: 'Opinión', otro: 'Análisis', ia: 'IA y Trabajo' };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // colores de noche: la pieza va sobre un campo oscuro
 const pinta = s => s.replace(/var\(--([a-z0-9]+)\)/g, (m, k) => COLORES[k][2]);

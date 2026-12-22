@@ -89,7 +89,7 @@
   function plateHTML(a){
     var ref=(a.ref||'').split('·')[0].trim(), m=ref.match(/([A-Z]-)?\d+\/\d+/), num=m?m[0]:(a.date||'').split(' ').pop();
     var lab=m?ref.replace(m[0],'').trim():'';
-    var tl={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Análisis'}[a.type]||'Análisis';
+    var tl={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Análisis',ia:'IA y Trabajo'}[a.type]||'Análisis';
     var e=function(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
     var short=String(a.title||'').split(':')[0];
     return '<div class="rd-plate" data-t="'+e(a.type)+'"><div class="pc"><span>'+e(tl)+'</span><span>'+e(a.date)+'</span></div><div class="pn"><small>'+e(lab||'Asunto')+'</small>'+e(num)+'</div><div class="pt">'+e(short)+'</div></div>';

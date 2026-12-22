@@ -35,7 +35,7 @@ if(location.protocol==='http:' && /(^|\.)eldespachodeoverton\.es$/.test(location
   window.OVERTON_LOCALE=(L==='en'?'en-GB':'es-ES');
   if(L==='en'){
     document.documentElement.lang='en';
-    document.write('<script src="/i18n/en.js?v=20"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
+    document.write('<script src="/i18n/en.js?v=21"><\/script><script src="/i18n/content-en.js?v=5"><\/script>');
   }
 })();
 /* Tema claro/oscuro elegido por el visitante (técnica: preferencia pedida expresamente) */
@@ -44,7 +44,7 @@ function setLang(l){
   try{ localStorage.setItem('overton_lang',l); }catch(e){}
   /* Recarga en la misma sección (p. ej. /glosario/) pero sin pasar por la página estática */
   var v=location.pathname.replace(/^\/|\/$/g,'')||(location.hash||'').replace('#','');
-  var views=['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro'];
+  var views=['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro','ia','entrevistas'];
   try{ if(views.indexOf(v)!==-1) sessionStorage.setItem('__overton_view__',v); }catch(e){}
   location.replace('/');
 }
@@ -1423,9 +1423,10 @@ footer{border-top:3px solid var(--gold)}
   .hero-emblem{width:56px;height:56px;margin-bottom:16px}
 }
 </style>
-<link rel="stylesheet" href="/css/identidad.css?v=1"/>
+<link rel="stylesheet" href="/css/identidad.css?v=2"/>
 <link rel="stylesheet" href="/css/diseno.css?v=7"/>
 <link rel="stylesheet" href="/css/noticias.css?v=2"/>
+<link rel="stylesheet" href="/css/ia-entrevistas.css?v=1"/>
 </head>
 <body>
 
@@ -1519,6 +1520,8 @@ footer{border-top:3px solid var(--gold)}
     <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
       <!-- BUG-036: mismo esquema en cabecera, menú móvil y pie. «Inicio» es el logo; «Contenido» llevaba a la misma portada. -->
       <a class="nl on" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);return false;">Análisis</a>
+      <a class="nl nl-ia" data-v="ia"     href="/ia/"        onclick="goView('ia');return false;">IA y Trabajo</a>
+      <a class="nl"    data-v="entrevistas" href="/entrevistas/" onclick="goView('entrevistas');return false;">Entrevistas</a>
       <a class="nl"    data-v="noticias"  href="/noticias/"  onclick="goView('noticias');return false;">Noticias</a>
       <a class="nl"    data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');return false;">Debates</a>
       <a class="nl"    data-v="glosario"  href="/glosario/"  onclick="goView('glosario');return false;">Glosario</a>
@@ -1560,6 +1563,8 @@ footer{border-top:3px solid var(--gold)}
       <input class="srch" id="srchMnl" type="search" name="overton-buscar-movil" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar artículos…" aria-label="Buscar artículos"/>
     </form>
     <a class="mnl" data-v="home"      href="/"           onclick="goView('home');setTimeout(scrollToGrid,260);closeMobileMenu();return false;">Análisis</a>
+    <a class="mnl mnl-ia" data-v="ia" href="/ia/"        onclick="goView('ia');closeMobileMenu();return false;">IA y Trabajo</a>
+    <a class="mnl" data-v="entrevistas" href="/entrevistas/" onclick="goView('entrevistas');closeMobileMenu();return false;">Entrevistas</a>
     <a class="mnl" data-v="noticias"  href="/noticias/"  onclick="goView('noticias');closeMobileMenu();return false;">Noticias</a>
     <a class="mnl" data-v="pregunta"  href="/pregunta/"  onclick="goView('pregunta');closeMobileMenu();return false;">Debates</a>
     <a class="mnl" data-v="glosario"  href="/glosario/"  onclick="goView('glosario');closeMobileMenu();return false;">Glosario</a>
@@ -1622,6 +1627,41 @@ footer{border-top:3px solid var(--gold)}
     </div>
   </section>
 
+  <!-- ════ IA Y TRABAJO (js/ia.js) ════ -->
+  <section class="hb hb-ia id-fondo--matriz" aria-labelledby="hbIaT">
+    <div class="hb-in">
+      <div class="hb-head">
+        <div>
+          <p class="hb-k">Sección especial</p>
+          <h2 class="hb-t" id="hbIaT">IA y <em>Trabajo</em></h2>
+          <p class="hb-s">Qué pasa cuando un algoritmo decide quién entra, quién sube y quién se va de una empresa, y qué dice la ley europea y española.</p>
+        </div>
+        <a class="hb-btn" href="/ia/" onclick="goView('ia');return false;">Entrar en la sección →</a>
+      </div>
+      <div class="hb-ia-grid">
+        <ol class="ia-arts" id="homeIAList"><li class="ia-empty">Cargando análisis…</li></ol>
+        <div class="ia-hero-side">
+          <svg class="ia-simb" viewBox="0 0 120 120" aria-hidden="true"><use href="/identidad/simbolos.svg#id-ia-y-trabajo"/></svg>
+          <div class="ia-next" id="homeIANext"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ENTREVISTAS (js/entrevistas.js) ════ -->
+  <section class="hb hb-ent" aria-labelledby="hbEntT">
+    <div class="hb-in">
+      <div class="hb-head">
+        <div>
+          <p class="hb-k">Conversaciones</p>
+          <h2 class="hb-t" id="hbEntT">Entrevistas <em>del Despacho</em></h2>
+          <p class="hb-s">Profesores y expertos responden, pregunta a pregunta, sobre el Derecho que está cambiando Europa.</p>
+        </div>
+        <a class="hb-btn" href="/entrevistas/" onclick="goView('entrevistas');return false;">Ver las entrevistas →</a>
+      </div>
+      <div id="homeEnt"></div>
+    </div>
+  </section>
 
   <!-- QUÉ HAY AQUÍ (BUG-002: sin cifras hasta que haya volumen) -->
   <div class="stats-bar">
@@ -1897,6 +1937,8 @@ footer{border-top:3px solid var(--gold)}
       <button class="adm-tab"    onclick="showAdmTab('about',this)">Sobre nosotros</button>
       <button class="adm-tab"    onclick="showAdmTab('team',this)">Equipo</button>
       <button class="adm-tab"    onclick="showAdmTab('editors',this)">Editores</button>
+      <button class="adm-tab"    onclick="showAdmTab('entrevistas',this)">Entrevistas</button>
+      <button class="adm-tab"    onclick="showAdmTab('ia',this)">IA · Reflexiones</button>
       <button class="adm-tab"    onclick="showAdmTab('glossary',this)">§ Glosario</button>
       <button class="adm-tab"    onclick="showAdmTab('comments',this)">› Foro</button>
       <button class="adm-tab"    onclick="showAdmTab('stats',this)">Estadísticas</button>
@@ -1922,6 +1964,7 @@ footer{border-top:3px solid var(--gold)}
               <option value="medioambiente">🌿 Medio Ambiente</option>
               <option value="opinion">✍️ Artículo de Opinión</option>
               <option value="otro">📁 Otro</option>
+              <option value="ia">◧ IA y Trabajo</option>
             </select>
           </div>
           <div class="fgrp">
@@ -1936,6 +1979,7 @@ footer{border-top:3px solid var(--gold)}
               <option value="Estado de Derecho y derechos fundamentales">Estado de Derecho y derechos fundamentales</option>
               <option value="Medio ambiente y clima">Medio ambiente y clima</option>
               <option value="Acción exterior y Derecho internacional">Acción exterior y Derecho internacional</option>
+              <option value="IA y Trabajo">IA y Trabajo</option>
             </select>
           </div>
           <div class="fgrp">
@@ -2237,6 +2281,106 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
 
+    <!-- ── ENTREVISTAS (js/admin-secciones.js · tablas en supabase_ia_entrevistas.sql) ── -->
+    <div id="adm-entrevistas" class="hide">
+      <div class="fc adm-help">
+        <div class="fc-title">Cómo funciona</div>
+        <p>1. Crea la ficha del profesor (sale oculta). 2. Añade los artículos suyos que has leído. 3. Cuando acepte la entrevista, marca «Publicar su ficha». 4. Escribe la entrevista y publícala: si el profesor seguía oculto, su ficha se publica a la vez.</p>
+      </div>
+
+      <div class="fc" id="admEntFormCard">
+        <div class="fc-title" id="admEntFormT">Nueva entrevista</div>
+        <input type="hidden" id="aeId"/>
+        <div class="fg">
+          <div class="fgrp"><label class="flbl">Profesor o experto</label><select class="fsel" id="aeProf"></select></div>
+          <div class="fgrp"><label class="flbl">Formato</label>
+            <select class="fsel" id="aeFormato"><option value="escrita">Por escrito</option><option value="videollamada">Videollamada (Meet)</option><option value="presencial">En persona</option></select></div>
+          <div class="fgrp"><label class="flbl">Fecha de la conversación</label><input class="fin" id="aeFecha" type="date"/></div>
+          <div class="fgrp"><label class="flbl">Estado</label>
+            <select class="fsel" id="aeStatus"><option value="draft">Borrador</option><option value="published">Publicada</option></select></div>
+          <div class="fgrp fg-full"><label class="flbl">Titular *</label><input class="fin" id="aeTitulo" type="text" placeholder="Una frase suya que resuma la entrevista"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Entradilla (presentación, 2-4 líneas)</label><textarea class="fin" id="aeEntradilla" rows="3"></textarea></div>
+          <div class="fgrp fg-full"><label class="flbl">Preguntas y respuestas · empieza cada pregunta con <code>P:</code> y cada respuesta con <code>R:</code> (una respuesta puede tener varios párrafos)</label>
+            <textarea class="fin" id="aeQA" rows="14" placeholder="P: ¿Cómo llegó al Derecho internacional?&#10;R: Empecé…&#10;&#10;P: ¿Qué le preocupa del Reglamento de IA?&#10;R: …" oninput="admEntQACount()"></textarea>
+            <span class="char-h" id="aeQAc">0 preguntas</span></div>
+          <div class="fgrp fg-full"><label class="flbl">Foto de cabecera (opcional: si no, se usa la del profesor)</label>
+            <div class="adm-img-row"><img id="aeFotoPrev" class="adm-img-prev hide" alt=""/><input type="hidden" id="aeFoto"/>
+              <button type="button" class="btn-sm" onclick="document.getElementById('aeFotoFile').click()">Subir foto</button>
+              <button type="button" class="btn-sm" onclick="admSetImg('ae','')">Quitar</button>
+              <input type="file" id="aeFotoFile" accept="image/*" class="hide" onchange="admUpImg(this,'ae')"/></div></div>
+          <div class="fgrp"><label class="flbl">Crédito de la foto</label><input class="fin" id="aeCred" type="text" placeholder="Foto cedida por…"/></div>
+          <div class="fgrp"><label class="flbl">Programar publicación (opcional)</label><input class="fin" id="aePublishAt" type="datetime-local"/></div>
+        </div>
+        <div class="f-actions"><button class="btn-pub" onclick="admEntSave()">Guardar entrevista</button><button class="btn-sm" onclick="admEntReset()">Vaciar</button></div>
+        <div class="fc-title" style="font-size:.88rem;margin:22px 0 12px">Entrevistas</div>
+        <div id="admEntList"><p class="adm-muted">Cargando…</p></div>
+      </div>
+
+      <div class="fc">
+        <div class="fc-title" id="admProfFormT">Nuevo profesor o experto</div>
+        <input type="hidden" id="apId"/>
+        <div class="fg">
+          <div class="fgrp"><label class="flbl">Nombre *</label><input class="fin" id="apNombre" type="text" placeholder="Nombre y apellidos"/></div>
+          <div class="fgrp"><label class="flbl">Cargo</label><input class="fin" id="apCargo" type="text" placeholder="Catedrático de Derecho Internacional Público"/></div>
+          <div class="fgrp"><label class="flbl">Universidad o institución</label><input class="fin" id="apUni" type="text" placeholder="Universidad Complutense de Madrid"/></div>
+          <div class="fgrp"><label class="flbl">Área</label><input class="fin" id="apArea" type="text" placeholder="Derecho de la UE, Derecho del trabajo…"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Presentación breve</label><textarea class="fin" id="apBio" rows="2"></textarea></div>
+          <div class="fgrp"><label class="flbl">Página oficial</label><input class="fin" id="apWeb" type="url" placeholder="https://www.ucm.es/…"/></div>
+          <div class="fgrp"><label class="flbl">Orden (menor = primero)</label><input class="fin" id="apOrden" type="number" value="0"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Foto (solo con su permiso)</label>
+            <div class="adm-img-row"><img id="apFotoPrev" class="adm-img-prev hide" alt=""/><input type="hidden" id="apFoto"/>
+              <button type="button" class="btn-sm" onclick="document.getElementById('apFotoFile').click()">Subir foto</button>
+              <button type="button" class="btn-sm" onclick="admSetImg('ap','')">Quitar</button>
+              <input type="file" id="apFotoFile" accept="image/*" class="hide" onchange="admUpImg(this,'ap')"/></div></div>
+          <div class="fgrp"><label class="flbl">Crédito de la foto</label><input class="fin" id="apCred" type="text" placeholder="Foto cedida por…"/></div>
+          <div class="fgrp"><label class="flbl adm-check"><input type="checkbox" id="apVisible"/> Publicar su ficha (solo cuando haya aceptado)</label></div>
+        </div>
+        <div class="f-actions"><button class="btn-pub" onclick="admProfSave()">Guardar ficha</button><button class="btn-sm" onclick="admProfReset()">Vaciar</button></div>
+        <div class="fc-title" style="font-size:.88rem;margin:22px 0 12px">Profesores y expertos</div>
+        <div id="admProfList"><p class="adm-muted">Cargando…</p></div>
+      </div>
+
+      <div class="fc">
+        <div class="fc-title" id="admLecFormT">Nuevo artículo leído</div>
+        <input type="hidden" id="alId"/>
+        <div class="fg">
+          <div class="fgrp"><label class="flbl">Profesor *</label><select class="fsel" id="alProf"></select></div>
+          <div class="fgrp"><label class="flbl">Año</label><input class="fin" id="alAnio" type="number" min="1950" max="2100"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Título del artículo *</label><input class="fin" id="alTitulo" type="text"/></div>
+          <div class="fgrp"><label class="flbl">Revista, libro o editorial</label><input class="fin" id="alPub" type="text" placeholder="Revista de Derecho Comunitario Europeo"/></div>
+          <div class="fgrp"><label class="flbl">Enlace</label><input class="fin" id="alUrl" type="url" placeholder="https://…"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Tu nota (por qué merece la pena, dos líneas)</label><textarea class="fin" id="alNota" rows="2"></textarea></div>
+        </div>
+        <div class="f-actions"><button class="btn-pub" onclick="admLecSave()">Guardar artículo</button><button class="btn-sm" onclick="admLecReset()">Vaciar</button></div>
+        <div class="fc-title" style="font-size:.88rem;margin:22px 0 12px">Artículos leídos</div>
+        <div id="admLecList"><p class="adm-muted">Cargando…</p></div>
+      </div>
+    </div>
+
+    <!-- ── IA · REFLEXIONES PERSONALES (js/admin-secciones.js) ── -->
+    <div id="adm-ia" class="hide">
+      <div class="fc">
+        <div class="fc-title" id="admRxFormT">Nueva reflexión personal (vídeo)</div>
+        <p class="adm-muted" style="margin:-6px 0 14px">Los análisis de la sección se suben en «Artículos» con el tipo «IA y Trabajo». Los términos del glosario de la sección, en «Glosario» con la categoría «IA y Trabajo».</p>
+        <input type="hidden" id="arId"/>
+        <div class="fg">
+          <div class="fgrp fg-full"><label class="flbl">Título *</label><input class="fin" id="arTitulo" type="text"/></div>
+          <div class="fgrp fg-full"><label class="flbl">Descripción (una o dos frases)</label><textarea class="fin" id="arDesc" rows="2"></textarea></div>
+          <div class="fgrp"><label class="flbl">Enlace del vídeo (Instagram, YouTube o TikTok)</label><input class="fin" id="arUrl" type="url" placeholder="https://www.instagram.com/reel/…"/></div>
+          <div class="fgrp"><label class="flbl">Fecha</label><input class="fin" id="arFecha" type="date"/></div>
+          <div class="fgrp"><label class="flbl">Estado</label><select class="fsel" id="arStatus"><option value="draft">Borrador</option><option value="published">Publicado</option></select></div>
+          <div class="fgrp fg-full"><label class="flbl">Portada (vertical, 9:16)</label>
+            <div class="adm-img-row"><img id="arFotoPrev" class="adm-img-prev hide" alt=""/><input type="hidden" id="arFoto"/>
+              <button type="button" class="btn-sm" onclick="document.getElementById('arFotoFile').click()">Subir portada</button>
+              <button type="button" class="btn-sm" onclick="admSetImg('ar','')">Quitar</button>
+              <input type="file" id="arFotoFile" accept="image/*" class="hide" onchange="admUpImg(this,'ar')"/></div></div>
+        </div>
+        <div class="f-actions"><button class="btn-pub" onclick="admRxSave()">Guardar vídeo</button><button class="btn-sm" onclick="admRxReset()">Vaciar</button></div>
+        <div class="fc-title" style="font-size:.88rem;margin:22px 0 12px">Reflexiones personales</div>
+        <div id="admRxList"><p class="adm-muted">Cargando…</p></div>
+      </div>
+    </div>
+
     <!-- ── PATROCINADORES ── -->
     <div id="adm-sponsors" class="hide">
       <div class="fc">
@@ -2341,6 +2485,7 @@ footer{border-top:3px solid var(--gold)}
                 <option value="Historia">Historia</option>
                 <option value="Derechos Fundamentales">Derechos Fundamentales</option>
                 <option value="Derecho Corporativo">Derecho Corporativo</option>
+                <option value="IA y Trabajo">IA y Trabajo</option>
               </select>
             </div>
             <div class="fgrp">
@@ -2409,6 +2554,74 @@ footer{border-top:3px solid var(--gold)}
     <div class="glos-cards" id="glosCards">
       <div class="glos-empty">Cargando glosario…</div>
     </div>
+  </div>
+</div>
+
+<!-- ════════════════════ IA Y TRABAJO (js/ia.js · css/ia-entrevistas.css) ════════════════════ -->
+<div id="view-ia" class="hide">
+  <div class="ia-wrap">
+    <div class="ia-hero id-fondo--matriz">
+      <div class="ia-hero-grid">
+        <div>
+          <p class="ia-kicker">Sección especial · Inteligencia artificial y empleo</p>
+          <h2 class="ia-title" id="ia">IA y <em>Trabajo</em></h2>
+          <p class="ia-lede">Los algoritmos ya seleccionan currículos, reparten turnos y miden el rendimiento. Aquí explicamos qué pueden hacer y qué no según el Reglamento europeo de IA, el Estatuto de los Trabajadores y las sentencias que van llegando.</p>
+          <ul class="ia-index">
+            <li><a href="#iaSecArts" onclick="document.getElementById('iaSecArts').scrollIntoView({behavior:'smooth'});return false;"><span>01</span> Análisis</a></li>
+            <li><a href="#iaSecCal" onclick="document.getElementById('iaSecCal').scrollIntoView({behavior:'smooth'});return false;"><span>02</span> Calendario</a></li>
+            <li><a href="#iaSecReflex" onclick="document.getElementById('iaSecReflex').scrollIntoView({behavior:'smooth'});return false;"><span>03</span> Reflexiones personales</a></li>
+            <li><a href="#iaSecGlos" onclick="document.getElementById('iaSecGlos').scrollIntoView({behavior:'smooth'});return false;"><span>04</span> Glosario</a></li>
+          </ul>
+        </div>
+        <div class="ia-hero-side">
+          <svg class="ia-simb" viewBox="0 0 120 120" aria-hidden="true"><use href="/identidad/simbolos.svg#id-ia-y-trabajo"/></svg>
+          <div class="ia-next" id="iaNext"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="ia-sec" id="iaSecArts" aria-labelledby="iaH1">
+      <h3 class="ia-h3" id="iaH1"><span class="ia-h3-n">01</span> Análisis</h3>
+      <ol class="ia-arts" id="iaArts"><li class="ia-empty">Cargando análisis…</li></ol>
+    </section>
+
+    <section class="ia-sec" id="iaSecCal" aria-labelledby="iaH2">
+      <h3 class="ia-h3" id="iaH2"><span class="ia-h3-n">02</span> Calendario del Reglamento de IA</h3>
+      <p class="ia-sec-lede">Cuándo empieza a aplicarse cada parte del Reglamento (UE) 2024/1689, con las fechas que fijó el Ómnibus digital de 2026. En color, lo que afecta directamente al trabajo.</p>
+      <ol class="ia-cal" id="iaCal"></ol>
+      <p class="ia-cal-note">Fuentes: Reglamento (UE) 2024/1689, art. 113; Reglamento (UE) 2026/1744 (Ómnibus digital sobre IA), publicado en el Diario Oficial el 24 de julio de 2026; Directiva (UE) 2024/2831, art. 29. Fechas revisadas el 22 de diciembre de 2026.</p>
+    </section>
+
+    <section class="ia-sec" id="iaSecReflex" aria-labelledby="iaH3">
+      <h3 class="ia-h3" id="iaH3"><span class="ia-h3-n">03</span> Reflexiones personales</h3>
+      <p class="ia-sec-lede">Vídeos breves, con opinión propia, sobre cómo la inteligencia artificial está cambiando el trabajo.</p>
+      <div id="iaReflex"></div>
+    </section>
+
+    <section class="ia-sec" id="iaSecGlos" aria-labelledby="iaH4">
+      <h3 class="ia-h3" id="iaH4"><span class="ia-h3-n">04</span> Glosario de IA y trabajo</h3>
+      <dl class="ia-glos" id="iaGlos"></dl>
+    </section>
+  </div>
+</div>
+
+<!-- ════════════════════ ENTREVISTAS (js/entrevistas.js · css/ia-entrevistas.css) ════════════════════ -->
+<div id="view-entrevistas" class="hide">
+  <div class="ent-wrap">
+    <div class="ent-head" id="entHead">
+      <div>
+        <h2 class="ent-title" id="entrevistas">Entrevistas <em>del Despacho</em></h2>
+        <p class="ent-lede">Conversaciones con profesores y expertos en Derecho europeo, internacional y del trabajo. Pregunta a pregunta, como en prensa.</p>
+      </div>
+      <svg class="ent-head-simb" viewBox="0 0 24 24" aria-hidden="true"><use href="/identidad/simbolos.svg#id-tipo-entrevista"/></svg>
+    </div>
+    <div id="entList"><p class="ent-empty">Cargando…</p></div>
+    <section class="ent-lecturas hide" id="entLecturas" aria-labelledby="entLecH">
+      <h3 class="ent-h3" id="entLecH">Lecturas del Despacho</h3>
+      <p class="ent-lec-intro">Artículos de profesores y expertos que hemos leído y que recomendamos, con una nota de por qué merecen la pena.</p>
+      <div id="entLecList"></div>
+    </section>
+    <article class="ent-detalle hide" id="entDetalle"></article>
   </div>
 </div>
 
@@ -2645,6 +2858,8 @@ footer{border-top:3px solid var(--gold)}
         <a class="foot-lnk" data-sec-type="medioambiente" href="/medioambiente/" onclick="goView('medioambiente');return false;">Medio Ambiente</a>
         <a class="foot-lnk" data-sec-type="opinion" href="/opinion/" onclick="goView('opinion');return false;">Opinión</a>
         <a class="foot-lnk" data-sec-type="otro" href="/otros/" onclick="goView('otros');return false;">Otros</a>
+        <a class="foot-lnk" href="/ia/" onclick="goView('ia');return false;">IA y Trabajo</a>
+        <a class="foot-lnk" href="/entrevistas/" onclick="goView('entrevistas');return false;">Entrevistas</a>
         <a class="foot-lnk" href="/noticias/" onclick="goView('noticias');return false;">Noticias</a>
         <a class="foot-lnk" href="/pregunta/" onclick="goView('pregunta');return false;">Debates</a>
         <a class="foot-lnk" href="/glosario/" onclick="goView('glosario');return false;">Glosario</a>
@@ -2793,7 +3008,7 @@ const db = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 let _routerPush = true; // false cuando goView viene de popstate o init (usa replaceState)
 let CURRENT_VIEW = 'home';
 let PENDING_ART = null; // id de análisis pedido por URL, se abre al cargar los datos
-const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro'];
+const VALID_VIEWS = ['sentencias','directivas','medioambiente','opinion','otros','glosario','comunidad','about','pregunta','noticias','foro','ia','entrevistas'];
 
 /* ── STATE ── */
 let loggedIn     = false;
@@ -2984,7 +3199,7 @@ function syncThemeUI(){
 }
 
 /* ── VIEWS ── */
-const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta','view-noticias','view-foro'];
+const ALL_VIEWS = ['view-home','view-blog','view-about','view-admin','view-glosario','view-comunidad','view-pregunta','view-noticias','view-foro','view-ia','view-entrevistas'];
 function goView(name){
   CURRENT_VIEW = name;
   if(currentArtId!==null) closeArtUI(); // BUG-008: navegar cierra el análisis abierto
@@ -3044,6 +3259,12 @@ function goView(name){
     document.getElementById('view-comunidad').classList.remove('hide');
     syncDebateInline();
     if(window.foroMount) foroMount();
+  } else if(name==='ia'){
+    document.getElementById('view-ia').classList.remove('hide');
+    if(window.iaShow) iaShow();
+  } else if(name==='entrevistas'){
+    document.getElementById('view-entrevistas').classList.remove('hide');
+    if(window.entShow) entShow();
   } else if(name==='noticias'){
     document.getElementById('view-noticias').classList.remove('hide');
     if(window.noticiasShow) noticiasShow();
@@ -3074,7 +3295,7 @@ const SHARED_BLOCKS = {
   about:    ['contribSection','view-newsletter'],
   glosario: ['view-newsletter'],
   sentencias:['view-newsletter'], directivas:['view-newsletter'], medioambiente:['view-newsletter'],
-  opinion:  ['view-newsletter'], otros:['view-newsletter'],
+  opinion:  ['view-newsletter'], otros:['view-newsletter'], ia:['view-newsletter'], entrevistas:['view-newsletter'],
   comunidad:[], pregunta:[], admin:[]
 };
 /* BUG-035: las invitaciones a publicar solo aparecen cuando hay catálogo (antes, con un solo
@@ -3104,6 +3325,8 @@ const SEO_META={
   about:{    title:'Sobre El Despacho de Overton',                               desc:'Qué es El Despacho de Overton y por qué existe: el Derecho de la Unión Europea explicado para quien no es jurista.'},
   otros:{    title:'Documentos y Análisis de Derecho Europeo — El Despacho de Overton',           desc:'Análisis, documentos e informes sobre derecho europeo en diversas materias.'},
   foro:{     title:'Foro — Debate sobre Derecho Europeo | El Despacho de Overton',                 desc:'El foro de El Despacho de Overton: hilos sobre sentencias del TJUE, directivas y normas de la UE. Leer es libre y no hace falta ser jurista.'},
+  ia:{       title:'IA y Trabajo: inteligencia artificial y empleo — El Despacho de Overton',      desc:'Cómo afecta la inteligencia artificial al trabajo y qué dice la ley: Reglamento europeo de IA, IA de alto riesgo en el empleo, derechos de los trabajadores y calendario de aplicación.'},
+  entrevistas:{title:'Entrevistas — El Despacho de Overton',                                      desc:'Entrevistas con profesores y expertos en Derecho europeo, internacional y del trabajo, en formato pregunta-respuesta.'},
   noticias:{ title:'Noticias de la UE — El Despacho de Overton',                                  desc:'Los titulares del día sobre la Unión Europea: notas oficiales del Tribunal de Justicia y del Parlamento Europeo y medios de referencia, con enlace a la fuente original.'},
   pregunta:{ title:'Pregunta del Día — Debate Jurídico Europeo | El Despacho de Overton',          desc:'Una pregunta nueva cada día sobre Derecho de la UE: Bruselas I, Roma I y II, protección del consumidor y más. Vota y compara tu respuesta.'},
 };
@@ -3284,6 +3507,7 @@ function renderDestacados(visible){
     </a>`).join('')}</div>`;
 }
 function renderGrid(){
+  if(window.iaRefresh) iaRefresh();
   buildChips();
   const q=document.getElementById('srchInput').value.trim();
   renderDestacados(!q&&activeTab==='all'&&activeCat==='all');
@@ -3318,9 +3542,9 @@ function renderGrid(){
     }
     return;
   }
-  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro'};
-  const stripeClass={sentencia:'cs-s',directiva:'cs-d',medioambiente:'cs-ma',opinion:'cs-op',otro:'cs-o'};
-  const badgeClass={sentencia:'b-s',directiva:'b-d',medioambiente:'b-ma',opinion:'b-op',otro:'b-o'};
+  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro',ia:'IA y Trabajo'};
+  const stripeClass={sentencia:'cs-s',directiva:'cs-d',medioambiente:'cs-ma',opinion:'cs-op',otro:'cs-o',ia:'cs-ia'};
+  const badgeClass={sentencia:'b-s',directiva:'b-d',medioambiente:'b-ma',opinion:'b-op',otro:'b-o',ia:'b-ia'};
   grid.innerHTML=filtered.map((a,i)=>{
     const delay=Math.min(i*0.055,0.4); // cap delay a 400ms máximo
     const summary=esc(a.summary||(a.opinionContent||'').substring(0,200)||'');
@@ -3439,7 +3663,7 @@ function openArt(id,opts){
     document.getElementById('mCrono').innerHTML=cr;
     document.getElementById('mCronoBox').classList.toggle('hide',!cr||a.type==='opinion');
   }
-  const typeLabel={sentencia:'Sentencia TJUE',directiva:'Legislación UE',medioambiente:'Medio Ambiente UE',opinion:'Artículo de Opinión',otro:'Documento'};
+  const typeLabel={sentencia:'Sentencia TJUE',directiva:'Legislación UE',medioambiente:'Medio Ambiente UE',opinion:'Artículo de Opinión',otro:'Documento',ia:'IA y Trabajo'};
   document.getElementById('mType').textContent=typeLabel[a.type]||a.type;
   document.getElementById('mCat').textContent=a.cat;
   document.getElementById('mTitle').textContent=a.title;
@@ -4020,7 +4244,7 @@ async function adminLogout(){
 
 /* ── ADMIN PANEL TABS ── */
 function showAdmTab(name,btn){
-  ['articles','about','team','editors','glossary','comments','stats','debate','contribs','sponsors','customize','password'].forEach(k=>{
+  ['articles','about','team','editors','entrevistas','ia','glossary','comments','stats','debate','contribs','sponsors','customize','password'].forEach(k=>{
     const el=document.getElementById('adm-'+k);
     if(el) el.classList.add('hide');
   });
@@ -4036,6 +4260,8 @@ function showAdmTab(name,btn){
   if(name==='sponsors')  loadSponsorsAdmin();
   if(name==='editors') renderEditors();
   if(name==='team') renderTeamAdmin();
+  if(name==='entrevistas' && window.admEntLoad) admEntLoad();
+  if(name==='ia' && window.admIaLoad) admIaLoad();
 }
 
 /* ── ABOUT ADMIN ── */
@@ -4269,7 +4495,7 @@ function renderSaved(){
   const arts=getArts();
   const el=document.getElementById('savedList');
   if(!arts.length){ el.innerHTML='<p style="font-size:.83rem;color:var(--faint);text-align:center;padding:20px 0">Aún no hay artículos publicados.</p>'; return; }
-  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro'};
+  const typeLabel={sentencia:'Sentencia',directiva:'Legislación',medioambiente:'Medio Ambiente',opinion:'Opinión',otro:'Otro',ia:'IA y Trabajo'};
   const statusBadge={draft:'<span style="font-size:.65rem;background:rgba(251,191,36,.15);color:#f59e0b;border:1px solid rgba(251,191,36,.3);border-radius:4px;padding:1px 6px;margin-left:6px">Borrador</span>',published:''};
   el.innerHTML=arts.map(a=>`
     <div class="saved-item">
@@ -5912,5 +6138,8 @@ if(window.OVERTON_LANG==='en'){
 <script src="/js/diseno.js?v=2"></script>
 <script src="/js/noticias-temas.js?v=1" defer></script>
 <script src="/js/noticias.js?v=2" defer></script>
+<script src="/js/ia.js?v=1" defer></script>
+<script src="/js/entrevistas.js?v=1" defer></script>
+<script src="/js/admin-secciones.js?v=1" defer></script>
 </body>
 </html>
