@@ -7,7 +7,7 @@ Salida: public/<id>/voz.wav, public/<id>/palabras.json, public/<id>/informe-voz.
 Motores: piper (gratis, local), google (Chirp 3 HD, clave en GOOGLE_TTS_KEY),
 gemini (Gemini-TTS con instrucciones de tono, misma clave).
 """
-import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, urllib.request, wave
+import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, urllib.error, urllib.request, wave
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -15,11 +15,17 @@ ap = argparse.ArgumentParser()
 ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'google'))
 ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.15)
 ap.add_argument('--velocidad', type=float, default=float(os.environ.get('VOZ_VELOCIDAD', '1.15')))
+ap.add_argument('--modo', default=None, help='continuo (guion entero en una llamada, por defecto) | frases (una llamada por frase, sistema anterior)')
 a = ap.parse_args()
 caso = json.loads((RAIZ / 'casos' / a.id / 'caso.json').read_text())
 if a.motor == 'gemini':
     sys.exit('Gemini-TTS solo se usa en vídeos de personajes, con pipeline/dialogo.py y su tope (Bitan, 17-12-2026). Los Reels van con Chirp.')
 dic = {k: v for k, v in json.loads((RAIZ / 'pronunciacion.json').read_text()).items() if not k.startswith('_')}
+# Pronunciaciones en IPA (Chirp 3 HD las acepta con input.customPronunciations): sustituyen a los apaños ortográficos
+IPA_F = RAIZ / 'pronunciacion-ipa.json'
+ipa = {k: v for k, v in json.loads(IPA_F.read_text()).items() if not k.startswith('_')} if IPA_F.exists() else {}
+modo = a.modo or caso['voz'].get('modo') or 'continuo'
+if a.motor == 'piper': modo = 'frases'
 sal = RAIZ / 'public' / a.id; sal.mkdir(parents=True, exist_ok=True)
 tmp = sal / 'tmp'; tmp.mkdir(exist_ok=True)
 SR = 24000
@@ -37,7 +43,7 @@ def para_voz(t):
 if caso['voz'].get('frases'):
     frases = [x['t'] for x in caso['voz']['frases']]
     direccion = [(x.get('vel'), x.get('pausa')) for x in caso['voz']['frases']]
-    caso['voz']['texto'] = ' '.join(frases)
+    caso['voz']['texto'] = ' '.join(frases).replace('‖', '').replace('  ', ' ')
 else:
     frases = [f.strip() for f in re.findall(r'[^.!?]+[.!?]+', caso['voz']['texto'])]
     direccion = [(None, None)] * len(frases)
@@ -57,21 +63,94 @@ def google(texto, f, gemini=False, vel=None):
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=120))['audioContent']))
 
-# 1. Locución frase a frase, normalizada a 24 kHz mono
-partes = []
-for i, fr in enumerate(frases):
-    f = tmp / f'f{i:02d}.wav'
-    if a.motor == 'piper': piper(para_voz(fr), f)
-    else: google(para_voz(fr), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
-    g = tmp / f'g{i:02d}.wav'
-    pausa = direccion[i][1] if direccion[i][1] is not None else a.pausa * (1.8 if fr.endswith('?') else 1)
-    pausa = max(pausa, 0.01)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa}',
-                    '-ar', str(SR), '-ac', '1', str(g)], check=True)
-    partes.append(g)
-(tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+def pausa_de(i, fr):
+    p = direccion[i][1] if direccion[i][1] is not None else a.pausa * (1.8 if fr.endswith('?') else 1)
+    return max(p, 0.01)
+
+def sintetiza(cuerpo_input, vel, f):
+    """Chirp 3 HD. Devuelve True si fue bien con lo pedido."""
+    clave = os.environ.get('GOOGLE_TTS_KEY')
+    voz = {'languageCode': 'es-ES', 'name': a.voz or 'es-ES-Chirp3-HD-Fenrir'}
+    cuerpo = {'input': cuerpo_input, 'voice': voz, 'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': SR, 'speakingRate': vel}}
+    cab = {'Content-Type': 'application/json', **({'X-Goog-Api-Key': clave} if clave else {})}
+    req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
+    f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=180))['audioContent']))
+
 voz = sal / 'voz.wav'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
+nota_ipa = ''
+if modo == 'continuo' and a.motor == 'google':
+    # 1. Guion ENTERO en una sola llamada: la entonación fluye de una frase a otra (antes cada frase arrancaba de cero).
+    #    Pausas con las marcas oficiales de Chirp 3 HD en el campo markup; nombres difíciles en IPA (customPronunciations).
+    def marca(p):
+        return '' if p < 0.3 else (' [pause short] ' if p < 0.5 else ' [pause] ')
+    usados = {k: v for k, v in ipa.items() if re.search(r'(?<!\w)' + re.escape(k) + r'(?!\w)', caso['voz']['texto'])}
+    def aplica_dic(t):  # el diccionario ortográfico solo para lo que no tiene IPA
+        for k, v in sorted(dic.items(), key=lambda kv: -len(kv[0])):
+            if k in usados: continue
+            t = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', v, t)
+        return t
+    # «‖» dentro de una frase = pausa corta dramática (p. ej. «la trampa: ‖ esto aún no es ley»).
+    def arma(idx):
+        m = ''.join(aplica_dic(frases[i]).replace('‖', ' [pause short] ') + (marca(pausa_de(i, frases[i])) if i != idx[-1] else '') for i in idx)
+        return re.sub(r'\s+', ' ', m).strip()
+    def simple(v):
+        for x, y in (('ˈ', ''), ('ˌ', ''), ('.', ''), ('ɾ', 'r'), ('ð', 'd'), ('ʝ', 'j'), ('ŋ', 'n'), ('β', 'b'), ('ɣ', 'g')): v = v.replace(x, y)
+        return v
+    quitados = []
+    def locuta(idx, vel, salida):
+        # Si Google rechaza alguna pronunciación, se prueba una versión simplificada y, si tampoco vale,
+        # esa palabra vuelve al diccionario ortográfico. Se registra todo.
+        for intento in range(6):
+            texto_b = ' '.join(frases[i] for i in idx)
+            uso = {k: v for k, v in usados.items() if re.search(r'(?<!\w)' + re.escape(k) + r'(?!\w)', texto_b)}
+            entrada = {'markup': arma(idx)}
+            if uso:
+                entrada['customPronunciations'] = {'pronunciations': [{'phrase': k, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': v} for k, v in uso.items()]}
+            try:
+                sintetiza(entrada, vel, salida); return entrada['markup']
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode('utf8', 'replace')
+                malos = re.findall(r'phrases are invalid: ([^.]+)\.', msg)
+                if e.code != 400 or not malos: raise
+                for m in [x.strip() for x in malos[0].split(',')]:
+                    if m in usados and usados[m] != simple(usados[m]): usados[m] = simple(usados[m]); print(f'IPA simplificada para «{m}»: {usados[m]}')
+                    elif m in usados: del usados[m]; quitados.append(m); print(f'IPA rechazada para «{m}»: vuelve al diccionario ortográfico')
+        raise RuntimeError('No se pudo locutar el bloque')
+    # Ritmo por bloques: frases seguidas con la misma «vel» van en UNA llamada (entonación continua); al cambiar de
+    # velocidad empieza otro bloque. Así el gancho puede ir ágil y el giro más pausado sin perder naturalidad.
+    base = caso['voz'].get('velocidad') or 1.12
+    bloques = []
+    for i in range(len(frases)):
+        v = direccion[i][0] or base
+        if bloques and abs(bloques[-1][1] - v) < 1e-6: bloques[-1][0].append(i)
+        else: bloques.append(([i], v))
+    partes, markups = [], []
+    for j, (idx, v) in enumerate(bloques):
+        crudo = tmp / f'bloque{j}.wav'; limpio = tmp / f'bloque{j}l.wav'
+        markups.append(locuta(idx, v, crudo))
+        pausa = pausa_de(idx[-1], frases[idx[-1]]) if j + 1 < len(bloques) else 0.01
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(crudo), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa}', '-ar', '48000', '-ac', '1', str(limpio)], check=True)
+        partes.append(limpio)
+    (tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
+    markup = '\n'.join(f'[{v}] {m}' for (_, v), m in zip(bloques, markups))
+    vel = ' / '.join(f'{v:g}' for _, v in bloques)
+    nota_ipa = f'IPA aceptada: {", ".join(f"{k}=/{v}/" for k, v in usados.items()) or "ninguna"}' + (f' · rechazada: {", ".join(quitados)}' if quitados else '')
+    (tmp / 'markup.txt').write_text(markup)
+    print(f'Modo continuo · velocidad {vel} · {nota_ipa}')
+else:
+    # 1. Sistema anterior: locución frase a frase, normalizada a 24 kHz mono
+    partes = []
+    for i, fr in enumerate(frases):
+        f = tmp / f'f{i:02d}.wav'
+        if a.motor == 'piper': piper(para_voz(fr.replace('‖', '')), f)
+        else: google(para_voz(fr.replace('‖', '')), f, gemini=a.motor == 'gemini', vel=direccion[i][0])
+        g = tmp / f'g{i:02d}.wav'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-af', f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur={pausa_de(i, fr)}',
+                        '-ar', str(SR), '-ac', '1', str(g)], check=True)
+        partes.append(g)
+    (tmp / 'lista.txt').write_text(''.join(f"file '{p}'\n" for p in partes))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'lista.txt'), '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '48000', str(voz)], check=True)
 
 # 2. Whisper: tiempos por palabra y control de pronunciación
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
@@ -79,11 +158,29 @@ import numpy as np
 from faster_whisper import WhisperModel
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(voz), '-ar', '16000', '-ac', '1', str(tmp / 'w16.wav')], check=True)
 w = wave.open(str(tmp / 'w16.wav')); audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-modelo = WhisperModel(os.environ.get('WHISPER_MODELO', 'small'), device='cpu', compute_type='int8')
+modelo = WhisperModel(os.environ.get('WHISPER_MODELO', 'medium'), device='cpu', compute_type='int8')
 segs, _ = modelo.transcribe(audio, language='es', word_timestamps=True)
 oidas = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
 
 guion = caso['voz']['texto'].split()
+# Whisper escribe las cifras con números («29 %») y el guion en letra: se pasan a letra antes de comparar,
+# para que el informe solo marque fallos de verdad (antes 4 de cada 6 «fallos» eran cifras bien dichas).
+try:
+    from num2words import num2words
+except ImportError:
+    num2words = None
+def a_letra(w):
+    t = w.replace('%', ' por ciento').replace('€', ' euros')
+    if num2words:
+        t = re.sub(r'\d+(?:[.,]\d+)?', lambda m: ' ' + num2words(int(m.group().replace('.', '').replace(',', '')) if ',' not in m.group() else float(m.group().replace('.', '').replace(',', '.')), lang='es') + ' ', t)
+    return t.split() or [w]
+oidas2 = []
+for (w, s0, e0) in oidas:
+    partes_w = a_letra(w)
+    if len(partes_w) == 1: oidas2.append((partes_w[0], s0, e0)); continue
+    paso = (e0 - s0) / len(partes_w)
+    oidas2 += [(pw, s0 + k * paso, s0 + (k + 1) * paso) for k, pw in enumerate(partes_w)]
+oidas = oidas2
 A = [norm(x) for x in guion]; B = [norm(x[0]) for x in oidas]
 sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
 tiempos = [None] * len(guion); fallos = []
@@ -104,7 +201,7 @@ for k, t in enumerate(tiempos):
 palabras = [{'w': g, 's': round(t[0], 3), 'e': round(t[1], 3)} for g, t in zip(guion, tiempos)]
 dur = len(audio) / 16000
 (sal / 'palabras.json').write_text(json.dumps({'duracion': round(dur, 3), 'palabras': palabras}, ensure_ascii=False, indent=1))
-informe = [f'Duración: {dur:.1f} s · motor: {a.motor}', f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
+informe = [f'Duración: {dur:.1f} s · motor: {a.motor} · modo: {modo}' + (f' · {nota_ipa}' if nota_ipa else ''), f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
 informe += [f'  guion «{x}» → se oye «{y}»' for x, y in fallos]
 (sal / 'informe-voz.txt').write_text('\n'.join(informe) + '\n')
 print('\n'.join(informe))

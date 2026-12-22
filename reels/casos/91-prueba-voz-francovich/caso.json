@@ -1,0 +1,458 @@
+{
+ "id": "91-prueba-voz-francovich",
+ "estetica": "fabrica",
+ "tipo": "analisis",
+ "ficha": {
+  "fuente": "Sentencia TJ 19-11-1991, Francovich y otros, C-6/90 y C-9/90, ECLI:EU:C:1991:428; Directiva 80/987/CEE; análisis de la web analisis/5-francovich",
+  "afirmaciones": [
+   [
+    "Directiva 80/987 obligaba a crear instituciones de garantía salarial; plazo 23-10-1983; Italia no cumplió",
+    "Sentencia y análisis",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Francovich (empresa de Vicenza) y Bonifaci con otras 33 trabajadoras (34) de una textil en quiebra, sin cobrar",
+    "Sentencia (hechos)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Estado que incumple y causa daño debe indemnizar",
+    "Sentencia, ap. 35-37",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Condiciones (ap. 40): derechos para particulares, contenido identificable, nexo causal",
+    "Sentencia ap. 40",
+    "confirmada",
+    "simplificar 1+2 en «derecho claro»"
+   ],
+   [
+    "FOGASA existe en España desde 1976 (anterior a la sentencia); no se le atribuye a Francovich",
+    "Estatuto de los Trabajadores, art. 33",
+    "confirmada",
+    "decir solo que cumple esa función"
+   ],
+   [
+    "Italia ya había sido declarada incumplidora por el Tribunal de Justicia (sentencia de 2-2-1989)",
+    "Análisis de la web 5-francovich (contexto de la sentencia)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Los demandantes reclamaron al Estado italiano ante jueces italianos (Vicenza y Bassano del Grappa), que preguntaron al Tribunal de Justicia",
+    "Análisis de la web 5-francovich (Pretura di Vicenza y Pretura di Bassano del Grappa)",
+    "confirmada",
+    "«demandaron a su propio país»"
+   ]
+  ],
+  "simplificaciones": [
+   "Las condiciones del ap. 40 (derechos para particulares, contenido identificable, nexo causal) se dicen como «derecho claro» + «daño»; en pantalla «en resumen»."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador cercano, tono de juicio que avanza.",
+  "frases": [
+   {
+    "t": "Tu empresa quiebra y te debe tres nóminas.",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "Y nadie te las va a pagar.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Le pasó a Andrea Francovich, en Italia.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Y no tenía por qué pasar.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Desde mil novecientos ochenta, Europa obligaba a cada país a tener un fondo para pagar esos sueldos.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Plazo: mil novecientos ochenta y tres.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "Italia no lo hizo.",
+    "vel": 1.0,
+    "pausa": 0.2
+   },
+   {
+    "t": "Ni siquiera tras una condena del Tribunal de Justicia, en mil novecientos ochenta y nueve.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Así que Francovich y otros trabajadores demandaron a su propio país.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Veredicto, en mil novecientos noventa y uno:",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte.",
+    "vel": 1.05,
+    "pausa": 0.4
+   },
+   {
+    "t": "Mándaselo a quien dice que Europa no sirve para nada.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Porque desde entonces, si tu país no cumple, le toca pagar.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Tu empresa quiebra y te debe tres nóminas. Y nadie te las va a pagar. Le pasó a Andrea Francovich, en Italia. Y no tenía por qué pasar. Desde mil novecientos ochenta, Europa obligaba a cada país a tener un fondo para pagar esos sueldos. Plazo: mil novecientos ochenta y tres. Italia no lo hizo. Ni siquiera tras una condena del Tribunal de Justicia, en mil novecientos ochenta y nueve. Así que Francovich y otros trabajadores demandaron a su propio país. Veredicto, en mil novecientos noventa y uno: si un Estado incumple una norma europea que te da un derecho, y eso te causa un daño, tiene que indemnizarte. Mándaselo a quien dice que Europa no sirve para nada. Porque desde entonces, si tu país no cumple, le toca pagar.",
+  "modo": "continuo"
+ },
+ "resaltar": [
+  "tres nóminas",
+  "nadie",
+  "Francovich",
+  "no tenía por qué",
+  "fondo",
+  "Plazo",
+  "no lo hizo",
+  "condena",
+  "demandaron",
+  "propio país",
+  "Veredicto",
+  "indemnizarte",
+  "Mándaselo",
+  "pagar"
+ ],
+ "musica": {
+  "giro": "Así que",
+  "golpe": "Veredicto",
+  "calma": "Mándaselo",
+  "final": "Porque desde"
+ },
+ "planos": [
+  {
+   "en": "Tu empresa",
+   "recurso": "persiana",
+   "props": {},
+   "sonido": "golpe"
+  },
+  {
+   "en": "te debe",
+   "recurso": "nominacerca",
+   "props": {},
+   "sonido": "sello",
+   "impacto": true
+  },
+  {
+   "en": "Y nadie",
+   "recurso": "alquiler",
+   "props": {},
+   "sonido": "papel"
+  },
+  {
+   "en": "Le pasó",
+   "recurso": "trabajador",
+   "props": {
+    "texto": "ITALIA"
+   },
+   "sonido": "triste",
+   "titular": {
+    "t": "ANDREA FRANCOVICH",
+    "estilo": "cinta",
+    "y": 960,
+    "tam": 72,
+    "c": 0,
+    "en": 4
+   }
+  },
+  {
+   "en": "Y no tenía",
+   "recurso": "carpeta",
+   "props": {
+    "n": 1,
+    "modo": "cerrada"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Desde mil",
+   "recurso": "carpeta",
+   "props": {
+    "n": 1,
+    "modo": "directiva"
+   },
+   "sonido": "whoosh",
+   "titular": {
+    "t": "OBLIGATORIO",
+    "estilo": "bloque",
+    "y": 980,
+    "tam": 96,
+    "c": 1,
+    "en": 6
+   }
+  },
+  {
+   "en": "a tener",
+   "recurso": "hueco",
+   "props": {
+    "llena": true,
+    "texto": "FONDO DE GARANTÍA"
+   },
+   "sonido": "maquina"
+  },
+  {
+   "en": "Plazo",
+   "recurso": "arena",
+   "props": {},
+   "sonido": "maquina",
+   "titular": {
+    "t": "1983",
+    "estilo": "contorno",
+    "y": 960,
+    "tam": 170,
+    "c": 1
+   }
+  },
+  {
+   "en": "Italia no",
+   "recurso": "hueco",
+   "props": {},
+   "sonido": "golpe",
+   "fondo": "propio",
+   "impacto": true,
+   "titular": {
+    "t": "NO LO HIZO",
+    "estilo": "bloque",
+    "y": 980,
+    "tam": 100,
+    "c": 1,
+    "en": 4
+   }
+  },
+  {
+   "en": "Ni siquiera",
+   "recurso": "carpeta",
+   "props": {
+    "n": 2,
+    "modo": "cerrada"
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Tribunal de",
+   "recurso": "demanda",
+   "props": {
+    "texto": "Tribunal de Justicia"
+   },
+   "sonido": "golpes"
+  },
+  {
+   "en": "en mil novecientos ochenta",
+   "recurso": "carpeta",
+   "props": {
+    "n": 2,
+    "modo": "condena"
+   },
+   "sonido": "sello",
+   "impacto": true
+  },
+  {
+   "en": "Así que",
+   "recurso": "porton",
+   "props": {},
+   "sonido": "whoosh",
+   "trans": "barrido"
+  },
+  {
+   "en": "demandaron",
+   "recurso": "demanda",
+   "props": {
+    "texto": "Francovich contra Italia"
+   },
+   "sonido": "golpes"
+  },
+  {
+   "en": "Veredicto",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sala"
+   },
+   "sonido": "acorde",
+   "impacto": true,
+   "trans": "barrido",
+   "titular": {
+    "t": "VEREDICTO",
+    "estilo": "cinta",
+    "y": 1000,
+    "tam": 96,
+    "c": 0,
+    "en": 3
+   }
+  },
+  {
+   "en": "si un Estado",
+   "recurso": "lacre",
+   "props": {
+    "modo": "lista",
+    "items": [
+     "Incumplimiento",
+     "Derecho",
+     "Daño"
+    ],
+    "at": [
+     22,
+     9999,
+     9999
+    ]
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "que te da",
+   "recurso": "lacre",
+   "props": {
+    "modo": "lista",
+    "items": [
+     "Incumplimiento",
+     "Derecho",
+     "Daño"
+    ],
+    "at": [
+     0,
+     15,
+     9999
+    ],
+    "zoom": true
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "y eso",
+   "recurso": "lacre",
+   "props": {
+    "modo": "lista",
+    "items": [
+     "Incumplimiento",
+     "Derecho",
+     "Daño"
+    ],
+    "at": [
+     0,
+     0,
+     26
+    ]
+   },
+   "sonido": "corte"
+  },
+  {
+   "en": "tiene que",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sello"
+   },
+   "sonido": "mazo",
+   "impacto": true,
+   "titular": {
+    "t": "INDEMNIZAR",
+    "estilo": "bloque",
+    "y": 990,
+    "tam": 100,
+    "c": 0,
+    "en": 6
+   }
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "nominacerca",
+   "props": {
+    "sello2": "C-6/90"
+   },
+   "sonido": "sello"
+  },
+  {
+   "en": "Porque desde",
+   "recurso": "lacre",
+   "props": {
+    "modo": "sala"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "le toca",
+   "recurso": "facturaestado",
+   "props": {},
+   "sonido": "papel",
+   "titular": {
+    "t": "PAGA EL ESTADO",
+    "estilo": "cinta",
+    "y": 820,
+    "tam": 80,
+    "c": 0,
+    "en": 4
+   }
+  }
+ ],
+ "pie": "Tu empresa quiebra, te debe 3 nóminas y nadie te las va a pagar. Le pasó a Andrea Francovich, en Italia.\n\nUna directiva de 1980 (80/987) obligaba a cada país a crear un fondo que pagara los salarios cuando la empresa quiebra, con plazo hasta 1983. Italia no lo hizo, ni siquiera tras ser condenada en 1989. Francovich y otros trabajadores reclamaron al propio Estado, y el 19 de noviembre de 1991 el Tribunal de Justicia (C-6/90 y C-9/90) dijo que un Estado que incumple el Derecho europeo debe indemnizar el daño que causa, si se cumplen tres condiciones: que la norma conceda derechos a los particulares, que su contenido se pueda identificar y que haya relación entre el incumplimiento y el daño.\n\nEn España, el FOGASA existe desde 1976: no nace de esta sentencia.\n\nMándaselo a quien dice que Europa no sirve para nada.\n\nAnálisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Derecho #Trabajo #Francovich #Europa",
+ "gancho_pantalla": "Te deben 3 nóminas",
+ "arte": {
+  "paleta": {
+   "escenas": [
+    [
+     "#D3DCFF",
+     "#6E7FD6"
+    ],
+    [
+     "#FFEBB0",
+     "#F0A33C"
+    ],
+    [
+     "#FFD3C4",
+     "#C95A3F"
+    ]
+   ],
+   "acentos": [
+    "#FF7A00",
+    "#FF4F64",
+    "#20C9B5",
+    "#F4D35E"
+   ],
+   "tinta": "#1A1423",
+   "claro": "#FFF8EC"
+  },
+  "secciones": [
+   {
+    "desde": "Tu empresa",
+    "nombre": "El impago",
+    "tono": 0
+   },
+   {
+    "desde": "Desde mil",
+    "nombre": "La norma",
+    "tono": 1
+   },
+   {
+    "desde": "Así que",
+    "nombre": "El juicio",
+    "tono": 2
+   }
+  ]
+ },
+ "_nota": "Prueba A/B de voz: mismo guion que 14-francovich-pais-que-no-pago, locutado entero en una llamada con marcas de pausa e IPA. Ronda 2: IPA con reintento y velocidad 1,12."
+}

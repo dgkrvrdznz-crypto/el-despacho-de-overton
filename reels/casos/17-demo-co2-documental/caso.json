@@ -1,0 +1,324 @@
+{
+ "id": "17-demo-co2-documental",
+ "formato": "documental",
+ "tipo": "noticia",
+ "estetica": "carretera",
+ "_nota": "DEMO INTERNA del sistema nuevo (no publicar). Mismos hechos que el caso 15.",
+ "ficha": {
+  "fuente": "Parlamento Europeo, nota de prensa 20261210IPR49328 «Revised CO2 emission targets and more incentives for cleaner cars» (15-12-2026)",
+  "afirmaciones": [
+   [
+    "Votación: 363 a favor, 189 en contra, 102 abstenciones",
+    "PE 20261210IPR49328",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Es la posición del Parlamento; falta negociar con los Estados",
+    "misma nota",
+    "confirmada",
+    "mantener («aún no es ley»)"
+   ],
+   [
+    "Objetivo 2035: del 100 % al 95 %",
+    "misma nota",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Seguirá siendo posible matricular coches térmicos sin compensación",
+    "declaración del ponente Salini en la nota",
+    "declaración",
+    "atribuir: «según el ponente», «permitiría»"
+   ],
+   [
+    "Eléctricos pequeños (≤4,2 m) cuentan como 1,4",
+    "misma nota",
+    "confirmada",
+    "mantener"
+   ]
+  ],
+  "simplificaciones": [
+   "«Recortar el 100 % del CO₂ de los coches nuevos» = objetivo de reducción de emisiones de la flota de turismos nuevos.",
+   "Los créditos por acero bajo en carbono (hasta 7,5 %) y los combustibles renovables se dejan para el pie."
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Narrador neutral, ágil, cercano.",
+  "frases": [
+   {
+    "t": "¿Te vas a comprar un coche este año?",
+    "pausa": 0.3,
+    "vel": 1.15
+   },
+   {
+    "t": "Espera, que esto te interesa.",
+    "pausa": 0.35,
+    "vel": 1.15
+   },
+   {
+    "t": "El Parlamento Europeo acaba de votar suavizar el fin de los coches de gasolina.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "La ley actual exige que en dos mil treinta y cinco los coches nuevos dejen de emitir CO₂: un recorte del cien por cien.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "El Parlamento quiere bajarlo al noventa y cinco.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Parece poco.",
+    "pausa": 0.2,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero, según el ponente, ese cinco por ciento permitiría seguir matriculando coches de combustión.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Trescientos sesenta y tres votos a favor, ciento ochenta y nueve en contra.",
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "Y aquí viene la trampa: ‖ esto aún no es ley.",
+    "pausa": 0.35,
+    "vel": 1.0
+   },
+   {
+    "t": "Ahora lo negocian los veintisiete gobiernos, y el texto final puede cambiar.",
+    "pausa": 0.4,
+    "vel": 1.06
+   },
+   {
+    "t": "Así que, si alguien te dice que en dos mil treinta y cinco se acaba la gasolina, mándale esto.",
+    "pausa": 0.0,
+    "vel": 1.12
+   }
+  ],
+  "_ritmo": "Gancho ágil (1,15), explicación 1,12, giro pausado (1,0) con pausa dramática ‖, negociación 1,06."
+ },
+ "resaltar": [
+  "coche",
+  "gasolina",
+  "cien por cien",
+  "noventa y cinco",
+  "según el ponente",
+  "combustión",
+  "sesenta y tres",
+  "trampa",
+  "no es ley",
+  "veintisiete gobiernos",
+  "puede cambiar",
+  "mándale esto"
+ ],
+ "gancho_pantalla": "2035 ya no es el 100 %",
+ "acento": "#FFD400",
+ "grade": "actualidad",
+ "musica_vol": 0.2,
+ "planos": [
+  {
+   "en": "Te vas",
+   "medio": "showroom.mp4",
+   "titular": {
+    "t": "¿COCHE NUEVO?",
+    "estilo": "impacto",
+    "y": 620
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "Espera",
+   "medio": "parking-nuevos.mp4",
+   "trans": "corte",
+   "sonido": "whoosh"
+  },
+  {
+   "en": "El Parlamento Europeo",
+   "medio": "hemiciclo-abre.mp4",
+   "titular": {
+    "t": "ESTRASBURGO · 15-12-2026",
+    "estilo": "etiqueta",
+    "y": 360
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "suavizar",
+   "medio": "trafico.mp4",
+   "trans": "corte"
+  },
+  {
+   "en": "La ley actual",
+   "medio": "contaminacion-2.jpg",
+   "paralaje": true,
+   "grade": "frio",
+   "titular": {
+    "t": "LEY ACTUAL",
+    "estilo": "etiqueta",
+    "y": 360
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "los coches nuevos",
+   "medio": "vw-sale.mp4",
+   "trans": "corte"
+  },
+  {
+   "en": "un recorte",
+   "medio": "contaminacion-1.jpg",
+   "mov": "alejar",
+   "grade": "frio",
+   "cifra": {
+    "de": 0,
+    "a": 100,
+    "suf": " %",
+    "pie": "menos CO₂ en 2035 (ley actual)"
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "El Parlamento quiere",
+   "medio": "hemiciclo-voto.mp4",
+   "cifra": {
+    "de": 100,
+    "a": 95,
+    "suf": " %",
+    "pie": "lo que propone el Parlamento",
+    "color": "#FFD400"
+   },
+   "trans": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "en": "Parece poco",
+   "medio": "atasco-3.jpg",
+   "mov": "alejar",
+   "trans": "corte"
+  },
+  {
+   "en": "según el ponente",
+   "medio": "salini-pleno.mp4",
+   "foco": [
+    0.5,
+    0.4
+   ],
+   "rotulo": {
+    "nombre": "Massimiliano Salini",
+    "cargo": "Ponente (PPE, Italia) · Pleno, 15-12-2026"
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "seguir matriculando",
+   "medio": "vw-linea.mp4",
+   "titular": {
+    "t": "COMBUSTIÓN, TAMBIÉN",
+    "estilo": "impacto",
+    "y": 560
+   },
+   "trans": "corte"
+  },
+  {
+   "en": "Trescientos",
+   "medio": "voto-pantalla.mp4",
+   "desde": 2.3,
+   "encuadre": "tarjeta",
+   "titular": {
+    "t": "RESULTADO OFICIAL DE LA VOTACIÓN",
+    "estilo": "etiqueta",
+    "y": 220
+   },
+   "trans": "corte",
+   "foco": [
+    0.28,
+    0.5
+   ]
+  },
+  {
+   "en": "trampa",
+   "medio": "pleno-1.jpg",
+   "mov": "acercar",
+   "proceso": {
+    "titulo": "¿Ya es ley? Todavía no.",
+    "pasos": [
+     {
+      "t": "Propuesta",
+      "quien": "Comisión",
+      "fecha": "DIC 2025",
+      "estado": "hecho"
+     },
+     {
+      "t": "Votación en comisión",
+      "quien": "Parlamento",
+      "fecha": "04-11-2026",
+      "estado": "hecho"
+     },
+     {
+      "t": "Posición del Parlamento",
+      "quien": "Pleno",
+      "fecha": "15-12-2026",
+      "estado": "hecho",
+      "nota": "363 sí · 189 no · 102 abst."
+     },
+     {
+      "t": "Negociación con los 27",
+      "quien": "Parlamento + Consejo",
+      "fecha": "AHORA",
+      "estado": "ahora",
+      "nota": "el texto final puede cambiar"
+     },
+     {
+      "t": "Ley en vigor",
+      "quien": "Diario Oficial de la UE",
+      "fecha": "PENDIENTE",
+      "estado": "pendiente"
+     }
+    ],
+    "sello": "AÚN NO ES LEY"
+   },
+   "trans": "corte",
+   "sonido": "golpe"
+  },
+  {
+   "en": "Así que",
+   "medio": "carga-led.mp4",
+   "trans": "corte"
+  },
+  {
+   "en": "mándale esto",
+   "medio": "coche-rojo.mp4",
+   "titular": {
+    "t": "MÁNDASELO",
+    "estilo": "impacto",
+    "y": 620
+   },
+   "trans": "corte"
+  }
+ ],
+ "pie": "¿Se acaba la gasolina en 2035? El Parlamento Europeo votó el 15 de diciembre suavizarlo.\n\nSu posición (363 a favor, 189 en contra, 102 abstenciones): rebajar el objetivo de recorte de CO₂ de los coches nuevos de 2035 del 100 % al 95 % (hasta un 7,5 % podría cubrirse con créditos por acero europeo bajo en carbono). Según el ponente, se podrán seguir matriculando coches de combustión. Los eléctricos pequeños (hasta 4,2 m) contarían como 1,4 coches.\n\nOjo: aún no es ley. Ahora se negocia con los gobiernos de la UE.\n\nFuente: Parlamento Europeo, nota de prensa del 15-12-2026. Contado con nuestras palabras.\n\nImágenes: vídeo © Unión Europea, 2025-2026 (Fuente: Parlamento Europeo / Servicio Audiovisual de la Comisión). Fotos: Diario de Madrid (CC BY 4.0), Javier Mediavilla Ezquibela (CC BY 4.0), Diliff (CC BY-SA 3.0), vía Wikimedia Commons. Música original.\n\nMándaselo a quien esté a punto de comprarse un coche.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Coches #CO2 #2035 #Europa",
+ "banda": {
+  "giro": "trampa",
+  "golpes": [
+   "noventa y cinco",
+   "Trescientos"
+  ],
+  "bpm": 118,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "musica": {
+  "_": "banda.py"
+ },
+ "_montaje": "Transiciones: corte seco (montaje de informativo); el énfasis lo ponen la música y los gráficos, no los efectos.",
+ "musica_archivo": "musica-b.wav"
+}

@@ -1,0 +1,104 @@
+// Orquestador: resuelve las anclas de la locución en tiempos de escena y de subestados, monta fondos, transiciones,
+// subtítulos, voz y música. 1080x1920 a 60 fps.
+import React from 'react';
+import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
+import type { CasoExplicador, EscenaSpec, EscenaProps, Fondo } from '../types/timeline';
+import type { SubWord } from '../subtitles/types';
+import { BackgroundLayer } from '../components/BackgroundLayer';
+import { DynamicSubtitles } from '../subtitles/DynamicSubtitles';
+import { FONDO, ACENTO, C, T } from '../theme/tokens';
+import { clamp, easeInOutCubic } from '../animations/easing';
+import { Scene01_HookMap } from '../scenes/Scene01_HookMap';
+import { Scene02_BreakdownGrid } from '../scenes/Scene02_BreakdownGrid';
+import { Scene03_TactileBoard } from '../scenes/Scene03_TactileBoard';
+import { Scene04_ComparisonData } from '../scenes/Scene04_ComparisonData';
+import { Scene05_ProductUI } from '../scenes/Scene05_ProductUI';
+import { Scene06_OutroCTA } from '../scenes/Scene06_OutroCTA';
+import { Marco } from '../../Reel';
+import { RefMapa, RefCiudad, RefExplosion, RefMovil, RefMesa, RefFiltros, RefEnlace, RefCierre } from '../scenes/RefScenes';
+import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
+import { norm } from '../../util';
+
+export const FPS_EXP = 60;
+export const COLA_EXP = 3.2; // segundos de cierre tras la voz
+type Palabra = { w: string; s: number; e: number; k?: boolean };
+export type ExplainerProps = { caso: CasoExplicador; palabras: { duracion: number; palabras: Palabra[]; subs?: Palabra[] } };
+
+const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
+  hook_map: Scene01_HookMap, breakdown: Scene02_BreakdownGrid, tactile: Scene03_TactileBoard,
+  comparison: Scene04_ComparisonData, product_ui: Scene05_ProductUI, outro: Scene06_OutroCTA,
+  ref_mapa: RefMapa, ref_ciudad: RefCiudad, ref_explosion: RefExplosion, ref_movil: RefMovil, ref_mesa: RefMesa, ref_filtros: RefFiltros, ref_enlace: RefEnlace, ref_cierre: RefCierre,
+};
+const FINAL = new Set(['outro', 'ref_cierre']);
+const FONDO_PRESET: Record<string, Fondo> = { institutional_map: 'navy', postal_dossier: 'cream', geo_metrics: 'slate' };
+
+const busca = (W: string[], ps: Palabra[], frase: string, desde: number) => {
+  const a = norm(frase).split(' ').filter(Boolean);
+  for (let k = desde; k < W.length; k++) if (a.every((x, j) => W[k + j] === x)) return k;
+  throw new Error(`Ancla no encontrada: «${frase}»`);
+};
+
+const Barrido: React.FC<{ color: string }> = ({ color }) => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, 14], [0, 100], { ...clamp, easing: easeInOutCubic });
+  const y = interpolate(f, [8, 22], [0, 100], { ...clamp, easing: easeInOutCubic });
+  if (f > 22) return null;
+  return <AbsoluteFill style={{ background: color, clipPath: `inset(0 ${100 - x}% 0 ${y}%)` }} />;
+};
+
+export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => {
+  const { fps } = useVideoConfig();
+  const ps = palabras.palabras; const W = ps.map((p) => norm(p.w));
+  const total = palabras.duracion + COLA_EXP;
+  // Escenas: inicio en su ancla; beats relativos al inicio de la escena
+  let desde = 0;
+  const esc = caso.escenas.map((e, i) => {
+    const k = i === 0 ? 0 : busca(W, ps, e.en, desde); desde = k + 1;
+    return { e, t: i === 0 ? 0 : ps[k].s, k };
+  });
+  const words: SubWord[] = (palabras.subs ?? ps).map((p) => ({ text: p.w.replace(/CO2/g, 'CO₂'), startMs: p.s * 1000, endMs: p.e * 1000, emphasis: p.k }));
+  const fondoDe = (e: EscenaSpec): Fondo => e.fondo || FONDO_PRESET[e.preset];
+  const f0 = (i: number) => Math.round(esc[i].t * fps);
+  const f1 = (i: number) => (i + 1 < esc.length ? Math.round(esc[i + 1].t * fps) : Math.ceil(total * fps));
+  return (
+    <AbsoluteFill style={{ background: C.navy }}>
+      <style>{['inter-latin-500-normal|500', 'inter-latin-700-normal|700', 'inter-latin-800-normal|800'].map((x) => { const [a, w] = x.split('|'); return `@font-face{font-family:'Inter';src:url(${staticFile('fuentes/' + a + '.woff2')}) format('woff2');font-weight:${w}}`; }).join('') +
+        `@font-face{font-family:'JetBrains Mono';src:url(${staticFile('fuentes/jetbrains-mono-latin-700-normal.woff2')}) format('woff2');font-weight:700}@font-face{font-family:'JetBrains Mono';src:url(${staticFile('fuentes/jetbrains-mono-latin-500-normal.woff2')}) format('woff2');font-weight:500}@font-face{font-family:'Caveat';src:url(${staticFile('fuentes/caveat-latin-700-normal.woff2')}) format('woff2');font-weight:400 700}`}</style>
+      {esc.map(({ e, k }, i) => {
+        const dur = f1(i) - f0(i); const S = ESCENAS[e.tipo];
+        const beats: Record<string, number> = {};
+        let d2 = k;
+        Object.entries(e.beats || {}).forEach(([nombre, frase]) => { const j = busca(W, ps, frase, d2); beats[nombre] = Math.round((ps[j].s - esc[i].t) * fps); });
+        return (
+          <Sequence key={i} from={f0(i)} durationInFrames={dur}>
+            <BackgroundLayer tipo={fondoDe(e)} />
+            <S dur={dur} beats={beats} p={e.props || {}} preset={e.preset} fps={fps} />
+            {e.trans === 'barrido' && <Barrido color={FONDO[fondoDe(e)].oscuro ? C.ambar2 : C.navy} />}
+            {i > 0 && (e.trans === 'barrido' || e.trans === 'zoom') && <Audio src={staticFile('sonidos/whoosh.wav')} volume={0.35} />}
+            {(e.sonidos || []).map((so, j) => {
+              const at = typeof so.en === 'number' ? Math.round(so.en * fps) : beats[so.en] ?? 0;
+              return <Sequence key={j} from={Math.max(0, at)} layout="none"><Audio src={staticFile(`sonidos/${so.s}.wav`)} volume={so.v ?? 0.45} /></Sequence>;
+            })}
+          </Sequence>
+        );
+      })}
+      {/* Subtítulos: el color de tinta sigue al fondo de la escena activa */}
+      {esc.map(({ e }, i) => e.tipo === 'outro' ? null : (
+        <Sequence key={'s' + i} from={f0(i)} durationInFrames={f1(i) - f0(i)}>
+          <Sequence from={-f0(i)} layout="none">{caso.subtitulos?.modo === 'acumula' ? <SubtitulosAcumula words={words} oscuro={FONDO[fondoDe(e)].oscuro} /> : <DynamicSubtitles words={words} modo={caso.subtitulos?.modo || 'pill'} acento={FONDO[fondoDe(e)].oscuro ? C.ambar2 : ACENTO[e.preset]} oscuro={FONDO[fondoDe(e)].oscuro} />}</Sequence>
+        </Sequence>
+      ))}
+      {/* Marca de agua (regla fija): símbolo durante el vídeo; el cierre ya muestra la web */}
+      {esc.map(({ e }, i) => FINAL.has(e.tipo) ? null : (
+        <Sequence key={'m' + i} from={f0(i)} durationInFrames={f1(i) - f0(i)}>
+          <div style={{ position: 'absolute', left: 60, top: 1530, opacity: 0.75, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <Marco tam={54} tinta={FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta} azul="#4F7BEA" />
+            <span style={{ fontFamily: T.ui, fontWeight: 700, fontSize: 24, color: FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta }}>eldespachodeoverton.es</span>
+          </div>
+        </Sequence>
+      ))}
+      <Audio src={staticFile(`${caso.id}/voz.wav`)} />
+      <Audio src={staticFile(`${caso.id}/musica.wav`)} volume={(f) => interpolate(f, [0, 12, total * fps - 40, total * fps], [0, caso.musica_vol ?? 0.2, caso.musica_vol ?? 0.2, 0], clamp)} />
+    </AbsoluteFill>
+  );
+};

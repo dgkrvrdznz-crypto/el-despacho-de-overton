@@ -5,7 +5,7 @@ name: Voz de un Reel
 on:
   push:
     branches: ['claude/**']
-    paths: ['reels/casos/**', 'reels/pipeline/voz.py', 'reels/pronunciacion.json', '.github/workflows/reel-voz.yml']
+    paths: ['reels/casos/**/caso.json', 'reels/pipeline/voz.py', 'reels/pronunciacion.json', 'reels/pronunciacion-ipa.json', '.github/workflows/reel-voz.yml']
   workflow_dispatch:
     inputs:
       caso: { description: 'Carpeta del caso en reels/casos', required: true, default: '2-costa-contra-enel' }
@@ -26,7 +26,7 @@ jobs:
         with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper num2words
       - name: Locutar y comprobar pronunciación
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}

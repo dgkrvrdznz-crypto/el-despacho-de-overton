@@ -1,0 +1,31 @@
+// Tipos del sistema «explicador» (vídeo vertical programático, 1080x1920 a 60 fps).
+export type Preset = 'institutional_map' | 'postal_dossier' | 'geo_metrics';
+export type Fondo = 'navy' | 'carbon' | 'cream' | 'slate' | 'grid';
+export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | 'product_ui' | 'outro'
+  | 'ref_mapa' | 'ref_ciudad' | 'ref_explosion' | 'ref_movil' | 'ref_mesa' | 'ref_filtros' | 'ref_enlace' | 'ref_cierre';
+export type Transicion = 'corte' | 'barrido' | 'zoom';
+
+export type Camara = { t: number; x?: number; y?: number; scale?: number; rot?: number; tiltX?: number; tiltY?: number };
+
+export type EscenaSpec = {
+  en: string;                       // ancla: primeras palabras de la locución donde empieza la escena
+  tipo: TipoEscena;
+  preset: Preset;
+  fondo?: Fondo;
+  trans?: Transicion;               // cómo ENTRA la escena
+  beats?: Record<string, string>;   // subestados: nombre → ancla (se resuelven a fotogramas relativos)
+  props?: Record<string, any>;
+  sonidos?: { en: string | number; s: string; v?: number }[]; // efectos: en = beat o segundos desde el inicio de la escena
+};
+
+export type CasoExplicador = {
+  id: string;
+  escenas: EscenaSpec[];
+  resaltar: string[];
+  subtitulos?: { modo?: 'pill' | 'frame' | 'underline' | 'acumula' };
+  outro?: { frase: [string, string]; dominio: string; usuario: string };
+  musica_vol?: number;
+};
+
+// Lo que recibe cada escena
+export type EscenaProps = { dur: number; beats: Record<string, number>; p: Record<string, any>; preset: Preset; fps: number };

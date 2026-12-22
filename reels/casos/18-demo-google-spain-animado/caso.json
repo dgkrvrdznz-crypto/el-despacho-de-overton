@@ -1,0 +1,400 @@
+{
+ "id": "18-demo-google-spain-animado",
+ "formato": "documental",
+ "tipo": "analisis",
+ "estetica": "cumbre",
+ "_nota": "DEMO INTERNA del formato ANIMADO con la base nueva (no publicar). Hechos: analisis/8-google-spain (C-131/12, 13-05-2014).",
+ "ficha": {
+  "fuente": "TJUE, sentencia de 13-05-2014, Google Spain y Google, C-131/12, ECLI:EU:C:2014:317; comunicado n.º 70/14; RGPD art. 17; análisis propio analisis/8-google-spain",
+  "afirmaciones": [
+   [
+    "Dos páginas de La Vanguardia de enero y marzo de 1998 anunciaban la subasta de inmuebles embargados por deudas con la Seguridad Social",
+    "análisis / sentencia ap. 14",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "En 2010 reclamó ante la AEPD; el embargo estaba resuelto desde hacía años",
+    "sentencia ap. 14-15",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "La AEPD rechazó la reclamación contra el periódico (publicación legal) y ordenó a Google retirar los enlaces",
+    "sentencia ap. 16-17",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El buscador es responsable del tratamiento",
+    "fallo",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Información inadecuada, no pertinente o ya no pertinente; la página original puede seguir publicada",
+    "fallo",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Menos protección con papel en la vida pública",
+    "fallo",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Hoy: art. 17 RGPD (derecho de supresión, 'derecho al olvido')",
+    "RGPD",
+    "confirmada",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Narrador cercano, intriga al principio.",
+  "frases": [
+   {
+    "t": "Escribe tu nombre en Google.",
+    "pausa": 0.25,
+    "vel": 1.15
+   },
+   {
+    "t": "¿Qué sale?",
+    "pausa": 0.45,
+    "vel": 1.15
+   },
+   {
+    "t": "A Mario Costeja le salía esto: un anuncio de mil novecientos noventa y ocho con la subasta de sus inmuebles por una deuda con la Seguridad Social.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "En dos mil diez, el embargo estaba resuelto desde hacía años. Pero Google lo seguía enseñando.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Así que reclamó.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "El periódico no tuvo que borrar nada: publicarlo había sido legal.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero en dos mil catorce, el Tribunal de Justicia de la Unión le dio la razón: ‖ el buscador responde de lo que enseña.",
+    "pausa": 0.45,
+    "vel": 1.0
+   },
+   {
+    "t": "Puedes pedirle que retire enlaces a información antigua o que ya no es pertinente, aunque la página siga publicada.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Eso sí: si tienes un papel público, se te protege menos.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Hoy está en el artículo diecisiete del Reglamento de Protección de Datos: el derecho al olvido.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Búscate esta noche. Y si encuentras algo que ya no debería estar, ya sabes qué hacer.",
+    "pausa": 0.0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "tu nombre",
+  "subasta",
+  "deuda",
+  "legal",
+  "responde de lo que enseña",
+  "ya no es pertinente",
+  "papel público",
+  "derecho al olvido",
+  "Búscate"
+ ],
+ "gancho_pantalla": "¿Qué sale si te buscas?",
+ "acento": "#4F8CFF",
+ "banda": {
+  "giro": "responde",
+  "golpes": [
+   "Así que reclamó",
+   "artículo"
+  ],
+  "bpm": 112,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "planos": [
+  {
+   "en": "Escribe",
+   "escena": "movil",
+   "props": {
+    "consulta": "tu nombre"
+   }
+  },
+  {
+   "en": "¿Qué sale",
+   "escena": "buscador",
+   "props": {
+    "consulta": "Mario Costeja González",
+    "resultados": [
+     {
+      "titulo": "Anuncio de subasta de inmuebles por deudas (1998)",
+      "url": "hemeroteca · 1998",
+      "destacado": true
+     },
+     {
+      "titulo": "Mario Costeja González",
+      "url": "resultado 2"
+     },
+     {
+      "titulo": "Mario Costeja González · noticias",
+      "url": "resultado 3"
+     }
+    ],
+    "nota": "Recreación ilustrativa"
+   }
+  },
+  {
+   "en": "un anuncio",
+   "escena": "periodico",
+   "props": {
+    "cabecera": "Hemeroteca",
+    "fecha": "Enero y marzo de 1998",
+    "anuncio": "Subasta",
+    "detalle": "Inmuebles embargados por deudas con la Seguridad Social",
+    "nota": "Recreación ilustrativa"
+   }
+  },
+  {
+   "en": "con la subasta",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Subasta",
+      "g": true
+     },
+     {
+      "t": "de sus inmuebles"
+     }
+    ]
+   }
+  },
+  {
+   "en": "por una deuda",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "por una deuda con la"
+     },
+     {
+      "t": "Seguridad Social",
+      "g": true
+     }
+    ]
+   }
+  },
+  {
+   "en": "En dos mil diez",
+   "escena": "anios",
+   "props": {
+    "de": 1998,
+    "a": 2010,
+    "pie": "El embargo, resuelto hace años"
+   }
+  },
+  {
+   "en": "Pero Google",
+   "escena": "buscador",
+   "props": {
+    "consulta": "Mario Costeja González",
+    "resultados": [
+     {
+      "titulo": "Anuncio de subasta de inmuebles por deudas (1998)",
+      "url": "hemeroteca · 1998",
+      "destacado": true
+     },
+     {
+      "titulo": "Mario Costeja González",
+      "url": "resultado 2"
+     }
+    ],
+    "nota": "2010 · Recreación ilustrativa",
+    "escrito": true
+   }
+  },
+  {
+   "en": "Así que reclamó",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Reclamó",
+      "g": true
+     },
+     {
+      "t": "ante la Agencia Española"
+     },
+     {
+      "t": "de Protección de Datos"
+     }
+    ]
+   }
+  },
+  {
+   "en": "El periódico",
+   "escena": "dividido",
+   "props": {
+    "izq": {
+     "titulo": "La página del periódico",
+     "estado": "Legal",
+     "ok": true
+    },
+    "der": {
+     "titulo": "El enlace en el buscador",
+     "estado": "En juego",
+     "ok": false
+    }
+   }
+  },
+  {
+   "en": "Pero en dos mil catorce",
+   "escena": "sello",
+   "props": {
+    "ref": "C-131/12",
+    "fecha": "13·05·2014",
+    "titulo": "Tribunal de Justicia de la UE",
+    "veredicto": "Le da la razón",
+    "veredicto_en": 100
+   }
+  },
+  {
+   "en": "el buscador responde",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "El buscador"
+     },
+     {
+      "t": "Responde",
+      "g": true
+     },
+     {
+      "t": "de lo que enseña"
+     }
+    ]
+   }
+  },
+  {
+   "en": "Puedes pedirle",
+   "escena": "buscador",
+   "props": {
+    "consulta": "tu nombre",
+    "resultados": [
+     {
+      "titulo": "Información antigua o que ya no es pertinente",
+      "url": "resultado 1",
+      "destacado": true
+     },
+     {
+      "titulo": "Otro resultado",
+      "url": "resultado 2"
+     }
+    ],
+    "tachar": true,
+    "retirado": "Enlace retirado"
+   }
+  },
+  {
+   "en": "aunque la página",
+   "escena": "periodico",
+   "props": {
+    "cabecera": "Hemeroteca",
+    "fecha": "La página sigue ahí",
+    "anuncio": "Sigue publicada",
+    "detalle": "Lo que se retira es el enlace en el buscador"
+   }
+  },
+  {
+   "en": "Eso sí",
+   "escena": "balanza",
+   "props": {
+    "izq": "Tu privacidad",
+    "der": "Interés del público",
+    "peso": "Papel público",
+    "cambia_en": 36
+   }
+  },
+  {
+   "en": "Hoy está",
+   "escena": "articulo",
+   "props": {
+    "norma": "Reglamento (UE) 2016/679 · RGPD",
+    "articulo": "Art. 17",
+    "titulo": "Derecho de supresión",
+    "alias": "derecho al olvido"
+   }
+  },
+  {
+   "en": "el derecho al olvido",
+   "escena": "texto",
+   "props": {
+    "lineas": [
+     {
+      "t": "Derecho",
+      "g": true
+     },
+     {
+      "t": "al olvido",
+      "g": true
+     },
+     {
+      "t": "art. 17 RGPD"
+     }
+    ]
+   }
+  },
+  {
+   "en": "Búscate",
+   "escena": "movil",
+   "props": {
+    "consulta": "tu nombre"
+   }
+  },
+  {
+   "en": "si encuentras",
+   "escena": "buscador",
+   "props": {
+    "consulta": "tu nombre",
+    "resultados": [
+     {
+      "titulo": "Algo que ya no debería estar",
+      "url": "resultado 1",
+      "destacado": true
+     }
+    ],
+    "tachar": true,
+    "retirado": "Pide que lo retiren"
+   }
+  }
+ ],
+ "musica": {
+  "fuente": "banda.py"
+ },
+ "musica_vol": 0.2
+}

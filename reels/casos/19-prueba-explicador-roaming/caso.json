@@ -1,0 +1,410 @@
+{
+ "id": "19-prueba-explicador-roaming",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "_nota": "PRUEBA INTERNA del estilo «explicador» pedido por Bitan 19-12 22:14 (no publicar).",
+ "ficha": {
+  "fuentes": [
+   "Your Europe, «Costes del roaming» (europa.eu/youreurope, consultado 19-12-2026)",
+   "Comisión Europea, Roaming Q&A (digital-strategy.ec.europa.eu)"
+  ],
+  "afirmaciones": [
+   [
+    "Sin recargos en otro país de la UE: llamadas, SMS y datos",
+    "Your Europe",
+    "confirmada"
+   ],
+   [
+    "Prorrogado hasta 2032",
+    "Comisión, Roaming Q&A; Reglamento (UE) 2022/612",
+    "confirmada"
+   ],
+   [
+    "También Noruega, Islandia y Liechtenstein (EEE)",
+    "Your Europe / Comisión",
+    "confirmada (Your Europe añade Moldavia y Ucrania: omitido)"
+   ],
+   [
+    "Reino Unido fuera desde el Brexit; resto de países no cubiertos (Andorra, Suiza)",
+    "Comisión / Your Europe",
+    "confirmada"
+   ],
+   [
+    "Por satélite en barcos y aviones dejan de aplicarse las normas de la UE",
+    "Your Europe",
+    "confirmada"
+   ],
+   [
+    "Tarifas ilimitadas: política de uso razonable",
+    "Your Europe",
+    "confirmada"
+   ],
+   [
+    "Corte al llegar a 50 € de cargos extra salvo que aceptes seguir",
+    "Your Europe",
+    "confirmada"
+   ],
+   [
+    "112 gratis",
+    "Comisión",
+    "confirmada"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, útil, ritmo vivo.",
+  "frases": [
+   {
+    "t": "¿Te vas a Andorra en Navidad? Cuidado con el móvil.",
+    "pausa": 0.4,
+    "vel": 1.15
+   },
+   {
+    "t": "En la Unión Europea, usar el móvil en otro país cuesta lo mismo que en casa.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Llamadas, mensajes y datos, sin recargos. Y está garantizado hasta dos mil treinta y dos.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Vale también en Noruega, Islandia y Liechtenstein.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero ‖ Andorra, Suiza y el Reino Unido no están en la Unión: ahí depende de tu compañía, y puede salir caro.",
+    "pausa": 0.45,
+    "vel": 1.04
+   },
+   {
+    "t": "Ojo también en barcos y aviones: si el móvil se conecta por satélite, las normas europeas dejan de aplicarse. Modo avión.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Si tu tarifa es ilimitada, fuera puede tener un tope de uso razonable.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Y si los cargos extra llegan a cincuenta euros, te cortan los datos, salvo que aceptes seguir.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Ah, y llamar al uno uno dos es gratis en toda la Unión.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien se vaya de viaje estas fiestas.",
+    "pausa": 0.0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "Andorra",
+  "lo mismo que en casa",
+  "sin recargos",
+  "2032",
+  "no están en la Unión",
+  "satélite",
+  "Modo avión",
+  "uso razonable",
+  "cincuenta euros",
+  "gratis",
+  "Mándaselo"
+ ],
+ "banda": {
+  "giro": "Andorra, Suiza",
+  "golpes": [
+   "Ojo también",
+   "cincuenta"
+  ],
+  "bpm": 116,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "pill"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "¿Te vas",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "props": {
+    "modo": "gancho",
+    "foco": "Andorra"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "golpe",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "en": "En la Unión",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "beats": {
+    "metrica": "cuesta lo mismo"
+   },
+   "props": {
+    "modo": "red"
+   },
+   "sonidos": [
+    {
+     "en": "metrica",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Llamadas",
+   "tipo": "breakdown",
+   "preset": "geo_metrics",
+   "trans": "barrido",
+   "beats": {
+    "calendario": "garantizado"
+   },
+   "props": {
+    "categorias": [
+     "Llamadas",
+     "Mensajes",
+     "Datos"
+    ],
+    "anios": [
+     2017,
+     2022,
+     2027,
+     2032
+    ],
+    "meta": 2032
+   },
+   "sonidos": [
+    {
+     "en": 0.45,
+     "s": "golpes",
+     "v": 0.3
+    },
+    {
+     "en": 3.3,
+     "s": "sello",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Vale también",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "trans": "zoom",
+   "props": {
+    "modo": "eee"
+   },
+   "sonidos": [
+    {
+     "en": 0.4,
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Pero Andorra",
+   "tipo": "hook_map",
+   "preset": "institutional_map",
+   "beats": {
+    "etiqueta": "no están"
+   },
+   "props": {
+    "modo": "fuera"
+   },
+   "sonidos": [
+    {
+     "en": 0.12,
+     "s": "mazo",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "ahí depende",
+   "tipo": "tactile",
+   "preset": "postal_dossier",
+   "trans": "barrido",
+   "beats": {
+    "sello": "puede salir caro"
+   },
+   "props": {
+    "modo": "recibo",
+    "cabecera": "ROAMING",
+    "sub": "FUERA DE LA UE",
+    "lineas": [
+     [
+      "Llamadas",
+      "? €"
+     ],
+     [
+      "Mensajes",
+      "? €"
+     ],
+     [
+      "Datos",
+      "? €"
+     ]
+    ],
+    "total": "¿? €",
+    "sello": "SEGÚN TU COMPAÑÍA"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "sello",
+     "s": "sello",
+     "v": 0.55
+    }
+   ]
+  },
+  {
+   "en": "Ojo también",
+   "tipo": "tactile",
+   "preset": "postal_dossier",
+   "trans": "barrido",
+   "beats": {
+    "sello": "dejan de aplicarse"
+   },
+   "props": {
+    "uno": "Avión",
+    "dos": "Barco",
+    "tres": "satélite",
+    "sello": "SIN NORMAS UE"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.5
+    },
+    {
+     "en": 0.2,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "sello",
+     "s": "sello",
+     "v": 0.55
+    }
+   ]
+  },
+  {
+   "en": "Modo avión",
+   "tipo": "product_ui",
+   "preset": "institutional_map",
+   "props": {
+    "modo": "avion"
+   },
+   "sonidos": [
+    {
+     "en": 0.5,
+     "s": "corte",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "Si tu tarifa",
+   "tipo": "comparison",
+   "preset": "geo_metrics",
+   "trans": "barrido",
+   "props": {
+    "parte": "medidor",
+    "medidor": "Tarifa ilimitada",
+    "zona": "USO RAZONABLE"
+   }
+  },
+  {
+   "en": "Y si los cargos",
+   "tipo": "comparison",
+   "preset": "geo_metrics",
+   "beats": {
+    "llega": "euros",
+    "corte": "te cortan",
+    "pregunta": "salvo que"
+   },
+   "props": {
+    "parte": "contador",
+    "tope": 50,
+    "contador": "de cargos extra",
+    "pregunta": "¿Seguir? Tú decides"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "corte",
+     "s": "corte",
+     "v": 0.6
+    }
+   ]
+  },
+  {
+   "en": "Ah, y llamar",
+   "tipo": "product_ui",
+   "preset": "institutional_map",
+   "props": {
+    "numero": "112",
+    "aviso": "Bienvenido. Emergencias: 112, gratis.",
+    "pill": "Gratis en toda la UE"
+   },
+   "sonidos": [
+    {
+     "en": 0.25,
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "outro",
+   "preset": "postal_dossier",
+   "trans": "barrido",
+   "props": {
+    "frase": [
+     "Europa, contada claro.",
+     "Más en"
+    ],
+    "dominio": "eldespachodeoverton.es",
+    "usuario": "eldespachodeoverton"
+   },
+   "sonidos": [
+    {
+     "en": 0.35,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ]
+}

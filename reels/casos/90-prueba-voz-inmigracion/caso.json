@@ -1,0 +1,576 @@
+{
+ "id": "90-prueba-voz-inmigracion",
+ "estetica": "cumbre",
+ "tipo": "noticia",
+ "gancho_pantalla": "−29 % de entradas irregulares",
+ "ficha": {
+  "fuente": "Frontex, nota de 13-11-2026 (datos provisionales enero-octubre 2026); Pacto de Migración y Asilo (se aplica desde el 12-06-2026); Consejo de la UE, adopción del Reglamento de retorno (01-10-2026); carta de 19 líderes encabezada por Meloni y Frederiksen (ANSA, 19-06-2026); decreto italiano que convierte los centros de Albania en centros de repatriación (Euronews, 29-03-2025); España: negociación PP-Vox de la investidura de Feijóo y demandas de Vox (Qué!, 17-12-2026; 101TV, 01-12-2026; elDiario.es, 17-12-2026; proyecto electoral de Vox)",
+  "afirmaciones": [
+   [
+    "Unas 110.000 entradas irregulares detectadas en enero-octubre 2026, un 29 % menos",
+    "Frontex 13-11-2026",
+    "confirmada (provisional)",
+    "«entradas irregulares», «este año»"
+   ],
+   [
+    "Mediterráneo central (hacia Italia) -55 %; Mediterráneo occidental (hacia España) +21 %",
+    "Frontex 13-11-2026",
+    "confirmada (provisional)",
+    "mantener"
+   ],
+   [
+    "El Pacto se aplica desde el 12-06-2026: control (registro y comprobaciones de seguridad) en frontera y solidaridad obligatoria",
+    "Comisión / Defensor del Pueblo Europeo",
+    "confirmada",
+    "«filtrar en la frontera a quien llega de forma irregular» = control previo (screening) obligatorio del Pacto"
+   ],
+   [
+    "Italia (Meloni) promueve centros de retorno en terceros países y convirtió los de Albania en centros de repatriación",
+    "decreto de 28-03-2025 (Euronews); carta de 19-06-2026",
+    "confirmada",
+    "«lleva la voz cantante»: encabezó la carta"
+   ],
+   [
+    "19 líderes firmaron la carta (Meloni y Frederiksen la encabezan)",
+    "ANSA 19-06-2026",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Consejo adoptó el Reglamento de retorno el 01-10-2026; permite centros en terceros países con acuerdo y respeto de derechos humanos y no devolución; excluye a menores no acompañados",
+    "Consejo 01-10-2026 (vía The European Post); Comisión 02-06-2026",
+    "confirmada",
+    "«la Unión aprobó» (Parlamento y Consejo)"
+   ],
+   [
+    "Etiqueta «derecha radical» para el Gobierno de Meloni",
+    "clasificación académica habitual de Hermanos de Italia",
+    "valoración atribuible",
+    "en pregunta genérica, sin adjetivos en el resto"
+   ],
+   [
+    "Vox negocia la investidura de Feijóo y pide «prioridad nacional» (ayudas, vivienda pública para españoles) y «remigración» (regreso de irregulares y de extranjeros que «no contribuyan o vivan de subsidios»); sin acuerdo a 18-12-2026; Cortes el 23-12-2026",
+    "Qué! 17-12-2026; 101TV 01-12-2026; elDiario.es 17-12-2026",
+    "confirmada (prensa; documento programático aún no publicado)",
+    "«según Vox» para la parte de las ayudas; «aún no hay acuerdo»"
+   ]
+  ],
+  "simplificaciones": [
+   "«Este año» = enero-octubre 2026, datos provisionales de Frontex (se dice en pantalla).",
+   "España: se cuenta como negociación en curso (Vox aspira a gobernar con el PP, aún no gobierna). Se omite la cifra de «10,43 millones» de Rocío de Meer por no tener criterio verificable.",
+   "Se quita del guion el Pacto de Migración y Asilo para dejar sitio a España (sigue en el pie)."
+  ]
+ },
+ "voz": {
+  "instrucciones": "Narrador neutral, ágil.",
+  "frases": [
+   {
+    "t": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la UE.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Por Italia, un cincuenta y cinco por ciento menos.",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "Hacia España, un veintiuno por ciento más.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "Y aun así, las reglas se endurecen.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "¿Qué piden los gobiernos de derecha radical?",
+    "vel": 1.0,
+    "pausa": 0.25
+   },
+   {
+    "t": "Meloni: centros fuera de la Unión para migrantes con orden de expulsión, como los de Albania.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Diecinueve líderes lo pidieron por carta, incluida la socialdemócrata Frederiksen.",
+    "vel": 1.0,
+    "pausa": 0.3
+   },
+   {
+    "t": "En octubre, la UE lo permitió, si se respetan los derechos humanos.",
+    "vel": 1.0,
+    "pausa": 0.4
+   },
+   {
+    "t": "¿Y en España?",
+    "vel": 1.0,
+    "pausa": 0.2
+   },
+   {
+    "t": "Vox, que negocia la investidura de Feijóo, pide prioridad para los españoles en las ayudas,",
+    "vel": 1.05,
+    "pausa": 0.15
+   },
+   {
+    "t": "y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Aún no hay acuerdo.",
+    "vel": 1.0,
+    "pausa": 0.35
+   },
+   {
+    "t": "Mándaselo a quien opina sin estos datos.",
+    "vel": 1.05,
+    "pausa": 0.3
+   },
+   {
+    "t": "Porque hay menos entradas, y reglas más duras.",
+    "vel": 1.0,
+    "pausa": 0.0
+   }
+  ],
+  "texto": "Nadie te cuenta esto: este año, un veintinueve por ciento menos de entradas irregulares en la UE. Por Italia, un cincuenta y cinco por ciento menos. Hacia España, un veintiuno por ciento más. Y aun así, las reglas se endurecen. ¿Qué piden los gobiernos de derecha radical? Meloni: centros fuera de la Unión para migrantes con orden de expulsión, como los de Albania. Diecinueve líderes lo pidieron por carta, incluida la socialdemócrata Frederiksen. En octubre, la UE lo permitió, si se respetan los derechos humanos. ¿Y en España? Vox, que negocia la investidura de Feijóo, pide prioridad para los españoles en las ayudas, y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. Aún no hay acuerdo. Mándaselo a quien opina sin estos datos. Porque hay menos entradas, y reglas más duras.",
+  "modo": "continuo"
+ },
+ "resaltar": [
+  "veintinueve",
+  "menos",
+  "cincuenta y cinco",
+  "España",
+  "veintiuno",
+  "endurecen",
+  "derecha radical",
+  "Meloni",
+  "Albania",
+  "Diecinueve",
+  "Frederiksen",
+  "octubre",
+  "derechos humanos",
+  "Vox",
+  "remigración",
+  "acuerdo",
+  "Mándaselo",
+  "reglas más duras"
+ ],
+ "musica": {
+  "giro": "Y aun así",
+  "golpe": "Y en España",
+  "calma": "Mándaselo",
+  "final": "Porque hay"
+ },
+ "planos": [
+  {
+   "en": "Nadie te",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "    "
+    ],
+    "mano": true
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "veintinueve",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "-29%"
+    ]
+   },
+   "sonido": "maquina",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 540,
+     "y": 500,
+     "w": 400,
+     "h": 150,
+     "c": 1,
+     "en": 4
+    }
+   ]
+  },
+  {
+   "en": "en la UE",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "UNIÓN EUROPEA",
+    "filas": [
+     "ENE-OCT",
+     "2026"
+    ],
+    "pie": "Frontex · datos provisionales"
+   },
+   "sonido": "maquina",
+   "marcas": [
+    {
+     "tipo": "subrayado",
+     "x": 540,
+     "y": 955,
+     "w": 440,
+     "c": 3
+    }
+   ]
+  },
+  {
+   "en": "Por Italia",
+   "recurso": "ruta",
+   "props": {
+    "modo": "italia",
+    "cifra": "-55 %",
+    "texto": "Mediterráneo central"
+   },
+   "sonido": "whoosh",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 405,
+     "y": 930,
+     "w": 360,
+     "h": 170,
+     "c": 3,
+     "en": 10
+    }
+   ],
+   "fondo": "propio"
+  },
+  {
+   "en": "Hacia España",
+   "recurso": "ruta",
+   "props": {
+    "modo": "espana",
+    "cifra": "+21 %",
+    "texto": "Mediterráneo occidental"
+   },
+   "sonido": "golpe",
+   "impacto": true,
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 555,
+     "y": 930,
+     "w": 360,
+     "h": 170,
+     "c": 1,
+     "en": 12
+    }
+   ],
+   "fondo": "propio"
+  },
+  {
+   "en": "Y aun así",
+   "recurso": "libro",
+   "props": {
+    "texto": "REGLAS"
+   },
+   "sonido": "golpe",
+   "trans": "barrido",
+   "impacto": true,
+   "titular": {
+    "t": "REGLAS MÁS DURAS",
+    "estilo": "cinta",
+    "y": 930,
+    "tam": 84,
+    "c": 0,
+    "en": 4
+   }
+  },
+  {
+   "en": "Qué piden",
+   "recurso": "atril",
+   "props": {},
+   "sonido": "corte",
+   "titular": {
+    "t": "¿QUÉ PIDEN?",
+    "estilo": "bloque",
+    "y": 250,
+    "tam": 100,
+    "c": 1
+   }
+  },
+  {
+   "en": "Meloni",
+   "recurso": "atril",
+   "props": {
+    "bandera": true,
+    "texto": "ITALIA · GOBIERNO MELONI"
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "centros fuera",
+   "recurso": "centrofuera",
+   "props": {
+    "texto": "Centros fuera de la UE",
+    "solido": true
+   },
+   "sonido": "whoosh"
+  },
+  {
+   "en": "como los de",
+   "recurso": "centrofuera",
+   "props": {
+    "texto": "Albania",
+    "solido": true
+   },
+   "sonido": "papel"
+  },
+  {
+   "en": "Diecinueve líderes",
+   "recurso": "carta",
+   "props": {},
+   "sonido": "papel",
+   "titular": {
+    "t": "19 FIRMAS",
+    "estilo": "bloque",
+    "y": 960,
+    "tam": 92,
+    "c": 0,
+    "en": 6
+   }
+  },
+  {
+   "en": "incluida la",
+   "recurso": "carta",
+   "props": {
+    "destaca": true,
+    "texto": "Dinamarca · socialdemócrata"
+   },
+   "sonido": "corte",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 395,
+     "y": 612,
+     "w": 190,
+     "h": 100,
+     "c": 1,
+     "en": 2
+    }
+   ]
+  },
+  {
+   "en": "En octubre",
+   "recurso": "reglamento",
+   "props": {
+    "sello": "APROBADO · 01-10-2026"
+   },
+   "sonido": "sello",
+   "impacto": true
+  },
+  {
+   "en": "si se respetan",
+   "recurso": "centrofuera",
+   "props": {
+    "modo": "condicion",
+    "texto": "Derechos humanos",
+    "solido": true
+   },
+   "sonido": "acorde"
+  },
+  {
+   "en": "Y en España",
+   "recurso": "atril",
+   "props": {
+    "bandera": "es",
+    "texto": "ESPAÑA · INVESTIDURA"
+   },
+   "sonido": "golpe",
+   "trans": "barrido",
+   "impacto": true
+  },
+  {
+   "en": "pide prioridad",
+   "recurso": "propuesta",
+   "props": {
+    "titulo": "Lo que pide Vox al PP",
+    "n": 1,
+    "items": [
+     {
+      "t": "Prioridad nacional",
+      "sub": "Para los españoles en las ayudas"
+     },
+     {
+      "t": "Remigración",
+      "sub": "Regreso de extranjeros en situación irregular"
+     }
+    ]
+   },
+   "sonido": "papel",
+   "marcas": [
+    {
+     "tipo": "caja",
+     "x": 450,
+     "y": 528,
+     "w": 660,
+     "h": 180,
+     "c": 1,
+     "en": 8,
+     "giro": -1.5
+    }
+   ]
+  },
+  {
+   "en": "y remigración",
+   "recurso": "propuesta",
+   "props": {
+    "titulo": "Lo que pide Vox al PP",
+    "n": 2,
+    "items": [
+     {
+      "t": "Prioridad nacional",
+      "sub": "Para los españoles en las ayudas"
+     },
+     {
+      "t": "Remigración",
+      "sub": "Regreso de extranjeros en situación irregular"
+     }
+    ]
+   },
+   "sonido": "corte",
+   "marcas": [
+    {
+     "tipo": "caja",
+     "x": 450,
+     "y": 770,
+     "w": 660,
+     "h": 240,
+     "c": 0,
+     "en": 8,
+     "giro": -1.5
+    }
+   ]
+  },
+  {
+   "en": "según Vox",
+   "recurso": "propuesta",
+   "props": {
+    "titulo": "Lo que pide Vox al PP",
+    "n": 2,
+    "items": [
+     {
+      "t": "Prioridad nacional",
+      "sub": "Para los españoles en las ayudas"
+     },
+     {
+      "t": "Remigración",
+      "sub": "Y, según Vox, de quien vive de ayudas"
+     }
+    ]
+   },
+   "sonido": "corte",
+   "marcas": [
+    {
+     "tipo": "subrayado",
+     "x": 400,
+     "y": 832,
+     "w": 500,
+     "c": 3,
+     "en": 3
+    }
+   ]
+  },
+  {
+   "en": "Aún no hay",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "INVESTIDURA · ESPAÑA",
+    "filas": [
+     "PENDIENTE"
+    ],
+    "pie": "Cortes: 23-12-2026"
+   },
+   "sonido": "maquina",
+   "marcas": [
+    {
+     "tipo": "circulo",
+     "x": 540,
+     "y": 500,
+     "w": 540,
+     "h": 160,
+     "c": 1,
+     "en": 10
+    }
+   ]
+  },
+  {
+   "en": "Mándaselo",
+   "recurso": "avion",
+   "props": {},
+   "sonido": "whoosh",
+   "titular": {
+    "t": "MÁNDASELO",
+    "estilo": "bloque",
+    "y": 820,
+    "tam": 110,
+    "c": 1
+   }
+  },
+  {
+   "en": "Porque hay",
+   "recurso": "paleta",
+   "props": {
+    "cabecera": "ENTRADAS IRREGULARES",
+    "filas": [
+     "-29%"
+    ],
+    "mano": true
+   },
+   "sonido": "maquina"
+  }
+ ],
+ "pie": "Nadie te cuenta esto: las entradas irregulares en la UE han caído un 29 % este año (unas 110.000 de enero a octubre, datos provisionales de Frontex). Por el Mediterráneo central, hacia Italia, un 55 % menos; por el occidental, hacia España, un 21 % más.\n\nY aun así, las reglas se endurecen. Desde el 12 de junio se aplica el Pacto de Migración y Asilo (control de quien entra de forma irregular y solidaridad obligatoria entre países). El Gobierno de Giorgia Meloni promueve centros de retorno fuera de la UE, como los que convirtió en Albania; en junio, 19 líderes lo pidieron por carta, encabezados por ella y por la socialdemócrata danesa Mette Frederiksen. El 1 de octubre la UE adoptó el Reglamento de retorno, que permite esos centros en países terceros con acuerdo y respeto de los derechos humanos (sin menores no acompañados).\n\n¿Y en España? Vox, que negocia con el PP la investidura de Alberto Núñez Feijóo, pide «prioridad nacional» para los españoles en las ayudas y «remigración»: el regreso de extranjeros en situación irregular y, según Vox, de quienes viven de ayudas. A 18 de diciembre no hay acuerdo; las Cortes se constituyen el 23.\n\nFuentes: Frontex, Comisión Europea, Consejo de la UE; para España, información publicada por Qué!, 101TV y elDiario.es. Contado con nuestras palabras.\n\nMándaselo a quien opina sin estos datos.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Inmigración #Migración #Frontex #España",
+ "arte": {
+  "paleta": {
+   "escenas": [
+    [
+     "#BDF0EC",
+     "#2FA9B8"
+    ],
+    [
+     "#FFE29A",
+     "#F39A3D"
+    ],
+    [
+     "#FFC2B4",
+     "#E8506A"
+    ]
+   ],
+   "acentos": [
+    "#FFD21F",
+    "#FF4D6D",
+    "#14B8A6",
+    "#3A86FF"
+   ],
+   "tinta": "#0B1B2B",
+   "claro": "#FFF7E6"
+  },
+  "secciones": [
+   {
+    "desde": "Nadie te",
+    "nombre": "Los datos",
+    "tono": 0
+   },
+   {
+    "desde": "Y aun así",
+    "nombre": "Reglas más duras",
+    "tono": 1
+   },
+   {
+    "desde": "Y en España",
+    "nombre": "España",
+    "tono": 2
+   }
+  ]
+ },
+ "_nota": "Prueba A/B de voz: mismo guion que 16-noticia-inmigracion-ue, locutado entero en una llamada con marcas de pausa e IPA. Ronda 2: IPA con reintento y velocidad 1,12."
+}

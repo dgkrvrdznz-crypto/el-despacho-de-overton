@@ -1,0 +1,204 @@
+{
+ "_nota": "Fotos reales con licencia libre. commons_web lee categorías de Wikimedia Commons (la API da 429 desde aquí); buscar = Openverse/NASA cuando haya cupo.",
+ "pedidos": [
+  {
+   "clave": "escape",
+   "categorias": [
+    "Exhaust fumes",
+    "Automobile exhausts"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "car exhaust smoke"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "atasco",
+   "categorias": [
+    "Traffic congestion in Spain",
+    "Traffic congestion in Germany"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "traffic jam motorway Europe"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "concesionario",
+   "categorias": [
+    "Automobile dealerships",
+    "Automobile dealerships at night"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "car dealership showroom"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "salini",
+   "categorias": [
+    "Massimiliano Salini"
+   ],
+   "n": 4,
+   "min_ancho": 600,
+   "buscar": [
+    "Massimiliano Salini"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "carga",
+   "categorias": [
+    "Electric vehicle charging stations in Spain",
+    "Electric vehicle charging stations in Germany"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "electric car charging station"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "gasolinera",
+   "categorias": [
+    "Fuel pumps"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "petrol station pump"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "fabrica",
+   "categorias": [
+    "Automobile assembly lines"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "car factory assembly line"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "consejo",
+   "categorias": [
+    "Justus Lipsius building",
+    "Europa building"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "Council of the European Union meeting"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "llaves",
+   "categorias": [
+    "Automobile keys with remote control",
+    "Automobile keys"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "car key hand"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "contaminacion",
+   "categorias": [
+    "Air pollution in Madrid",
+    "Smog"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "air pollution city smog"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "electrico",
+   "categorias": [
+    "Renault Zoe"
+   ],
+   "n": 4,
+   "min_ancho": 1600,
+   "buscar": [
+    "electric car city"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ]
+  },
+  {
+   "clave": "pleno",
+   "categorias": [
+    "Plenary sessions of the European Parliament"
+   ],
+   "buscar": [
+    "European Parliament plenary Strasbourg"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons",
+    "openverse"
+   ],
+   "n": 4,
+   "min_ancho": 1600
+  }
+ ]
+}

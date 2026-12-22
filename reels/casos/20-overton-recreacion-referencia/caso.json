@@ -1,0 +1,327 @@
+{
+ "id": "20-overton-recreacion-referencia",
+ "formato": "explicador",
+ "tipo": "promo",
+ "estetica": "explicador",
+ "_nota": "Recreación del lenguaje visual del Reel de prueba (InfoBecas) con contenido propio del Despacho. Pedido de Bitan 20-12 10:12. No publicar sin su sí.",
+ "ficha": {
+  "fuentes": [
+   "Eurostat, población UE a 1-1-2025: 450,4 millones (nota 11-07-2025)",
+   "TUE art. 17 (la Comisión propone), TFUE art. 294 (procedimiento legislativo ordinario: Parlamento y Consejo), TUE art. 19 (Tribunal de Justicia)",
+   "Web eldespachodeoverton.es: análisis por temas, noticias filtradas por fuente (TJUE, PE, Politico Europe, Euractiv) con enlace original"
+  ],
+  "afirmaciones": [
+   [
+    "27 países, más de 450 millones de personas",
+    "Eurostat 2025",
+    "confirmada"
+   ],
+   [
+    "La Comisión propone; Parlamento y Consejo aprueban; el Tribunal interpreta",
+    "Tratados (procedimiento legislativo ordinario)",
+    "confirmada (simplificación: hay otros procedimientos)"
+   ],
+   [
+    "Diario Oficial, notas de prensa, sentencias",
+    "DOUE / PE / CURIA",
+    "confirmada"
+   ],
+   [
+    "La web junta análisis y noticias con su fuente",
+    "web propia",
+    "confirmada"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, seguro, ritmo vivo.",
+  "frases": [
+   {
+    "t": "¿Te enteras de lo que decide Europa?",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Sus normas se aplican en veintisiete países, a más de cuatrocientos cincuenta millones de personas.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Y no las hace una sola institución.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "La Comisión propone. ‖ El Parlamento y el Consejo aprueban. ‖ El Tribunal de Justicia interpreta.",
+    "pausa": 0.35,
+    "vel": 1.06
+   },
+   {
+    "t": "Y cada una lo cuenta en su sitio: el Diario Oficial, sus notas de prensa, sus sentencias.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y por eso te enteras tarde.",
+    "pausa": 0.45,
+    "vel": 1.08
+   },
+   {
+    "t": "Eso es lo que arreglamos en El Despacho de Overton.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Juntamos sentencias, normas y noticias de la Unión en un solo sitio, explicadas y con su fuente.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Las encuentras por tema: derecho digital, mercado interior, tutela judicial…",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y las noticias, por quién las publica: el Tribunal, el Parlamento o la prensa europea, con el enlace original.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Para que no se te escape nada, búscanos en Google o entra desde nuestro perfil.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Europa, explicada sin filtros.",
+    "pausa": 0.0,
+    "vel": 1.05
+   }
+  ]
+ },
+ "resaltar": [
+  "Europa",
+  "veintisiete",
+  "cincuenta millones",
+  "propone",
+  "aprueban",
+  "interpreta",
+  "Diario Oficial",
+  "tarde",
+  "arreglamos",
+  "un solo sitio",
+  "fuente",
+  "tema",
+  "enlace original",
+  "Google",
+  "perfil",
+  "sin filtros"
+ ],
+ "banda": {
+  "giro": "Eso es lo que",
+  "golpes": [
+   "tarde",
+   "búscanos"
+  ],
+  "bpm": 112,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "¿Te enteras",
+   "tipo": "ref_mapa",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "paises": "veintisiete",
+    "personas": "cuatrocientos"
+   },
+   "sonidos": [
+    {
+     "en": "paises",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "personas",
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Y no las hace",
+   "tipo": "ref_ciudad",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "comision": "La Comisión",
+    "parlamento": "El Parlamento",
+    "consejo": "Consejo",
+    "tribunal": "El Tribunal",
+    "boletines": "Y cada una",
+    "doc1": "Diario Oficial",
+    "doc2": "notas de prensa",
+    "doc3": "sentencias"
+   },
+   "sonidos": [
+    {
+     "en": "comision",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "parlamento",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "tribunal",
+     "s": "golpe",
+     "v": 0.25
+    },
+    {
+     "en": "boletines",
+     "s": "papel",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "Y por eso",
+   "tipo": "ref_explosion",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.6
+    },
+    {
+     "en": 0.15,
+     "s": "whoosh",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Eso es lo que",
+   "tipo": "ref_movil",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "juntamos": "Juntamos"
+   },
+   "props": {
+    "carpeta": "20-overton-recreacion-referencia"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "en": "Las encuentras",
+   "tipo": "ref_mesa",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "beats": {
+    "t1": "derecho digital",
+    "t2": "mercado interior",
+    "t3": "tutela judicial"
+   },
+   "sonidos": [
+    {
+     "en": "t1",
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "t2",
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "t3",
+     "s": "papel",
+     "v": 0.45
+    }
+   ]
+  },
+  {
+   "en": "Y las noticias",
+   "tipo": "ref_filtros",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "tribunal": "el Tribunal",
+    "parlamento": "el Parlamento",
+    "prensa": "la prensa",
+    "enlace": "enlace original"
+   },
+   "sonidos": [
+    {
+     "en": "tribunal",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "parlamento",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "prensa",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "enlace",
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Para que no",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "google": "búscanos",
+    "perfil": "perfil"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Europa, explicada",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ]
+}
