@@ -1424,7 +1424,7 @@ footer{border-top:3px solid var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="/css/identidad.css?v=1"/>
-<link rel="stylesheet" href="/css/diseno.css?v=6"/>
+<link rel="stylesheet" href="/css/diseno.css?v=7"/>
 <link rel="stylesheet" href="/css/noticias.css?v=2"/>
 </head>
 <body>
@@ -1826,6 +1826,7 @@ footer{border-top:3px solid var(--gold)}
       </div>
     </div>
     <p id="secSubline" style="color:var(--muted);font-size:.84rem;margin:-14px 0 18px;font-style:italic">Aquí no hace falta que seas experto. Hace falta que tengas criterio.</p>
+    <section class="dest hide" id="destacados" aria-labelledby="destTit"></section>
     <div class="chips" id="chipsRow"></div>
     <div class="empty-glos hide" id="glosSuggest" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
@@ -3264,9 +3265,28 @@ function openGlossaryTerm(term){
 }
 
 /* ── GRID ── */
+/* Publicaciones destacadas (22-12-2026): ids de los análisis que abren la sección, en este orden.
+   Solo aparecen si están publicados; para cambiarlos basta con editar esta lista. */
+const DESTACADOS = [15, 16];
+function renderDestacados(visible){
+  const box=document.getElementById('destacados'); if(!box) return;
+  const now=new Date();
+  const arts=DESTACADOS.map(id=>getArts().find(a=>a.id===id)).filter(a=>a&&(a.status||'published')==='published'&&(!a.publish_at||new Date(a.publish_at)<=now)).map(a=>enContent('articles',a));
+  if(!visible||!arts.length){ box.classList.add('hide'); box.innerHTML=''; return; }
+  box.classList.remove('hide');
+  box.innerHTML=`<div class="dest-head"><span class="dest-kicker">Destacado</span><h2 class="dest-tit" id="destTit">${arts.length>1?'Dos miradas sobre el <em>futuro de Europa</em>':'Lectura <em>destacada</em>'}</h2></div>
+    <div class="dest-grid">${arts.map((a,i)=>`<a class="dest-card" href="${artPath(a)}" onclick="openArt(${a.id});return false;">
+      <span class="dest-n">${String(i+1).padStart(2,'0')}</span>
+      <span class="dest-ref">${esc(a.ref||a.cat||'')}</span>
+      <span class="dest-t">${esc(a.title)}</span>
+      <span class="dest-s">${esc(a.summary||'')}</span>
+      <span class="dest-foot"><span>Leer análisis →</span><span>${a.mins||5} min</span></span>
+    </a>`).join('')}</div>`;
+}
 function renderGrid(){
   buildChips();
   const q=document.getElementById('srchInput').value.trim();
+  renderDestacados(!q&&activeTab==='all'&&activeCat==='all');
   const now = new Date();
   const filtered=getArts().map(a=>enContent('articles',a)).filter(a=>{
     if(!loggedIn){
