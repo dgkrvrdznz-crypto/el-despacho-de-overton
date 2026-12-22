@@ -1,0 +1,468 @@
+{
+ "id": "22-leyes-raras-espana",
+ "formato": "explicador",
+ "tipo": "serie",
+ "serie": "leyes-raras-ue",
+ "estetica": "explicador",
+ "_nota": "Piloto de la serie «Leyes raras de la UE» (Bitan, 22-12 15:08-15:09): ejemplo con España, tono polémico. Es un encargo: no publicar sin su sí.",
+ "gancho_pantalla": "4 leyes raras que siguen vigentes",
+ "ficha": {
+  "fuentes": [
+   "Constitución Española, art. 57.1 (BOE-A-1978-31229)",
+   "Código Penal, art. 525 (LO 10/1995)",
+   "PSOE y Sumar reactivan la proposición para despenalizar ofensas religiosas e injurias a la Corona (eldiario.es, 15-06-2026; Público, 22-09-2026)",
+   "Adelanto electoral: decaen las iniciativas pendientes (ACI/EWTN, 07-10-2026)",
+   "LOREG, arts. 53 y 144.1.a (LO 5/1985); Fiscalía, Consulta 2/2024 sobre propaganda electoral extemporánea",
+   "Código Civil, art. 613 (Real Decreto de 24-07-1889)"
+  ],
+  "afirmaciones": [
+   [
+    "La Constitución da preferencia al varón sobre la mujer en la sucesión a la Corona, en el mismo grado",
+    "CE art. 57.1",
+    "confirmada",
+    "decir «para heredar la Corona» y «entre hermanos»"
+   ],
+   [
+    "Si Leonor tuviera un hermano menor, él la precedería",
+    "CE art. 57.1 (misma línea y grado; varón antes que mujer)",
+    "confirmada",
+    "hipotético, sin imagen de personas reales"
+   ],
+   [
+    "Escarnio público de dogmas o creencias para ofender: multa de 8 a 12 meses",
+    "CP art. 525.1",
+    "confirmada",
+    "«puede costarte una multa»"
+   ],
+   [
+    "En 2026 se reactivó la reforma para quitarlo y decayó con la disolución de las Cortes",
+    "eldiario.es 15-06-2026; Público 22-09-2026; EWTN 07-10-2026",
+    "confirmada",
+    "«intentaron quitarlo… el adelanto electoral tumbó la reforma»"
+   ],
+   [
+    "Tras el fin de la campaña (víspera de la votación) no puede hacerse propaganda",
+    "LOREG art. 53",
+    "confirmada",
+    "«el día antes de votar, pedir el voto está prohibido»"
+   ],
+   [
+    "Hacer propaganda fuera de plazo: prisión de 3 meses a 1 año o multa de 6 a 24 meses",
+    "LOREG art. 144.1.a; Consulta FGE 2/2024",
+    "confirmada",
+    "«puede acabar en cárcel»"
+   ],
+   [
+    "Palomas, conejos y peces que pasan a otro criadero son de su dueño, salvo artificio o fraude",
+    "CC art. 613",
+    "confirmada",
+    "«salvo que las atraigas con trampas»"
+   ],
+   [
+    "Lanjarón «prohíbe morir»: bando simbólico, no ley",
+    "—",
+    "descartada",
+    "no entra (bulo)"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, picante, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Cuatro leyes españolas rarísimas, y siguen vigentes.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Una: la Constitución pone al hombre por delante de la mujer.",
+    "pausa": 0.25,
+    "vel": 1.1
+   },
+   {
+    "t": "Entre hermanos, el varón hereda primero la Corona.",
+    "pausa": 0.2,
+    "vel": 1.12
+   },
+   {
+    "t": "Si Leonor tuviera un hermano pequeño, el heredero sería él.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Dos: burlarte de una religión para ofender se paga con multa.",
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Este año intentaron quitarlo, y el adelanto electoral lo impidió.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres: el día antes de votar, pedir el voto está prohibido.",
+    "pausa": 0.2,
+    "vel": 1.1
+   },
+   {
+    "t": "Y saltártelo puede acabar en cárcel.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Cuatro, la más rara: si las palomas del vecino se mudan a tu palomar, son tuyas.",
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Salvo que uses trampas. Lo dice el Código Civil.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Cuál quitarías tú?",
+    "pausa": 0.3,
+    "vel": 1.05
+   },
+   {
+    "t": "Esto es solo España. Quedan veintiséis.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Mándaselo a alguien de otro país: ¿las suyas son peores?",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Todos tienen sus leyes raras.",
+    "pausa": 0.0,
+    "vel": 1.05
+   }
+  ],
+  "texto": "Cuatro leyes españolas rarísimas, y siguen vigentes. Una: la Constitución pone al hombre por delante de la mujer. Entre hermanos, el varón hereda primero la Corona. Si Leonor tuviera un hermano pequeño, el heredero sería él. Dos: burlarte de una religión para ofender se paga con multa. Este año intentaron quitarlo, y el adelanto electoral lo impidió. Tres: el día antes de votar, pedir el voto está prohibido. Y saltártelo puede acabar en cárcel. Cuatro, la más rara: si las palomas del vecino se mudan a tu palomar, son tuyas. Salvo que uses trampas. Lo dice el Código Civil. ¿Cuál quitarías tú? Esto es solo España. Quedan veintiséis. Mándaselo a alguien de otro país: ¿las suyas son peores? Todos tienen sus leyes raras."
+ },
+ "resaltar": [
+  "siguen vigentes",
+  "hombre",
+  "varón",
+  "heredero sería él",
+  "multa",
+  "lo impidió",
+  "prohibido",
+  "cárcel",
+  "son tuyas",
+  "trampas",
+  "quitarías",
+  "veintiséis",
+  "Mándaselo",
+  "leyes raras"
+ ],
+ "banda": {
+  "giro": "Cuatro, la más",
+  "golpes": [
+   "Si Leonor",
+   "Y saltártelo"
+  ],
+  "bpm": 112,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Cuatro leyes",
+   "tipo": "ref_leyes",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "vigente": "siguen vigentes"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "vigente",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "doc",
+     "balanza",
+     "reloj",
+     "lupa"
+    ],
+    "notas": [
+     "¿En serio?",
+     "2026",
+     "Vigentes"
+    ]
+   }
+  },
+  {
+   "en": "Una: la",
+   "tipo": "ref_corona",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "articulo": "Entre hermanos",
+    "leonor": "Si Leonor",
+    "salta": "sería él"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "articulo",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "salta",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "escudo"
+    ],
+    "notas": [
+     "",
+     "ART. 57"
+    ],
+    "datos": [
+     "CE art. 57.1",
+     "1978"
+    ]
+   }
+  },
+  {
+   "en": "Dos: burlarte",
+   "tipo": "ref_multa",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "multa": "multa",
+    "cajon": "Este año",
+    "decae": "lo impidió"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "multa",
+     "s": "sello",
+     "v": 0.5
+    },
+    {
+     "en": "decae",
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "¿humor?",
+     "multa",
+     "¿y ahora?"
+    ]
+   }
+  },
+  {
+   "en": "Tres: el",
+   "tipo": "ref_urna",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "prohibido": "prohibido",
+    "carcel": "cárcel"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "prohibido",
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "carcel",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "ojo",
+     "escudo"
+    ],
+    "notas": [
+     "SÁBADO",
+     "REFLEXIÓN"
+    ],
+    "datos": [
+     "LOREG art. 53",
+     "art. 144"
+    ]
+   }
+  },
+  {
+   "en": "Cuatro, la",
+   "tipo": "ref_palomas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "tuyas": "son tuyas",
+    "trampa": "Salvo que",
+    "codigo": "Lo dice"
+   },
+   "sonidos": [
+    {
+     "en": 0.2,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "tuyas",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "trampa",
+     "s": "golpe",
+     "v": 0.3
+    },
+    {
+     "en": "codigo",
+     "s": "sello",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "ojo",
+     "doc",
+     "reloj",
+     "lupa"
+    ],
+    "notas": [
+     "del vecino",
+     "¿mías?",
+     "1889"
+    ]
+   }
+  },
+  {
+   "en": "¿Cuál quitarías",
+   "tipo": "ref_quitar",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     "tú decides"
+    ]
+   }
+  },
+  {
+   "en": "Esto es solo",
+   "tipo": "ref_serie",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "quedan": "Quedan"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "quedan",
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "otro país",
+    "perfil": "peores"
+   },
+   "props": {
+    "titulo": "Leyes raras de la UE · España",
+    "sub": "Serie · 1 de 27 países"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Todos tienen",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Cuatro leyes de España que siguen vigentes y casi nadie conoce. ¿Cuál quitarías tú?\n\n1. Constitución, art. 57.1: para heredar la Corona, en el mismo grado, el varón va antes que la mujer. Si Leonor tuviera un hermano menor, el heredero sería él.\n2. Código Penal, art. 525: hacer públicamente escarnio de una religión para ofender a sus fieles se castiga con multa de 8 a 12 meses. En 2026 se reactivó la reforma para quitarlo, pero decayó al disolverse las Cortes por el adelanto electoral.\n3. Ley electoral (LOREG), arts. 53 y 144: terminada la campaña, en la jornada de reflexión, no se puede pedir el voto. Hacer propaganda fuera de plazo puede castigarse con prisión de 3 meses a 1 año o multa.\n4. Código Civil de 1889, art. 613: las palomas, conejos y peces que pasan de su criadero a otro de distinto dueño son de este, salvo que se atrajeran con artificio o fraude.\n\nPrimer capítulo de la serie «Leyes raras de la UE». Quedan 26 países: ¿cuál quieres que toque ahora?\n\nMándaselo a alguien de otro país, a ver si las suyas son peores.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#España #Leyes #Constitución #UniónEuropea #Derecho"
+}

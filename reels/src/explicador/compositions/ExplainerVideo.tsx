@@ -18,6 +18,7 @@ import { Scene06_OutroCTA } from '../scenes/Scene06_OutroCTA';
 import { Marco } from '../../Reel';
 import { RefMapa, RefCiudad, RefExplosion, RefMovil, RefMesa, RefFiltros, RefEnlace, RefCierre } from '../scenes/RefScenes';
 import { RefBuscador, RefRecorte, RefViaje, RefSentencia, RefTijeras, RefBalanza } from '../scenes/RefGoogle';
+import { RefLeyes, RefCorona, RefMulta, RefUrna, RefPalomas, RefQuitar, RefSerie } from '../scenes/RefLeyes';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
 
@@ -31,6 +32,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   comparison: Scene04_ComparisonData, product_ui: Scene05_ProductUI, outro: Scene06_OutroCTA,
   ref_mapa: RefMapa, ref_ciudad: RefCiudad, ref_explosion: RefExplosion, ref_movil: RefMovil, ref_mesa: RefMesa, ref_filtros: RefFiltros, ref_enlace: RefEnlace, ref_cierre: RefCierre,
   ref_buscador: RefBuscador, ref_recorte: RefRecorte, ref_viaje: RefViaje, ref_sentencia: RefSentencia, ref_tijeras: RefTijeras, ref_balanza: RefBalanza,
+  ref_leyes: RefLeyes, ref_corona: RefCorona, ref_multa: RefMulta, ref_urna: RefUrna, ref_palomas: RefPalomas, ref_quitar: RefQuitar, ref_serie: RefSerie,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);
 const FONDO_PRESET: Record<string, Fondo> = { institutional_map: 'navy', postal_dossier: 'cream', geo_metrics: 'slate' };
