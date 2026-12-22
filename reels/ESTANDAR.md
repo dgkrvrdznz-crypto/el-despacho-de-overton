@@ -9,6 +9,9 @@ Cada regla lleva su tipo:
 - **[E] Preferencia estética**: gusto de la casa; se puede variar por caso.
 - **[X] Mejora experimental**: se prueba y se conserva o se quita según el resultado.
 
+
+> **FORMATO DE LOS VÍDEOS NUEVOS (Bitan, 22-12-2026):** formato «referencia» de EXPLICADOR.md §4, con la pantalla llena (§4.1). El visto bueno definitivo depende de la prueba de Google Spain (`21-google-spain-referencia`).
+
 ## PRIORIDAD ABSOLUTA: skills obligatorias (Bitan, 18-12, norma permanente)
 
 Todos los vídeos para Instagram se hacen con **/instagram-agent:ig-reel**, **/instagram-agent:ig-story** y **/marketing-skills:ab-testing** (ig-reel añadida por Bitan el 18-12 a las 17:40). Se cargan con la herramienta Skill al empezar cada vídeo, se leen enteras y se aplican en todas las fases. **Mandan sobre todo lo demás de este documento**: si algo choca, se aplica la skill y se adapta nuestro método; el resto del sistema (16 fases, rúbrica de 100, auditoría de entretenimiento, repertorio, registro) sigue vigente. Si una skill no se puede cargar, se dice expresamente y no se afirma haberla usado. Solo la ley, la veracidad (no inventar) y las reglas de seguridad de Bitan (sí con tarjeta, nada de caras reales) quedan por encima, y ninguna skill las contradice.

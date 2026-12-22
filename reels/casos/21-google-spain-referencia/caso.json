@@ -182,7 +182,21 @@
      "s": "golpe",
      "v": 0.35
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "lupa",
+     "ojo",
+     "reloj",
+     "candado"
+    ],
+    "notas": [
+     "¿Qué sale?",
+     "Tu nombre",
+     "Hace años"
+    ]
+   }
   },
   {
    "en": "A Mario",
@@ -209,7 +223,15 @@
      "s": "golpe",
      "v": 0.35
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "¡1998!",
+     "por una deuda",
+     "¿y sigue ahí?"
+    ]
+   }
   },
   {
    "en": "Reclamó",
@@ -253,7 +275,23 @@
      "s": "sello",
      "v": 0.5
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "doc",
+     "globo"
+    ],
+    "notas": [
+     "C-131/12",
+     "2014"
+    ],
+    "datos": [
+     "Gran Sala",
+     "13·05·2014"
+    ]
+   }
   },
   {
    "en": "Puedes pedirle",
@@ -276,7 +314,15 @@
      "s": "whoosh",
      "v": 0.3
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     "¿aún es pertinente?"
+    ]
+   }
   },
   {
    "en": "Con un papel",
@@ -293,7 +339,20 @@
      "s": "golpe",
      "v": 0.35
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "ojo",
+     "escudo"
+    ],
+    "notas": [
+     "",
+     "PÚBLICO"
+    ],
+    "gente": true
+   }
   },
   {
    "en": "Hoy es",
@@ -312,7 +371,22 @@
      "s": "whoosh",
      "v": 0.4
     }
-   ]
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "candado",
+     "lupa",
+     "escudo"
+    ],
+    "notas": [
+     "OLVIDO",
+     "ART. 17"
+    ],
+    "datos": [
+     "RGPD, art. 17"
+    ]
+   }
   },
   {
    "en": "Mándaselo",

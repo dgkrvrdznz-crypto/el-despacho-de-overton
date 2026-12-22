@@ -4,6 +4,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
 import type { EscenaProps } from '../types/timeline';
+import { Detras, Muro } from '../components/Ambiente';
 import { CameraRig } from '../animations/CameraRig';
 import { entra, tween, clamp, rnd, easeInOutCubic, shake } from '../animations/easing';
 import { Caja, Cilindro, Cupula, Bandera, Arbol, Pajaros, iso } from '../components/Iso';
@@ -147,6 +148,7 @@ export const RefMovil: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
         const x = 540 + Math.cos(ang) * rad, y = 1000 + Math.sin(ang) * rad * 1.25; const s = 0.45 + rnd(i + 9) * 0.5;
         return <div key={i} style={{ position: 'absolute', left: x - 50, top: y - 60, transform: `scale(${s * (1 - absorbe * 0.6)}) rotate(${(f * (rnd(i + 1) - 0.5) * 8)}deg) rotateY(${f * 4 + i * 30}deg)`, opacity: 1 - absorbe * 0.9 }}><Hoja w={100} lineas={4} /></div>;
       })}
+      <Detras />
       <div style={{ position: 'absolute', left: 540 - W / 2, top: 1000 - H / 2 + 40, width: W, height: H, perspective: 1800 }}>
         <div style={{ width: '100%', height: '100%', borderRadius: 70, background: '#0B0E15', padding: 14, boxShadow: '0 40px 90px rgba(0,0,0,.5)', transform: `rotateY(${ry}deg) rotateX(4deg)`, border: '2px solid #3A4256' }}>
           <div style={{ width: '100%', height: '100%', borderRadius: 58, overflow: 'hidden', background: '#F6F3EC', position: 'relative' }}>
@@ -249,7 +251,9 @@ export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
   const borde = `5px solid ${RC.navy}`;
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
-      {Array.from({ length: 14 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1000, top: 1250 + rnd(i + 3) * 500, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.5 + rnd(i + 2) * 0.3})`, opacity: 0.85 }}><Hoja w={120} lineas={4} /></div>)}
+      <Muro op={0.55} />
+      <AbsoluteFill style={{ background: 'linear-gradient(#E9EDF2 0 21%, rgba(233,237,242,.25) 27% 100%)' }} />
+      {Array.from({ length: 0 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1000, top: 1250 + rnd(i + 3) * 500, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.5 + rnd(i + 2) * 0.3})`, opacity: 0.85 }}><Hoja w={120} lineas={4} /></div>)}
       <CameraRig keys={[{ t: 0, scale: 1.15, y: 120 }, { t: tP, scale: 1.0, y: 0 }, { t: dur, scale: 1.0, y: -80 }]}>
         <div style={{ position: 'absolute', left: 110, right: 190, top: 540, background: '#fff', border: borde, borderRadius: 22, padding: '24px 30px', fontFamily: UI, boxShadow: '0 10px 24px rgba(20,30,60,.12)' }}>
           <div style={{ fontWeight: 800, fontSize: 36, color: RC.tinta, lineHeight: 1.15 }}>{p.titulo || 'La directiva de salarios mínimos'}</div>
@@ -265,7 +269,7 @@ export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
           <div style={{ fontWeight: 700, fontSize: 36, color: RC.tinta, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden' }}>{q.slice(0, n)}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>|</span></div>
           <svg width={44} height={44} viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" stroke={RC.navy} strokeWidth="2.6" fill="none" /><path d="M15 15l6 6" stroke={RC.navy} strokeWidth="2.8" strokeLinecap="round" /></svg>
         </div>
-        <div style={{ position: 'absolute', left: 120, top: 1080, display: 'flex', alignItems: 'center', gap: 18, opacity: l2, fontFamily: UI }}>
+        <div style={{ position: 'absolute', left: 110, top: 1070, display: 'flex', alignItems: 'center', gap: 18, background: '#fff', borderRadius: 60, padding: '10px 36px 10px 10px', boxShadow: '0 10px 24px rgba(20,30,60,.18)', opacity: l2, fontFamily: UI }}>
           <div style={{ width: 92, height: 92, borderRadius: 46, border: borde, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${entra(f, fps, tP, 'leve')})` }}><Marco tam={60} tinta={RC.navy} azul="#3B63D6" /></div>
           <div><div style={{ fontWeight: 800, fontSize: 32, color: RC.tinta }}>@eldespachodeoverton</div><div style={{ fontSize: 24, color: RC.gris, textDecoration: 'underline' }}>eldespachodeoverton.es</div></div>
         </div>
@@ -284,6 +288,8 @@ export const RefCierre: React.FC<EscenaProps> = ({ dur, fps }) => {
   const q = '@eldespachodeoverton'; const n = Math.floor(interpolate(f, [t2 + 8, t2 + 8 + q.length * 1.3], [0, q.length], clamp));
   return (
     <AbsoluteFill style={{ background: '#F4F1EA' }}>
+      <Muro />
+      <AbsoluteFill style={{ background: 'linear-gradient(rgba(244,241,234,.35) 0, #F4F1EA 13%, #F4F1EA 25%, rgba(244,241,234,.3) 31%, #F4F1EA 38%, #F4F1EA 60%, rgba(244,241,234,.2) 67%)' }} />
       <div style={{ position: 'absolute', top: 760, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24 }}>
         <div style={{ clipPath: `inset(0 ${100 - Math.max(...barras.map((b, k) => (b > 0 ? (k + 1) * 12.5 : 0)))}% 0 0)` }}><Marco tam={130} tinta={RC.tinta} azul="#2F5BD3" /></div>
         <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 76, color: RC.tinta, opacity: txt, transform: `translateX(${(1 - txt) * -30}px)`, whiteSpace: 'nowrap' }}>El Despacho <i>de Overton</i></div>
@@ -292,6 +298,8 @@ export const RefCierre: React.FC<EscenaProps> = ({ dur, fps }) => {
         Más análisis en nuestro perfil<br />o en <span style={{ position: 'relative', whiteSpace: 'nowrap' }}><span style={{ position: 'absolute', left: -6, bottom: 4, height: '48%', width: `calc(${amar * 100}% + 12px)`, background: RC.amarillo, borderRadius: 4 }} /><span style={{ position: 'relative' }}>eldespachodeoverton.es</span></span>
       </div>
       <AbsoluteFill style={{ background: '#101218', opacity: fin }}>
+        <Muro oscuro />
+        <AbsoluteFill style={{ background: 'linear-gradient(rgba(16,18,24,.45) 0, rgba(16,18,24,.45) 33%, #101218 38%, #101218 53%, rgba(16,18,24,.45) 58%)' }} />
         <div style={{ position: 'absolute', top: 760, width: 1080, textAlign: 'center', fontFamily: UI, fontWeight: 800, fontSize: 64, color: '#fff' }}>Instagram</div>
         <div style={{ position: 'absolute', left: 170, right: 170, top: 880, height: 96, borderRadius: 48, background: '#fff', display: 'flex', alignItems: 'center', gap: 18, padding: '0 30px', boxShadow: '-6px 0 0 #E1306C, 6px 0 0 #F5A524' }}>
           <svg width={38} height={38} viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" stroke="#333" strokeWidth="2.4" fill="none" /><path d="M15 15l6 6" stroke="#333" strokeWidth="2.6" strokeLinecap="round" /></svg>

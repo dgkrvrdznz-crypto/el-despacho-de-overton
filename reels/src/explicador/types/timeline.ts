@@ -16,6 +16,7 @@ export type EscenaSpec = {
   trans?: Transicion;               // cómo ENTRA la escena
   beats?: Record<string, string>;   // subestados: nombre → ancla (se resuelven a fotogramas relativos)
   props?: Record<string, any>;
+  ambiente?: { tipo: 'mesa' | 'gris' | 'marino'; notas?: string[]; datos?: string[]; iconos?: string[]; gente?: boolean }; // relleno de márgenes (Ambiente.tsx): obligatorio salvo en el cierre
   sonidos?: { en: string | number; s: string; v?: number }[]; // efectos: en = beat o segundos desde el inicio de la escena
 };
 

@@ -59,3 +59,15 @@ Reglas de la variante:
 - Subtítulos arriba (y=330), con lo ya dicho en tono suave, la palabra que suena en negrita y las claves en caja verde #1E8E3E.
 - Pronunciación: «Overton» lleva IPA /ˈobeɾton/ en `pronunciacion-ipa.json`.
 - Cifras enormes en subtítulos: `subtitulos.py` convierte 450000000 en «450 millones».
+
+### 4.1 Pantalla llena (22-12-2026, petición de Bitan para TODOS los vídeos)
+
+Bitan aprobó el formato, pero vio la primera prueba «vacía alrededor». Desde entonces, ninguna escena se entrega con márgenes vacíos.
+
+- **Capa de ambiente** (`components/Ambiente.tsx`), por escena en caso.json: `"ambiente": {"tipo": "mesa|gris|marino", "notas": [3 textos], "datos": [hasta 3], "iconos": [4], "gente": true}`. La escena coloca `<Detras />` entre su fondo y su contenido, así que nunca tapa el objeto principal.
+- **El relleno cuenta algo del caso**: periódicos viejos, solicitud que se marca sola, barrio alrededor de las sedes, sede del Tribunal bajo la sentencia, público bajo la balanza, muro de análisis publicados en el enlace y el cierre (`<Muro />`). Nada de adornos sin relación.
+- **Tres profundidades** en cada escena: fondo con textura o ciudad, objeto principal grande y detalles que se mueven.
+- **Jerarquía**: el objeto principal sigue siendo lo más grande y contrastado; la franja de subtítulos (y 280-460) queda limpia, con velo si hace falta.
+- **Las notas no adelantan** lo que la voz todavía no ha dicho. Los datos de las fichas salen de la fuente, igual que el guion.
+- **Auditoría**: hoja de 12 fotogramas. Se rehace la escena si queda vacía una zona de más de un tercio de la pantalla, si hay texto cortado o si la marca de agua (con placa) pisa información.
+- Dependencias de Python: `pip install scipy text2num`.

@@ -1,6 +1,7 @@
 // Orquestador: resuelve las anclas de la locución en tiempos de escena y de subestados, monta fondos, transiciones,
 // subtítulos, voz y música. 1080x1920 a 60 fps.
 import React from 'react';
+import { AmbienteProvider, DatosDelante } from '../components/Ambiente';
 import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 import type { CasoExplicador, EscenaSpec, EscenaProps, Fondo } from '../types/timeline';
 import type { SubWord } from '../subtitles/types';
@@ -74,7 +75,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
         return (
           <Sequence key={i} from={f0(i)} durationInFrames={dur}>
             <BackgroundLayer tipo={fondoDe(e)} />
-            <S dur={dur} beats={beats} p={e.props || {}} preset={e.preset} fps={fps} />
+            <AmbienteProvider s={e.ambiente} dur={dur}><S dur={dur} beats={beats} p={e.props || {}} preset={e.preset} fps={fps} /><DatosDelante /></AmbienteProvider>
             {e.trans === 'barrido' && <Barrido color={FONDO[fondoDe(e)].oscuro ? C.ambar2 : C.navy} />}
             {i > 0 && (e.trans === 'barrido' || e.trans === 'zoom') && <Audio src={staticFile('sonidos/whoosh.wav')} volume={0.35} />}
             {(e.sonidos || []).map((so, j) => {
@@ -93,7 +94,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
       {/* Marca de agua (regla fija): símbolo durante el vídeo; el cierre ya muestra la web */}
       {esc.map(({ e }, i) => FINAL.has(e.tipo) ? null : (
         <Sequence key={'m' + i} from={f0(i)} durationInFrames={f1(i) - f0(i)}>
-          <div style={{ position: 'absolute', left: 60, top: 1530, opacity: 0.75, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ position: 'absolute', left: 48, top: 1520, display: 'flex', alignItems: 'center', gap: 12, padding: '6px 20px 6px 12px', borderRadius: 16, background: FONDO[fondoDe(e)].oscuro ? 'rgba(13,24,66,.82)' : 'rgba(255,255,255,.86)' }}>
             <Marco tam={54} tinta={FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta} azul="#4F7BEA" />
             <span style={{ fontFamily: T.ui, fontWeight: 700, fontSize: 24, color: FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta }}>eldespachodeoverton.es</span>
           </div>
