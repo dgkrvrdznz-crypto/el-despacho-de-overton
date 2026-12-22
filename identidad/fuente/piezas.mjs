@@ -24,6 +24,7 @@ export const COLORES = {
   est: ['estrasburgo',  '#A9B4C8', '#3A4C78'],
   ocr: ['ocre',         '#D9A441', '#E2B458'],
   pie: ['piedra',       '#8C877C', '#9A9587'],
+  sil: ['silicio',      '#0E6B6F', '#5CBDB6'],
 };
 
 // ---------- primitivas ----------
@@ -109,7 +110,12 @@ export const PIEZAS = [
     ['debate','Debate',P('M10 5H4V19H10M14 5H20V19H14')],
     ['glosario','Glosario',L(4,6,11,6,W(3))+L(4,11,20,11)+L(4,15,20,15)+L(4,19,14,19)],
     ['opinion','Opinión',L(6,4,6,20)+L(10,7,20,7)+L(10,11,20,11)+L(10,15,17,15)],
+    ['ia','IA y Trabajo',rng(3,i=>R(3.5,5+i*5.5,3,3,F('i')))+R(11.75,3.75,8.5,16.5)+R(14,6.5,4,4,F('i'))+R(14,12.5,4,5,F('i'))],
   ].map(([id,t,d])=>({ fam:'editorial', id:'tipo-'+id, t:'Tipo de pieza: '+t, vb:'0 0 24 24', sw:1.5, d:()=>d, uso:'Meta de tarjetas y artículos, menús, buscador. Mínimo 16 px.', icono:true })),
+
+  // TRABAJO Y TECNOLOGÍA (sección IA y Trabajo)
+  { fam: 'trabajo', id: 'ia-y-trabajo', t: 'IA y trabajo', vb: V, d: () => rng(16,k=>{const i=k%4,j=Math.floor(k/4);return R(12+i*12,30+j*12,8,8,(i+j===3||k===5)?F('i'):W(1.4))})+L(60,54,70,54,S('m',1.5))+R(76,32,32,44,S('b',3))+R(85,40,14,14,F('sil'))+R(82,58,20,12,F('i'))+L(10,90,110,90,W(2))+L(10,96,74,96,S('m',1)), uso: 'Símbolo de la sección IA y Trabajo: la matriz del algoritmo a la izquierda y, dentro del marco de la ley, la persona que trabaja.' },
+  { fam: 'trabajo', id: 'calendario-aplicacion', t: 'Calendario de aplicación', vb: '0 0 360 44', d: () => L(20,22,340,22,S('m',1.2))+[0,1,2,3,4,5].map(i=>{const x=20+i*64;return i<3?R(x-7,15,14,14,F('i')):i===3?R(x-8,14,16,16,F('sil')):R(x-7,15,14,14,W(1.4))}).join(''), uso: 'Hitos del Reglamento de IA; las fechas y los nombres van como texto HTML.' },
 
   // NOTICIAS (láminas 16:9)
   { fam: 'noticias', id: 'comercio', t: 'Comercio y aranceles', vb: VN, d: () => R(0,0,320,180,F('p2'))+[[20,112,'ter'],[78,112,'piz'],[136,112,'ocr'],[40,88,'piz'],[98,88,'b'],[60,64,'ter']].map(([x,y,c])=>R(x,y,56,22,F(c))+rng(7,i=>L(x+7+i*7,y+3,x+7+i*7,y+19,S('p',.8)))).join('')+L(0,134,320,134,W(1.5))+R(214,56,8,78,F('i'))+R(222,66,98,10,F('p'))+rng(5,i=>R(222+i*20,66,10,10,F('lac')))+R(222,66,98,10,W(1.2)), uso: 'Política comercial, aranceles.' },
@@ -197,6 +203,7 @@ export const FILETES = {
 export const FONDOS = [
   { id:'trama', t:'Trama de grabado', w:7, h:7, d:c=>`<line x1="0" y1="7" x2="7" y2="0" stroke="${c}" stroke-width=".7"/>`, uso:'Recuadros destacados. Nunca detrás de texto largo.' },
   { id:'catastral', t:'Retícula catastral', w:64, h:64, d:c=>`<path d="M0 .5H64M.5 0V64M0 32.5H64M32.5 0V64" stroke="${c}" stroke-width=".5" fill="none"/>`+rng(6,i=>`<line x1="${r2(33+i*5.3)}" y1="64" x2="64" y2="${r2(33+i*5.3)}" stroke="${c}" stroke-width=".5"/>`), uso:'Cabecera de la sección Sentencias.' },
+  { id:'matriz', t:'Matriz', w:18, h:18, d:c=>`<rect x="8" y="8" width="2" height="2" fill="${c}"/>`, uso:'Cabecera de IA y Trabajo.' },
   { id:'papel-oficio', t:'Papel de oficio', w:240, h:12, d:c=>`<line x1="0" y1="11.5" x2="240" y2="11.5" stroke="${c}" stroke-width=".5"/>`, uso:'Cabecera de Directivas y Glosario.' },
 ];
 // Color del trazo de los fondos, en claro y en oscuro (presencia baja a propósito)
