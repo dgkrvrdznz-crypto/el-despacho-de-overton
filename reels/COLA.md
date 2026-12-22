@@ -1,6 +1,6 @@
 # Cola de Reels diarios (desde el 18-12-2026)
 
-La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO, el vídeo ya está hecho y auditado (reels/publicar/<id>.mp4 y project-files/videos/): solo se comprueba que la fuente no ha cambiado y se manda la tarjeta con el vídeo. Si no, lo lo produce con el Manual maestro y manda la tarjeta antes de las 12:00. Alterna noticia (fuente oficial de noticias.json) y análisis de la web. Cada idea de gancho es solo un punto de partida: la fase 4 genera 5-8 y puntúa. Todo dato se comprueba en la fuente oficial antes de usarlo.
+La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO, el vídeo ya está hecho y auditado (reels/publicar/<id>.mp4 y project-files/videos/): solo se comprueba que la fuente no ha cambiado y que supera el control, y se publica. Si no, lo produce, lo audita y lo publica hacia las 12:00 si supera el control. Alterna noticia (fuente oficial de noticias.json) y análisis de la web. Cada idea de gancho es solo un punto de partida: la fase 4 genera 5-8 y puntúa. Todo dato se comprueba en la fuente oficial antes de usarlo.
 
 | Día | Tipo | Tema | Fuente de partida | Idea de gancho / ángulo |
 |---|---|---|---|---|
@@ -21,4 +21,4 @@ La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO,
 | 31-12 | Análisis | DSA (multa a X) | análisis de la web | |
 | Después | Análisis | Directiva de salario mínimo, Aziz | análisis de la web | |
 
-Reglas: estilo visual de ESTILO.md en todos, neutralidad política, ≥4 recursos nuevos por vídeo (tabla Repertorio), nada se publica sin el sí de Bitan en la tarjeta.
+Reglas: estilo visual de ESTILO.md en todos, neutralidad política, ≥4 recursos nuevos por vídeo (tabla Repertorio), publicación automática si supera el control (ESTANDAR.md, «PUBLICACIÓN AUTOMÁTICA»; Bitan, 22-12); si no lo supera, tarjeta.

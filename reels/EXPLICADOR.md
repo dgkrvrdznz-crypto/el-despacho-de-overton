@@ -40,7 +40,7 @@ El mapa usa fronteras reales (Natural Earth 1:50m, dominio público) precalculad
 6. **Zonas seguras:** nada importante por encima de y=250, a la derecha de x=850 ni por debajo de y=1500.
 7. **Mezcla final:** `loudnorm I=-15 TP=-2` + `alimiter` a 192 kHz (ver `auditoria`). `qa.py` debe salir sin bloqueos (30 o 60 fps).
 8. **Revisión antes de dar nota:** hoja de fotogramas (`T=… node render.mjs <id> --fotogramas`) de cada escena y beat. Corregir solapes, textos cortados y huecos vacíos. La nota se da con defectos concretos; nunca se pone un 10 automático.
-9. **No publicar** sin el sí de Bitan en tarjeta.
+9. **Publicar** según «PUBLICACIÓN AUTOMÁTICA» de ESTANDAR.md: los diarios, si superan el control; el resto, con el sí de Bitan.
 
 ## 4. Variante «referencia» (20-12-2026): recreación del Reel de prueba
 Análisis plano a plano en project-files `videos/referencias/reel-prueba-2026-12-20/ANALISIS.md`. Los fotogramas de esa carpeta son solo referencia: las imágenes, la interfaz y la marca del original no se usan nunca. Todo se rehace con recursos propios. Caso de ejemplo: `20-overton-recreacion-referencia`. Se activa con `"subtitulos": {"modo": "acumula"}` y las escenas `ref_*`:

@@ -12,6 +12,16 @@ Cada regla lleva su tipo:
 
 > **ESTILO VISUAL DEFINITIVO (Bitan, 22-12-2026): lee [ESTILO.md](ESTILO.md) antes de cada vídeo.** La referencia permanente es el Reel de Google Spain v2. Manda en todo lo visual sobre cualquier sección de este documento.
 
+## PUBLICACIÓN AUTOMÁTICA (Bitan, 22-12-2026, 16:06, tarjeta «Automático si supera el control»)
+
+Los Reels diarios y sus carruseles se publican sin pedir el sí para cada uno. Bitan los ve cuando ya están en Instagram. **Sustituye** a toda norma anterior de estos documentos que exija su sí en tarjeta para esos vídeos.
+
+- **Control:** rúbrica ≥85/100 con sus mínimos y sin bloqueos, entretenimiento ≥8, visual ≥8 (ESTILO.md §5) y todos los datos comprobados en la fuente. La nota se pone con defectos concretos y no se infla para que pase.
+- **Si lo supera:** se publica hacia las 12:00 (Madrid), y el carrusel al día siguiente a las 13:00. Luego se manda a Bitan el enlace con las notas.
+- **Si no lo supera, o queda duda sobre un dato:** no se publica. Se rehace y, si sigue sin llegar, decide Bitan con una tarjeta.
+- **Siguen necesitando su sí:** encargos, pruebas, promocionales y vídeos de personajes. Las PR las fusiona siempre Bitan.
+- Antes de publicar se mira si Bitan ha escrito algo que lo pare. Si dice «para», vuelve el sí por vídeo.
+
 ## PRIORIDAD ABSOLUTA: skills obligatorias (Bitan, 18-12, norma permanente)
 
 Todos los vídeos para Instagram se hacen con **/instagram-agent:ig-reel**, **/instagram-agent:ig-story** y **/marketing-skills:ab-testing** (ig-reel añadida por Bitan el 18-12 a las 17:40). Se cargan con la herramienta Skill al empezar cada vídeo, se leen enteras y se aplican en todas las fases. **Mandan sobre todo lo demás de este documento**: si algo choca, se aplica la skill y se adapta nuestro método; el resto del sistema (16 fases, rúbrica de 100, auditoría de entretenimiento, repertorio, registro) sigue vigente. Si una skill no se puede cargar, se dice expresamente y no se afirma haberla usado. Solo la ley, la veracidad (no inventar) y las reglas de seguridad de Bitan (sí con tarjeta, nada de caras reales) quedan por encima, y ninguna skill las contradice.
