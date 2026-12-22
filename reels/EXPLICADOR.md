@@ -1,5 +1,7 @@
 # Formato «explicador»: instrucciones (versión del 19-12-2026)
 
+> **Para todos los Reels manda [ESTILO.md](ESTILO.md)** (22-12-2026). Este documento explica cómo se usa el formato por dentro.
+
 Formato para temas prácticos: trámites, derechos, plazos, cifras y convocatorias. Se usa con `"formato": "explicador"` en `caso.json`, y `render.mjs` elige la composición `Explicador` (1080x1920 a 60 fps). El código está en `src/explicador/`. Prueba de referencia: caso `19-prueba-explicador-roaming`.
 
 ## 1. Identidad fija (no cambia de un vídeo a otro)

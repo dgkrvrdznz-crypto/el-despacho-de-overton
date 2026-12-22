@@ -1,0 +1,64 @@
+# Estilo visual definitivo de los Reels (Bitan, 22-12-2026)
+
+**Referencia permanente:** Reel de Google Spain, versión 2. Vídeo `publicar/21-google-spain-referencia.mp4`, hoja de fotogramas `referencia/google-spain-v2.jpg`, caso `casos/21-google-spain-referencia/caso.json` y escenas `src/explicador/scenes/RefGoogle.tsx`.
+
+Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener. La prioridad es conservar esta identidad visual y esta densidad gráfica en todos los vídeos siguientes». Y: «No quiero volver al estilo anterior».
+
+**Este documento manda en todo lo visual** y sustituye a las normas anteriores que pedían una paleta o una dirección de arte distinta en cada vídeo (`caso.arte`, `src/Arte.tsx`, vídeo de Costa como modelo de imagen). Las skills obligatorias siguen mandando en gancho, guion, ritmo, zona segura y Stories.
+
+## 1. Lo que NO cambia entre vídeos
+| Elemento | Valor |
+|---|---|
+| Formato | `"formato": "explicador"`, `"subtitulos": {"modo": "acumula"}`, 1080x1920, 60 fps |
+| Cuatro registros | mesa de madera (objetos y documentos) · gris claro #E9EDF2 (interfaz y ciudad isométrica) · marino #13286B/#1C3488 (institución y regla) · crema #F4F1EA y carbón #101218 (cierre) |
+| Acentos | verde #1E8E3E (claves, sellos, «sí») · rojo #D6304A (aviso, círculo a mano) · amarillo #F5E84B (datos sobre marino, persona destacada) · dorado #C8A85A (torres del Tribunal) |
+| Tipos | Inter 700-900 (interfaz y subtítulos) · Instrument Serif (documentos y logo) · Caveat (notas a mano) · JetBrains Mono (fichas de datos) |
+| Subtítulos | arriba (y≈330), acumulan: lo dicho en tono suave, la palabra que suena en negrita, claves en caja verde |
+| Volumen | edificios isométricos (`components/Iso.tsx`), papeles con sombra larga, chinchetas, sellos |
+| Marca de agua | símbolo + web con placa, abajo a la izquierda |
+| Cierre | tarjeta del análisis → buscador → perfil (`ref_enlace`) y logo → búsqueda en Instagram (`ref_cierre`), los dos con el muro de análisis |
+| Voz y música | Fenrir en modo continuo (velocidad 1,12) y música propia de `banda.py` |
+
+## 2. Composición y densidad
+- **Tres profundidades en cada escena:** entorno (mesa con periódicos, barrio, cuadrícula, público), objeto principal grande y detalles que se mueven.
+- **El objeto principal ocupa unos dos tercios del ancho** y es lo más contrastado. El entorno va detrás (`<Detras />`), más claro o más apagado.
+- **Ninguna zona vacía de más de un tercio de la pantalla**, tampoco en el primer fotograma. Única excepción: la franja de subtítulos (y 280-460), que se mantiene limpia.
+- **El relleno cuenta algo del caso.** Si se puede cambiar por el de otro vídeo sin que se note, no vale.
+- **Movimiento continuo:** cámara siempre en marcha (`CameraRig`), un beat nuevo cada 1-2 s, deriva suave del entorno. Corte seco solo al cambiar de registro, cada 3-8 s.
+- **Registros alternados:** nunca dos escenas seguidas con el mismo fondo.
+- Zona segura: lo importante entre y=250 y y=1440, y sin pasar de x=850.
+
+## 3. Lo que SÍ cambia: recursos nuevos para cada guion
+No se copian las escenas de Google Spain. Se conserva el lenguaje y se dibujan objetos, edificios y lugares propios del tema: al menos 4 nuevos por vídeo. Pueden repetirse los elementos de serie (sede del Tribunal, hoja de sentencia, cierre), siempre con otra composición.
+
+| Registro | Qué se dibuja | Ejemplos por tema |
+|---|---|---|
+| Mesa | el documento o el objeto del conflicto y lo que tendría alrededor | contrato y llaves (Aziz) · botella y etiqueta (Cassis) · nómina y monedas (salario mínimo) |
+| Gris | la pantalla o el lugar donde ocurre | ajustes de una red social y cables submarinos (Schrems II) · puerto y aduana (Van Gend) |
+| Marino | quién decide y a quién afecta | sede dorada, sentencia en abanico, balanza, público |
+
+Cada escena nueva va en `src/explicador/scenes/Ref<Caso>.tsx` y se registra en `ExplainerVideo.tsx` y `timeline.ts`. Uso de la capa de ambiente: EXPLICADOR.md §4.1.
+
+## 4. Mejoras permitidas
+Se puede mejorar un detalle (más profundidad, mejor animación, un objeto más cuidado) dentro de esta identidad. No se cambia de paleta, tipografía, subtítulos ni cierre, y las pruebas A/B se hacen sobre gancho, guion, duración o llamada, nunca sobre el estilo.
+
+## 5. Comprobación obligatoria
+**Antes de empezar:** abrir `referencia/google-spain-v2.jpg` y leer este documento. Anotar en brief.md los registros y los recursos nuevos.
+
+**Antes de entregar:** hoja de 12 fotogramas del vídeo nuevo junto a la de referencia. Si alguna respuesta es «no», se rehace la escena:
+1. ¿Parecen dos capítulos de la misma serie?
+2. ¿Está igual de llena cada escena, incluido el fotograma 0?
+3. ¿Hay entorno, objeto principal y detalles en todas?
+4. ¿Los objetos son propios de este tema?
+5. ¿Se lee todo, sin textos cortados ni tapados por la marca de agua o los subtítulos?
+6. ¿Las notas y los datos son ciertos y no se adelantan a la voz?
+
+## 6. Receta técnica
+```
+pip install scipy text2num
+# voz: push de caso.json → workflow → copiar reels/voces/casos/voz-Fenrir/<id>/ a public/<id>/
+python3 pipeline/banda.py <id> && python3 pipeline/subtitulos.py <id>
+T=0,2,5,… node render.mjs <id> --fotogramas     # revisar antes del render completo (unos 4 min)
+HILOS=4 node render.mjs <id>
+ffmpeg … -crf 19 -pix_fmt yuv420p -profile:v high -level 4.2 -af "loudnorm=I=-15:TP=-2.5:LRA=11,alimiter=limit=0.8:level=false" … publicar/<id>.mp4
+```

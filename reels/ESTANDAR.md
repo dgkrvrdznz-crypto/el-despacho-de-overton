@@ -10,7 +10,7 @@ Cada regla lleva su tipo:
 - **[X] Mejora experimental**: se prueba y se conserva o se quita según el resultado.
 
 
-> **FORMATO DE LOS VÍDEOS NUEVOS (Bitan, 22-12-2026):** formato «referencia» de EXPLICADOR.md §4, con la pantalla llena (§4.1). El visto bueno definitivo depende de la prueba de Google Spain (`21-google-spain-referencia`).
+> **ESTILO VISUAL DEFINITIVO (Bitan, 22-12-2026): lee [ESTILO.md](ESTILO.md) antes de cada vídeo.** La referencia permanente es el Reel de Google Spain v2. Manda en todo lo visual sobre cualquier sección de este documento.
 
 ## PRIORIDAD ABSOLUTA: skills obligatorias (Bitan, 18-12, norma permanente)
 
@@ -40,6 +40,8 @@ Comprobación antes de cada vídeo: las tres skills cargadas · instrucciones re
 - Hasta que llegue el permiso de estadísticas de Meta no se puede medir: se registran las hipótesis y se mide al llegar.
 
 ## DIRECCIÓN VISUAL OBLIGATORIA (Bitan, 18-12, directiva permanente)
+> **Sustituida en parte el 22-12 por [ESTILO.md](ESTILO.md).** Ya no vale la dirección de arte ni la paleta distinta por vídeo, ni `caso.arte`. Siguen vigentes la prohibición de vídeos pobres y la auditoría visual (≥8).
+
 Bitan: los Reels eran «sosos, planos, minimalistas, monótonos». Desde el 18-12 ningún vídeo se da por terminado si es visualmente pobre, aunque guion y técnica estén bien. Convive con la norma de las skills (que sigue mandando en guion, gancho, ritmo y Stories); esta directiva manda en la imagen.
 
 **Antes de montar, cada caso define su dirección de arte en `caso.arte`** (y en brief.md): identidad visual, paleta (escenas por sección + 3-4 acentos + tinta), tipografía principal (Outfit 900 para titulares) y secundaria (Geist Mono para rótulos, Instrument Serif para documentos), recursos, estilo de animación, estilo de subtítulos, momentos de impacto y cómo se diferencia cada sección (color de escena + rótulo de sección numerado).
@@ -57,6 +59,7 @@ Bitan: los Reels eran «sosos, planos, minimalistas, monótonos». Desde el 18-1
 **Auditoría visual (obligatoria, se anota en el registro):** ¿atrae desde el primer segundo? ¿riqueza gráfica suficiente? ¿la paleta tiene personalidad? ¿hay tramos planos o monótonos (más de 2 s sin un cambio visual)? ¿variedad de composición? ¿subtítulos con personalidad? ¿cada elemento gráfico aporta? ¿parece profesional o solo funcional? ¿momentos memorables? ¿dirección de arte clara? ¿mejoraría mucho con más recursos? Si algo falla, se corrige antes de entregar. Puntuación aparte: «Visual» 1-10, rehacer si <8.
 
 ## 0. Vídeo de referencia aprobado por Bitan
+> Desde el 22-12 la referencia **visual** es Google Spain v2 ([ESTILO.md](ESTILO.md)). De Costa se conserva solo la estructura del guion.
 
 [R] El 16-12-2026 Bitan aprobó «Costa contra ENEL, versión reconstruida» (44,3 s; project-files videos/costa-contra-enel-reconstruido.mp4) con un «me encanta». Es el modelo para todos los Reels de análisis. Su receta completa está en `casos/2-costa-contra-enel/caso.json` y se copia como plantilla para cada caso nuevo.
 
@@ -189,6 +192,7 @@ Referencia: vídeo de un creador que Bitan pasó el 17-12 (52 s, animación a pa
 8. [E] Datos reales: en cuanto haya permiso de estadísticas, mirar la retención a 3 s y los envíos de cada Reel, y ajustar esta sección con ellos.
 
 ## Repertorio (regla de Bitan, 17-12)
+> Desde el 22-12: los ≥4 recursos nuevos se dibujan dentro del estilo de [ESTILO.md](ESTILO.md). Los elementos de serie (sentencia, sede, cierre) sí se repiten.
 [R] Cada vídeo estrena al menos 4 recursos nuevos y NO repite de un vídeo a otro el mismo recurso para el mismo tipo de idea (fecha, cifra, móvil, tribunal, pregunta final...). Antes de elegir planos, mirar esta tabla. Se repiten demasiado: rótulo con radar para fechas, móvil, sello, balanza, hemiciclo Sí/No.
 
 | Idea | Costa (2) | Pagos (3) | Van Gend (4) | Bosman (6) |
@@ -345,3 +349,4 @@ Fuente: «Manual Maestro de Vídeos Cortos con IA» (PDF de Bitan, 35 págs., 17
 | 18-12 | Francovich (14) y CO₂ (15) con la directiva visual | Francovich: escenas lavanda (impago), oro (norma) y terracota (juicio); titulares «ANDREA FRANCOVICH», «OBLIGATORIO», «1983», «NO LO HIZO», «VEREDICTO», «INDEMNIZAR», «PAGA EL ESTADO». CO₂: cielo (lo que cambia), ámbar (el 5 %) y fucsia (la trampa), con la obra «AÚN NO ES LEY» en su negro propio para el giro; titulares «100 → 95», «COMBUSTIÓN», «27 GOBIERNOS», «MÁNDASELO». Auditoría visual 8/10 ambos. Fallos corregidos: acentos rojo y morado poco legibles sobre la banda oscura de subtítulos (aclarados: regla, los acentos de subtítulo deben tener contraste ≥4,5 con la tinta); «MÁNDASELO» tapaba la nómina en Francovich (quitado). |
 | 20-12 | Sájarov a la CPI (37,4 s, `casos/17`) | Arte índigo (premio), menta (dos tribunales) y bermellón (por qué ahora); 6 recursos nuevos; gancho micro-misterio (hookscore 67 en traducción fiel; se descartó «Nadie te cuenta», 73, por repetir fórmula). ig-human: variación de frases 0,33 → 0,67 tras reescribir (62,8 REVIEW, VOICE fijo en 30 en español). Rúbrica 87/100 (gancho 13, guion 13, rigor 12, visual 11, originalidad 8, montaje 8, widgets 8, locución 6, sonido 4, técnica 8); entretenimiento ≥8 salvo «qué te juegas tú» 7. Auditoría visual 8/10. Ronda 1: todo el contenido bajo la banda de subtítulos (subido ~160 px), titular «¿A UN TRIBUNAL?» cortado sobre la medalla (quitado), «¿POR QUÉ AHORA?» en contorno ilegible sobre la medalla (pasado a bloque), hucha de 4,0 s partida. Ronda 2: «EE. UU.» tapado por la banda y sello «SANCIONADO» sobre los cargos y en masculino junto a «JUEZA» (ahora «CON SANCIONES» bajo el cargo). |
 | 21-12 | Superliga, tres años (41,3 s, `casos/18`) + carrusel `10-superliga` | Arte lima (aniversario), violeta (veto), naranja (lo que dijo); 7 recursos nuevos. Gancho mito/realidad 61,2 en hookscore (traducción fiel). ig-human 55,7 REVIEW (variación 0,58; VOICE fijo en 30 en español). Rúbrica 87/100 (gancho 13, guion 13, rigor 12, visual 11, originalidad 8, montaje 8, widgets 8, locución 6, sonido 4, técnica 8); entretenimiento ≥8 salvo «qué te juegas tú» 7. Visual 8/10. Ronda 1: titulares a 1120 caían en la banda de subtítulos (regla: titulares a 300 o por encima de 1050), rótulo del juzgado partido en dos líneas sobre subtítulos, primera fila de escudos tapada. Ronda 2: «¿PUEDE VETAR?» en contorno encima de la cita (cita oculta en ese plano y titular en bloque). Carrusel: decía «dos años» (son tres): corregido. Queda flojo: leyenda del relevo roza la banda. |
+| 22-12-2026 | Google Spain v2 (`21`, 41,3 s) | Aprobado por Bitan como estándar visual definitivo. La v1 quedó vacía alrededor. Reglas nuevas: tres profundidades, entorno del caso detrás del objeto y fotograma 0 ya poblado. |
