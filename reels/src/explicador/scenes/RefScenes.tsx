@@ -241,7 +241,7 @@ export const RefFiltros: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
 };
 
 // ── G. Cadena: tarjeta → buscador → perfil ──────────────────────────────────────────────────────────
-export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
+export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
   const f = useCurrentFrame();
   const tG = beats.google ?? 20, tP = beats.perfil ?? Math.round(dur * 0.6);
   const q = 'El Despacho de Overton'; const n = Math.floor(interpolate(f, [tG, tG + q.length * 1.4], [0, q.length], clamp));
@@ -252,8 +252,8 @@ export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
       {Array.from({ length: 14 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1000, top: 1250 + rnd(i + 3) * 500, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.5 + rnd(i + 2) * 0.3})`, opacity: 0.85 }}><Hoja w={120} lineas={4} /></div>)}
       <CameraRig keys={[{ t: 0, scale: 1.15, y: 120 }, { t: tP, scale: 1.0, y: 0 }, { t: dur, scale: 1.0, y: -80 }]}>
         <div style={{ position: 'absolute', left: 110, right: 190, top: 540, background: '#fff', border: borde, borderRadius: 22, padding: '24px 30px', fontFamily: UI, boxShadow: '0 10px 24px rgba(20,30,60,.12)' }}>
-          <div style={{ fontWeight: 800, fontSize: 36, color: RC.tinta, lineHeight: 1.15 }}>La directiva de salarios mínimos</div>
-          <div style={{ fontSize: 24, color: RC.gris, marginTop: 6 }}>Análisis · Directiva (UE) 2022/2041</div>
+          <div style={{ fontWeight: 800, fontSize: 36, color: RC.tinta, lineHeight: 1.15 }}>{p.titulo || 'La directiva de salarios mínimos'}</div>
+          <div style={{ fontSize: 24, color: RC.gris, marginTop: 6 }}>{p.sub || 'Análisis · Directiva (UE) 2022/2041'}</div>
           <div style={{ display: 'inline-block', marginTop: 12, border: `4px solid ${RC.navy}`, borderRadius: 999, padding: '2px 14px', fontWeight: 700, fontSize: 22, color: RC.verde }}>● Con sus fuentes</div>
         </div>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>

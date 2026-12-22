@@ -159,6 +159,197 @@
   "modo": "acumula"
  },
  "musica_vol": 0.18,
- "escenas": [],
- "pie": ""
+ "escenas": [
+  {
+   "en": "Busca tu",
+   "tipo": "ref_buscador",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "beats": {
+    "resultado": "mil novecientos"
+   },
+   "props": {
+    "q": "Tu nombre"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "maquina",
+     "v": 0.3
+    },
+    {
+     "en": "resultado",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "A Mario",
+   "tipo": "ref_recorte",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "beats": {
+    "resuelto": "resuelta",
+    "google": "Pero Google"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "resuelto",
+     "s": "sello",
+     "v": 0.5
+    },
+    {
+     "en": "google",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Reclamó",
+   "tipo": "ref_viaje",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "luxemburgo": "Luxemburgo"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "luxemburgo",
+     "s": "golpe",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "En dos mil",
+   "tipo": "ref_sentencia",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "responde": "el buscador"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "responde",
+     "s": "sello",
+     "v": 0.5
+    }
+   ]
+  },
+  {
+   "en": "Puedes pedirle",
+   "tipo": "ref_tijeras",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "corta": "retire",
+    "sigue": "no se borra"
+   },
+   "sonidos": [
+    {
+     "en": "corta",
+     "s": "papel",
+     "v": 0.5
+    },
+    {
+     "en": "sigue",
+     "s": "whoosh",
+     "v": 0.3
+    }
+   ]
+  },
+  {
+   "en": "Con un papel",
+   "tipo": "ref_balanza",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "publico": "papel público"
+   },
+   "sonidos": [
+    {
+     "en": "publico",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Hoy es",
+   "tipo": "ref_movil",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "beats": {
+    "juntamos": "derecho al olvido"
+   },
+   "props": {
+    "carpeta": "21-google-spain-referencia"
+   },
+   "sonidos": [
+    {
+     "en": 0.0,
+     "s": "whoosh",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien nunca",
+    "perfil": "buscado"
+   },
+   "props": {
+    "titulo": "Google Spain: el derecho al olvido",
+    "sub": "Análisis · Asunto C-131/12"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ]
+  },
+  {
+   "en": "Porque lo que",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Busca tu nombre esta noche. Lo que sale podría ser de 1998.\n\nA Mario Costeja le salía en Google un anuncio de 1998 con la subasta de sus inmuebles por una deuda con la Seguridad Social, resuelta hacía años. Reclamó ante la Agencia Española de Protección de Datos, Google recurrió y la Audiencia Nacional preguntó al Tribunal de Justicia de la UE.\n\nEn 2014 (asunto C-131/12) el Tribunal dijo que el buscador trata datos personales y responde de ello. Puedes pedirle que retire de los resultados de tu nombre enlaces a información inadecuada, no pertinente o excesiva, aunque la página siga publicada. Si tienes un papel en la vida pública, puede pesar más el interés del público. Hoy es el derecho de supresión o «derecho al olvido» del artículo 17 del RGPD.\n\nFuente: TJ, 13-05-2014, Google Spain y Google, C-131/12, ECLI:EU:C:2014:317. Análisis completo en la web.\n\nMándaselo a quien nunca se haya buscado.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #DerechoAlOlvido #GoogleSpain #RGPD #Privacidad"
 }
