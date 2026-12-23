@@ -126,6 +126,7 @@ ${same.length ? `<h2>Otros términos${g.category ? ` de ${esc(g.category)}` : ''
 <div class="cta">Hay ${terms.length - 1} términos más en el <a href="/glosario/">glosario completo</a>. ¿Te falta alguno? <a href="/foro/">Pídelo en el foro</a>.</div>
 </main>
 ${footer}
+<script src="/js/vistas.js" defer></script>
 </body>
 </html>
 `;

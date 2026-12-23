@@ -188,6 +188,7 @@ ${main}
 <p class="ig">${REELS[a.id] ? `<a href="${esc(REELS[a.id])}" rel="noopener">Míralo en 45 segundos en Instagram ↗</a>` : `Cada análisis, también en vídeo: <a href="${IG}" rel="noopener">síguenos en Instagram ↗</a>`}</p>
 </main>
 <footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+<script src="/js/vistas.js" defer></script>
 </body>
 </html>
 `;
@@ -299,6 +300,7 @@ ${btn('/glosario/', 'Glosario', 'Los términos del derecho europeo, en claro')}
 ${btn('/colabora/', 'Escribe con nosotros', 'Convocatoria para estudiantes y jóvenes juristas')}
 <footer>eldespachodeoverton.es · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a></footer>
 </main>
+<script src="/js/vistas.js" defer></script>
 </body>
 </html>
 `;
