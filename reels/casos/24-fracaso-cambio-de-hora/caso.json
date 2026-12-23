@@ -1,0 +1,169 @@
+{
+ "id": "24-fracaso-cambio-de-hora",
+ "formato": "explicador",
+ "tipo": "serie",
+ "serie": "Fracasos de la UE · 1 de 5",
+ "estetica": "explicador",
+ "_nota": "ENCARGO de Bitan del 22-12: NO publicar sin su sí explícito.",
+ "gancho_pantalla": "Fracasos de la UE · 1",
+ "ficha": {
+  "fuentes": [
+   "Comisión Europea, 31-08-2018 (consulta)",
+   "Tribunal de Cuentas Europeo, Informe Especial 14/2019, apartados 15, 55, 81, 88 y 89",
+   "Parlamento Europeo, 26-03-2019, P8_TA(2019)0225",
+   "Consejo de la UE, documento 10045/26, 03-06-2026",
+   "Consejo de la UE, página «Seasonal time changes» (20-08-2026)"
+  ],
+  "afirmaciones": [
+   [
+    "El Parlamento votó el 26-03-2019 suprimir el cambio, con el último en 2021",
+    "P8_TA(2019)0225",
+    "confirmada",
+    "«Europa votó» se precisa en la escena del Parlamento"
+   ],
+   [
+    "4,6 millones de respuestas, 84 % a favor",
+    "Comisión 31-08-2018; TCE 14/2019, apdos. 15 y 88",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El 70 % de las respuestas llegó de Alemania",
+    "TCE 14/2019, apdos. 55 y 89",
+    "confirmada",
+    "«siete de cada diez»"
+   ],
+   [
+    "La Comisión propuso la supresión el 12-09-2018",
+    "Documento 10045/26",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Consejo no ha fijado posición",
+    "Página del Consejo, 20-08-2026",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Estudio lanzado en febrero de 2026, con final previsto a finales de 2026",
+    "Documento 10045/26",
+    "confirmada",
+    "comprobar el mismo día que no se haya publicado"
+   ],
+   [
+    "Calendario de cambios 2027-2031 publicado en el DOUE el 18-03-2026",
+    "Prensa (El Mira, Artículo 14)",
+    "pendiente de fuente oficial",
+    "buscar en EUR-Lex antes de publicar"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Irónico, seguro, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Europa votó acabar con el cambio de hora en dos mil diecinueve.",
+    "pausa": 0.25,
+    "vel": 1.1
+   },
+   {
+    "t": "Tu reloj ni se enteró.",
+    "pausa": 0.4,
+    "vel": 1.05
+   },
+   {
+    "t": "Todo empezó con una consulta de la Comisión: ‖ cuatro coma seis millones de respuestas.",
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "El ochenta y cuatro por ciento dijo basta.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Pero ojo: siete de cada diez venían de un solo país. ‖ Alemania.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Aun así, Bruselas propuso el final.",
+    "pausa": 0.25,
+    "vel": 1.1
+   },
+   {
+    "t": "Y el Parlamento Europeo le puso fecha: ‖ dos mil veintiuno.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Solo faltaban los gobiernos.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "¿Verano para siempre? ¿O invierno para siempre?",
+    "pausa": 0.3,
+    "vel": 1.06
+   },
+   {
+    "t": "Nunca se pusieron de acuerdo.",
+    "pausa": 0.4,
+    "vel": 1.05
+   },
+   {
+    "t": "Siete años después, todavía lo están estudiando.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Y el calendario oficial de cambios ya llega hasta dos mil treinta y uno.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien llega tarde dos veces al año.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Porque Europa votó. ‖ Y tu reloj ni se enteró.",
+    "pausa": 0,
+    "vel": 1.05
+   }
+  ],
+  "texto": "Europa votó acabar con el cambio de hora en dos mil diecinueve. Tu reloj ni se enteró. Todo empezó con una consulta de la Comisión: cuatro coma seis millones de respuestas. El ochenta y cuatro por ciento dijo basta. Pero ojo: siete de cada diez venían de un solo país. Alemania. Aun así, Bruselas propuso el final. Y el Parlamento Europeo le puso fecha: dos mil veintiuno. Solo faltaban los gobiernos. ¿Verano para siempre? ¿O invierno para siempre? Nunca se pusieron de acuerdo. Siete años después, todavía lo están estudiando. Y el calendario oficial de cambios ya llega hasta dos mil treinta y uno. Mándaselo a quien llega tarde dos veces al año. Porque Europa votó. Y tu reloj ni se enteró."
+ },
+ "resaltar": [
+  "acabar",
+  "ni se enteró",
+  "basta",
+  "un solo país",
+  "Alemania",
+  "dos mil veintiuno",
+  "los gobiernos",
+  "Verano para siempre",
+  "invierno para siempre",
+  "Nunca",
+  "estudiando",
+  "dos mil treinta y uno",
+  "Mándaselo"
+ ],
+ "banda": {
+  "giro": "Solo faltaban",
+  "golpes": [
+   "Pero ojo",
+   "Nunca se"
+  ],
+  "bpm": 112,
+  "tono": "sol",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18
+}
