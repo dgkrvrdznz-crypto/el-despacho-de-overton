@@ -5,6 +5,8 @@
 //     hilos donde alguien ha escrito después de nuestra última respuesta (o donde no hemos respondido nunca).
 //   node scripts/instagram-comentarios.mjs responder redes/respuestas/<archivo>.json
 //     Publica las respuestas del archivo: {"respuestas":[{"comentario":"<id del comentario>","texto":"…"}]}
+//     Con "simular": true solo dice qué haría. Nunca responde dos veces: si en el hilo ya hay una respuesta
+//     nuestra posterior a ese comentario, lo salta.
 //     Instagram solo admite respuestas a comentarios de primer nivel: si el id es de una respuesta,
 //     se responde en su hilo (el texto debería empezar por @usuario).
 // Necesita IG_TOKEN (con instagram_manage_comments) e IG_USER_ID.
@@ -62,17 +64,21 @@ if (modo === 'leer') {
   }
 } else if (modo === 'responder') {
   if (!archivo) { console.error('Falta el archivo de respuestas'); process.exit(1); }
-  const { respuestas = [] } = JSON.parse(fs.readFileSync(archivo, 'utf8'));
+  const { respuestas = [], simular = false } = JSON.parse(fs.readFileSync(archivo, 'utf8'));
+  const yo = (await llamar('GET', IG_USER_ID, { fields: 'username' })).username;
   let fallos = 0;
   for (const { comentario, texto } of respuestas) {
     if (!comentario || !texto?.trim()) { console.log(`Saltado (vacío): ${comentario}`); continue; }
     try {
       // Si el id es de una respuesta, se sube a su comentario de primer nivel.
-      let destino = comentario;
-      try {
-        const info = await llamar('GET', comentario, { fields: 'parent_id' });
-        if (info.parent_id) destino = info.parent_id;
-      } catch { /* sin parent_id: es de primer nivel */ }
+      const info = await llamar('GET', comentario, { fields: 'timestamp,parent_id' });
+      const destino = info.parent_id || comentario;
+      // No repetir: si ya hay una respuesta nuestra en el hilo posterior a ese comentario, se salta.
+      const hilo = await llamar('GET', `${destino}/replies`, { fields: 'username,timestamp', limit: '100' });
+      if ((hilo.data || []).some((x) => x.username === yo && x.timestamp > info.timestamp)) {
+        console.log(`Ya contestado, se salta: ${comentario}`); continue;
+      }
+      if (simular) { console.log(`Simulación, se respondería: ${comentario}`); continue; }
       const r = await llamar('POST', `${destino}/replies`, { message: texto.trim() });
       console.log(`Respondido ${comentario} → ${r.id}`);
     } catch (e) { fallos++; console.error(`FALLO ${comentario}: ${e.message}`); }
