@@ -1,0 +1,52 @@
+name: Instagram · comentarios
+
+# Norma de Bitan (23-12): contestar a todas las personas que comenten o respondan a un comentario nuestro.
+# 1) Leer (programado, a mano o al cambiar este flujo): deja el artefacto «comentarios-pendientes»
+#    con los hilos donde falta nuestra respuesta. Claude lo lee y redacta las respuestas.
+# 2) Responder: al subir a una rama claude/… un archivo redes/respuestas/<fecha>.json, publica esas respuestas.
+on:
+  schedule:
+    - cron: '0 9,15,20 * * *'   # 10:00, 16:00 y 21:00 en Madrid (invierno)
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'redes/respuestas/*.json'
+      - 'redes/peticion.txt'   # Claude lo cambia para pedir una lectura sin esperar al horario
+      - 'scripts/instagram-comentarios.mjs'
+      - '.github/workflows/instagram-comentarios.yml'
+
+permissions:
+  contents: read
+
+concurrency: { group: instagram-comentarios, cancel-in-progress: false }
+
+jobs:
+  comentarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Responder (si se han subido respuestas)
+        id: responder
+        if: github.event_name == 'push'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          set -euo pipefail
+          ARCHIVOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'redes/respuestas/*.json' || true)
+          for A in $ARCHIVOS; do node scripts/instagram-comentarios.mjs responder "$A"; done
+      - name: Leer comentarios pendientes
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node scripts/instagram-comentarios.mjs leer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comentarios-pendientes
+          path: comentarios-pendientes.json
+          retention-days: 14

@@ -1,0 +1,47 @@
+name: TikTok · publicar Reel
+
+# Publica en TikTok, a través de Buffer, cada Reel que sale en Instagram.
+# 1) Automático: cuando «Instagram · publicar Reel» termina bien, publica los mismos vídeos (necesita estar en main).
+# 2) A mano: subiendo a una rama claude/… un archivo reels/tiktok/<id>.json (útil para vídeos antiguos).
+#    Con {"borrador": true} dentro, solo crea un borrador en Buffer, sin publicar.
+on:
+  workflow_run:
+    workflows: ['Instagram · publicar Reel']
+    types: [completed]
+  push:
+    branches: ['claude/**']
+    paths: ['reels/tiktok/*.json']
+
+permissions:
+  contents: read
+
+concurrency: { group: tiktok-publicar, cancel-in-progress: false }
+
+jobs:
+  publicar:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Publicar en TikTok
+        env:
+          BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = workflow_run ]; then
+            PEDIDOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'reels/publicar/*.json' || true)
+            IDS=$(for P in $PEDIDOS; do basename "$P" .json; done)
+            scripts/tiktok-publicar.sh $IDS
+          else
+            PEDIDOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'reels/tiktok/*.json' || true)
+            for P in $PEDIDOS; do
+              ID=$(basename "$P" .json)
+              if jq -e '.borrador == true' "$P" >/dev/null; then scripts/tiktok-publicar.sh --borrador "$ID"
+              else scripts/tiktok-publicar.sh "$ID"; fi
+            done
+          fi

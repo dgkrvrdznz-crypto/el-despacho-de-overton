@@ -2540,7 +2540,7 @@ footer{border-top:3px solid var(--gold)}
     <div class="glos-head">
       <div class="sec-head">
         <div>
-          <div class="sec-title">Glosario <em>de Derecho UE</em></div>
+          <h1 class="sec-title">Glosario <em>de Derecho UE</em></h1>
           <div class="sec-bar"></div>
         </div>
       </div>
@@ -2565,7 +2565,7 @@ footer{border-top:3px solid var(--gold)}
       <div class="ia-hero-grid">
         <div>
           <p class="ia-kicker">Sección especial · Inteligencia artificial y empleo</p>
-          <h2 class="ia-title" id="ia">IA y <em>Trabajo</em></h2>
+          <h1 class="ia-title" id="ia">IA y <em>Trabajo</em></h1>
           <p class="ia-lede">Los algoritmos ya seleccionan currículos, reparten turnos y miden el rendimiento. Aquí explicamos qué pueden hacer y qué no según el Reglamento europeo de IA, el Estatuto de los Trabajadores y las sentencias que van llegando.</p>
           <ul class="ia-index">
             <li><a href="#iaSecArts" onclick="document.getElementById('iaSecArts').scrollIntoView({behavior:'smooth'});return false;"><span>01</span> Análisis</a></li>
@@ -2631,7 +2631,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="nt-wrap">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title" id="noticias">Noticias <em>de la UE</em></h2>
+        <h1 class="sec-title" id="noticias">Noticias <em>de la UE</em></h1>
         <div class="sec-bar"></div>
       </div>
     </div>
@@ -2650,7 +2650,7 @@ footer{border-top:3px solid var(--gold)}
   <div class="fv-wrap">
     <header class="fv-mast">
       <div class="fv-kick">Foro del Despacho</div>
-      <h2 class="fv-h" id="foro">Aquí se <em>debate.</em></h2>
+      <h1 class="fv-h" id="foro">Aquí se <em>debate.</em></h1>
       <p class="fv-lede">Sentencias, directivas y normas de la UE discutidas con argumentos. Leer es libre y no hace falta ser jurista.</p>
     </header>
     <div class="fv-grid">
@@ -5096,6 +5096,8 @@ async function loadGlossary(){
     return;
   }
   GLOSSARY=(data||[]).filter(g=>!GLOSSARY_HIDDEN.has(Number(g.id)));
+  // Auditoría 23-12: fichas estáticas por término (scripts/build-glosario.mjs → /glosario/terminos.json, id → slug)
+  if(!window.GLOS_SLUGS) fetch('/glosario/terminos.json').then(r=>r.ok?r.json():{}).then(m=>{window.GLOS_SLUGS=m||{};if(!document.getElementById('view-glosario')?.classList.contains('hide')) renderGlossary();}).catch(()=>{window.GLOS_SLUGS={};});
   // Siempre re-render si la vista está activa
   if(!document.getElementById('view-glosario')?.classList.contains('hide')) renderGlossary();
 }
@@ -5141,6 +5143,7 @@ function renderGlossary(){
     container.innerHTML=`<div class="glos-empty">${msg}</div>`;
     return;
   }
+  const glosFicha=g=>(window.OVERTON_LANG!=='en'&&window.GLOS_SLUGS&&window.GLOS_SLUGS[g.id])?`<div class="glos-src-row"><a href="/glosario/${window.GLOS_SLUGS[g.id]}/">Ficha completa del término →</a></div>`:'';
   container.innerHTML=filtered.map(g=>{
     const sid='gc-'+String(g.id);
     const hasExtra=!!(g.simple_explanation||g.practical_example||g.why_it_matters);
@@ -5156,6 +5159,7 @@ function renderGlossary(){
           ${window.IDT?IDT.concepto(g.term):''}
           <p class="glos-def">${esc(g.definition||'')}</p>
           ${srcUrl?`<div class="glos-src-row">Fuente: <a href="${srcUrl}" target="_blank" rel="noopener">${esc(g.source)}</a></div>`:''}
+          ${glosFicha(g)}
         </div>
       </div>`;
     }
@@ -5175,6 +5179,7 @@ function renderGlossary(){
           ${g.why_it_matters?`<div class="glos-block"><div class="glos-block-lbl">Por qué importa</div><div class="glos-block-txt">${esc(g.why_it_matters)}</div></div>`:''}
         </div>
         ${srcUrl?`<div class="glos-src-row">Fuente: <a href="${srcUrl}" target="_blank" rel="noopener">${esc(g.source)}</a></div>`:''}
+        ${glosFicha(g)}
       </div>
     </div>`;
   }).join('');
@@ -6142,5 +6147,6 @@ if(window.OVERTON_LANG==='en'){
 <script src="/js/ia.js?v=1" defer></script>
 <script src="/js/entrevistas.js?v=1" defer></script>
 <script src="/js/admin-secciones.js?v=1" defer></script>
+<script src="/js/vistas.js" defer></script>
 </body>
 </html>
