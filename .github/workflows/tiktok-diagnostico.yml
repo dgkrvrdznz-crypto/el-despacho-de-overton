@@ -17,8 +17,8 @@ jobs:
           echo "== organizaciones"; ORG=$(q '{"query":"{ account { organizations { id name } } }"}'); echo "$ORG"
           OID=$(echo "$ORG" | jq -r '.data.account.organizations[0].id')
           echo "== canales"; q "{\"query\":\"{ channels(input:{organizationId:\\\"$OID\\\"}) { id service name displayName type isDisconnected } }\"}"
-          echo "== assets"; q '{"query":"{ __type(name:\"CreatePostInput\") { inputFields { name type { kind ofType { kind ofType { kind name ofType { kind name } } } } } } }"}' | jq -c '.data.__type.inputFields[]|select(.name=="assets")'
-          for TY in AssetInput AssetsInputV2 PostAssetInput VideoAssetInput VideoMetadataInput ImageAssetInput PostActionPayload PostActionSuccess AssetType; do
-            echo "== $TY"; q "{\"query\":\"{ __type(name:\\\"$TY\\\") { kind inputFields { name type { name kind ofType { name kind ofType { name kind } } } } fields { name } possibleTypes { name } enumValues { name } } }\"}"
+          echo "== mutaciones"; q '{"query":"{ __schema { mutationType { fields { name args { name type { name kind ofType { name kind } } } } } } }"}' | jq -c '.data.__schema.mutationType.fields[] | select(.name|test("sset|pload|edia|ideo|ost";"i"))'
+          for TY in CreateAssetInput UploadAssetInput CreateAssetFromUrlInput AssetFromUrlInput CreateUploadUrlInput; do
+            echo "== $TY"; q "{\"query\":\"{ __type(name:\\\"$TY\\\") { inputFields { name type { name kind ofType { name kind } } } } }\"}"
           done
-          echo "== tipos Input"; q '{"query":"{ __schema { types { name } } }"}' | jq -r '.data.__schema.types[].name' | grep -Ei 'input' | grep -Ei 'asset|media|video|image' || true
+          echo "== tipos"; q '{"query":"{ __schema { types { name } } }"}' | jq -r '.data.__schema.types[].name' | grep -Ei 'upload|asset' || true
