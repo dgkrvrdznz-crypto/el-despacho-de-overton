@@ -21,8 +21,17 @@ const METRICAS = {
   IMAGE: ['views', 'reach', 'saved', 'shares', 'likes', 'comments', 'total_interactions'],
 };
 const avisos = [];
+// Estado del token (sin mostrarlo): permisos concedidos y caducidad. Solo lectura.
+const token = {};
+try { token.permisos = (await get('me/permissions')).data?.filter(p => p.status === 'granted').map(p => p.permission) || []; }
+catch (e) { avisos.push(`token, permisos: ${e.message}`); }
+try {
+  const info = await get('oauth/access_token_info');
+  token.tipo = info.token_type;
+  token.caduca = info.expires_in ? new Date(Date.now() + info.expires_in * 1000).toISOString() : 'no caduca';
+} catch (e) { avisos.push(`token, caducidad: ${e.message}`); }
 const cuenta = await get(IG_USER_ID, { fields: 'username,followers_count,follows_count,media_count' });
-const lista = await get(`${IG_USER_ID}/media`, { fields: 'id,caption,media_type,media_product_type,permalink,timestamp', limit: '30' });
+const lista = await get(`${IG_USER_ID}/media`, { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', limit: '30' });
 const publicaciones = [];
 for (const m of lista.data || []) {
   const tipo = m.media_product_type === 'REELS' ? 'REELS' : m.media_type;
@@ -33,14 +42,15 @@ for (const m of lista.data || []) {
       metricas[met] = r.data?.[0]?.values?.[0]?.value ?? r.data?.[0]?.total_value?.value ?? null;
     } catch (e) { avisos.push(`${m.id} ${met}: ${e.message}`); }
   }
-  publicaciones.push({ id: m.id, tipo, fecha: m.timestamp, enlace: m.permalink, pie: (m.caption || '').split('\n')[0].slice(0, 120), metricas });
+  publicaciones.push({ id: m.id, tipo, fecha: m.timestamp, enlace: m.permalink, pie: (m.caption || '').split('\n')[0].slice(0, 120), me_gusta: m.like_count, comentarios: m.comments_count, metricas });
 }
 let diario = null;
 try {
   const hasta = Math.floor(Date.now() / 1000), desde = hasta - 28 * 86400;
   diario = (await get(`${IG_USER_ID}/insights`, { metric: 'reach,follower_count', period: 'day', since: String(desde), until: String(hasta) })).data;
 } catch (e) { avisos.push(`cuenta: ${e.message}`); }
-const salida = { generado: new Date().toISOString(), cuenta, publicaciones, diario, avisos };
+const salida = { generado: new Date().toISOString(), token, cuenta, publicaciones, diario, avisos };
 fs.writeFileSync('datos-instagram.json', JSON.stringify(salida, null, 2));
+console.log(`Token: ${token.tipo || '?'}, caduca ${token.caduca || '?'}; permisos: ${(token.permisos || []).join(', ')}`);
 console.log(`Cuenta @${cuenta.username}: ${cuenta.followers_count} seguidores, ${publicaciones.length} publicaciones leídas, ${avisos.length} avisos`);
 if (avisos.length) console.log(avisos.slice(0, 10).join('\n'));
