@@ -69,7 +69,7 @@ write(join(OUT, 'simbolos.svg'), sprite);
 write(join(OUT, 'laminas.svg'), laminas);
 
 // ---------- CSS ----------
-const SECCIONES = { sentencias: 'b', directivas: 'piz', medioambiente: 'ver', opinion: 'ter', otros: 'bur', glosario: 'a', pregunta: 'ocr', noticias: 'a', foro: 'ter' };
+const SECCIONES = { sentencias: 'b', directivas: 'piz', medioambiente: 'ver', opinion: 'ter', otros: 'bur', glosario: 'a', pregunta: 'ocr', noticias: 'a', foro: 'ter', ia: 'sil', entrevistas: 'a' };
 const all = Object.keys(COLORES);
 const css = `/* Universo gráfico de El Despacho de Overton · generado por scripts/identidad.mjs: no editar a mano */
 :root{${all.map(k => `--id-${COLORES[k][0]}:${COLORES[k][1]}`).join(';')};
@@ -96,7 +96,7 @@ ${FONDOS.map(f => `.id-fondo--${f.id}{background-image:url(/identidad/fondos/${f
 write(join(ROOT, 'css', 'identidad.css'), css);
 
 // ---------- LEEME ----------
-const FAM = { marca: 'Marca', derecho: 'Derecho y justicia', instituciones: 'Instituciones y política', europa: 'Europa e internacional', cultura: 'Conocimiento y cultura', instrumentos: 'Instrumentos editoriales', editorial: 'Editorial', noticias: 'Láminas de Noticias', foro: 'Foro', abstracta: 'Geometría abstracta' };
+const FAM = { marca: 'Marca', derecho: 'Derecho y justicia', instituciones: 'Instituciones y política', europa: 'Europa e internacional', cultura: 'Conocimiento y cultura', instrumentos: 'Instrumentos editoriales', editorial: 'Editorial', noticias: 'Láminas de Noticias', foro: 'Foro', abstracta: 'Geometría abstracta', trabajo: 'Trabajo y tecnología' };
 let md = `# Universo gráfico de El Despacho de Overton
 
 Biblioteca de piezas de la identidad visual. Todo se genera con \`node scripts/identidad.mjs\` a partir de \`identidad/fuente/piezas.mjs\`: para cambiar una pieza se edita la fuente y se vuelve a generar. Los archivos de marca de la raíz (favicon, iconos de la app y og-default.png) salen del símbolo reducido con \`node scripts/marca.mjs\`.

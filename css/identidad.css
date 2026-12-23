@@ -1,7 +1,7 @@
 /* Universo gráfico de El Despacho de Overton · generado por scripts/identidad.mjs: no editar a mano */
-:root{--id-papel:#EAE7DC;--id-papel-2:#E1DDD0;--id-tinta:#0B1838;--id-gris:#8A8E98;--id-azul-inst:#15286C;--id-azul:#3D5BC9;--id-oro:#CAA328;--id-tinte:#C9D0E6;--id-campo:#15286C;--id-lacre:#A3352E;--id-burdeos:#6E2233;--id-terracota:#B5553A;--id-verde:#2F5D50;--id-pizarra:#5B6B84;--id-estrasburgo:#A9B4C8;--id-ocre:#D9A441;--id-piedra:#8C877C;
---id-sec-sentencias:var(--id-azul);--id-sec-directivas:var(--id-pizarra);--id-sec-medioambiente:var(--id-verde);--id-sec-opinion:var(--id-terracota);--id-sec-otros:var(--id-burdeos);--id-sec-glosario:var(--id-azul-inst);--id-sec-pregunta:var(--id-ocre);--id-sec-noticias:var(--id-azul-inst);--id-sec-foro:var(--id-terracota)}
-[data-theme=dark]{--id-papel:#0B1838;--id-papel-2:#12224A;--id-tinta:#EAE7DC;--id-gris:#5D6A88;--id-azul-inst:#EAE7DC;--id-azul:#8EA2EC;--id-oro:#CAA328;--id-tinte:#20346A;--id-campo:#3D5BC9;--id-lacre:#D2675C;--id-burdeos:#B8697A;--id-terracota:#D98666;--id-verde:#6FAE96;--id-pizarra:#9AA8C2;--id-estrasburgo:#3A4C78;--id-ocre:#E2B458;--id-piedra:#9A9587}
+:root{--id-papel:#EAE7DC;--id-papel-2:#E1DDD0;--id-tinta:#0B1838;--id-gris:#8A8E98;--id-azul-inst:#15286C;--id-azul:#3D5BC9;--id-oro:#CAA328;--id-tinte:#C9D0E6;--id-campo:#15286C;--id-lacre:#A3352E;--id-burdeos:#6E2233;--id-terracota:#B5553A;--id-verde:#2F5D50;--id-pizarra:#5B6B84;--id-estrasburgo:#A9B4C8;--id-ocre:#D9A441;--id-piedra:#8C877C;--id-silicio:#0E6B6F;
+--id-sec-sentencias:var(--id-azul);--id-sec-directivas:var(--id-pizarra);--id-sec-medioambiente:var(--id-verde);--id-sec-opinion:var(--id-terracota);--id-sec-otros:var(--id-burdeos);--id-sec-glosario:var(--id-azul-inst);--id-sec-pregunta:var(--id-ocre);--id-sec-noticias:var(--id-azul-inst);--id-sec-foro:var(--id-terracota);--id-sec-ia:var(--id-silicio);--id-sec-entrevistas:var(--id-azul-inst)}
+[data-theme=dark]{--id-papel:#0B1838;--id-papel-2:#12224A;--id-tinta:#EAE7DC;--id-gris:#5D6A88;--id-azul-inst:#EAE7DC;--id-azul:#8EA2EC;--id-oro:#CAA328;--id-tinte:#20346A;--id-campo:#3D5BC9;--id-lacre:#D2675C;--id-burdeos:#B8697A;--id-terracota:#D98666;--id-verde:#6FAE96;--id-pizarra:#9AA8C2;--id-estrasburgo:#3A4C78;--id-ocre:#E2B458;--id-piedra:#9A9587;--id-silicio:#5CBDB6}
 
 /* Iconos del sprite: <svg class="id-ico" aria-hidden="true"><use href="/identidad/simbolos.svg#id-tipo-analisis"/></svg> */
 .id-ico{width:1.25em;height:1.25em;display:inline-block;vertical-align:-.25em;flex:none;color:inherit}
@@ -46,5 +46,7 @@
 [data-theme=dark] .id-fondo--trama{background-image:url(/identidad/fondos/trama-oscuro.svg)}
 .id-fondo--catastral{background-image:url(/identidad/fondos/catastral-claro.svg)}
 [data-theme=dark] .id-fondo--catastral{background-image:url(/identidad/fondos/catastral-oscuro.svg)}
+.id-fondo--matriz{background-image:url(/identidad/fondos/matriz-claro.svg)}
+[data-theme=dark] .id-fondo--matriz{background-image:url(/identidad/fondos/matriz-oscuro.svg)}
 .id-fondo--papel-oficio{background-image:url(/identidad/fondos/papel-oficio-claro.svg)}
 [data-theme=dark] .id-fondo--papel-oficio{background-image:url(/identidad/fondos/papel-oficio-oscuro.svg)}

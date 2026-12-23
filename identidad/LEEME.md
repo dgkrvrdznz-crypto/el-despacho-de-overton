@@ -37,6 +37,7 @@ Biblioteca de piezas de la identidad visual. Todo se genera con `node scripts/id
 | estrasburgo | `--id-estrasburgo` | #A9B4C8 | #3A4C78 |
 | ocre | `--id-ocre` | #D9A441 | #E2B458 |
 | piedra | `--id-piedra` | #8C877C | #9A9587 |
+| silicio | `--id-silicio` | #0E6B6F | #5CBDB6 |
 
 ## Marca
 | Pieza | Archivo | Medidas | Colores | Peso | Uso |
@@ -97,6 +98,7 @@ Biblioteca de piezas de la identidad visual. Todo se genera con `node scripts/id
 | Tipo de pieza: Debate | `svg/editorial/tipo-debate.svg` · `simbolos.svg#id-tipo-debate` | 24 × 24 | tinta | 0.4 KB | Meta de tarjetas y artículos, menús, buscador. Mínimo 16 px. |
 | Tipo de pieza: Glosario | `svg/editorial/tipo-glosario.svg` · `simbolos.svg#id-tipo-glosario` | 24 × 24 | tinta | 0.5 KB | Meta de tarjetas y artículos, menús, buscador. Mínimo 16 px. |
 | Tipo de pieza: Opinión | `svg/editorial/tipo-opinion.svg` · `simbolos.svg#id-tipo-opinion` | 24 × 24 | tinta | 0.5 KB | Meta de tarjetas y artículos, menús, buscador. Mínimo 16 px. |
+| Tipo de pieza: IA y Trabajo | `svg/editorial/tipo-ia.svg` · `simbolos.svg#id-tipo-ia` | 24 × 24 | tinta | 0.8 KB | Meta de tarjetas y artículos, menús, buscador. Mínimo 16 px. |
 
 ## Láminas de Noticias
 | Pieza | Archivo | Medidas | Colores | Peso | Uso |
@@ -141,10 +143,17 @@ Biblioteca de piezas de la identidad visual. Todo se genera con `node scripts/id
 | Intersección | `svg/abstracta/interseccion.svg` · `simbolos.svg#id-interseccion` | 120 × 120 | tinta, estrasburgo, ocre, terracota | 0.8 KB | Imagen para compartir: acuerdos, coaliciones. |
 | Reforma | `svg/abstracta/reforma.svg` · `simbolos.svg#id-reforma` | 120 × 120 | tinta, azul | 0.7 KB | Imagen para compartir: reformas, cambios legislativos. |
 
+## Trabajo y tecnología
+| Pieza | Archivo | Medidas | Colores | Peso | Uso |
+|---|---|---|---|---|---|
+| IA y trabajo | `svg/trabajo/ia-y-trabajo.svg` · `simbolos.svg#id-ia-y-trabajo` | 120 × 120 | tinta, gris, azul, silicio | 1.9 KB | Símbolo de la sección IA y Trabajo: la matriz del algoritmo a la izquierda y, dentro del marco de la ley, la persona que trabaja. |
+| Calendario de aplicación | `svg/trabajo/calendario-aplicacion.svg` · `simbolos.svg#id-calendario-aplicacion` | 360 × 44 | tinta, gris, silicio | 0.9 KB | Hitos del Reglamento de IA; las fechas y los nombres van como texto HTML. |
+
 ## Banderas
 En `svg/europa/banderas/`, con proporciones y colores oficiales: Unión Europea, España (sin escudo, uso civil), Francia, Alemania, Italia, Países Bajos, Bélgica, Irlanda, Austria, Polonia, Suecia, Dinamarca, Finlandia, Grecia, Luxemburgo, Estonia, Letonia, Lituania, Hungría, Bulgaria, Rumanía, Chequia. Las banderas con escudo (Portugal, Croacia, Eslovaquia, Eslovenia, Chipre, Malta y la oficial de España) se añadirán desde el vector oficial de cada país.
 
 ## Fondos
 - **Trama de grabado** (`fondos/trama-claro.svg`, `-oscuro.svg`): Recuadros destacados. Nunca detrás de texto largo.
 - **Retícula catastral** (`fondos/catastral-claro.svg`, `-oscuro.svg`): Cabecera de la sección Sentencias.
+- **Matriz** (`fondos/matriz-claro.svg`, `-oscuro.svg`): Cabecera de IA y Trabajo.
 - **Papel de oficio** (`fondos/papel-oficio-claro.svg`, `-oscuro.svg`): Cabecera de Directivas y Glosario.
