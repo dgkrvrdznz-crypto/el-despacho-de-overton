@@ -22,13 +22,14 @@ const METRICAS = {
 };
 const avisos = [];
 // Estado del token (sin mostrarlo): permisos concedidos y caducidad. Solo lectura.
-let token = null;
+const token = {};
+try { token.permisos = (await get('me/permissions')).data?.filter(p => p.status === 'granted').map(p => p.permission) || []; }
+catch (e) { avisos.push(`token, permisos: ${e.message}`); }
 try {
-  const permisos = (await get('me/permissions')).data?.filter(p => p.status === 'granted').map(p => p.permission) || [];
-  const dbg = (await get('debug_token', { input_token: IG_TOKEN })).data || {};
-  const fecha = t => (t ? new Date(t * 1000).toISOString() : 'no caduca');
-  token = { permisos, tipo: dbg.type, valido: dbg.is_valid, caduca: fecha(dbg.expires_at), acceso_a_datos_caduca: fecha(dbg.data_access_expires_at) };
-} catch (e) { avisos.push(`token: ${e.message}`); }
+  const info = await get('oauth/access_token_info');
+  token.tipo = info.token_type;
+  token.caduca = info.expires_in ? new Date(Date.now() + info.expires_in * 1000).toISOString() : 'no caduca';
+} catch (e) { avisos.push(`token, caducidad: ${e.message}`); }
 const cuenta = await get(IG_USER_ID, { fields: 'username,followers_count,follows_count,media_count' });
 const lista = await get(`${IG_USER_ID}/media`, { fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count', limit: '30' });
 const publicaciones = [];
@@ -50,6 +51,6 @@ try {
 } catch (e) { avisos.push(`cuenta: ${e.message}`); }
 const salida = { generado: new Date().toISOString(), token, cuenta, publicaciones, diario, avisos };
 fs.writeFileSync('datos-instagram.json', JSON.stringify(salida, null, 2));
-if (token) console.log(`Token: ${token.tipo}, válido=${token.valido}, caduca ${token.caduca}; permisos: ${token.permisos.join(', ')}`);
+console.log(`Token: ${token.tipo || '?'}, caduca ${token.caduca || '?'}; permisos: ${(token.permisos || []).join(', ')}`);
 console.log(`Cuenta @${cuenta.username}: ${cuenta.followers_count} seguidores, ${publicaciones.length} publicaciones leídas, ${avisos.length} avisos`);
 if (avisos.length) console.log(avisos.slice(0, 10).join('\n'));
