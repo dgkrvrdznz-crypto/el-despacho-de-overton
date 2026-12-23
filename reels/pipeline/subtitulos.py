@@ -51,6 +51,8 @@ def main(cid):
         k += 1
     # 450000000 → «450 millones» (las cifras enormes se leen mal en dígitos)
     for x in subs:
+        md = re.fullmatch(r'(\d+,\d)0{6}([.,:;]?)', x['w'])  # «cuatro coma seis millones» → «4,6 millones»
+        if md: x['w'] = f'{md.group(1)} millones{md.group(2)}'
         m = re.fullmatch(r'(\d{7,})([.,:;]?)', x['w'])
         if m and int(m.group(1)) % 1_000_000 == 0:
             x['w'] = f"{int(m.group(1)) // 1_000_000} millones{m.group(2)}"

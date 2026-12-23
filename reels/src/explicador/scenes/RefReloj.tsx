@@ -46,8 +46,8 @@ export const RefVotoHora: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
       <Detras />
       <CameraRig keys={[{ t: 0, scale: 1.12, y: 10 }, { t: t - 6, scale: 1.02, y: 0 }, { t: t + 10, scale: 1.12, y: 40 }, { t: dur, scale: 1.08, y: 30 }]}>
         <svg width={1080} height={1920} style={LLENO}>
-          {[0, 1, 2, 3, 4].map((r) => <path key={r} d={`M${540 - 370 - r * 85} ${1420 + r * 105} A${370 + r * 85} ${230 + r * 42} 0 0 1 ${540 + 370 + r * 85} ${1420 + r * 105} L${540 + 370 + r * 85} 2000 L${540 - 370 - r * 85} 2000 Z`} fill={['#24439F', '#1F3C93', '#1B3587', '#172F7B', '#13286B'][r]} stroke="#4F7BEA" strokeWidth={4} />).slice(0, 5)}
-          {[0, 1, 2, 3].flatMap((r) => Array.from({ length: 7 + r }).map((_, i) => { const n = 7 + r, a = Math.PI * (0.1 + 0.8 * i / (n - 1)); const x = 540 - Math.cos(a) * (370 + r * 85), y = 1420 + r * 105 - Math.sin(a) * (230 + r * 42); const up = entra(f + 24, fps, rnd(i + r * 9) * 26, 'leve'); return <g key={`${r}-${i}`} transform={`translate(${x} ${y + 45}) scale(${0.72 + r * 0.08})`}><path d="M-44 55 Q-42 -14 0 -14 Q42 -14 44 55Z" fill={['#2F6BFF', '#F2811D', '#7A4FD0', '#1E8E3E', '#9DB4FF'][(i * 3 + r) % 5]} /><circle cy={-42} r={28} fill="#E8B894" /><g transform={`translate(34 ${10 - up * 74})`}><rect x={-5} y={0} width={10} height={62} fill="#fff" /><circle r={30} fill={RC.verde} stroke="#fff" strokeWidth={5} /><path d="M-13 0 L-4 10 L14 -11" stroke="#fff" strokeWidth={7} fill="none" /></g></g>; }))}
+          {[0, 1, 2, 3, 4, 5].map((r) => <path key={r} d={`M${540 - 370 - r * 85} ${1420 + r * 105} A${370 + r * 85} ${230 + r * 42} 0 0 1 ${540 + 370 + r * 85} ${1420 + r * 105} L${540 + 370 + r * 85} 2000 L${540 - 370 - r * 85} 2000 Z`} fill={['#24439F', '#1F3C93', '#1B3587', '#172F7B', '#13286B', '#112460'][r]} stroke="#4F7BEA" strokeWidth={4} />)}
+          {[0, 1, 2, 3, 4, 5].flatMap((r) => Array.from({ length: 7 + r }).map((_, i) => { const n = 7 + r, a = Math.PI * (0.1 + 0.8 * i / (n - 1)); const x = 540 - Math.cos(a) * (370 + r * 85), y = 1420 + r * 105 - Math.sin(a) * (230 + r * 42); const up = entra(f + 24, fps, rnd(i + r * 9) * 26, 'leve'); return <g key={`${r}-${i}`} transform={`translate(${x} ${y + 45}) scale(${0.72 + r * 0.08})`}><path d="M-44 55 Q-42 -14 0 -14 Q42 -14 44 55Z" fill={['#2F6BFF', '#F2811D', '#7A4FD0', '#1E8E3E', '#9DB4FF'][(i * 3 + r) % 5]} /><circle cy={-42} r={28} fill="#E8B894" /><g transform={`translate(34 ${10 - up * 74})`}><rect x={-5} y={0} width={10} height={62} fill="#fff" /><circle r={30} fill={RC.verde} stroke="#fff" strokeWidth={5} /><path d="M-13 0 L-4 10 L14 -11" stroke="#fff" strokeWidth={7} fill="none" /></g></g>; }))}
           <g transform={`translate(${500} ${820 + zoom * 90}) scale(${1.62 + zoom * 0.25})`}><Despertador h={f * 1.1} m={f * 8} suena={ring} />{f > t && [-1, 1].map((k) => [0, 1].map((j) => <path key={`${k}${j}`} d={`M${k * (180 + j * 28)} -60 q ${k * 24} 55 0 110`} stroke={AMARILLO} strokeWidth={10} fill="none" strokeLinecap="round" opacity={(Math.floor(f / 6) + j) % 2 ? 1 : 0.25} />))}</g>
         </svg>
         <Pill t="Votado en 2019" c={AMARILLO} tc={RC.navy} s={48} style={{ position: 'absolute', left: 90, top: 1090, transform: `rotate(-5deg) scale(${1 - zoom * 0.15})` }} />
@@ -86,8 +86,9 @@ export const RefOrigen: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
       <svg width={1080} height={1920} style={LLENO}>
-        <g transform={`translate(${px} ${py}) scale(${k}) translate(${-cx} ${-cy})`}>{D.map((d, i) => { const a = d[3] === '276'; return <circle key={i} cx={d[0]} cy={d[1]} r={a ? 4.6 + on * 1.6 : 4.2} fill={a ? (on > 0.3 ? AMBAR : '#1C3488') : '#8FA2C4'} opacity={a ? 1 : 0.75} />; })}</g>
+        <g transform={`translate(${px} ${py}) scale(${k}) translate(${-cx} ${-cy})`}>{D.map((d, i) => { const a = d[3] === '276'; return <circle key={i} cx={d[0]} cy={d[1]} r={a ? 4.2 + on * 2 : 4.2} fill={a && on > 0.3 ? AMBAR : '#8FA2C4'} opacity={a ? 0.75 + on * 0.25 : 0.75} />; })}</g>
       </svg>
+      <AbsoluteFill style={{ background: `linear-gradient(${RC.claro} 24%, rgba(233,237,242,0) 31%)` }} />
       {Array.from({ length: 14 }).map((_, i) => { const u = ((f / 80 + i / 14) % 1); const a = rnd(i) * Math.PI * 2; return <div key={i} style={{ position: 'absolute', left: px - 45 + Math.cos(a) * u * 420, top: py - 30 + Math.sin(a) * u * 330 - Math.sin(u * Math.PI) * 90, transform: `scale(${Math.min(1, u * 5) * (1 - u * 0.5)}) rotate(${(rnd(i + 4) - 0.5) * 50}deg)`, opacity: 1 - u * u }}><Sobre w={96} c={AMARILLO} /></div>; })}
       <div style={{ position: 'absolute', left: 80, top: 1160, width: 760, background: '#fff', borderRadius: 28, padding: '24px 28px', boxShadow: '0 22px 44px rgba(20,30,60,.25)', fontFamily: UI }}>
         <div style={{ fontWeight: 900, fontSize: 40, color: RC.tinta, marginBottom: 14 }}>De cada 10 respuestas…</div>
@@ -101,8 +102,8 @@ export const RefOrigen: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
 // ── 4. El Parlamento arranca hojas del calendario hasta 2021 ────────────────────────────────────────
 export const RefFecha: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   const f = useCurrentFrame(); const t = beats.fecha ?? Math.round(dur * 0.65); const sh = shake(f, t, 4, 12, 14);
-  const hoja = (a: string, st: React.CSSProperties, marca = false) => <div style={{ position: 'absolute', left: 0, top: 70, width: 560, height: 470, background: '#fff', borderRadius: '0 0 22px 22px', textAlign: 'center', fontFamily: UI, boxShadow: '0 20px 40px rgba(0,0,0,.28)', ...st }}><div style={{ fontWeight: 800, fontSize: 40, color: '#6B7690', marginTop: 34 }}>{marca ? 'Último cambio' : 'octubre'}</div><div style={{ fontWeight: 900, fontSize: 206, lineHeight: 1.1, color: marca ? ROJO : RC.navy }}>{a}</div><div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 10, padding: '6px 44px' }}>{Array.from({ length: 14 }).map((_, i) => <div key={i} style={{ height: 24, borderRadius: 6, background: marca && i === 13 ? ROJO : '#DCE2EA' }} />)}</div></div>;
-  const caeH = (i: number) => tween(f, t - 34 + i * 16, t - 12 + i * 16, 0, 1, Easing.in(Easing.quad));
+  const hoja = (a: string, st: React.CSSProperties, marca = false) => <div style={{ position: 'absolute', left: 0, top: 70, width: 560, height: 470, background: '#fff', borderRadius: '0 0 22px 22px', textAlign: 'center', fontFamily: UI, boxShadow: '0 20px 40px rgba(0,0,0,.28)', ...st }}><div style={{ fontWeight: 800, fontSize: 40, color: '#6B7690', marginTop: 34 }}>{marca ? 'Último cambio' : a === '2018' ? 'La Comisión propone' : 'El Parlamento vota'}</div><div style={{ fontWeight: 900, fontSize: 206, lineHeight: 1.1, color: marca ? ROJO : RC.navy }}>{a}</div><div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 10, padding: '6px 44px' }}>{Array.from({ length: 14 }).map((_, i) => <div key={i} style={{ height: 24, borderRadius: 6, background: marca && i === 13 ? ROJO : '#DCE2EA' }} />)}</div></div>;
+  const ep = beats.ep ?? Math.round(dur * 0.4); const caeH = (i: number) => tween(f, (i ? t : ep) - 14, (i ? t : ep) + 8, 0, 1, Easing.in(Easing.quad));
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
@@ -110,10 +111,10 @@ export const RefFecha: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
         <svg width={1080} height={1920} style={LLENO}><g transform="translate(520 1390) scale(3.1)"><polygon points={[iso(-150, -130), iso(150, -130), iso(150, 130), iso(-150, 130)].map((q) => q.join(',')).join(' ')} fill="#2A4AB0" /><Caja x={-110} y={-100} w={210} d={60} h={52} c="#D8DCE3" ventanas={{ filas: 3, cols: 9, color: '#7FA6CF' }} /><Cilindro x={-10} y={10} r={56} h={112} c="#C9D6E8" franjas={6} /><Cilindro x={-10} y={10} z={112} r={40} h={14} c="#AFC0D6" /><Caja x={60} y={40} w={60} d={60} h={34} c="#E8E2D2" ventanas={{ filas: 2, cols: 3 }} /><Bandera x={110} y={-60} z={0} f={f} alto={80} /><Arbol x={-120} y={80} /><Arbol x={-85} y={110} s={0.8} /></g></svg>
         <div style={{ position: 'absolute', left: 190, top: 530, width: 560, height: 540, transform: `translate(${sh.x}px,${sh.y}px) rotate(-2deg)` }}>
           {hoja('2021', {}, true)}
-          {['2020', '2019'].map((a, k) => { const c = caeH(1 - k); return <React.Fragment key={a}>{c < 1 && hoja(a, { transformOrigin: '0% 0%', transform: `translate(${c * 520}px, ${c * 900}px) rotate(${c * 58}deg)`, opacity: 1 - c * 0.4 })}</React.Fragment>; })}
+          {['2019', '2018'].map((a, k) => { const c = caeH(1 - k); return <React.Fragment key={a}>{c < 1 && hoja(a, { transformOrigin: '0% 0%', transform: `translate(${c * 520}px, ${c * 900}px) rotate(${c * 58}deg)`, opacity: 1 - c * 0.4 })}</React.Fragment>; })}
           <div style={{ position: 'absolute', left: -10, top: 0, width: 580, height: 84, background: ROJO, borderRadius: '22px 22px 0 0', display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>{[0, 1, 2, 3].map((i) => <div key={i} style={{ width: 26, height: 70, marginTop: -58, borderRadius: 13, background: '#C9CED6', border: '4px solid #8A919C' }} />)}</div>
         </div>
-        <Pill t="Parlamento Europeo" c={RC.verde} s={38} style={{ position: 'absolute', left: 230, top: 1320, transform: `scale(${entra(f, fps, beats.ep ?? 10, 'golpe')})` }} />
+        <Pill t="Parlamento Europeo" c={RC.verde} s={38} style={{ position: 'absolute', left: 250, top: 1190, transform: `scale(${entra(f, fps, beats.ep ?? 10, 'golpe')})` }} />
       </CameraRig>
     </AbsoluteFill>
   );
@@ -133,8 +134,8 @@ export const RefSogatira: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
         <g transform={`translate(190 690) scale(${0.6 + v * 0.5})`}>{Array.from({ length: 12 }).map((_, i) => <rect key={i} x={-9} y={-150} width={18} height={44} rx={9} fill={AMBAR} transform={`rotate(${i * 30 + f / 2})`} />)}<circle r={88} fill="#FFB020" /></g>
         <g transform={`translate(800 700) scale(${0.6 + w * 0.5}) rotate(${f / 3})`}>{[0, 60, 120].map((a) => <g key={a} transform={`rotate(${a})`}><path d="M0 -120 V120 M-28 -92 L0 -64 L28 -92 M-28 92 L0 64 L28 92" stroke="#fff" strokeWidth={16} strokeLinecap="round" fill="none" /></g>)}</g>
         {Array.from({ length: 26 }).map((_, i) => <circle key={i} cx={590 + rnd(i) * 480} cy={560 + ((rnd(i + 8) * 1300 + f * (2 + rnd(i) * 2)) % 1330)} r={5 + rnd(i + 3) * 7} fill="#fff" opacity={w} />)}
-        <g transform="translate(90 1610)"><rect x={-7} y={-240} width={14} height={250} fill="#8A5A2B" /><path d="M-150 -220 Q0 -390 150 -220 Z" fill={ROJO} /><path d="M-55 -220 Q0 -390 55 -220 Z" fill="#fff" /></g>
-        <g transform="translate(930 1640)"><circle cy={-60} r={84} fill="#fff" stroke="#C9D8EE" strokeWidth={5} /><circle cy={-185} r={60} fill="#fff" stroke="#C9D8EE" strokeWidth={5} /><circle cx={-20} cy={-196} r={7} fill="#1C1F26" /><circle cx={16} cy={-196} r={7} fill="#1C1F26" /><path d="M-4 -182 L-54 -172 L-4 -168Z" fill="#F2811D" /><rect x={-42} y={-290} width={84} height={58} fill={RC.navy} /><rect x={-64} y={-240} width={128} height={14} fill={RC.navy} /></g>
+        <g transform="translate(250 1905) scale(.8)"><rect x={-7} y={-240} width={14} height={250} fill="#8A5A2B" /><path d="M-150 -220 Q0 -390 150 -220 Z" fill={ROJO} /><path d="M-55 -220 Q0 -390 55 -220 Z" fill="#fff" /></g>
+        <g transform="translate(930 1810)"><circle cy={-60} r={84} fill="#fff" stroke="#C9D8EE" strokeWidth={5} /><circle cy={-185} r={60} fill="#fff" stroke="#C9D8EE" strokeWidth={5} /><circle cx={-20} cy={-196} r={7} fill="#1C1F26" /><circle cx={16} cy={-196} r={7} fill="#1C1F26" /><path d="M-4 -182 L-54 -172 L-4 -168Z" fill="#F2811D" /><rect x={-42} y={-290} width={84} height={58} fill={RC.navy} /><rect x={-64} y={-240} width={128} height={14} fill={RC.navy} /></g>
         <g transform={`translate(${dx + sh.x} ${sh.y})`}>
           {[0, 1, 2].map((i) => <g key={'v' + i} transform={`translate(${70 + i * 118 - c * 50} 1370)`}><Persona c={['#F2811D', '#D6304A', '#1E8E3E'][i]} tira={-15 - c * 48} s={1.2} /></g>)}
           {[0, 1, 2].map((i) => <g key={'w' + i} transform={`translate(${715 + i * 118 + c * 50} 1370)`}><Persona c={['#1C3488', '#7A4FD0', '#2F6BFF'][i]} tira={15 + c * 48} s={1.2} /></g>)}
@@ -152,7 +153,7 @@ export const RefSogatira: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
 // ── 6. La mesa del estudio: la pila crece y el calendario llega a 2031 ──────────────────────────────
 export const RefEstudio: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   const f = useCurrentFrame(); const t = beats.calendario ?? Math.round(dur * 0.45), t31 = beats.fin ?? Math.round(dur * 0.8); const anios = [2027, 2028, 2029, 2030, 2031];
-  const tomos = ['Consulta · 2018', 'Propuesta · 2018', 'Voto del Parlamento · 2019', 'Prueba de dos años · 2025', 'Nuevo estudio · 2026'];
+  const tomos = ['Consulta · 2018', 'Propuesta · 2018', 'Voto del Parlamento · 2019', 'Prueba propuesta · 2025', 'Nuevo estudio · 2026'];
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
