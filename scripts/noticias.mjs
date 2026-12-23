@@ -60,6 +60,8 @@ function parseFeed(xml) {
     const when = tag(b, 'pubDate') || tag(b, 'dc:date') || tag(b, 'published') || tag(b, 'updated');
     const d = when ? new Date(when) : null;
     if (!title || !/^https?:\/\//.test(link)) continue;
+    // Auditoría 23-12: fuera el contenido patrocinado (Politico publica publirreportajes en su RSS)
+    if (/\/sponsored-content\/|\/partner-content\/|\bsponsored\b/i.test(link)) continue;
     items.push({ t: title.slice(0, 220), url: link.replace(/^http:\/\/curia/, 'https://curia'), date: d && !isNaN(d) ? d.toISOString() : null });
   }
   return items;
