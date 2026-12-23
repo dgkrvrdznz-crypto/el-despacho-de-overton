@@ -19,6 +19,8 @@ import { Marco } from '../../Reel';
 import { RefMapa, RefCiudad, RefExplosion, RefMovil, RefMesa, RefFiltros, RefEnlace, RefCierre } from '../scenes/RefScenes';
 import { RefBuscador, RefRecorte, RefViaje, RefSentencia, RefTijeras, RefBalanza } from '../scenes/RefGoogle';
 import { RefLeyes, RefCorona, RefMulta, RefUrna, RefPalomas, RefQuitar, RefSerie } from '../scenes/RefLeyes';
+import { RefPuente, RefCable, RefReclamacion, RefAnulado, RefEscudo, RefMotivos, RefMaletas, RefTercero } from '../scenes/RefSchrems';
+import { RefVotoHora, RefConsulta, RefOrigen, RefFecha, RefSogatira, RefEstudio } from '../scenes/RefReloj';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
 
@@ -33,6 +35,8 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_mapa: RefMapa, ref_ciudad: RefCiudad, ref_explosion: RefExplosion, ref_movil: RefMovil, ref_mesa: RefMesa, ref_filtros: RefFiltros, ref_enlace: RefEnlace, ref_cierre: RefCierre,
   ref_buscador: RefBuscador, ref_recorte: RefRecorte, ref_viaje: RefViaje, ref_sentencia: RefSentencia, ref_tijeras: RefTijeras, ref_balanza: RefBalanza,
   ref_leyes: RefLeyes, ref_corona: RefCorona, ref_multa: RefMulta, ref_urna: RefUrna, ref_palomas: RefPalomas, ref_quitar: RefQuitar, ref_serie: RefSerie,
+  ref_puente: RefPuente, ref_cable: RefCable, ref_reclamacion: RefReclamacion, ref_anulado: RefAnulado, ref_escudo: RefEscudo, ref_motivos: RefMotivos, ref_maletas: RefMaletas, ref_tercero: RefTercero,
+  ref_votohora: RefVotoHora, ref_consulta: RefConsulta, ref_origen: RefOrigen, ref_fecha: RefFecha, ref_sogatira: RefSogatira, ref_estudio: RefEstudio,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);
 const FONDO_PRESET: Record<string, Fondo> = { institutional_map: 'navy', postal_dossier: 'cream', geo_metrics: 'slate' };

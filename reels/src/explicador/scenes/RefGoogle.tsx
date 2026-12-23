@@ -89,7 +89,7 @@ const SEDES = [
   { x: 460, nombre: 'Audiencia Nacional', lugar: 'Madrid', tipo: 'audiencia' },
   { x: 1180, nombre: 'Tribunal de Justicia', lugar: 'Luxemburgo', tipo: 'tribunal' },
 ];
-const Sede: React.FC<{ tipo: string; f: number }> = ({ tipo, f }) => {
+export const Sede: React.FC<{ tipo: string; f: number }> = ({ tipo, f }) => {
   if (tipo === 'agencia') return <g><Caja x={-60} y={-50} w={120} d={100} h={120} c="#D8DCE3" ventanas={{ filas: 5, cols: 4, color: '#7FA6CF' }} /><Bandera x={40} y={-30} z={120} f={f} tipo="es" /></g>;
   if (tipo === 'audiencia') return <g><Caja x={-80} y={-60} w={160} d={120} h={40} c="#E8E2D2" ventanas={{ filas: 1, cols: 6 }} /><Caja x={-50} y={-40} w={100} d={80} h={130} c="#D9CDB4" ventanas={{ filas: 5, cols: 3, color: '#8A7550' }} /><Bandera x={0} y={40} z={40} f={f} tipo="es" /></g>;
   return <g><Caja x={-90} y={-60} w={180} d={120} h={40} c="#E8E2D2" ventanas={{ filas: 1, cols: 7 }} /><Caja x={-70} y={-40} w={50} d={50} h={190} c="#C8A85A" ventanas={{ filas: 9, cols: 2, color: '#7A6430' }} /><Caja x={20} y={-40} w={50} d={50} h={190} c="#C8A85A" ventanas={{ filas: 9, cols: 2, color: '#7A6430' }} /><Bandera x={0} y={50} z={40} f={f} /></g>;

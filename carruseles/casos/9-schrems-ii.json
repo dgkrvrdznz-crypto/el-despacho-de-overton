@@ -1,0 +1,49 @@
+{
+  "id": "9-schrems-ii",
+  "seccion": "Sentencia del TJUE",
+  "referencia": "Asunto C-311/18 · 16-07-2020",
+  "diapositivas": [
+    {
+      "tipo": "portada",
+      "titulo": "Dos acuerdos mandaban tus datos a Estados Unidos. Un usuario de Facebook los tumbó.",
+      "texto": "La historia de Schrems I y Schrems II, en ocho diapositivas."
+    },
+    {
+      "etiqueta": "El caso",
+      "titulo": "Un austriaco reclama en Irlanda",
+      "texto": "Max Schrems usaba Facebook desde 2008. Sus datos se enviaban, en todo o en parte, a servidores en Estados Unidos. Reclamó porque creía que allí no estaban bien protegidos frente a la vigilancia pública."
+    },
+    {
+      "etiqueta": "2015",
+      "titulo": "Cae «Puerto seguro»",
+      "texto": "Irlanda desestimó la reclamación. El Tribunal de Justicia declaró inválida la decisión de la Comisión que daba por buena la protección en Estados Unidos (C-362/14)."
+    },
+    {
+      "etiqueta": "2016",
+      "titulo": "Llega el «Escudo de la privacidad»",
+      "texto": "La Comisión aprobó una segunda decisión para sustituir a la primera. Schrems reformuló su reclamación y el asunto volvió a Luxemburgo."
+    },
+    {
+      "etiqueta": "2020",
+      "titulo": "Cae también el Escudo",
+      "texto": "Dos motivos: los programas de vigilancia no se limitaban a lo estrictamente necesario, y los europeos no tenían derechos exigibles ante los tribunales frente a las autoridades de Estados Unidos."
+    },
+    {
+      "etiqueta": "El matiz",
+      "titulo": "Tus datos sí pueden viajar",
+      "texto": "Las cláusulas contractuales tipo siguen siendo válidas. Pero la protección debe ser sustancialmente equivalente a la europea y, si no lo es, la autoridad debe suspender o prohibir el envío."
+    },
+    {
+      "etiqueta": "Hoy",
+      "titulo": "Un tercer marco, también recurrido",
+      "texto": "Desde julio de 2023 rige otra decisión. El Tribunal General la avaló en septiembre de 2025 (T-553/23). Hay recurso ante el Tribunal de Justicia (C-703/25 P)."
+    },
+    {
+      "tipo": "cierre",
+      "titulo": "¿Leíste dónde acaban tus datos antes de aceptar?",
+      "texto": "Análisis completo con fuentes: enlace en el perfil.",
+      "fuente": "TJ, 16-07-2020, Facebook Ireland y Schrems, C-311/18, ECLI:EU:C:2020:559"
+    }
+  ],
+  "pie": "Dos veces dijo la Comisión que tus datos estaban bien protegidos en Estados Unidos. Dos veces el Tribunal de Justicia de la UE anuló esa decisión, con el mismo reclamante. Qué pasó, por qué, y qué rige hoy.\n\nAnálisis completo con fuentes oficiales: enlace en el perfil.\n\n#DerechoEuropeo #TJUE #Schrems #ProtecciónDeDatos #EstudiantesDeDerecho"
+}

@@ -188,5 +188,331 @@
  "subtitulos": {
   "modo": "acumula"
  },
- "musica_vol": 0.18
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Dos acuerdos",
+   "tipo": "ref_puente",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cae": "los tumbó"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "cae",
+     "s": "golpes",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Max Schrems",
+   "tipo": "ref_cable",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "queja": "se quejó",
+    "espia": "del espionaje"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.3
+    },
+    {
+     "en": "queja",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "espia",
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "globo",
+     "candado",
+     "lupa",
+     "ojo"
+    ],
+    "notas": [
+     "Fotos",
+     "Mensajes",
+     "EE. UU."
+    ]
+   }
+  },
+  {
+   "en": "Irlanda le",
+   "tipo": "ref_reclamacion",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "no": "que no"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "Facebook",
+     "¿y mis datos?",
+     "Irlanda"
+    ]
+   }
+  },
+  {
+   "en": "Pero en",
+   "tipo": "ref_anulado",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "rompe": "primer acuerdo"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "rompe",
+     "s": "mazo",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "doc",
+     "globo"
+    ],
+    "notas": [
+     "C-362/14",
+     "2015"
+    ],
+    "datos": [
+     "C-362/14",
+     "06·10·2015"
+    ]
+   }
+  },
+  {
+   "en": "Bruselas aprobó",
+   "tipo": "ref_escudo",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "vuelve": "él volvió",
+    "cae": "cayó"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "vuelve",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "cae",
+     "s": "golpes",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "escudo",
+     "candado",
+     "globo",
+     "doc"
+    ],
+    "notas": [
+     "",
+     "Otra vez",
+     "Segundo"
+    ]
+   }
+  },
+  {
+   "en": "La vigilancia",
+   "tipo": "ref_motivos",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "mas": "más allá",
+    "juez": "y un europeo",
+    "puerta": "un juez"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "mas",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "puerta",
+     "s": "mazo",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "C-311/18",
+     "",
+     "16-07-2020"
+    ]
+   }
+  },
+  {
+   "en": "Ojo",
+   "tipo": "ref_maletas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "proteccion": "la protección"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "silbato",
+     "v": 0.2
+    },
+    {
+     "en": "proteccion",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "escudo",
+     "globo",
+     "candado",
+     "doc"
+    ],
+    "notas": [
+     "",
+     "",
+     "Equivalente"
+    ]
+   }
+  },
+  {
+   "en": "Hoy rige",
+   "tipo": "ref_tercero",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "recurso": "recurrido"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "recurso",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "reloj",
+     "doc"
+    ],
+    "datos": [
+     "C-703/25 P"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien acepta",
+    "perfil": "sin leer"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Schrems II: tus datos no viajan a cualquier país",
+    "sub": "Análisis · Asunto C-311/18"
+   }
+  },
+  {
+   "en": "Porque a veces",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Dos acuerdos mandaban tus datos a Estados Unidos. Un usuario de Facebook los tumbó.\n\nMax Schrems, austriaco, reclamó ante la autoridad irlandesa de protección de datos: sostenía que en Estados Unidos sus datos no estaban bien protegidos frente a la vigilancia pública. Se la desestimaron. El asunto llegó al Tribunal de Justicia de la UE.\n\n2015 (C-362/14): cae «Puerto seguro». 2020 (C-311/18): cae el «Escudo de la privacidad», porque los programas de vigilancia no se limitaban a lo estrictamente necesario y los europeos no tenían derechos exigibles ante los tribunales.\n\nOjo con dos matices. Lo que se anuló fueron las decisiones con las que la Comisión daba por buena la protección de esos marcos. Y las transferencias no están prohibidas: las cláusulas tipo siguen siendo válidas, si la protección es sustancialmente equivalente a la europea.\n\nDesde 2023 rige un tercer marco. El Tribunal General lo avaló en septiembre de 2025 (T-553/23) y hay recurso ante el Tribunal de Justicia (C-703/25 P).\n\nFuentes: comunicados 117/15, 91/20 y 106/25 del TJUE. Análisis completo en la web.\n\nMándaselo a quien acepta todo sin leer.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Schrems #ProtecciónDeDatos #Privacidad #RGPD"
 }

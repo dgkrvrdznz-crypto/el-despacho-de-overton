@@ -33,6 +33,7 @@ def main(cid):
         mejor = None
         for j in range(min(len(ps), i + 9), i, -1):  # el tramo más largo que se convierte en UNA cifra
             txt = ' '.join(p['w'] for p in ps[i:j])
+            if j - i == 1 and re.fullmatch(r'(primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim)[oa]?s?', W[i]): continue  # los ordinales sueltos se quedan en letra
             out = alpha2digit(txt, 'es')
             if j - i > 1 and re.fullmatch(r'[¿¡]?\d[\d.,]*[.,:;!?]?', out):
                 mejor = (j, out); break
