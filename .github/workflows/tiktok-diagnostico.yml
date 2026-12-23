@@ -1,0 +1,23 @@
+name: TikTok · diagnóstico de Buffer
+# Comprueba la clave BUFFER_TOKEN, lista los canales y lee el esquema de createPost. No publica nada.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/tiktok-diagnostico.yml']
+permissions: { contents: read }
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ secrets.BUFFER_TOKEN }}" }
+        run: |
+          set -u
+          [ -z "$T" ] && { echo "FALTA BUFFER_TOKEN"; exit 1; }
+          q() { curl -s https://api.buffer.com -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d "$1"; echo; }
+          echo "== organizaciones"; ORG=$(q '{"query":"{ account { organizations { id name } } }"}'); echo "$ORG"
+          OID=$(echo "$ORG" | jq -r '.data.account.organizations[0].id')
+          echo "== canales"; q "{\"query\":\"{ channels(input:{organizationId:\\\"$OID\\\"}) { id service name displayName type isDisconnected } }\"}"
+          for TY in CreatePostInput AssetsInput VideoAssetInput PostInputMetaData TikTokPostMetadataInput SchedulingType ShareMode; do
+            echo "== $TY"; q "{\"query\":\"{ __type(name:\\\"$TY\\\") { kind inputFields { name type { name kind ofType { name kind } } } enumValues { name } } }\"}"
+          done
+          echo "== tipos con TikTok o Video"; q '{"query":"{ __schema { types { name } } }"}' | jq -r '.data.__schema.types[].name' | grep -Ei 'tiktok|video|asset|metadata|share|schedul' || true
