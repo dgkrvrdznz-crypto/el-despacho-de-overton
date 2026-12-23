@@ -1,0 +1,192 @@
+{
+ "id": "23-schrems-ii",
+ "formato": "explicador",
+ "tipo": "analisis",
+ "analisis": "9-schrems-ii",
+ "estetica": "explicador",
+ "gancho_pantalla": "2 acuerdos · 1 usuario",
+ "ficha": {
+  "fuentes": [
+   "TJ, 16-07-2020, Facebook Ireland y Schrems, C-311/18, ECLI:EU:C:2020:559 (comunicado 91/20)",
+   "TJ, 06-10-2015, Schrems, C-362/14 (comunicado 117/15)",
+   "TG, 03-09-2025, Latombe/Comisión, T-553/23 (comunicado 106/25)",
+   "Análisis 9-schrems-ii de la web"
+  ],
+  "afirmaciones": [
+   [
+    "Dos decisiones que permitían enviar datos a EE. UU. (Puerto seguro y Escudo de la privacidad) fueron declaradas inválidas",
+    "Comunicados 117/15, 91/20 y 106/25",
+    "confirmada",
+    "«acuerdos» es simplificación: jurídicamente son decisiones de adecuación de la Comisión; el pie lo aclara"
+   ],
+   [
+    "Schrems es austriaco y usuario de Facebook desde 2008; sus datos se transferían a servidores en EE. UU.",
+    "Comunicado 91/20",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Alegó que el Derecho y las prácticas de EE. UU. no protegían lo suficiente frente al acceso de las autoridades públicas",
+    "Comunicados 117/15 y 91/20",
+    "confirmada",
+    "atribuir: «se quejó de que»"
+   ],
+   [
+    "La autoridad irlandesa desestimó la reclamación",
+    "Comunicados 117/15 y 91/20",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El 06-10-2015 el TJ declaró inválida la decisión de Puerto seguro",
+    "Comunicado 117/15",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "La Comisión adoptó el Escudo de la privacidad en 2016",
+    "Comunicado 91/20 (Decisión 2016/1250)",
+    "confirmada",
+    "«Bruselas aprobó»"
+   ],
+   [
+    "El 16-07-2020 cayó el Escudo: programas no limitados a lo estrictamente necesario y sin derechos exigibles ante los tribunales",
+    "Comunicado 91/20",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Las cláusulas tipo siguen siendo válidas; la protección debe ser sustancialmente equivalente",
+    "Comunicado 91/20",
+    "confirmada",
+    "«la protección tiene que viajar con ellos»"
+   ],
+   [
+    "Rige un tercer marco desde el 10-07-2023; el Tribunal General lo avaló el 03-09-2025",
+    "Comunicado 106/25",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El recurso de casación (C-703/25 P) sigue pendiente",
+    "Captain Compliance, 20-11-2026 (secundaria): sin vista ni conclusiones anunciadas; la web de CURIA no es accesible desde aquí",
+    "confirmada por fuente secundaria",
+    "«también está recurrido»"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, seguro, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Dos acuerdos mandaban tus datos a Estados Unidos.",
+    "pausa": 0.2,
+    "vel": 1.1
+   },
+   {
+    "t": "Un usuario de Facebook los tumbó.",
+    "pausa": 0.35,
+    "vel": 1.06
+   },
+   {
+    "t": "Max Schrems, austriaco, se quejó de que allí sus datos no estaban a salvo del espionaje.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Irlanda le dijo que no.",
+    "pausa": 0.3,
+    "vel": 1.06
+   },
+   {
+    "t": "Pero en dos mil quince, el Tribunal de Justicia le dio la razón: ‖ primer acuerdo, fuera.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Bruselas aprobó otro, el Escudo de la privacidad.",
+    "pausa": 0.25,
+    "vel": 1.1
+   },
+   {
+    "t": "Y él volvió.",
+    "pausa": 0.3,
+    "vel": 1.05
+   },
+   {
+    "t": "En dos mil veinte cayó también el segundo.",
+    "pausa": 0.35,
+    "vel": 1.08
+   },
+   {
+    "t": "La vigilancia iba más allá de lo necesario, y un europeo no podía defenderse ante un juez.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Ojo: tus datos sí pueden viajar.",
+    "pausa": 0.2,
+    "vel": 1.08
+   },
+   {
+    "t": "Pero la protección tiene que viajar con ellos.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Hoy rige un tercer acuerdo.",
+    "pausa": 0.2,
+    "vel": 1.1
+   },
+   {
+    "t": "Y también está recurrido.",
+    "pausa": 0.35,
+    "vel": 1.06
+   },
+   {
+    "t": "Mándaselo a quien acepta todo sin leer.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Porque a veces basta un solo usuario.",
+    "pausa": 0,
+    "vel": 1.05
+   }
+  ],
+  "texto": "Dos acuerdos mandaban tus datos a Estados Unidos. Un usuario de Facebook los tumbó. Max Schrems, austriaco, se quejó de que allí sus datos no estaban a salvo del espionaje. Irlanda le dijo que no. Pero en dos mil quince, el Tribunal de Justicia le dio la razón: primer acuerdo, fuera. Bruselas aprobó otro, el Escudo de la privacidad. Y él volvió. En dos mil veinte cayó también el segundo. La vigilancia iba más allá de lo necesario, y un europeo no podía defenderse ante un juez. Ojo: tus datos sí pueden viajar. Pero la protección tiene que viajar con ellos. Hoy rige un tercer acuerdo. Y también está recurrido. Mándaselo a quien acepta todo sin leer. Porque a veces basta un solo usuario."
+ },
+ "resaltar": [
+  "Dos acuerdos",
+  "Estados Unidos",
+  "los tumbó",
+  "espionaje",
+  "que no",
+  "fuera",
+  "Escudo de la privacidad",
+  "volvió",
+  "el segundo",
+  "un juez",
+  "viajar con ellos",
+  "tercer acuerdo",
+  "recurrido",
+  "Mándaselo",
+  "un solo usuario"
+ ],
+ "banda": {
+  "giro": "Pero en dos mil",
+  "golpes": [
+   "Y él volvió",
+   "Ojo"
+  ],
+  "bpm": 112,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18
+}
