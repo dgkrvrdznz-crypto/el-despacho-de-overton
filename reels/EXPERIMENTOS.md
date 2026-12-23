@@ -1,6 +1,17 @@
 # Experimentos A/B de los Reels (skill /marketing-skills:ab-testing)
 
-Una variable por vídeo. Resultados orientativos mientras el volumen sea bajo. Sin permiso de estadísticas de Meta todavía: se mide al llegar.
+Una variable por vídeo. Resultados orientativos mientras el volumen sea bajo. Estadísticas de Meta disponibles desde el 23-12-2026.
+
+## Primeros datos reales (16 al 23-12-2026; leer antes de elegir tema y gancho)
+
+Los pasa el hilo de crecimiento desde las estadísticas de Meta. Son indicios, no pruebas: el 16 y el 17 tuvieron el empujón de cuenta nueva y los Reels del 22 y 23 llevan muy poco tiempo publicados.
+
+- Mejores (visitas): Bosman 1.917 (25,2 s de visionado medio, 4 envíos), Costa 1.716 (21,2 s), Consejo Europeo 1.597, Sánchez en Europa 1.444. Peores: BCE 158, Superliga 150, Sájarov 145, Google Spain 124 (1 día), Schrems II 88 (mismo día). Leyes raras de España: 311 en 1 día (14,6 s).
+- Tema: mejor una persona concreta que desafía a alguien y cambia algo, o política con nombres propios (siempre neutral). Evitar la noticia institucional sin protagonista; si no hay otra, abrir con una persona.
+- Gancho: los que ganan retienen 18-25 s de media; los que pierden, 5-8 s.
+- Cierre: casi nadie envía los vídeos. Probar «mándaselo a quien…» con alguien concreto.
+- Los aniversarios no han funcionado como gancho.
+- El orden de la cola lo decide Bitan en el gestor: estos datos sirven para el guion y para elegir la noticia de las 19:00, no para saltarse su orden.
 
 | Vídeo | Hipótesis | Variable | Métrica principal | Secundarias / control | Resultado | Decisión |
 |---|---|---|---|---|---|---|
