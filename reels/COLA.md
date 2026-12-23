@@ -1,4 +1,4 @@
-> **YA NO MANDA (23-12-2026).** La planificación vigente está en el gestor de Bitan: https://eldespachodeoverton.es/gestor-reels/ (tabla `reels_plan` de Supabase; reglas en `reels/GESTOR.md`). Este archivo queda como histórico: no usarlo para decidir qué toca.
+> **YA NO MANDA (23-12-2026).** La planificación vigente está en el gestor de Bitan, el artifact «Planificación de Reels» dentro de Claude: https://claude.ai/artifact/7jHS4HvHNb9JUUrCDsFHhX (reglas en project-files, `videos/GESTOR-reels.md`). Este archivo queda como histórico: no usarlo para decidir qué toca.
 
 # Cola de Reels diarios (desde el 18-12-2026)
 
