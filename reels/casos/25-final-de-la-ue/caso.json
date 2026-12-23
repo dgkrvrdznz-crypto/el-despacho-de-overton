@@ -177,9 +177,10 @@
  "banda": {
   "giro": "Pero se puede",
   "golpes": [
-   "Uno",
-   "Dos",
-   "Tres"
+   "Uno que",
+   "Dos que",
+   "Tres que",
+   "Basta un"
   ],
   "bpm": 108,
   "tono": "re",

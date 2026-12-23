@@ -6,7 +6,8 @@ export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | '
   | 'ref_buscador' | 'ref_recorte' | 'ref_viaje' | 'ref_sentencia' | 'ref_tijeras' | 'ref_balanza'
   | 'ref_leyes' | 'ref_corona' | 'ref_multa' | 'ref_urna' | 'ref_palomas' | 'ref_quitar' | 'ref_serie'
   | 'ref_puente' | 'ref_cable' | 'ref_reclamacion' | 'ref_anulado' | 'ref_escudo' | 'ref_motivos' | 'ref_maletas' | 'ref_tercero'
-  | 'ref_votohora' | 'ref_consulta' | 'ref_origen' | 'ref_fecha' | 'ref_sogatira' | 'ref_estudio';
+  | 'ref_votohora' | 'ref_consulta' | 'ref_origen' | 'ref_fecha' | 'ref_sogatira' | 'ref_estudio'
+  | 'ref_apagado' | 'ref_caduca' | 'ref_salida' | 'ref_engranajes' | 'ref_vetos' | 'ref_veintisiete' | 'ref_sietediez';
 export type Transicion = 'corte' | 'barrido' | 'zoom';
 
 export type Camara = { t: number; x?: number; y?: number; scale?: number; rot?: number; tiltX?: number; tiltY?: number };
