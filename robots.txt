@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /gestor-reels/
 
 Sitemap: https://eldespachodeoverton.es/sitemap.xml
