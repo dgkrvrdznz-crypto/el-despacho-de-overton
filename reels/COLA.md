@@ -1,3 +1,5 @@
+> **YA NO MANDA (23-12-2026).** La planificación vigente está en el gestor de Bitan: https://eldespachodeoverton.es/gestor-reels/ (tabla `reels_plan` de Supabase; reglas en `reels/GESTOR.md`). Este archivo queda como histórico: no usarlo para decidir qué toca.
+
 # Cola de Reels diarios (desde el 18-12-2026)
 
 La tarea diaria (10:17 Madrid) toma el tema del día. Si su fila dice PREPARADO, el vídeo ya está hecho y auditado (reels/publicar/<id>.mp4 y project-files/videos/): solo se comprueba que la fuente no ha cambiado y que supera el control, y se publica. Si no, lo produce, lo audita y lo publica hacia las 12:00 si supera el control. Alterna noticia (fuente oficial de noticias.json) y análisis de la web. Cada idea de gancho es solo un punto de partida: la fase 4 genera 5-8 y puntúa. Todo dato se comprueba en la fuente oficial antes de usarlo.
