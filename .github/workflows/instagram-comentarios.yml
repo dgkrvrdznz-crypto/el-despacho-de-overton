@@ -12,6 +12,7 @@ on:
     branches: ['claude/**']
     paths:
       - 'redes/respuestas/*.json'
+      - 'redes/peticion.txt'   # Claude lo cambia para pedir una lectura sin esperar al horario
       - 'scripts/instagram-comentarios.mjs'
       - '.github/workflows/instagram-comentarios.yml'
 
