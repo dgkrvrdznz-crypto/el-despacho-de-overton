@@ -1,0 +1,17 @@
+{
+  "id": "92-muestras-voz",
+  "tipo": "noticia",
+  "_nota": "Fragmento fijo para comparar voces (Bitan, 23-12-2026). Mismo texto y velocidad para todas. Lo lee .github/workflows/reel-voz-muestras.yml.",
+  "ficha": {"fuente": "TJUE, sentencia de 13-05-2014, C-131/12 Google Spain y Google (Costeja González)"},
+  "voz": {
+    "modo": "continuo",
+    "velocidad": 1.15,
+    "frases": [
+      {"t": "¿Y si Google tuviera que olvidarte?", "pausa": 0.35, "vel": 1.15},
+      {"t": "En 2014, un abogado español, Mario Costeja, se enfrentó a Google, y el caso llegó al Tribunal de Justicia de la Unión Europea.", "pausa": 0.3, "vel": 1.15},
+      {"t": "Y ganó.", "pausa": 0.4, "vel": 1.1},
+      {"t": "Desde entonces puedes pedir a los buscadores que dejen de mostrar enlaces con datos tuyos antiguos o irrelevantes.", "pausa": 0.3, "vel": 1.15},
+      {"t": "Se llama derecho al olvido. ‖ Y empezó en España.", "pausa": 0.3, "vel": 1.12}
+    ]
+  }
+}

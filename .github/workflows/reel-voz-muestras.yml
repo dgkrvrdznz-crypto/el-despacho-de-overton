@@ -1,0 +1,38 @@
+name: Muestras de voces (comparación)
+
+# Locuta el mismo fragmento (reels/muestras-voz/caso.json) con todas las voces masculinas de Chirp 3 HD en español
+# (tramo gratis) para compararlas con Fenrir. Solo lectura: deja el audio como artefacto, no escribe en el repo.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/muestras-voz/**', '.github/workflows/reel-voz-muestras.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        voz: [Fenrir, Achird, Algenib, Algieba, Alnilam, Charon, Enceladus, Iapetus, Orus, Puck, Rasalgethi, Sadachbia, Sadaltager, Schedar, Umbriel, Zubenelgenubi]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q faster-whisper num2words
+      - name: Locutar y comprobar pronunciación
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: |
+          cd reels
+          mkdir -p casos/92-muestras-voz && cp muestras-voz/caso.json casos/92-muestras-voz/
+          python3 pipeline/voz.py 92-muestras-voz --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+          mkdir -p ../salida && cp public/92-muestras-voz/voz.wav public/92-muestras-voz/informe-voz.txt ../salida/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muestra-${{ matrix.voz }}
+          path: salida/
