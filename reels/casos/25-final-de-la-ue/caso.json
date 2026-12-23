@@ -1,0 +1,500 @@
+{
+ "id": "25-final-de-la-ue",
+ "formato": "explicador",
+ "tipo": "encargo",
+ "estetica": "explicador",
+ "_nota": "ENCARGO de Bitan del 23-12-2026: NO publicar sin su sí explícito. Gestor: r22.",
+ "gancho_pantalla": "La UE no se puede apagar",
+ "ficha": {
+  "fuentes": [
+   "Tratado de la Unión Europea, arts. 50 y 53",
+   "Tribunal de Justicia, C-448/23, 18-12-2025, comunicado 157/25",
+   "EU Veto Tracker (Michal Ovádek, University College London)",
+   "TFUE, art. 312.2",
+   "Parlamento Europeo, EPRS PE 799.336, diciembre 2026",
+   "Consejo Europeo, declaración del 10-12-2026",
+   "Eurobarómetro estándar 106, otoño 2026"
+  ],
+  "afirmaciones": [
+   [
+    "El Tratado no caduca",
+    "TUE art. 53: «por un período de tiempo ilimitado»",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Cualquier país puede salir",
+    "TUE art. 50.1",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Reino Unido salió",
+    "31-01-2020",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Constitucional polaco, 2021",
+    "CP 157/25: sentencias de 14-07 y 07-10-2021 declararon incompatibles con su Constitución determinadas disposiciones de los Tratados tal como las interpreta el TJUE",
+    "confirmada",
+    "el matiz «tal como las interpreta» va en el pie"
+   ],
+   [
+    "El TJUE condenó a Polonia",
+    "C-448/23, 18-12-2025",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "48 vetos desde 2011",
+    "EU Veto Tracker: 48 vetos de 15 Estados desde el 24-06-2011",
+    "confirmada (recuento académico)",
+    "«contados»; atribuir en pantalla y en el pie"
+   ],
+   [
+    "El presupuesto exige unanimidad",
+    "TFUE art. 312.2",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Sin acuerdo; se retoma en enero",
+    "EPRS dic. 2026; Consejo Europeo 10-12-2026",
+    "confirmada",
+    "revisar si se publica después de enero"
+   ],
+   [
+    "Siete de cada diez dicen que su país se ha beneficiado",
+    "Eurobarómetro 106",
+    "confirmada",
+    "«dicen»: es opinión"
+   ],
+   [
+    "«Los riesgos reales son tres»",
+    "Selección editorial",
+    "interpretación",
+    "decir en el pie que la selección es nuestra"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Intriga, seguro, ritmo vivo, sin dramatismo.",
+  "frases": [
+   {
+    "t": "Nadie te cuenta que la Unión Europea no tiene botón de apagado.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Su Tratado no caduca nunca.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Pero se puede romper. ‖ Y los riesgos reales son tres.",
+    "pausa": 0.4,
+    "vel": 1.08
+   },
+   {
+    "t": "Uno: ‖ que se vayan.",
+    "pausa": 0.25,
+    "vel": 1.05
+   },
+   {
+    "t": "Cualquier país puede salir. El Reino Unido ya lo hizo.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos: ‖ que dejen de obedecer.",
+    "pausa": 0.25,
+    "vel": 1.05
+   },
+   {
+    "t": "En dos mil veintiuno, el Constitucional polaco dijo que partes del Tratado chocaban con su Constitución.",
+    "pausa": 0.25,
+    "vel": 1.14
+   },
+   {
+    "t": "El Tribunal de Justicia condenó a Polonia.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Tres: ‖ que no puedan decidir.",
+    "pausa": 0.25,
+    "vel": 1.05
+   },
+   {
+    "t": "Cuarenta y ocho vetos contados desde dos mil once.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Y el próximo presupuesto necesita veintisiete síes. ‖ Basta un no.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Pero ojo: siete de cada diez europeos dicen que su país ha salido ganando.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Cuál la rompería antes? ‖ ¿Uno, dos o tres?",
+    "pausa": 0.35,
+    "vel": 1.06
+   },
+   {
+    "t": "Porque botón de apagado no tiene. ‖ Pero se puede romper.",
+    "pausa": 0,
+    "vel": 1.05
+   }
+  ],
+  "texto": "Nadie te cuenta que la Unión Europea no tiene botón de apagado. Su Tratado no caduca nunca. Pero se puede romper. Y los riesgos reales son tres. Uno: que se vayan. Cualquier país puede salir. El Reino Unido ya lo hizo. Dos: que dejen de obedecer. En dos mil veintiuno, el Constitucional polaco dijo que partes del Tratado chocaban con su Constitución. El Tribunal de Justicia condenó a Polonia. Tres: que no puedan decidir. Cuarenta y ocho vetos contados desde dos mil once. Y el próximo presupuesto necesita veintisiete síes. Basta un no. Pero ojo: siete de cada diez europeos dicen que su país ha salido ganando. ¿Cuál la rompería antes? ¿Uno, dos o tres? Porque botón de apagado no tiene. Pero se puede romper."
+ },
+ "resaltar": [
+  "botón de apagado",
+  "no caduca nunca",
+  "romper",
+  "son tres",
+  "que se vayan",
+  "Reino Unido",
+  "dejen de obedecer",
+  "chocaban",
+  "condenó",
+  "no puedan decidir",
+  "vetos",
+  "veintisiete síes",
+  "un no",
+  "siete de cada diez",
+  "ganando",
+  "Uno, dos o tres"
+ ],
+ "banda": {
+  "giro": "Pero se puede",
+  "golpes": [
+   "Uno",
+   "Dos",
+   "Tres"
+  ],
+  "bpm": 108,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Nadie te",
+   "tipo": "ref_apagado",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "tapa": "no tiene"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "tapa",
+     "s": "corte",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "candado"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Su Tratado",
+   "tipo": "ref_caduca",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "nunca": "nunca",
+    "romper": "romper",
+    "tres": "son tres"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "nunca",
+     "s": "sello",
+     "v": 0.45
+    },
+    {
+     "en": "romper",
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "tres",
+     "s": "piezas",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Uno",
+   "tipo": "ref_salida",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "puerta": "Cualquier",
+    "uk": "Reino Unido"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "puerta",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "uk",
+     "s": "whoosh",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "doc",
+     "globo",
+     "ojo",
+     "reloj"
+    ],
+    "notas": [
+     "art. 50",
+     "2020",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Dos",
+   "tipo": "ref_engranajes",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "polonia": "el Constitucional",
+    "choca": "chocaban",
+    "mazo": "condenó"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "polonia",
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "choca",
+     "s": "corte",
+     "v": 0.5
+    },
+    {
+     "en": "mazo",
+     "s": "mazo",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Tres",
+   "tipo": "ref_vetos",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "vetos": "Cuarenta y ocho"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "vetos",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y el próximo",
+   "tipo": "ref_veintisiete",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "sies": "veintisiete",
+    "no": "Basta un"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "sies",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "candado",
+     "doc",
+     "reloj",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero ojo",
+   "tipo": "ref_sietediez",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "siete": "siete de",
+    "gana": "ganando"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "silbato",
+     "v": 0.2
+    },
+    {
+     "en": "siete",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "gana",
+     "s": "golpes",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "globo"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Cuál la",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "antes",
+    "perfil": "dos o"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "How Europe Survives: por qué la UE sigue en pie",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Porque botón",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Nadie te cuenta que la Unión Europea no tiene botón de apagado. El artículo 53 de su Tratado dice que se firmó «por un período de tiempo ilimitado». Pero se puede romper.\n\nTres riesgos reales, con datos (la selección es nuestra):\n\n1. Que se vayan. El artículo 50 deja salir a cualquier país. El Reino Unido salió en 2020.\n\n2. Que dejen de obedecer. En 2021 el Tribunal Constitucional polaco declaró incompatibles con su Constitución partes de los Tratados, tal como las interpreta el Tribunal de Justicia. En diciembre de 2025 el Tribunal de Justicia condenó a Polonia (C-448/23).\n\n3. Que no puedan decidir. El EU Veto Tracker, del investigador Michal Ovádek (University College London), cuenta 48 vetos de 15 países desde junio de 2011. El presupuesto 2028-2034 necesita unanimidad: los líderes no lo cerraron en noviembre y volverán a intentarlo en enero.\n\nLa otra cara: siete de cada diez europeos dicen que su país se ha beneficiado de estar en la UE (Eurobarómetro, otoño de 2026).\n\n¿Cuál la rompería antes: 1, 2 o 3? Dilo en comentarios.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Europa #Brexit #TribunalDeJusticia #DerechoUE"
+}
