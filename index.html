@@ -5095,6 +5095,8 @@ async function loadGlossary(){
     return;
   }
   GLOSSARY=(data||[]).filter(g=>!GLOSSARY_HIDDEN.has(Number(g.id)));
+  // Auditoría 23-12: fichas estáticas por término (scripts/build-glosario.mjs → /glosario/terminos.json, id → slug)
+  if(!window.GLOS_SLUGS) fetch('/glosario/terminos.json').then(r=>r.ok?r.json():{}).then(m=>{window.GLOS_SLUGS=m||{};if(!document.getElementById('view-glosario')?.classList.contains('hide')) renderGlossary();}).catch(()=>{window.GLOS_SLUGS={};});
   // Siempre re-render si la vista está activa
   if(!document.getElementById('view-glosario')?.classList.contains('hide')) renderGlossary();
 }
@@ -5140,6 +5142,7 @@ function renderGlossary(){
     container.innerHTML=`<div class="glos-empty">${msg}</div>`;
     return;
   }
+  const glosFicha=g=>(window.OVERTON_LANG!=='en'&&window.GLOS_SLUGS&&window.GLOS_SLUGS[g.id])?`<div class="glos-src-row"><a href="/glosario/${window.GLOS_SLUGS[g.id]}/">Ficha completa del término →</a></div>`:'';
   container.innerHTML=filtered.map(g=>{
     const sid='gc-'+String(g.id);
     const hasExtra=!!(g.simple_explanation||g.practical_example||g.why_it_matters);
@@ -5155,6 +5158,7 @@ function renderGlossary(){
           ${window.IDT?IDT.concepto(g.term):''}
           <p class="glos-def">${esc(g.definition||'')}</p>
           ${srcUrl?`<div class="glos-src-row">Fuente: <a href="${srcUrl}" target="_blank" rel="noopener">${esc(g.source)}</a></div>`:''}
+          ${glosFicha(g)}
         </div>
       </div>`;
     }
@@ -5174,6 +5178,7 @@ function renderGlossary(){
           ${g.why_it_matters?`<div class="glos-block"><div class="glos-block-lbl">Por qué importa</div><div class="glos-block-txt">${esc(g.why_it_matters)}</div></div>`:''}
         </div>
         ${srcUrl?`<div class="glos-src-row">Fuente: <a href="${srcUrl}" target="_blank" rel="noopener">${esc(g.source)}</a></div>`:''}
+        ${glosFicha(g)}
       </div>
     </div>`;
   }).join('');
