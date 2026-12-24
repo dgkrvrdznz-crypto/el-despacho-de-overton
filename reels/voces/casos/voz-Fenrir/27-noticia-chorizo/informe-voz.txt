@@ -1,0 +1,4 @@
+Duración: 45.1 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 131 · diferencias detectadas: 2
+  guion «Reggiano.» → se oye «rellano.»
+  guion «Cantimpalos.» → se oye «cantinpalos.»
