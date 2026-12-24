@@ -1,0 +1,53 @@
+name: Muestra de voz con Gemini (comparación)
+
+# Locuta el fragmento de reels/muestras-voz/caso.json con Gemini TTS (API de AI Studio, secreto GEMINI_API_KEY)
+# para compararlo con las voces de Chirp 3 HD. Guarda el audio en reels/voces/muestras/ de la misma rama de trabajo
+# claude/… (mismo mecanismo que reel-voz.yml, autorizado por Bitan el 16-12-2026). Nunca escribe en main.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/muestras-voz/gemini.txt', 'reels/pipeline/voz_gemini_api.py', '.github/workflows/reel-voz-gemini-muestra.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Locutar con Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cd reels
+          if [ -z "$GEMINI_API_KEY" ]; then echo "Aún no hay secreto GEMINI_API_KEY: no se hace nada."; exit 0; fi
+          mkdir -p ../salida
+          while read -r VOZ MODELO; do
+            [ -z "$VOZ" ] && continue
+            python3 pipeline/voz_gemini_api.py muestras-voz "../salida/Gemini-$VOZ-$MODELO.wav" --voz "$VOZ" --modelo "$MODELO" || echo "Falló $VOZ $MODELO"
+          done < <(grep -v '^#' muestras-voz/gemini.txt)
+      - uses: actions/upload-artifact@v4
+        with: { name: muestra-gemini, path: salida/, if-no-files-found: ignore }
+
+  guardar:
+    needs: voz
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: reels/voces/muestras }
+      - name: Guardar en la rama de trabajo
+        run: |
+          [ -d reels/voces/muestras/muestra-gemini ] || { echo "Sin audio que guardar"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reels/voces/muestras/muestra-gemini
+          git commit -qm "Muestra de voz con Gemini (ejecución ${{ github.run_id }})"
+          git pull --rebase -X theirs -q origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

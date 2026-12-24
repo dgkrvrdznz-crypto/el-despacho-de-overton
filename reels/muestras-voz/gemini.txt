@@ -1,0 +1,3 @@
+# voz modelo (una por línea). Cambiar este archivo relanza la muestra.
+Rasalgethi gemini-3.8-flash-tts
+Orus gemini-3.8-flash-tts
