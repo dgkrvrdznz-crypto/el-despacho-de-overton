@@ -4,7 +4,7 @@
  "tipo": "noticia",
  "estetica": "explicador",
  "_nota": "Segundo Reel del 24-12-2026 (19:00), noticia de la web (Euractiv, 22-12). Automático si supera el control.",
- "gancho_pantalla": "Una ley sobre tu chorizo",
+ "gancho_pantalla": "Tu chorizo, en una ley de Trump",
  "ficha": {
   "fuentes": [
    "Farm, Food, and National Security Act of 2026 (H.R. 11270), sección 3202",
@@ -79,9 +79,9 @@
   "instrucciones": "Cercano, divertido, ritmo vivo.",
   "frases": [
    {
-    "t": "Trump ha firmado una ley que habla de tu chorizo.",
+    "t": "Antes de cortar el chorizo esta noche: ‖ Trump lo acaba de meter en una ley.",
     "pausa": 0.35,
-    "vel": 1.1
+    "vel": 1.12
    },
    {
     "t": "Chorizo, feta, parmesano, mortadella. ‖ Más de cincuenta nombres.",
@@ -134,15 +134,17 @@
     "vel": 1.08
    },
    {
-    "t": "Y que mire el apellido ‖ del chorizo.",
+    "t": "Y que mire el apellido ‖ antes de cortar el chorizo.",
     "pausa": 0,
     "vel": 1.04
    }
   ],
-  "texto": "Trump ha firmado una ley que habla de tu chorizo. Chorizo, feta, parmesano, mortadella. Más de cincuenta nombres. Quiere que las empresas de Estados Unidos los vendan por el mundo, y que nadie se lo prohíba. Pero en la Unión Europea, feta solo es la griega. Y en dos mil ocho, el Tribunal de Justicia dijo que «parmesan» evoca al auténtico: el Parmigiano Reggiano. ¿Y el chorizo? Ojo: la palabra sola es libre. Lo protegido es el apellido. Como Cantimpalos. Dentro de Europa, no cambia nada. La pelea está fuera: en cada tratado comercial que firme Estados Unidos. Bruselas dice que está mirando la ley muy de cerca. Mándaselo a quien traiga el queso esta noche. Y que mire el apellido del chorizo."
+  "texto": "Antes de cortar el chorizo esta noche: Trump lo acaba de meter en una ley. Chorizo, feta, parmesano, mortadella. Más de cincuenta nombres. Quiere que las empresas de Estados Unidos los vendan por el mundo, y que nadie se lo prohíba. Pero en la Unión Europea, feta solo es la griega. Y en dos mil ocho, el Tribunal de Justicia dijo que «parmesan» evoca al auténtico: el Parmigiano Reggiano. ¿Y el chorizo? Ojo: la palabra sola es libre. Lo protegido es el apellido. Como Cantimpalos. Dentro de Europa, no cambia nada. La pelea está fuera: en cada tratado comercial que firme Estados Unidos. Bruselas dice que está mirando la ley muy de cerca. Mándaselo a quien traiga el queso esta noche. Y que mire el apellido antes de cortar el chorizo."
  },
  "resaltar": [
-  "tu chorizo",
+  "cortar el chorizo",
+  "Trump",
+  "en una ley",
   "Más de cincuenta",
   "por el mundo",
   "nadie",
@@ -155,8 +157,7 @@
   "no cambia nada",
   "fuera",
   "muy de cerca",
-  "el queso",
-  "del chorizo"
+  "el queso"
  ],
  "banda": {
   "giro": "Pero en la",
@@ -175,19 +176,25 @@
  "musica_vol": 0.18,
  "escenas": [
   {
-   "en": "Trump ha",
+   "en": "Antes de",
    "tipo": "ref_firma",
    "preset": "postal_dossier",
    "fondo": "cream",
    "trans": "corte",
    "beats": {
-    "chorizo": "tu chorizo"
+    "trump": "Trump lo",
+    "chorizo": "en una"
    },
    "sonidos": [
     {
      "en": 0.05,
      "s": "papel",
      "v": 0.4
+    },
+    {
+     "en": "trump",
+     "s": "corte",
+     "v": 0.35
     },
     {
      "en": "chorizo",
@@ -508,5 +515,5 @@
    ]
   }
  ],
- "pie": "Trump ha firmado una ley que habla de tu chorizo. En serio.\n\nEs la ley agrícola de Estados Unidos, firmada ayer, 23 de diciembre. Su sección 3202 reúne más de cincuenta nombres de alimentos (chorizo, feta, parmesan, mortadella…) y encarga al Gobierno que defienda el derecho de sus empresas a usarlos en otros países.\n\nQué dice Europa:\n\n· Feta: en la UE solo puede llamarse así la griega.\n· Parmesan: en 2008 el Tribunal de Justicia dijo que evoca al Parmigiano Reggiano, que está protegido (C-132/05). Aunque el recurso, que era contra Alemania, se desestimó.\n· Chorizo: la palabra sola es libre. Lo protegido es el apellido, como Chorizo de Cantimpalos o Chorizo Riojano.\n\nDentro de la UE la protección no cambia. La discusión está en los acuerdos comerciales con otros países. La Comisión Europea dice que está examinando la ley «con mucha atención». Los productores de Estados Unidos defienden que son nombres comunes que se usan en todas partes.\n\nMándaselo a quien traiga el queso esta noche. Feliz Nochebuena.\n\nFuentes: Departamento de Agricultura de EE. UU., Tribunal de Justicia de la UE y Ministerio de Agricultura; lista de nombres y reacción de Bruselas, según Aju Press, ANSA y EFE.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #DenominaciónDeOrigen #Queso #Chorizo #Nochebuena"
+ "pie": "Antes de cortar el chorizo esta noche: Trump lo acaba de meter en una ley. En serio.\n\nEs la ley agrícola de Estados Unidos, firmada ayer, 23 de diciembre. Su sección 3202 reúne más de cincuenta nombres de alimentos (chorizo, feta, parmesan, mortadella…) y encarga al Gobierno que defienda el derecho de sus empresas a usarlos en otros países.\n\nQué dice Europa:\n\n· Feta: en la UE solo puede llamarse así la griega.\n· Parmesan: en 2008 el Tribunal de Justicia dijo que evoca al Parmigiano Reggiano, que está protegido (C-132/05). Aunque el recurso, que era contra Alemania, se desestimó.\n· Chorizo: la palabra sola es libre. Lo protegido es el apellido, como Chorizo de Cantimpalos o Chorizo Riojano.\n\nDentro de la UE la protección no cambia. La discusión está en los acuerdos comerciales con otros países. La Comisión Europea dice que está examinando la ley «con mucha atención». Los productores de Estados Unidos defienden que son nombres comunes que se usan en todas partes.\n\nMándaselo a quien traiga el queso esta noche. Feliz Nochebuena.\n\nFuentes: Departamento de Agricultura de EE. UU., Tribunal de Justicia de la UE y Ministerio de Agricultura; lista de nombres y reacción de Bruselas, según Aju Press, ANSA y EFE.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #DenominaciónDeOrigen #Queso #Chorizo #Nochebuena"
 }
