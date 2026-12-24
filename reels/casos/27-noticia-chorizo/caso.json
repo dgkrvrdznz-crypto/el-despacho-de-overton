@@ -1,0 +1,512 @@
+{
+ "id": "27-noticia-chorizo",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "_nota": "Segundo Reel del 24-12-2026 (19:00), noticia de la web (Euractiv, 22-12). Automático si supera el control.",
+ "gancho_pantalla": "Una ley sobre tu chorizo",
+ "ficha": {
+  "fuentes": [
+   "Farm, Food, and National Security Act of 2026 (H.R. 11270), sección 3202",
+   "USDA, 23-12-2026 (firma)",
+   "SAFETY Act (S. 1230), texto oficial del Senado de EE. UU., art. 303",
+   "Aju Press 23-12-2026; FoodIngredientsFirst; Great Italian Food Trade 23-12-2026 (lista de la sección 3202)",
+   "Reglamento (CE) 1829/2002 y Tribunal de Justicia, C-465/02 y C-466/02 (feta)",
+   "Tribunal de Justicia, C-132/05, 26-02-2008, comunicado 11/08",
+   "MAPA: IGP Chorizo de Cantimpalos y Chorizo Riojano",
+   "ANSA y EFE, 22-12 y 24-12-2026 (portavoz de la Comisión)"
+  ],
+  "afirmaciones": [
+   [
+    "Trump ha firmado una ley",
+    "USDA: firmada el 23-12-2026",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Habla de chorizo",
+    "Sección 3202: chorizo entre los «priority terms». Leído en el texto oficial del SAFETY Act, del que sale, y en tres medios que citan la sección; el texto final no se ha podido abrir entero",
+    "confirmada (indirecta)",
+    "decirlo en el pie: es uno de los nombres de la lista"
+   ],
+   [
+    "Más de cincuenta nombres",
+    "Aju Press: 55; GIFT: «oltre cinquanta»",
+    "confirmada (prensa)",
+    "redondeo prudente"
+   ],
+   [
+    "Vender por el mundo sin que se lo prohíban",
+    "SAFETY Act 303(a): asegurar el derecho a usar los nombres en mercados extranjeros",
+    "confirmada",
+    "«quiere»: es un objetivo, no un efecto"
+   ],
+   [
+    "Feta solo es la griega en la UE",
+    "Regl. 1829/2002; C-465/02",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "«Parmesan» evoca al Parmigiano Reggiano",
+    "C-132/05",
+    "confirmada",
+    "el recurso contra Alemania se desestimó: decirlo en el pie"
+   ],
+   [
+    "Chorizo es palabra libre; el apellido, no",
+    "IGP registradas: Chorizo de Cantimpalos, Chorizo Riojano",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Dentro de Europa no cambia nada",
+    "La ley no toca la protección en la UE (ANSA, Euronews)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Bruselas mira la ley muy de cerca",
+    "Portavoz de la Comisión, 22-12-2026",
+    "confirmada",
+    "atribuir"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, divertido, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Trump ha firmado una ley que habla de tu chorizo.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Chorizo, feta, parmesano, mortadella. ‖ Más de cincuenta nombres.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Quiere que las empresas de Estados Unidos los vendan por el mundo, ‖ y que nadie se lo prohíba.",
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero en la Unión Europea, feta ‖ solo es la griega.",
+    "pausa": 0.35,
+    "vel": 1.08
+   },
+   {
+    "t": "Y en dos mil ocho, el Tribunal de Justicia dijo que «parmesan» ‖ evoca al auténtico: el Parmigiano Reggiano.",
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Y el chorizo? ‖ Ojo: la palabra sola es libre.",
+    "pausa": 0.25,
+    "vel": 1.08
+   },
+   {
+    "t": "Lo protegido es el apellido. ‖ Como Cantimpalos.",
+    "pausa": 0.4,
+    "vel": 1.06
+   },
+   {
+    "t": "Dentro de Europa, no cambia nada.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "La pelea está fuera: ‖ en cada tratado comercial que firme Estados Unidos.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Bruselas dice que está mirando la ley muy de cerca.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Mándaselo a quien traiga el queso esta noche.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Y que mire el apellido ‖ del chorizo.",
+    "pausa": 0,
+    "vel": 1.04
+   }
+  ],
+  "texto": "Trump ha firmado una ley que habla de tu chorizo. Chorizo, feta, parmesano, mortadella. Más de cincuenta nombres. Quiere que las empresas de Estados Unidos los vendan por el mundo, y que nadie se lo prohíba. Pero en la Unión Europea, feta solo es la griega. Y en dos mil ocho, el Tribunal de Justicia dijo que «parmesan» evoca al auténtico: el Parmigiano Reggiano. ¿Y el chorizo? Ojo: la palabra sola es libre. Lo protegido es el apellido. Como Cantimpalos. Dentro de Europa, no cambia nada. La pelea está fuera: en cada tratado comercial que firme Estados Unidos. Bruselas dice que está mirando la ley muy de cerca. Mándaselo a quien traiga el queso esta noche. Y que mire el apellido del chorizo."
+ },
+ "resaltar": [
+  "tu chorizo",
+  "Más de cincuenta",
+  "por el mundo",
+  "nadie",
+  "la griega",
+  "evoca",
+  "Parmigiano Reggiano",
+  "libre",
+  "el apellido",
+  "Cantimpalos",
+  "no cambia nada",
+  "fuera",
+  "muy de cerca",
+  "el queso",
+  "del chorizo"
+ ],
+ "banda": {
+  "giro": "Pero en la",
+  "golpes": [
+   "Más de cincuenta",
+   "la griega",
+   "Como Cantimpalos"
+  ],
+  "bpm": 112,
+  "tono": "sol",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Trump ha",
+   "tipo": "ref_firma",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "chorizo": "tu chorizo"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "chorizo",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Chorizo feta",
+   "tipo": "ref_escaparate",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "feta": "feta",
+    "parmesano": "parmesano",
+    "mortadella": "mortadella",
+    "mas": "Más de"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "feta",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "parmesano",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "mortadella",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "mas",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "lupa",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Quiere que",
+   "tipo": "ref_carguero",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "mundo": "por el",
+    "nadie": "y que nadie"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "nadie",
+     "s": "silbato",
+     "v": 0.25
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "globo",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero en",
+   "tipo": "ref_dni",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "griega": "solo es"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "griega",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y en dos",
+   "tipo": "ref_espejo",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "evoca": "evoca",
+    "reggiano": "Parmigiano"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "mazo",
+     "v": 0.45
+    },
+    {
+     "en": "evoca",
+     "s": "whoosh",
+     "v": 0.4
+    },
+    {
+     "en": "reggiano",
+     "s": "piezas",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y el chorizo",
+   "tipo": "ref_apellido",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "libre": "la palabra",
+    "apellido": "Lo protegido",
+    "cantimpalos": "Como"
+   },
+   "sonidos": [
+    {
+     "en": "libre",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "apellido",
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "cantimpalos",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "lupa",
+     "escudo",
+     "doc",
+     "ojo"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Dentro de",
+   "tipo": "ref_cupula",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "fuera": "La pelea",
+    "tratado": "en cada"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "acorde",
+     "v": 0.25
+    },
+    {
+     "en": "fuera",
+     "s": "golpes",
+     "v": 0.45
+    },
+    {
+     "en": "tratado",
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "escudo",
+     "globo"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Bruselas dice",
+   "tipo": "ref_lupa",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "cerca": "muy de"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "cerca",
+     "s": "whoosh",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "traiga",
+    "perfil": "esta noche"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Cassis de Dijon: el licor que abrió el mercado",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Y que mire",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Trump ha firmado una ley que habla de tu chorizo. En serio.\n\nEs la ley agrícola de Estados Unidos, firmada ayer, 23 de diciembre. Su sección 3202 reúne más de cincuenta nombres de alimentos (chorizo, feta, parmesan, mortadella…) y encarga al Gobierno que defienda el derecho de sus empresas a usarlos en otros países.\n\nQué dice Europa:\n\n· Feta: en la UE solo puede llamarse así la griega.\n· Parmesan: en 2008 el Tribunal de Justicia dijo que evoca al Parmigiano Reggiano, que está protegido (C-132/05). Aunque el recurso, que era contra Alemania, se desestimó.\n· Chorizo: la palabra sola es libre. Lo protegido es el apellido, como Chorizo de Cantimpalos o Chorizo Riojano.\n\nDentro de la UE la protección no cambia. La discusión está en los acuerdos comerciales con otros países. La Comisión Europea dice que está examinando la ley «con mucha atención». Los productores de Estados Unidos defienden que son nombres comunes que se usan en todas partes.\n\nMándaselo a quien traiga el queso esta noche. Feliz Nochebuena.\n\nFuentes: Departamento de Agricultura de EE. UU., Tribunal de Justicia de la UE y Ministerio de Agricultura; lista de nombres y reacción de Bruselas, según Aju Press, ANSA y EFE.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #DenominaciónDeOrigen #Queso #Chorizo #Nochebuena"
+}
