@@ -1,0 +1,529 @@
+{
+ "id": "26-fracaso-constitucion",
+ "formato": "explicador",
+ "tipo": "encargo",
+ "estetica": "explicador",
+ "_nota": "ENCARGO (serie «Fracasos de la UE» 2/5): NO publicar sin el sí explícito de Bitan. Gestor: r8.",
+ "gancho_pantalla": "La Constitución que nunca se estrenó",
+ "ficha": {
+  "fuentes": [
+   "Tratado por el que se establece una Constitución para Europa (Roma, 29-10-2004), arts. I-8 e I-28",
+   "Junta Electoral Central, BOE núm. 84, 8-04-2005",
+   "Conseil constitutionnel, proclamación de 1-06-2005",
+   "Kiesraad, Staatscourant 2005 núm. 107",
+   "Consejo Europeo 21/22-06-2007, conclusiones 11177/1/07 REV 1, anexo I",
+   "Senado francés, informe 188 (2007-2008)",
+   "Ministerio de Asuntos Exteriores checo, tabla de ratificaciones del Tratado de Lisboa",
+   "Consejo Europeo 18/19-06-2009, 11225/2/09 REV 2 (garantías a Irlanda)"
+  ],
+  "afirmaciones": [
+   [
+    "Nunca se estrenó",
+    "No se ratificó por todos y no entró en vigor",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Bandera, himno y ministro de Exteriores",
+    "Arts. I-8 e I-28 del Tratado constitucional",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Once millones votaron que sí",
+    "JEC: 11.057.563 votos a favor (20-02-2005)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Seis de cada diez se quedaron en casa",
+    "JEC: 14.491.752 votantes de 34.692.491 = 41,8 %; abstención 58,2 %",
+    "confirmada (redondeo)",
+    "cifra exacta en pantalla y pie"
+   ],
+   [
+    "Francia dijo no en mayo",
+    "29-05-2005: no 54,67 %",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Tres días después, Países Bajos",
+    "1-06-2005: en contra 4.705.685 de 7.646.415 válidos = 61,5 %",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Le quitaron el nombre; bandera y himno fuera del texto",
+    "Mandato CIG 2007, anexo I, puntos 1 y 3",
+    "confirmada",
+    "«del texto»: la bandera se sigue usando"
+   ],
+   [
+    "Sus novedades acabaron en el de Lisboa",
+    "Mandato CIG 2007, punto 4: se integrarán las novedades de la CIG de 2004",
+    "confirmada",
+    "en el pie: con cambios"
+   ],
+   [
+    "Francia y Países Bajos, por el Parlamento",
+    "Tabla de ratificaciones: solo Irlanda hizo referéndum",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Irlanda: no y luego sí",
+    "12-06-2008: no 53,4 %; 2-10-2009: sí 67,1 %",
+    "confirmada",
+    "decir en pantalla y pie que hubo garantías"
+   ],
+   [
+    "¿Rescate o trampa?",
+    "Pregunta abierta",
+    "interpretación",
+    "no tomar partido"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Intriga, seguro, ritmo vivo, ironía seca.",
+  "frases": [
+   {
+    "t": "Pregunta a tus padres por la Constitución de dos mil cinco. ‖ Nunca se estrenó.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Era la europea: ‖ con bandera, himno y hasta ministro de Exteriores.",
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Once millones de españoles votaron que sí. ‖ Aunque seis de cada diez se quedaron en casa.",
+    "pausa": 0.4,
+    "vel": 1.14
+   },
+   {
+    "t": "En mayo, Francia dijo no.",
+    "pausa": 0.25,
+    "vel": 1.06
+   },
+   {
+    "t": "Tres días después, Países Bajos: ‖ otro no.",
+    "pausa": 0.45,
+    "vel": 1.06
+   },
+   {
+    "t": "¿Y se rindieron? ‖ Le quitaron el nombre.",
+    "pausa": 0.25,
+    "vel": 1.08
+   },
+   {
+    "t": "La bandera y el himno, fuera del texto.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "Y sus novedades acabaron en otro tratado: ‖ el de Lisboa.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Esta vez, Francia lo aprobó en el Parlamento. Sin referéndum. ‖ Y Países Bajos, también.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Solo Irlanda preguntó a su gente. ‖ Dijo que no.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Volvió a votar. ‖ Y salió que sí.",
+    "pausa": 0.45,
+    "vel": 1.06
+   },
+   {
+    "t": "¿Rescate o trampa? ‖ Mándaselo a tus padres.",
+    "pausa": 0.35,
+    "vel": 1.06
+   },
+   {
+    "t": "Aquella Constitución ‖ nunca se estrenó.",
+    "pausa": 0,
+    "vel": 1.04
+   }
+  ],
+  "texto": "Pregunta a tus padres por la Constitución de dos mil cinco. Nunca se estrenó. Era la europea: con bandera, himno y hasta ministro de Exteriores. Once millones de españoles votaron que sí. Aunque seis de cada diez se quedaron en casa. En mayo, Francia dijo no. Tres días después, Países Bajos: otro no. ¿Y se rindieron? Le quitaron el nombre. La bandera y el himno, fuera del texto. Y sus novedades acabaron en otro tratado: el de Lisboa. Esta vez, Francia lo aprobó en el Parlamento. Sin referéndum. Y Países Bajos, también. Solo Irlanda preguntó a su gente. Dijo que no. Volvió a votar. Y salió que sí. ¿Rescate o trampa? Mándaselo a tus padres. Aquella Constitución nunca se estrenó."
+ },
+ "resaltar": [
+  "tus padres",
+  "Nunca se estrenó",
+  "ministro de Exteriores",
+  "Once millones",
+  "en casa",
+  "Francia dijo no",
+  "otro no",
+  "el nombre",
+  "fuera",
+  "Lisboa",
+  "Sin referéndum",
+  "Irlanda",
+  "Dijo que no",
+  "salió que sí",
+  "Rescate o trampa",
+  "nunca se estrenó"
+ ],
+ "banda": {
+  "giro": "se rindieron",
+  "golpes": [
+   "Francia dijo",
+   "otro no",
+   "Dijo que no"
+  ],
+  "bpm": 106,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Pregunta a",
+   "tipo": "ref_estreno",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "nunca": "Nunca se"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "nunca",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "ojo"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Era la",
+   "tipo": "ref_desplegable",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "bandera": "con bandera",
+    "himno": "himno y",
+    "ministro": "ministro"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "bandera",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "himno",
+     "s": "silbato",
+     "v": 0.25
+    },
+    {
+     "en": "ministro",
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Once millones",
+   "tipo": "ref_bloque",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "casa": "seis de"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "casa",
+     "s": "triste",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "ojo",
+     "doc",
+     "reloj",
+     "globo"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "En mayo",
+   "tipo": "ref_bolas",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "francia": "dijo no",
+    "pb": "otro no"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "francia",
+     "s": "golpe",
+     "v": 0.6
+    },
+    {
+     "en": "pb",
+     "s": "golpes",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "doc",
+     "reloj"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y se rindieron",
+   "tipo": "ref_etiqueta",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "nombre": "Le quitaron",
+    "fuera": "La bandera"
+   },
+   "sonidos": [
+    {
+     "en": "nombre",
+     "s": "papel",
+     "v": 0.55
+    },
+    {
+     "en": "fuera",
+     "s": "corte",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y sus novedades",
+   "tipo": "ref_cinta",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "lisboa": "de Lisboa"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "lisboa",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "doc",
+     "balanza",
+     "candado",
+     "globo"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Esta vez",
+   "tipo": "ref_parlamentos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "francia": "lo aprobó",
+    "sin": "Sin referéndum",
+    "pb": "Y Países"
+   },
+   "sonidos": [
+    {
+     "en": "francia",
+     "s": "mazo",
+     "v": 0.45
+    },
+    {
+     "en": "sin",
+     "s": "corte",
+     "v": 0.5
+    },
+    {
+     "en": "pb",
+     "s": "mazo",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "candado",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Solo Irlanda",
+   "tipo": "ref_irlanda",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "no": "Dijo que",
+    "otra": "Volvió a",
+    "si": "Y salió"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "sello",
+     "v": 0.5
+    },
+    {
+     "en": "otra",
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "si",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Rescate o",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "Mándaselo",
+    "perfil": "tus padres"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Europa en riesgo existencial permanente",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Aquella Constitución",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Pregunta a tus padres por la Constitución de 2005. Nunca se estrenó.\n\nFracasos de la UE, 2 de 5: la Constitución europea.\n\nEl 20 de febrero de 2005 España la votó en referéndum: 11.057.563 síes, con una participación del 41,8 %. El 29 de mayo Francia dijo no (54,67 %). El 1 de junio, Países Bajos también (61,5 %).\n\nEn 2007 los líderes de la UE abandonaron «el concepto constitucional»: fuera la palabra Constitución y fuera del texto la bandera y el himno. Pero acordaron pasar a los tratados que ya existían las novedades negociadas en 2004, con cambios. El resultado es el Tratado de Lisboa, en vigor desde diciembre de 2009.\n\nSolo Irlanda lo sometió a referéndum: no en 2008 (53,4 %) y sí en 2009 (67,1 %), después de recibir garantías sobre impuestos, neutralidad y derecho a la vida.\n\nUnos lo llaman rescate, porque sin él la UE seguía bloqueada. Otros, trampa, porque dos países ya habían dicho no. ¿Tú qué dices? Mándaselo a tus padres.\n\nFuentes: Junta Electoral Central (BOE), Conseil constitutionnel, Kiesraad y Consejo Europeo.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #ConstituciónEuropea #TratadoDeLisboa #Irlanda #DerechoUE"
+}
