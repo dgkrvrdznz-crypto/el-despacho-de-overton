@@ -221,7 +221,7 @@
     "feta": "feta",
     "parmesano": "parmesano",
     "mortadella": "mortadella",
-    "mas": "Más de"
+    "mas": "cincuenta nombres"
    },
    "sonidos": [
     {
@@ -305,7 +305,7 @@
    "fondo": "cream",
    "trans": "corte",
    "beats": {
-    "griega": "solo es"
+    "griega": "griega"
    },
    "sonidos": [
     {
@@ -373,9 +373,9 @@
    "fondo": "slate",
    "trans": "corte",
    "beats": {
-    "libre": "la palabra",
+    "libre": "libre",
     "apellido": "Lo protegido",
-    "cantimpalos": "Como"
+    "cantimpalos": "Cantimpalos"
    },
    "sonidos": [
     {
