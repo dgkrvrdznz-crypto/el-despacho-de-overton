@@ -24,7 +24,7 @@ import { RefVotoHora, RefConsulta, RefOrigen, RefFecha, RefSogatira, RefEstudio 
 import { RefApagado, RefCaduca, RefSalida, RefEngranajes, RefVetos, RefVeintisiete, RefSieteDiez } from '../scenes/RefFinal';
 import { RefEstreno, RefDesplegable, RefBloque, RefBolas, RefEtiqueta, RefCinta, RefParlamentos, RefIrlanda } from '../scenes/RefConstitucion';
 import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, RefCupula, RefLupa } from '../scenes/RefChorizo';
-import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
+import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta as RefMultaCero, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
 import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
@@ -39,13 +39,13 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   comparison: Scene04_ComparisonData, product_ui: Scene05_ProductUI, outro: Scene06_OutroCTA,
   ref_mapa: RefMapa, ref_ciudad: RefCiudad, ref_explosion: RefExplosion, ref_movil: RefMovil, ref_mesa: RefMesa, ref_filtros: RefFiltros, ref_enlace: RefEnlace, ref_cierre: RefCierre,
   ref_buscador: RefBuscador, ref_recorte: RefRecorte, ref_viaje: RefViaje, ref_sentencia: RefSentencia, ref_tijeras: RefTijeras, ref_balanza: RefBalanza,
-  ref_leyes: RefLeyes, ref_corona: RefCorona, ref_multa: RefMulta, ref_urna: RefUrna, ref_palomas: RefPalomas, ref_quitar: RefQuitar, ref_serie: RefSerie,
+  ref_leyes: RefLeyes, ref_corona: RefCorona, ref_multaley: RefMulta, ref_urna: RefUrna, ref_palomas: RefPalomas, ref_quitar: RefQuitar, ref_serie: RefSerie,
   ref_puente: RefPuente, ref_cable: RefCable, ref_reclamacion: RefReclamacion, ref_anulado: RefAnulado, ref_escudo: RefEscudo, ref_motivos: RefMotivos, ref_maletas: RefMaletas, ref_tercero: RefTercero,
   ref_votohora: RefVotoHora, ref_consulta: RefConsulta, ref_origen: RefOrigen, ref_fecha: RefFecha, ref_sogatira: RefSogatira, ref_estudio: RefEstudio,
   ref_apagado: RefApagado, ref_caduca: RefCaduca, ref_salida: RefSalida, ref_engranajes: RefEngranajes, ref_vetos: RefVetos, ref_veintisiete: RefVeintisiete, ref_sietediez: RefSieteDiez,
   ref_estreno: RefEstreno, ref_desplegable: RefDesplegable, ref_bloque: RefBloque, ref_bolas: RefBolas, ref_etiqueta: RefEtiqueta, ref_cinta: RefCinta, ref_parlamentos: RefParlamentos, ref_irlanda: RefIrlanda,
   ref_firma: RefFirma, ref_escaparate: RefEscaparate, ref_carguero: RefCarguero, ref_dni: RefDni, ref_espejo: RefEspejo, ref_apellido: RefApellido, ref_cupula: RefCupula, ref_lupa: RefLupa,
-  ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMulta, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
+  ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMultaCero, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);
 const FONDO_PRESET: Record<string, Fondo> = { institutional_map: 'navy', postal_dossier: 'cream', geo_metrics: 'slate' };

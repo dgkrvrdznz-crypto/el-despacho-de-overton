@@ -1,0 +1,507 @@
+{
+ "id": "29-noticia-gafas",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "_nota": "Segundo Reel del 25-12-2026 (19:00), noticia de la web (Euractiv, 24-12). Automático si supera el control.",
+ "gancho_pantalla": "100.000 € al día por estas gafas",
+ "ficha": {
+  "fuentes": [
+   "Rechtbank Amsterdam, nota de prensa 24-12-2026 (rechtspraak.nl)",
+   "ECLI:NL:RBAMS:2026:12601 y 12602 (PDF de la sentencia publicado por The Firewall)",
+   "ANP 24-12-2026 (Meta recurre)",
+   "meta.com/es y about.fb.com/es (venta en España)",
+   "TNW 28-08-2026 (actualización de la luz)"
+  ],
+  "afirmaciones": [
+   [
+    "100.000 € al día si sigue vendiéndolas en Países Bajos",
+    "Apdo. 5.3: desde el 18-01-2027, tope 10 M€",
+    "confirmada",
+    "el tope y la fecha, en pantalla y en el pie"
+   ],
+   [
+    "Podrían estar grabándote",
+    "Nota oficial: suficientemente verosímil que se usen para grabar sin que se note",
+    "confirmada",
+    "condicional"
+   ],
+   [
+    "La luz no avisa",
+    "4.37: «Niet aannemelijk is dat de ledlamp effectief is in het signaleren van omstanders»",
+    "confirmada",
+    "«no ve creíble»"
+   ],
+   [
+    "Cientos de mujeres; grupo de más de 30.000",
+    "Nota oficial, que cita prensa; 4.34 (De Telegraaf, 32.000)",
+    "confirmada (atribuida)",
+    "«La prensa lo contó»"
+   ],
+   [
+    "Meta: unos pocos usuarios",
+    "4.40: «een zeer klein aantal gebruikers»",
+    "confirmada",
+    "atribuir"
+   ],
+   [
+    "Las diseñas y las anuncias",
+    "4.41: papel no neutral ni pasivo; diseño y promoción",
+    "confirmada",
+    "paráfrasis, sin comillas en pantalla"
+   ],
+   [
+    "Meta ha recurrido",
+    "ANP 24-12-2026: anuncia recurso",
+    "confirmada",
+    "el portavoz lo anunció: en pantalla «ha anunciado recurso»"
+   ],
+   [
+    "En España se siguen vendiendo",
+    "meta.com/es, tiendas",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Misma ley de datos",
+    "RGPD, aplicable en toda la UE",
+    "confirmada",
+    "la sentencia se apoya también en Derecho neerlandés; no decir que aquí pasaría lo mismo"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, irónico, ritmo vivo.",
+  "frases": [
+   {
+    "t": "*Cien mil euros* al día.",
+    "tono": "contundencia",
+    "silencio": 0.2,
+    "pausa": 0.2,
+    "vel": 1.12
+   },
+   {
+    "t": "Eso pagará Meta si sigue vendiendo en Países Bajos… ‖{0.45} las gafas de tu *cuñado*.",
+    "tono": "ironia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Por qué? Porque podrían estar *grabándote*.",
+    "tono": "expectacion",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero no pasa nada: ‖ se enciende una *lucecita*.",
+    "tono": "ironia",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "El tribunal no ve creíble que eso avise a nadie.",
+    "tono": "sarcasmo",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "La prensa lo contó: cientos de mujeres, grabadas a escondidas.",
+    "tono": "gravedad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12,
+    "ritmo": 0.95
+   },
+   {
+    "t": "Y los vídeos, en un grupo de más de *treinta mil* personas.",
+    "tono": "gravedad",
+    "silencio": 0.5,
+    "pausa": 0.5,
+    "vel": 1.12,
+    "ritmo": 0.95
+   },
+   {
+    "t": "¿Y qué alegó Meta? Que el problema son unos pocos usuarios.",
+    "tono": "incredulidad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Respuesta del tribunal: ‖{0.45} las *diseñas* tú. Y las *anuncias* tú.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Meta ha recurrido. Y en España se siguen vendiendo.",
+    "tono": "neutro",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero la ley europea de datos es la *misma* aquí y allí.",
+    "tono": "neutro",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a tu cuñado.",
+    "tono": "complicidad",
+    "silencio": 0.2,
+    "pausa": 0.2,
+    "vel": 1.12
+   },
+   {
+    "t": "Y si te mira muy fijo… ‖{0.5} *sonríe*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Cien mil euros al día. Eso pagará Meta si sigue vendiendo en Países Bajos… las gafas de tu cuñado. ¿Por qué? Porque podrían estar grabándote. Pero no pasa nada: se enciende una lucecita. El tribunal no ve creíble que eso avise a nadie. La prensa lo contó: cientos de mujeres, grabadas a escondidas. Y los vídeos, en un grupo de más de treinta mil personas. ¿Y qué alegó Meta? Que el problema son unos pocos usuarios. Respuesta del tribunal: las diseñas tú. Y las anuncias tú. Meta ha recurrido. Y en España se siguen vendiendo. Pero la ley europea de datos es la misma aquí y allí. Mándaselo a tu cuñado. Y si te mira muy fijo… sonríe."
+ },
+ "resaltar": [
+  "Cien mil euros",
+  "Meta",
+  "Países Bajos",
+  "tu cuñado",
+  "grabándote",
+  "lucecita",
+  "a nadie",
+  "a escondidas",
+  "treinta mil",
+  "unos pocos",
+  "diseñas",
+  "anuncias",
+  "recurrido",
+  "en España",
+  "la misma",
+  "sonríe"
+ ],
+ "banda": {
+  "giro": "La prensa",
+  "golpes": [
+   "cuñado Por",
+   "las diseñas",
+   "Y las anuncias"
+  ],
+  "bpm": 110,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Cien mil",
+   "tipo": "ref_taximetro",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "meta": "Eso pagará",
+    "paises": "Países Bajos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "meta",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "paises",
+     "s": "corte",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "balanza"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "las gafas",
+   "tipo": "ref_cunado",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "grabando": "grabándote",
+    "porque": "Por qué"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "porque",
+     "s": "corte",
+     "v": 0.3
+    },
+    {
+     "en": "grabando",
+     "s": "maquina",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero no pasa",
+   "tipo": "ref_lucecita",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "luz": "lucecita",
+    "tribunal": "El tribunal no",
+    "nadie": "a nadie"
+   },
+   "sonidos": [
+    {
+     "en": "luz",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "tribunal",
+     "s": "mazo",
+     "v": 0.4
+    },
+    {
+     "en": "nadie",
+     "s": "triste",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "lupa",
+     "ojo",
+     "doc",
+     "reloj"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "La prensa",
+   "tipo": "ref_grabadas",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "escondidas": "escondidas",
+    "grupo": "en un grupo",
+    "treinta": "treinta mil"
+   },
+   "sonidos": [],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "ojo",
+     "candado"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y qué alegó",
+   "tipo": "ref_alegato",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "pocos": "unos pocos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "pocos",
+     "s": "whoosh",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Respuesta del",
+   "tipo": "ref_plano",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "disenas": "las diseñas",
+    "anuncias": "Y las anuncias"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "disenas",
+     "s": "sello",
+     "v": 0.6
+    },
+    {
+     "en": "anuncias",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "balanza",
+     "doc",
+     "escudo",
+     "lupa"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Meta ha",
+   "tipo": "ref_recurso",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "espana": "Y en España"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "espana",
+     "s": "corte",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero la ley",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "europea",
+    "perfil": "aquí y"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "El RGPD: qué puedes exigir con tus datos",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_sonrie",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "fijo": "Y si",
+    "sonrie": "sonríe"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "sonrie",
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "ojo",
+     "lupa"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  }
+ ],
+ "pie": "Cien mil euros al día. Eso pagará Meta si sigue vendiendo en Países Bajos sus gafas con cámara.\n\nEl 24 de diciembre, el Tribunal de Ámsterdam prohibió a Meta ofrecerlas allí, con efecto inmediato. La penalización empieza el 18 de enero y tiene un tope de 10 millones de euros. Es una decisión provisional y urgente: Meta ha recurrido y puede haber juicio de fondo.\n\nPor qué:\n\n· La lucecita que avisa de que graban no le parece eficaz al tribunal.\n· La prensa contó que cientos de mujeres fueron grabadas a escondidas y que los vídeos se compartieron en un grupo de Telegram de más de 30.000 miembros.\n· Meta alegó que el mal uso es de un número muy pequeño de usuarios. El tribunal respondió que Meta no es neutral: las diseña y las anuncia.\n· Tampoco podrá usar grabaciones de personas en Países Bajos para entrenar su IA sin una base legal.\n\nQué dice Meta: está «fundamentalmente en desacuerdo», asegura que cumple el RGPD y que sus gafas protegen más que un móvil. Este año las actualizó para que dejen de grabar si se tapa la luz.\n\nEn España se siguen vendiendo: esta decisión solo vale en Países Bajos. Pero el reglamento europeo de protección de datos es el mismo.\n\nMándaselo a tu cuñado. Y si te mira muy fijo, sonríe.\n\nFuentes: Tribunal de Ámsterdam (ECLI:NL:RBAMS:2026:12601 y 12602), nota de rechtspraak.nl y agencia ANP.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#Privacidad #RGPD #Meta #GafasInteligentes #UniónEuropea"
+}
