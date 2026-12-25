@@ -64,6 +64,17 @@ const IG = 'https://www.instagram.com/eldespachodeoverton/'; // plan de crecimie
 // Reel de cada análisis (id del análisis → enlace del Reel). Lo rellena el bucle de Reels al publicar.
 const REELS = fs.existsSync(path.join(ROOT, 'ig', 'reels.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'ig', 'reels.json'), 'utf8')) : {};
 
+// Mejora continua (25-12): «Sigue leyendo» con tres análisis más (primero los de la misma sección,
+// luego los más recientes) para que quien llega desde Google o Instagram no se vaya tras uno solo.
+let ARTS = [];
+const reciente = (x, y) => String(y.created_at || '').localeCompare(String(x.created_at || '')) || y.id - x.id;
+function relacionados(a) {
+  const otros = ARTS.filter(o => o.id !== a.id);
+  const lista = [...otros.filter(o => o.type === a.type).sort(reciente), ...otros.filter(o => o.type !== a.type).sort(reciente)].slice(0, 3);
+  if (!lista.length) return '';
+  return `<nav class="rel" aria-label="Sigue leyendo"><div class="lbl">Sigue leyendo</div><ul>${lista.map(o => `<li><a href="/analisis/${artDir(o)}/"><span class="rt">${esc(o.title)}</span><span class="rs">${esc(TYPE[o.type] || 'Análisis')}${REELS[o.id] ? ' · con vídeo' : ''}</span></a></li>`).join('')}</ul></nav>`;
+}
+
 function page(a) {
   const dir = artDir(a), url = `${SITE}/analisis/${dir}/`;
   // Imagen para compartir propia (scripts/og-analisis.mjs) o la general
@@ -167,14 +178,15 @@ header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{margin-left:0!impor
 .id-sep{height:30px;margin:48px 0 0;background:linear-gradient(var(--line),var(--line)) left center/calc(50% - 30px) 1px no-repeat,linear-gradient(var(--line),var(--line)) right center/calc(50% - 30px) 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%238A8E98'%3E%3Crect x='1.5' y='10' width='2.5' height='12'/%3E%3Crect x='9.5' y='10' width='3' height='12'/%3E%3Crect x='14.5' y='10' width='3' height='12'/%3E%3Crect x='19.5' y='10' width='3' height='12'/%3E%3Crect x='28' y='10' width='2.5' height='12'/%3E%3C/g%3E%3Crect x='6.5' y='7' width='19' height='18' fill='none' stroke='%238A8E98' stroke-width='2'/%3E%3C/svg%3E") center/26px 26px no-repeat}
 .cta{margin-top:8px}
 .ig{margin-top:14px;font:500 .8125rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.rel{margin:44px 0 0}.rel ul{list-style:none;margin:0;padding:0}.rel li{margin:0;border-top:1px solid var(--line)}.rel li:last-child{border-bottom:1px solid var(--line)}.rel a{display:block;padding:14px 0;text-decoration:none}.rel .rt{display:block;font:400 1.25rem/1.25 var(--serif);color:var(--ink)}.rel .rs{display:block;margin-top:4px;font:500 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.rel a:hover .rt,.rel a:focus-visible .rt{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 </style>
 </head>
 <body>
 <header><a class="logo" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--id-azul)" stroke-width="2"/></svg><span>El Despacho <em>de Overton</em></span></a>
-<nav><a href="/">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
+<nav><a href="/analisis/">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
 <main data-sec="${(TIPO[a.type] || TIPO.otro)[1]}">
 <div class="simb">${ico((TIPO[a.type] || TIPO.otro)[0], 'id-simbolo')}</div>
-<div class="crumb"><a href="/">Inicio</a> › Análisis</div>
+<div class="crumb"><a href="/">Inicio</a> › <a href="/analisis/">Análisis</a></div>
 <div class="meta">${esc(TYPE[a.type] || 'Análisis')}${a.cat ? ' · ' + esc(a.cat) : ''}</div>
 <h1>${esc(a.title)}</h1>
 <p class="by">Por <a href="/about/">${esc(AUTHOR)}</a></p>
@@ -182,8 +194,9 @@ header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{margin-left:0!impor
 ${(a.ecli || /^https:\/\//.test(a.source_url || '')) ? `<dl class="ficha">${a.ecli ? `<dt>ECLI</dt><dd>${esc(a.ecli)}</dd>` : ''}${/^https:\/\//.test(a.source_url || '') ? `<dt>Texto oficial</dt><dd>${ico('fuente-primaria', 'fp', 'Fuente primaria')}<a href="${esc(a.source_url)}" rel="noopener">${esc(new URL(a.source_url).hostname.replace(/^www\./, ''))} ↗</a></dd>` : ''}</dl>` : ''}
 ${indicador(a.overton)}
 ${main}
+${relacionados(a)}
 <div class="id-sep" aria-hidden="true"></div>
-<div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/">mira los demás análisis</a>.</div>
+<div class="cta">¿Quieres comentar este análisis o votar en el debate? <a href="/?_art=${a.id}">Ábrelo en la web</a> o <a href="/analisis/">mira todos los análisis</a>.</div>
 <p class="ig">¿Estudias Derecho o Relaciones Internacionales? <a href="/colabora/">Escribe con nosotros</a>.</p>
 <p class="ig">${REELS[a.id] ? `<a href="${esc(REELS[a.id])}" rel="noopener">Míralo en 45 segundos en Instagram ↗</a>` : `Cada análisis, también en vídeo: <a href="${IG}" rel="noopener">síguenos en Instagram ↗</a>`}</p>
 </main>
@@ -203,6 +216,7 @@ rows = await res.json();
 }
 const now = Date.now();
 const arts = rows.filter(a => (a.status || 'published') === 'published').filter(a => !a.publish_at || new Date(a.publish_at).getTime() <= now);
+ARTS = arts;
 
 const base = path.join(ROOT, 'analisis');
 fs.mkdirSync(base, { recursive: true });
@@ -227,6 +241,7 @@ let sm = '<?xml version="1.0" encoding="UTF-8"?>\n'
   + '<!-- Generado por scripts/build-analisis.mjs. No editar a mano. -->\n'
   + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
 sm += url('/', maxDay(arts));
+if (arts.length) sm += url('/analisis/', maxDay(arts));
 for (const [v, type] of Object.entries(SECTIONS)) {
   const list = arts.filter(a => a.type === type);
   if (list.length) sm += url(`/${v}/`, maxDay(list));
@@ -289,7 +304,7 @@ ${recientes.length ? btn(`/analisis/${artDir(recientes[0])}/`, recientes[0].titl
 ${recientes[0] && REELS[recientes[0].id] ? btn(REELS[recientes[0].id], 'Ver el vídeo de este análisis', 'Instagram · 45 segundos', 'vid') : ''}
 <h2>Más análisis</h2>
 ${recientes.slice(1).map(a => btn(`/analisis/${artDir(a)}/`, a.title, REELS[a.id] ? `${TYPE[a.type] || 'Análisis'} · tiene vídeo` : (TYPE[a.type] || 'Análisis'))).join('\n')}
-${btn('/', 'Todos los análisis', 'Sentencias, directivas y reglamentos')}
+${btn('/analisis/', 'Todos los análisis', 'Sentencias, directivas y reglamentos')}
 <h2>Participa</h2>
 ${btn('/foro/', 'Foro', 'Debate cada caso con otros lectores')}
 ${btn('/pregunta/', 'Pregunta del día', 'Vota y mira qué opina el resto')}
@@ -307,3 +322,92 @@ ${btn('/colabora/', 'Escribe con nosotros', 'Convocatoria para estudiantes y jó
 fs.mkdirSync(path.join(ROOT, 'ig'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'ig', 'index.html'), ig);
 console.log(`Página /ig/: ${recientes.length} análisis recientes`);
+
+// Mejora continua (25-12): /analisis/ daba 404. Ahora es el índice de todos los análisis, por secciones:
+// una página estática que Google puede rastrear (enlaza cada análisis) y a la que llevan el menú,
+// la miga de pan y «Sigue leyendo» de cada análisis.
+{
+  const GRUPOS = [['sentencia', 'Sentencias del TJUE'], ['directiva', 'Legislación de la UE'], ['ia', 'IA y Trabajo'],
+    ['medioambiente', 'Medio ambiente'], ['opinion', 'Opinión'], ['otro', 'Otros documentos']];
+  const conocidos = new Set(GRUPOS.map(g => g[0]));
+  const deTipo = t => arts.filter(a => (conocidos.has(a.type) ? a.type : 'otro') === t).sort(reciente);
+  const resumen = a => { const t = String(a.exec || a.summary || '').replace(/\s+/g, ' ').trim(); return t.length > 190 ? t.slice(0, 187).replace(/\s+\S*$/, '') + '…' : t; };
+  const item = a => `<li><a href="/analisis/${artDir(a)}/"><span class="it">${esc(a.title)}</span>${resumen(a) ? `<span class="ir">${esc(resumen(a))}</span>` : ''}<span class="im">${esc(a.ref || TYPE[a.type] || 'Análisis')}${REELS[a.id] ? ' · con vídeo' : ''}</span></a></li>`;
+  const grupos = GRUPOS.map(([t, n]) => [t, n, deTipo(t)]).filter(g => g[2].length);
+  const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Todos los análisis — El Despacho de Overton', url: `${SITE}/analisis/`, inLanguage: 'es',
+    mainEntity: { '@type': 'ItemList', numberOfItems: arts.length, itemListElement: grupos.flatMap(g => g[2]).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/analisis/${artDir(a)}/`, name: a.title })) } };
+  const hub = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- Generado por scripts/build-analisis.mjs. No editar a mano. -->
+<title>Todos los análisis: sentencias y leyes de la UE explicadas — El Despacho de Overton</title>
+<meta name="description" content="Los ${arts.length} análisis de El Despacho de Overton: sentencias del Tribunal de Justicia de la UE, reglamentos y directivas explicados con la fuente oficial y sin tecnicismos."/>
+<link rel="canonical" href="${SITE}/analisis/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Todos los análisis — El Despacho de Overton"/>
+<meta property="og:description" content="Sentencias y leyes de la UE explicadas con la fuente oficial y sin tecnicismos."/>
+<meta property="og:url" content="${SITE}/analisis/"/>
+<meta property="og:image" content="${SITE}/og-default.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2")}
+:root{--id-tinta:#0B1838;--id-gris:#8A8E98;--id-azul:#3D5BC9;--bg:#ECE7DC;--ink:#0D1424;--muted:#5E6470;--night:#0B1838;--gold:#C9A227;--line:rgba(13,20,36,.16);--acc:#14286B;--acc2:#2A43A0;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--id-tinta:#EAE7DC;--id-gris:#5D6A88;--id-azul:#8EA2EC;--bg:#0B1838;--ink:#ECE7DC;--muted:#9AA3B8;--line:rgba(236,231,220,.18);--acc:#FFFFFF;--acc2:#ECE7DC}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{border-top:3px solid var(--acc);border-bottom:1px solid var(--line);padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.4rem/1 var(--serif);letter-spacing:-.02em}.logo svg{width:30px;height:30px;flex:0 0 auto}.logo em{font-style:italic;color:var(--acc2)}
+header nav{display:flex;gap:18px;flex-wrap:wrap}header nav a{color:var(--ink);text-decoration:none;font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}header nav a:hover{color:var(--acc)}
+main{max-width:820px;margin:0 auto;padding:clamp(40px,8vh,80px) 18px 80px}
+.crumb,.lbl,.cuenta{font:500 .75rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.crumb{margin-bottom:22px}.crumb a{text-decoration:none}
+h1{font:400 clamp(2.4rem,6.5vw,4.2rem)/1 var(--serif);letter-spacing:-.025em;margin-bottom:16px}h1 em{font-style:italic;color:var(--acc2)}
+.lema{font:400 1.3rem/1.45 var(--serif);color:var(--muted);max-width:34em;margin-bottom:12px}
+.cuenta{color:var(--muted);padding-bottom:22px;border-bottom:2px solid var(--acc);margin-bottom:8px}
+.indice{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 6px}.indice a{font:500 .75rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--gold)}
+section{margin-top:44px;scroll-margin-top:16px}
+h2{font:400 clamp(1.6rem,3.4vw,2.2rem)/1.1 var(--serif);letter-spacing:-.015em;color:var(--acc);margin-bottom:6px}h2::before{content:"§ ";content:"§ "/"";color:var(--gold)}
+h2 small{font:500 .75rem/1 var(--mono);letter-spacing:.08em;color:var(--muted);margin-left:10px;vertical-align:middle}
+ul{list-style:none}li{border-top:1px solid var(--line)}li:last-child{border-bottom:1px solid var(--line)}
+li a{display:block;padding:16px 0;text-decoration:none;min-height:48px}
+.it{display:block;font:400 1.35rem/1.22 var(--serif);letter-spacing:-.01em}
+.ir{display:block;margin-top:6px;font-size:.98rem;line-height:1.55;color:var(--muted)}
+.im{display:block;margin-top:6px;font:500 .75rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+li a:hover .it,li a:focus-visible .it{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.cta{margin-top:48px;padding:22px 0;border-top:2px solid var(--acc);font:400 1.2rem/1.45 var(--serif)}.cta a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+footer{background:var(--night);color:rgba(236,231,220,.75);font:500 .75rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:28px clamp(18px,4vw,48px) 36px}footer a{color:rgba(236,231,220,.9);text-decoration:none}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1.5" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="9.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="14.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="19.5" y="10" width="3" height="12" fill="var(--id-tinta)"/><rect x="28" y="10" width="2.5" height="12" fill="var(--id-gris)"/><rect x="6.5" y="7" width="19" height="18" fill="none" stroke="var(--id-azul)" stroke-width="2"/></svg><span>El Despacho <em>de Overton</em></span></a>
+<nav><a href="/analisis/" aria-current="page">Análisis</a><a href="/glosario/">Glosario</a><a href="/pregunta/">Debates</a></nav></header>
+<main>
+<div class="crumb"><a href="/">Inicio</a> › Análisis</div>
+<h1>Todos los <em>análisis</em></h1>
+<p class="lema">Sentencias y leyes de la Unión Europea explicadas con la fuente oficial en la mano y sin tecnicismos.</p>
+<p class="cuenta">${arts.length} análisis${Object.keys(REELS).length ? ` · ${arts.filter(a => REELS[a.id]).length} con vídeo` : ''}</p>
+${grupos.length > 1 ? `<nav class="indice" aria-label="Secciones">${grupos.map(([t, n]) => `<a href="#${t}">${esc(n)}</a>`).join('')}</nav>` : ''}
+${grupos.map(([t, n, l]) => `<section id="${t}" aria-labelledby="h-${t}"><h2 id="h-${t}">${esc(n)}<small>${l.length}</small></h2><ul>${l.map(item).join('')}</ul></section>`).join('\n')}
+<div class="cta">¿Prefieres verlos en vídeo? <a href="${IG}" rel="noopener">Síguenos en Instagram</a>. ¿Quieres debatirlos? <a href="/foro/">Entra en el foro</a>.</div>
+</main>
+<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+<script src="/js/vistas.js" defer></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(base, 'index.html'), hub);
+  console.log(`Índice /analisis/: ${arts.length} análisis en ${grupos.length} secciones`);
+}
