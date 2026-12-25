@@ -1,3 +1,4 @@
 # voz modelo (una por línea). Cambiar este archivo relanza la muestra.
 Rasalgethi gemini-3.8-flash-tts
 Orus gemini-3.8-flash-tts
+# relanzado 2026-12-25T11:51:48Z
