@@ -25,6 +25,7 @@ import { RefApagado, RefCaduca, RefSalida, RefEngranajes, RefVetos, RefVeintisie
 import { RefEstreno, RefDesplegable, RefBloque, RefBolas, RefEtiqueta, RefCinta, RefParlamentos, RefIrlanda } from '../scenes/RefConstitucion';
 import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, RefCupula, RefLupa } from '../scenes/RefChorizo';
 import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta as RefMultaCero, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
+import { RefTaximetro, RefCunado, RefLucecita, RefGrabadas, RefAlegato, RefPlano, RefRecurso, RefSonrie } from '../scenes/RefGafas';
 import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
@@ -45,6 +46,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_apagado: RefApagado, ref_caduca: RefCaduca, ref_salida: RefSalida, ref_engranajes: RefEngranajes, ref_vetos: RefVetos, ref_veintisiete: RefVeintisiete, ref_sietediez: RefSieteDiez,
   ref_estreno: RefEstreno, ref_desplegable: RefDesplegable, ref_bloque: RefBloque, ref_bolas: RefBolas, ref_etiqueta: RefEtiqueta, ref_cinta: RefCinta, ref_parlamentos: RefParlamentos, ref_irlanda: RefIrlanda,
   ref_firma: RefFirma, ref_escaparate: RefEscaparate, ref_carguero: RefCarguero, ref_dni: RefDni, ref_espejo: RefEspejo, ref_apellido: RefApellido, ref_cupula: RefCupula, ref_lupa: RefLupa,
+  ref_taximetro: RefTaximetro, ref_cunado: RefCunado, ref_lucecita: RefLucecita, ref_grabadas: RefGrabadas, ref_alegato: RefAlegato, ref_plano: RefPlano, ref_recurso: RefRecurso, ref_sonrie: RefSonrie,
   ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMultaCero, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);
@@ -72,7 +74,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
   let desde = 0;
   const esc = caso.escenas.map((e, i) => {
     const k = i === 0 ? 0 : busca(W, ps, e.en, desde); desde = k + 1;
-    return { e, t: i === 0 ? 0 : ps[k].s, k };
+    return { e, t: i === 0 ? 0 : ps[k].s + (e.tarde ?? 0), k };
   });
   const words: SubWord[] = (palabras.subs ?? ps).map((p) => ({ text: p.w.replace(/CO2/g, 'CO₂'), startMs: p.s * 1000, endMs: p.e * 1000, emphasis: p.k }));
   const fondoDe = (e: EscenaSpec): Fondo => e.fondo || FONDO_PRESET[e.preset];

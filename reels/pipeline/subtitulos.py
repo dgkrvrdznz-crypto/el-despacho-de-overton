@@ -34,6 +34,7 @@ def main(cid):
         for j in range(min(len(ps), i + 9), i, -1):  # el tramo más largo que se convierte en UNA cifra
             txt = ' '.join(p['w'] for p in ps[i:j])
             if j - i == 1 and re.fullmatch(r'(primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim)[oa]?s?', W[i]): continue  # los ordinales sueltos se quedan en letra
+            if re.search(r'\b(cientos|miles|millares|decenas)\b', txt.lower()): continue  # «cientos de mujeres» es una cantidad vaga: nunca «100 de mujeres»
             out = alpha2digit(txt, 'es')
             if j - i > 1 and re.fullmatch(r'[¿¡]?\d[\d.,]*[.,:;!?]?', out):
                 mejor = (j, out); break

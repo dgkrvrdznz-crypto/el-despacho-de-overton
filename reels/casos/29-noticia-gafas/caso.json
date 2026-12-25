@@ -80,35 +80,40 @@
     "tono": "contundencia",
     "silencio": 0.2,
     "pausa": 0.2,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Eso pagará Meta si sigue vendiendo en Países Bajos… ‖{0.45} las gafas de tu *cuñado*.",
     "tono": "ironia",
     "silencio": 0.35,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "¿Por qué? Porque podrían estar *grabándote*.",
     "tono": "expectacion",
     "silencio": 0.35,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Pero no pasa nada: ‖ se enciende una *lucecita*.",
     "tono": "ironia",
     "silencio": 0.25,
     "pausa": 0.25,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "El tribunal no ve creíble que eso avise a nadie.",
     "tono": "sarcasmo",
     "silencio": 0.45,
     "pausa": 0.45,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "La prensa lo contó: cientos de mujeres, grabadas a escondidas.",
@@ -116,7 +121,7 @@
     "silencio": 0.25,
     "pausa": 0.25,
     "vel": 1.12,
-    "ritmo": 0.95
+    "ritmo": 0.99
    },
    {
     "t": "Y los vídeos, en un grupo de más de *treinta mil* personas.",
@@ -124,49 +129,55 @@
     "silencio": 0.5,
     "pausa": 0.5,
     "vel": 1.12,
-    "ritmo": 0.95
+    "ritmo": 0.99
    },
    {
     "t": "¿Y qué alegó Meta? Que el problema son unos pocos usuarios.",
     "tono": "incredulidad",
     "silencio": 0.3,
     "pausa": 0.3,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Respuesta del tribunal: ‖{0.45} las *diseñas* tú. Y las *anuncias* tú.",
     "tono": "contundencia",
     "silencio": 0.4,
     "pausa": 0.4,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Meta ha recurrido. Y en España se siguen vendiendo.",
     "tono": "neutro",
     "silencio": 0.25,
     "pausa": 0.25,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Pero la ley europea de datos es la *misma* aquí y allí.",
     "tono": "neutro",
     "silencio": 0.35,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Mándaselo a tu cuñado.",
     "tono": "complicidad",
     "silencio": 0.2,
     "pausa": 0.2,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Y si te mira muy fijo… ‖{0.5} *sonríe*.",
     "tono": "ironia",
     "silencio": 0,
     "pausa": 0,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    }
   ],
   "texto": "Cien mil euros al día. Eso pagará Meta si sigue vendiendo en Países Bajos… las gafas de tu cuñado. ¿Por qué? Porque podrían estar grabándote. Pero no pasa nada: se enciende una lucecita. El tribunal no ve creíble que eso avise a nadie. La prensa lo contó: cientos de mujeres, grabadas a escondidas. Y los vídeos, en un grupo de más de treinta mil personas. ¿Y qué alegó Meta? Que el problema son unos pocos usuarios. Respuesta del tribunal: las diseñas tú. Y las anuncias tú. Meta ha recurrido. Y en España se siguen vendiendo. Pero la ley europea de datos es la misma aquí y allí. Mándaselo a tu cuñado. Y si te mira muy fijo… sonríe."
@@ -501,6 +512,22 @@
      ""
     ]
    }
+  },
+  {
+   "en": "sonríe",
+   "tarde": 1.4,
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
   }
  ],
  "pie": "Cien mil euros al día. Eso pagará Meta si sigue vendiendo en Países Bajos sus gafas con cámara.\n\nEl 24 de diciembre, el Tribunal de Ámsterdam prohibió a Meta ofrecerlas allí, con efecto inmediato. La penalización empieza el 18 de enero y tiene un tope de 10 millones de euros. Es una decisión provisional y urgente: Meta ha recurrido y puede haber juicio de fondo.\n\nPor qué:\n\n· La lucecita que avisa de que graban no le parece eficaz al tribunal.\n· La prensa contó que cientos de mujeres fueron grabadas a escondidas y que los vídeos se compartieron en un grupo de Telegram de más de 30.000 miembros.\n· Meta alegó que el mal uso es de un número muy pequeño de usuarios. El tribunal respondió que Meta no es neutral: las diseña y las anuncia.\n· Tampoco podrá usar grabaciones de personas en Países Bajos para entrenar su IA sin una base legal.\n\nQué dice Meta: está «fundamentalmente en desacuerdo», asegura que cumple el RGPD y que sus gafas protegen más que un móvil. Este año las actualizó para que dejen de grabar si se tapa la luz.\n\nEn España se siguen vendiendo: esta decisión solo vale en Países Bajos. Pero el reglamento europeo de protección de datos es el mismo.\n\nMándaselo a tu cuñado. Y si te mira muy fijo, sonríe.\n\nFuentes: Tribunal de Ámsterdam (ECLI:NL:RBAMS:2026:12601 y 12602), nota de rechtspraak.nl y agencia ANP.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#Privacidad #RGPD #Meta #GafasInteligentes #UniónEuropea"

@@ -107,3 +107,9 @@ Reglas de la serie:
 - **Fondos:** los suelos y paredes dentro de la cámara van de x=-260 a 1340, para que el desplazamiento no deje huecos.
 - **Control:** `node render.mjs <id> --centrado` (unos 10 s) mide dos momentos por escena; `PASO=30` recorre todo el vídeo. Falla si el conjunto se desvía más de 30 px del eje, si un texto queda a menos de 60 px del borde, si hay un hueco en el fondo o si una escena no se puede medir. Con `PASO` pueden salir avisos de un sello en pleno golpe de entrada: se miran y, si duran unos fotogramas, valen.
 - Las escenas de vídeos ya publicados (RefSchrems, RefReloj, RefFinal, RefConstitucion, RefChorizo) no se han revisado una a una: si se reutiliza una, tiene que pasar el control.
+
+### Atajos del 25-12 (tarde, Reel 29)
+- `tarde` (segundos) en una escena la retrasa respecto a su ancla: sirve para que el cierre entre después del remate, y no encima.
+- Los subtítulos ya no convierten «cientos», «miles» o «decenas» en cifras (salía «100 de mujeres»).
+- Comprobar tipos (no hay tsconfig, `npx tsc -p .` no comprueba nada): `npx tsc --noEmit --jsx react-jsx --skipLibCheck --esModuleInterop --resolveJsonModule --module esnext --moduleResolution bundler --target es2022 --strict src/explicador/compositions/ExplainerVideo.tsx`. Los errores de `europa.json` y `recursos/` son antiguos.
+- `ref_multa` es la del reparto de refugiados; la de las leyes raras pasa a `ref_multaley`.

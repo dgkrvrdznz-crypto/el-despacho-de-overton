@@ -21,7 +21,7 @@ if (CENTRADO) {
   // Con PASO=30 mide cada 30 fotogramas. Sale con error si algo falla.
   const { norm } = { norm: (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').trim() };
   const W = palabras.palabras.map((p) => norm(p.w)); let desde = 0;
-  const ini = caso.escenas.map((e, i) => { if (!i) return 0; const a = norm(e.en).split(/ +/); let k = desde; while (k < W.length && !a.every((x, j) => W[k + j] === x)) k++; desde = k + 1; return Math.round(palabras.palabras[k].s * comp.fps); });
+  const ini = caso.escenas.map((e, i) => { if (!i) return 0; const a = norm(e.en).split(/ +/); let k = desde; while (k < W.length && !a.every((x, j) => W[k + j] === x)) k++; desde = k + 1; return Math.round((palabras.palabras[k].s + (e.tarde ?? 0)) * comp.fps); });
   const F = []; ini.forEach((a, i) => { const b = ini[i + 1] ?? comp.durationInFrames; const paso = Number(process.env.PASO || 0); if (paso) for (let f = a + 6; f < b - 2; f += paso) F.push([i, f]); else F.push([i, a + Math.round((b - a) * 0.4)], [i, b - 4]); });
   let mal = 0; const cola = [...F]; const filas = [];
   await Promise.all([0, 1, 2].map(async () => { for (let x; (x = cola.shift());) { let m = null; await renderStill({ composition: comp, serveUrl, inputProps, frame: x[1], output: path.join(RAIZ, 'salida', `centrado-${x[1]}.jpg`), imageFormat: 'jpeg', browserExecutable, scale: 0.25, onBrowserLog: (l) => { if (l.text.startsWith('CENTRADO ')) m = JSON.parse(l.text.slice(9)); } }); filas.push([...x, m]); } }));
