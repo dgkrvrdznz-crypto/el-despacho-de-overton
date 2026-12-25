@@ -14,8 +14,9 @@ a = ap.parse_args()
 caso = json.loads((Path(a.carpeta) / 'caso.json').read_text())
 texto = ' '.join(f['t'] for f in caso['voz']['frases']).replace('‖', '[short pause]')
 estilo = caso['voz'].get('instrucciones_gemini') or (
-    'Narrador masculino de España, castellano peninsular. Tono cercano y seguro, ritmo rápido y vivo, '
-    'como un creador que cuenta una historia a un amigo; nada de voz de anuncio ni de locutor robótico.')
+    'Narrador masculino de España, castellano peninsular. Voz grave, cálida y agradable, con cuerpo, pegada al micrófono. '
+    'Ritmo RÁPIDO y con energía, como un creador de TikTok que cuenta una historia a un amigo; frases encadenadas, sin pausas largas. '
+    'Nada de voz de anuncio, ni de locutor solemne, ni robótica.')
 clave = os.environ.get('GEMINI_API_KEY') or sys.exit('Falta GEMINI_API_KEY')
 cuerpo = {
     'model': a.modelo,

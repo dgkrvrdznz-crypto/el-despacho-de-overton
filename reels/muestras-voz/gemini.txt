@@ -1,2 +1,7 @@
 # voz modelo (una por línea). Cambiar este archivo relanza la muestra.
-Rasalgethi gemini-3.8-flash-tts
+Algieba gemini-3.8-flash-tts
+Charon gemini-3.8-flash-tts
+Algenib gemini-3.8-flash-tts
+Enceladus gemini-3.8-flash-tts
+Sadaltager gemini-3.8-flash-tts
+Iapetus gemini-3.8-flash-tts
