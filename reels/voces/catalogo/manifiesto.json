@@ -107,6 +107,34 @@
     "total_thought_tokens": 0,
     "initial_input_tokens": 97
    }
+  },
+  "A-es-es-concierge-4-dinamica": {
+   "id": "A-es-es-concierge-4-dinamica",
+   "voz": "es-es-concierge-4",
+   "texto": "A",
+   "estilo": "MUY dinámico y rápido: ritmo de TikTok, energía alta, frases encadenadas casi sin pausas, sonrisa en la voz, pero natural y sin gritar.",
+   "voz_api": "es-es-concierge-4",
+   "uso": {
+    "total_tokens": 605,
+    "total_input_tokens": 97,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 97
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 508,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 508
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 97
+   }
   }
  },
  "voces_disenadas": {
@@ -117,6 +145,7 @@
  },
  "errores": {
   "A-Alnilam": "429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 19h55m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}",
-  "A-es-es-advisor-9": "429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 19h51m44s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  "A-es-es-advisor-9": "429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 19h51m44s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}",
+  "B-es-es-concierge-4": "429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 19h32m33s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
  }
 }
