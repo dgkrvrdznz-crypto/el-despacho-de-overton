@@ -1,0 +1,94 @@
+{
+ "muestras": {
+  "A-Charon": {
+   "id": "A-Charon",
+   "voz": "Charon",
+   "texto": "A",
+   "voz_api": "Charon",
+   "uso": {
+    "total_tokens": 586,
+    "total_input_tokens": 97,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 97
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 489,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 489
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 97
+   }
+  },
+  "A-Orus": {
+   "id": "A-Orus",
+   "voz": "Orus",
+   "texto": "A",
+   "voz_api": "Orus",
+   "uso": {
+    "total_tokens": 639,
+    "total_input_tokens": 97,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 97
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 542,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 542
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 97
+   }
+  },
+  "A-Fenrir": {
+   "id": "A-Fenrir",
+   "voz": "Fenrir",
+   "texto": "A",
+   "voz_api": "Fenrir",
+   "uso": {
+    "total_tokens": 658,
+    "total_input_tokens": 97,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 97
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 561,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 561
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 97
+   }
+  }
+ },
+ "voces_disenadas": {
+  "D-overton": {
+   "id": "D-overton",
+   "input": "Hombre adulto de unos 35 años, de España (castellano peninsular, sin seseo). Voz grave y cálida, con cuerpo y algo de textura, muy natural y cercana, como un periodista joven que cuenta historias en redes: autoridad sin solemnidad, energía narrativa, ritmo rápido. Nada de locutor de radio o televisión convencional."
+  }
+ },
+ "errores": {
+  "A-Alnilam": "429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 19h55m9s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+ }
+}
