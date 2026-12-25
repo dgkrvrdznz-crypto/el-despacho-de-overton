@@ -56,6 +56,8 @@ def main(cid):
         m = re.fullmatch(r'(\d{7,})([.,:;]?)', x['w'])
         if m and int(m.group(1)) % 1_000_000 == 0:
             x['w'] = f"{int(m.group(1)) // 1_000_000} millones{m.group(2)}"
+        m = re.fullmatch(r'(\d{5,6})([.,:;]?)', x['w'])  # 160000 → «160.000» (con cuatro cifras, sin punto)
+        if m: x['w'] = f"{int(m.group(1)):,}".replace(',', '.') + m.group(2)
     d['subs'] = subs
     f.write_text(json.dumps(d, ensure_ascii=False))
     print(' '.join(s['w'] for s in subs if re.search(r'\d', s['w'])))

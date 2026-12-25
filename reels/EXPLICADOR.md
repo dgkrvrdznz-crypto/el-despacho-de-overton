@@ -95,3 +95,7 @@ Reglas de la serie:
 - **Polémica por los hechos, no por la opinión:** se elige la norma que más choca hoy y se cuenta exacta; la valoración la hace el público con la pregunta. Sin caras ni fotos de personas reales (siluetas).
 - **Una escena nueva como mínimo por capítulo** para la ley más llamativa de ese país (los objetos del tema), además de las fijas.
 - Pie con cada ley, su artículo y la pregunta por el siguiente país.
+
+### 4.3 Atajos (25-12-2026)
+- `python3 pipeline/apretar.py <id> 1.03`: recorta pausas largas y acelera un poco la voz ya grabada (máximo 1,06). Después, repetir `banda.py` y `subtitulos.py`.
+- `TRAMO=220-575 node render.mjs <id>`: rehace solo esos fotogramas, sin sonido, para corregir una escena; se une al render completo con `trim` y `concat` en la conversión final.

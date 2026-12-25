@@ -21,6 +21,8 @@ if (process.argv.includes('--fotogramas')) {
     await renderStill({ composition: comp, serveUrl, inputProps, frame, output: path.join(RAIZ, 'salida', `f-${String(k).padStart(2, '0')}.jpg`), imageFormat: 'jpeg', browserExecutable, scale: esc });
   }
 } else {
-  await renderMedia({ composition: comp, serveUrl, codec: 'h264', inputProps, outputLocation: path.join(RAIZ, 'salida', id + '.mp4'), browserExecutable, crf: 20, concurrency: Number(process.env.HILOS || 4), onProgress: ({ progress }) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); } });
+  // TRAMO=220-575 → solo esos fotogramas, sin sonido, a salida/<id>-220-575.mp4 (para corregir una escena sin rehacer todo)
+  const tramo = process.env.TRAMO?.split('-').map(Number);
+  await renderMedia({ ...(tramo ? { frameRange: tramo, muted: true } : {}), composition: comp, serveUrl, codec: 'h264', inputProps, outputLocation: path.join(RAIZ, 'salida', id + (tramo ? '-' + tramo.join('-') : '') + '.mp4'), browserExecutable, crf: 20, concurrency: Number(process.env.HILOS || 4), onProgress: ({ progress }) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); } });
   console.log('\nlisto', comp.durationInFrames / comp.fps, 's');
 }

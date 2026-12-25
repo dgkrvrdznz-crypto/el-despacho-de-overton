@@ -9,7 +9,8 @@ export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | '
   | 'ref_votohora' | 'ref_consulta' | 'ref_origen' | 'ref_fecha' | 'ref_sogatira' | 'ref_estudio'
   | 'ref_apagado' | 'ref_caduca' | 'ref_salida' | 'ref_engranajes' | 'ref_vetos' | 'ref_veintisiete' | 'ref_sietediez'
   | 'ref_estreno' | 'ref_desplegable' | 'ref_bloque' | 'ref_bolas' | 'ref_etiqueta' | 'ref_cinta' | 'ref_parlamentos' | 'ref_irlanda'
-  | 'ref_firma' | 'ref_escaparate' | 'ref_carguero' | 'ref_dni' | 'ref_espejo' | 'ref_apellido' | 'ref_cupula' | 'ref_lupa';
+  | 'ref_firma' | 'ref_escaparate' | 'ref_carguero' | 'ref_dni' | 'ref_espejo' | 'ref_apellido' | 'ref_cupula' | 'ref_lupa'
+  | 'ref_dedos' | 'ref_votacion' | 'ref_rebote' | 'ref_ceros' | 'ref_multa' | 'ref_sillas' | 'ref_supremo' | 'ref_milpuntos' | 'ref_botones';
 export type Transicion = 'corte' | 'barrido' | 'zoom';
 
 export type Camara = { t: number; x?: number; y?: number; scale?: number; rot?: number; tiltX?: number; tiltY?: number };

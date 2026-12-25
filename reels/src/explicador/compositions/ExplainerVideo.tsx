@@ -24,6 +24,7 @@ import { RefVotoHora, RefConsulta, RefOrigen, RefFecha, RefSogatira, RefEstudio 
 import { RefApagado, RefCaduca, RefSalida, RefEngranajes, RefVetos, RefVeintisiete, RefSieteDiez } from '../scenes/RefFinal';
 import { RefEstreno, RefDesplegable, RefBloque, RefBolas, RefEtiqueta, RefCinta, RefParlamentos, RefIrlanda } from '../scenes/RefConstitucion';
 import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, RefCupula, RefLupa } from '../scenes/RefChorizo';
+import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
 
@@ -43,6 +44,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_apagado: RefApagado, ref_caduca: RefCaduca, ref_salida: RefSalida, ref_engranajes: RefEngranajes, ref_vetos: RefVetos, ref_veintisiete: RefVeintisiete, ref_sietediez: RefSieteDiez,
   ref_estreno: RefEstreno, ref_desplegable: RefDesplegable, ref_bloque: RefBloque, ref_bolas: RefBolas, ref_etiqueta: RefEtiqueta, ref_cinta: RefCinta, ref_parlamentos: RefParlamentos, ref_irlanda: RefIrlanda,
   ref_firma: RefFirma, ref_escaparate: RefEscaparate, ref_carguero: RefCarguero, ref_dni: RefDni, ref_espejo: RefEspejo, ref_apellido: RefApellido, ref_cupula: RefCupula, ref_lupa: RefLupa,
+  ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMulta, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);
 const FONDO_PRESET: Record<string, Fondo> = { institutional_map: 'navy', postal_dossier: 'cream', geo_metrics: 'slate' };
