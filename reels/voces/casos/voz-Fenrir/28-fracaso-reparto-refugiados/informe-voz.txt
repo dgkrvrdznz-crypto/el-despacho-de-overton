@@ -1,0 +1,7 @@
+Duración: 44.9 s · motor: google · modo: continuo · IPA aceptada: ninguna
+Palabras: 116 · diferencias detectadas: 5
+  guion «mil.» → se oye «. cero .»
+  guion «mil» → se oye «uno .»
+  guion «mil.» → se oye «. cero .»
+  guion «mil.» → se oye «. cero .»
+  guion «acoger,» → se oye «a coger,»
