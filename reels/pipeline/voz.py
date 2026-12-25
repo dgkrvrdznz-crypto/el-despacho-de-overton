@@ -13,6 +13,8 @@ import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, ur
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import interpreta
 ap = argparse.ArgumentParser()
 ap.add_argument('id'); ap.add_argument('--motor', default=os.environ.get('VOZ_MOTOR', 'google'))
 ap.add_argument('--voz', default=None); ap.add_argument('--pausa', type=float, default=0.15)
@@ -43,9 +45,9 @@ def para_voz(t):
 
 # Dirección de voz: si el caso trae voz.frases, cada frase lleva su velocidad (vel) y su pausa posterior (pausa, s).
 if caso['voz'].get('frases'):
-    frases = [x['t'] for x in caso['voz']['frases']]
+    frases = [interpreta.ETIQUETA.sub('', re.sub(r'‖\{[\d.]+\}', '‖', x['t'])).replace('*', '') for x in caso['voz']['frases']]  # Chirp no entiende las marcas de interpretación
     direccion = [(x.get('vel'), x.get('pausa')) for x in caso['voz']['frases']]
-    caso['voz']['texto'] = ' '.join(frases).replace('‖', '').replace('  ', ' ')
+    caso['voz']['texto'] = ' '.join(interpreta.limpia(x['t']) for x in caso['voz']['frases'])
 else:
     frases = [f.strip() for f in re.findall(r'[^.!?]+[.!?]+', caso['voz']['texto'])]
     direccion = [(None, None)] * len(frases)
@@ -90,10 +92,12 @@ def gemini_api(salida):
     import time
     clave = os.environ.get('GEMINI_API_KEY')
     if not clave: raise RuntimeError('no hay GEMINI_API_KEY en este entorno')
-    texto = re.sub(r'\s+', ' ', ' '.join(para_voz(fr).replace('‖', ',') for fr in frases)).strip()
+    base = caso['voz'].get('instrucciones_gemini') or GEMINI_ESTILO
+    # Un bloque por cambio de tono, cada uno con su estilo, en una sola llamada (documentación de Gemini TTS: speech_metadata)
+    partes_g = interpreta.bloques(caso['voz']['frases']) if caso['voz'].get('frases') else [('neutro', ' '.join(frases))]
+    contenido = [{'type': 'text', 'text': para_voz(t), 'annotations': [{'type': 'speech_metadata', 'style': f'{base} {interpreta.TONOS[tono]}'.strip()}]} for tono, t in partes_g]
     cuerpo = {'model': 'gemini-3.8-flash-tts',
-              'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': texto,
-                         'annotations': [{'type': 'speech_metadata', 'style': caso['voz'].get('instrucciones_gemini') or GEMINI_ESTILO}]}]}],
+              'input': [{'type': 'user_input', 'content': contenido}],
               'response_format': {'type': 'audio'},
               'generation_config': {'speech_config': [{'voice': a.voz if (a.voz or '').startswith(('es-', 'voice_')) else GEMINI_VOZ}]}}
     for intento in range(5):
@@ -106,21 +110,23 @@ def gemini_api(salida):
             if e.code in (429, 500, 503) and intento < 4 and 'per day' not in msg.lower():
                 time.sleep(20 * (intento + 1)); continue
             raise RuntimeError(f'{e.code}: {msg}')
-    def busca(o):
+    def busca(o):  # todos los audios de la respuesta, en orden: con varios tramos podrían llegar por separado
         if isinstance(o, dict):
-            if isinstance(o.get('data'), str) and len(o['data']) > 1000: return o['data']
+            if isinstance(o.get('data'), str) and len(o['data']) > 1000: return [o['data']]
             o = list(o.values())
-        if isinstance(o, list):
-            for x in o:
-                d = busca(x)
-                if d: return d
+        return [d for x in o for d in busca(x)] if isinstance(o, list) else []
     datos = busca(r)
     if not datos: raise RuntimeError('respuesta sin audio')
-    bruto = base64.b64decode(datos); crudo = tmp / 'gemini.wav'
-    if bruto[:4] == b'RIFF': crudo.write_bytes(bruto)
-    else:
-        with wave.open(str(crudo), 'wb') as wf:
-            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes(bruto)
+    crudo = tmp / 'gemini.wav'; pcm = b''; frec = 24000
+    for d in datos:
+        bruto = base64.b64decode(d)
+        if bruto[:4] == b'RIFF':
+            parte = tmp / 'parte.wav'; parte.write_bytes(bruto)
+            # por ffmpeg: las cabeceras de streaming traen a veces un tamaño falso
+            bruto = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(parte), '-f', 's16le', '-ar', str(frec), '-ac', '1', '-'], check=True, capture_output=True).stdout
+        pcm += bruto
+    with wave.open(str(crudo), 'wb') as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(frec); wf.writeframes(pcm)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(crudo), '-af',
                     'silenceremove=start_periods=1:start_threshold=-45dB,' + GEMINI_POST + ',areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5',
                     '-ar', '48000', '-ac', '1', str(salida)], check=True)
@@ -262,7 +268,12 @@ for k, t in enumerate(tiempos):
         tiempos[k] = (prev, max(prev + 0.05, nxt))
 palabras = [{'w': g, 's': round(t[0], 3), 'e': round(t[1], 3)} for g, t in zip(guion, tiempos)]
 dur = len(audio) / 16000
-(sal / 'palabras.json').write_text(json.dumps({'duracion': round(dur, 3), 'palabras': palabras}, ensure_ascii=False, indent=1))
+datos = {'duracion': round(dur, 3), 'palabras': palabras}
+if caso['voz'].get('frases'):
+    # voz sin tocar + montaje de silencios y ritmo (se puede rehacer en local con interpreta.py sin gastar cupo)
+    (sal / 'palabras-base.json').write_text(json.dumps(datos, ensure_ascii=False, indent=1)); voz.replace(sal / 'voz-base.wav')
+    datos = interpreta.monta(caso['voz']['frases'], sal / 'voz-base.wav', datos, voz); dur = datos['duracion']
+(sal / 'palabras.json').write_text(json.dumps(datos, ensure_ascii=False, indent=1))
 informe = [f'Duración: {dur:.1f} s · motor: {a.motor} · modo: {modo}' + (f' · {nota_ipa}' if nota_ipa else ''), f'Palabras: {len(guion)} · diferencias detectadas: {len(fallos)}']
 informe += [f'  guion «{x}» → se oye «{y}»' for x, y in fallos]
 (sal / 'informe-voz.txt').write_text('\n'.join(informe) + '\n')

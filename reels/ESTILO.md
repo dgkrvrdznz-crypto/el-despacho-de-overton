@@ -15,9 +15,9 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 | Tipos | Inter 700-900 (interfaz y subtítulos) · Instrument Serif (documentos y logo) · Caveat (notas a mano) · JetBrains Mono (fichas de datos) |
 | Subtítulos | arriba (y≈330), acumulan: lo dicho en tono suave, la palabra que suena en negrita, claves en caja verde |
 | Volumen | edificios isométricos (`components/Iso.tsx`), papeles con sombra larga, chinchetas, sellos |
-| Marca de agua | símbolo + web con placa, abajo a la izquierda |
+| Marca de agua | símbolo + web con placa, abajo, centrada |
 | Cierre | tarjeta del análisis → buscador → perfil (`ref_enlace`) y logo → búsqueda en Instagram (`ref_cierre`), los dos con el muro de análisis |
-| Voz y música | Fenrir en modo continuo (velocidad 1,12) y música propia de `banda.py` |
+| Voz y música | Gemini concierge-4 «dinámica», interpretada por tonos (**DIRECCION.md**, se lee antes de cada guion), con Fenrir de reserva; música propia de `banda.py` que baja y sube con el tono |
 
 ## 2. Composición y densidad
 - **Tres profundidades en cada escena:** entorno (mesa con periódicos, barrio, cuadrícula, público), objeto principal grande y detalles que se mueven.
@@ -57,7 +57,7 @@ Se puede mejorar un detalle (más profundidad, mejor animación, un objeto más 
 ```
 pip install scipy text2num
 # voz: push de caso.json → workflow → copiar reels/voces/casos/voz-concierge-4/<id>/ a public/<id>/ (mirar informe-voz.txt: si pone RESERVA FENRIR, Gemini falló y conviene pasar apretar.py)
-python3 pipeline/banda.py <id> && python3 pipeline/subtitulos.py <id>
+python3 pipeline/interpreta.py <id> && python3 pipeline/banda.py <id> && python3 pipeline/subtitulos.py <id> && python3 pipeline/expresion.py <id>
 T=0,2,5,… node render.mjs <id> --fotogramas     # revisar antes del render completo (unos 4 min)
 HILOS=4 node render.mjs <id>
 ffmpeg … -crf 19 -pix_fmt yuv420p -profile:v high -level 4.2 -af "loudnorm=I=-15:TP=-2.5:LRA=11,alimiter=limit=0.8:level=false" … publicar/<id>.mp4

@@ -1,5 +1,7 @@
 # Estándar maestro de producción audiovisual
 
+> **25-12-2026:** guion, voz y montaje se diseñan juntos según **DIRECCION.md** (dirección creativa de Bitan). Donde choque con lo de abajo sobre guion, voz o ritmo, manda DIRECCION.md.
+
 Reels de El Despacho de Overton. Versión 1 (16-12-2026), escrita tras auditar el piloto de Costa contra ENEL.
 Se consulta antes de escribir cada guion y se repasa la sección 10 antes de entregar cada vídeo. Desde el 17-12 el método de trabajo (16 fases, puertas y rúbrica de 100) es el de la sección «Manual maestro». Se actualiza tras cada auditoría.
 

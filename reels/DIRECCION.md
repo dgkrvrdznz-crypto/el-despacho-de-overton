@@ -1,0 +1,69 @@
+# Dirección creativa de los Reels: la voz dirige el vídeo (Bitan, 25-12-2026, 14:19)
+
+**Se lee antes de cada guion.** Texto completo de Bitan: su mensaje del 25-12-2026 a las 14:19 en el chat del proyecto (cmsg_014w6hCjasytkdc4aPW3shtZ1wwsPNBv5WFihp8fyiq2ao). Manda en guion, interpretación, montaje y auditoría. La identidad visual (ESTILO.md) y el centrado no cambian.
+
+Idea central, en sus palabras: «El guion debe estar escrito para ser interpretado, no simplemente para ser leído» y «La voz debe dirigir el vídeo y el vídeo debe reforzar la voz».
+
+## 1. Orden de trabajo (no hay fases sueltas)
+1. **Concepto.** Tema, datos comprobados y objetivo. En `brief.md`, la lista de oportunidades: qué es absurdo, qué indigna, qué sorprende, dónde hay que ponerse serio.
+2. **Partitura.** Una tabla en `brief.md` con una fila por frase: texto · tono · palabra con énfasis · silencio · **qué hace la imagen en ese instante** · música. Si una frase no tiene respuesta visual, se cambia la frase o la escena antes de generar nada.
+3. **Voz.** Se genera una vez (cupo: 10 audios al día, compartido).
+4. **Medir.** `expresion.py`: cadencia, tono, silencios y sincronía con la imagen.
+5. **Montar sobre la voz real.** Los beats se anclan a las palabras tal como han salido.
+6. **Volver atrás si mejora.** Silencios y ritmo se retocan gratis con `interpreta.py`. Si una frase no funciona, se reescribe y se gasta otro audio: como mucho dos generaciones por Reel, salvo fallo.
+7. **Revisión completa** (apartado 5) y corrección.
+
+## 2. Tonos
+| Tono | Cuándo | Qué hacen cámara, luz y música (automático) | Qué debe hacer la escena |
+|---|---|---|---|
+| ironia | contradicción entre lo dicho y lo hecho | se acerca despacio; música al 70 % | un objeto desmiente la frase |
+| sarcasmo | falsa admiración | golpe seco en la clave; música al 60 % | celebración ridícula: medalla, confeti, sello |
+| indignacion | abuso o incumplimiento **probado** | golpe con sacudida, bordes oscuros; música sube | algo se rompe, cae o se estampa |
+| incredulidad | absurdo, vergüenza ajena | se aleja; música al 55 % | la escena se queda parada un instante |
+| sorpresa | revelación, giro | salto rápido; música sube | aparece lo que nadie esperaba |
+| gravedad | víctimas, derechos, muerte | casi quieta, bordes oscuros; música a la mitad | una sola imagen, sin chistes |
+| expectacion | justo antes de la revelación | se acerca, se oscurece; música al 45 % | algo a medio abrir |
+| complicidad | hablarle a quien mira, el «mándaselo» | neutra | gesto cotidiano |
+| contundencia | dato que tiene que quedarse, remate | golpe corto | la cifra o la palabra, sola |
+
+Lo automático es el fondo común. El chiste o la revelación los pone siempre la escena.
+
+## 3. Escribir para esta voz
+- La palabra importante va **al final** de la frase o justo después de un silencio.
+- Se alternan frases de 2 a 5 palabras (golpe) con otras de 12 a 18 (preparan). Nunca tres seguidas de la misma longitud.
+- Entre tres y cinco tonos por vídeo y ninguno de más de 9 s. No se meten todos ni se cambia porque sí: cada cambio responde a algo del contenido.
+- Un silencio de 0,4 a 0,7 s antes de la revelación principal, y como mucho tres así en todo el vídeo. El primero nunca antes del segundo 2, salvo que sea el gancho.
+- Un énfasis por frase como máximo, y unos 6 u 8 en total. Si todo se subraya, no se subraya nada.
+- Vocalizaciones (`<chuckle>`, `<sigh>`, `<pff>`): cero o una por vídeo.
+- Fuera lo difícil de decir: siglas seguidas, choques de sonidos, incisos largos, cifras con decimales que se puedan redondear sin mentir.
+- Estructura de apoyo, no plantilla: gancho, contexto rápido, desarrollo, escalada, momento expresivo y remate. Se cambia el orden y el tipo de remate de un vídeo a otro.
+- **Límites:** la ironía y la indignación van contra decisiones e instituciones, nunca contra víctimas ni colectivos, y con la misma dureza para todos los partidos. El tono no puede afirmar más que la fuente: si el dato es «incumplió en parte», la voz no canta victoria.
+
+## 4. Cómo se escribe en caso.json
+```json
+{"t": "Venían de un solo país. ‖{0.6} *Alemania*.", "tono": "expectacion", "ritmo": 0.94, "silencio": 0.3}
+```
+`*palabra*` énfasis · `‖` respiración corta · `‖{0.6}` silencio exacto · `silencio` al acabar la frase · `ritmo` de 0.85 a 1.1. Sin estos campos todo funciona como antes. Con la voz de reserva (Fenrir) no hay tonos en la voz, pero sí silencios, ritmo, énfasis de cámara y música.
+
+```
+# tras traer la voz del workflow (voz-concierge-4/<id>/, con voz-base.wav y palabras-base.json)
+python3 pipeline/interpreta.py <id>      # monta silencios y ritmo; se repite gratis
+python3 pipeline/banda.py <id> && python3 pipeline/subtitulos.py <id>
+python3 pipeline/expresion.py <id>       # mide variedad y sincronía
+node render.mjs <id> --centrado          # y luego hoja de fotogramas y render
+```
+`expresion.py` mide tono, volumen y velocidad, pero no sabe si algo suena irónico. Claude no puede oír: al entregar se dice qué se ha medido y nunca «suena irónico».
+
+## 5. Auditoría final (cada «no» se corrige antes de publicar)
+1. ¿Se aprovecha la voz: tres tonos o más, con motivo?
+2. ¿El guion está escrito para decirse en voz alta?
+3. ¿Cada cambio de tono tiene respuesta en la imagen a menos de 0,5 s?
+4. ¿Los silencios muestran algo o preparan algo?
+5. ¿Voz e imagen se contradicen sin querer?
+6. ¿Hay al menos un momento que alguien contaría a un amigo?
+7. ¿El remate cierra lo que abrió el gancho?
+8. ¿La música respira con la voz y nunca la tapa?
+9. ¿Alternan momentos intensos y calma, sin cortar a mitad de una frase importante?
+10. ¿La estructura y el tipo de chiste son distintos de los dos Reels anteriores?
+
+Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea la publicación automática.

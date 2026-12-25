@@ -53,6 +53,7 @@ jobs:
             fi
             mkdir -p "../salida-voz/$CASO"
             cp "public/$CASO/voz.wav" "public/$CASO/palabras.json" "public/$CASO/informe-voz.txt" "../salida-voz/$CASO/"
+            cp public/$CASO/voz-base.wav public/$CASO/palabras-base.json "../salida-voz/$CASO/" 2>/dev/null || true
           done
       - uses: actions/upload-artifact@v4
         with:

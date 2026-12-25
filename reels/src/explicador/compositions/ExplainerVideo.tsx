@@ -25,13 +25,14 @@ import { RefApagado, RefCaduca, RefSalida, RefEngranajes, RefVetos, RefVeintisie
 import { RefEstreno, RefDesplegable, RefBloque, RefBolas, RefEtiqueta, RefCinta, RefParlamentos, RefIrlanda } from '../scenes/RefConstitucion';
 import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, RefCupula, RefLupa } from '../scenes/RefChorizo';
 import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
+import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
 
 export const FPS_EXP = 60;
 export const COLA_EXP = 3.2; // segundos de cierre tras la voz
 type Palabra = { w: string; s: number; e: number; k?: boolean };
-export type ExplainerProps = { caso: CasoExplicador; palabras: { duracion: number; palabras: Palabra[]; subs?: Palabra[] } };
+export type ExplainerProps = { caso: CasoExplicador; palabras: { duracion: number; palabras: Palabra[]; subs?: Palabra[] } & DatosVoz };
 
 const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   hook_map: Scene01_HookMap, breakdown: Scene02_BreakdownGrid, tactile: Scene03_TactileBoard,
@@ -81,7 +82,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
     <AbsoluteFill style={{ background: C.navy }}>
       <style>{['inter-latin-500-normal|500', 'inter-latin-700-normal|700', 'inter-latin-800-normal|800'].map((x) => { const [a, w] = x.split('|'); return `@font-face{font-family:'Inter';src:url(${staticFile('fuentes/' + a + '.woff2')}) format('woff2');font-weight:${w}}`; }).join('') +
         `@font-face{font-family:'JetBrains Mono';src:url(${staticFile('fuentes/jetbrains-mono-latin-700-normal.woff2')}) format('woff2');font-weight:700}@font-face{font-family:'JetBrains Mono';src:url(${staticFile('fuentes/jetbrains-mono-latin-500-normal.woff2')}) format('woff2');font-weight:500}@font-face{font-family:'Caveat';src:url(${staticFile('fuentes/caveat-latin-700-normal.woff2')}) format('woff2');font-weight:400 700}`}</style>
-      {esc.map(({ e, k }, i) => {
+      <Respuesta d={palabras}>{esc.map(({ e, k }, i) => {
         const dur = f1(i) - f0(i); const S = ESCENAS[e.tipo];
         const beats: Record<string, number> = {};
         let d2 = k;
@@ -98,7 +99,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
             })}
           </Sequence>
         );
-      })}
+      })}</Respuesta>
       {/* Subtítulos: el color de tinta sigue al fondo de la escena activa */}
       {esc.map(({ e }, i) => e.tipo === 'outro' ? null : (
         <Sequence key={'s' + i} from={f0(i)} durationInFrames={f1(i) - f0(i)}>
@@ -115,7 +116,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
         </Sequence>
       ))}
       <Audio src={staticFile(`${caso.id}/voz.wav`)} />
-      <Audio src={staticFile(`${caso.id}/musica.wav`)} volume={(f) => interpolate(f, [0, 12, total * fps - 40, total * fps], [0, caso.musica_vol ?? 0.2, caso.musica_vol ?? 0.2, 0], clamp)} />
+      <Audio src={staticFile(`${caso.id}/musica.wav`)} volume={(f) => interpolate(f, [0, 12, total * fps - 40, total * fps], [0, caso.musica_vol ?? 0.2, caso.musica_vol ?? 0.2, 0], clamp) * estado(palabras, f / fps).mus} />
     </AbsoluteFill>
   );
 };
