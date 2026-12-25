@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Copias antiguas de secciones (BUG-015): no se enlazan ni deben indexarse
+Disallow: /archivo/
 
 Sitemap: https://eldespachodeoverton.es/sitemap.xml
