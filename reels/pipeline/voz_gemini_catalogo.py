@@ -60,12 +60,24 @@ if plan.get('listar'):
     print('Voces en la biblioteca:', len(voces), '· con «es» en sus datos:', len(es))
     guardar_man()
 
+if plan.get('listar_propias'):  # voces diseñadas o remezcladas guardadas en el proyecto (no gasta cupo de voz)
+    try:
+        r = llamar('voices?type=prompted'); (sal / 'voces-propias.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        print('Voces propias:', json.dumps(r, ensure_ascii=False)[:800])
+        for nombre, dv in man['voces_disenadas'].items():  # recuperar el id real (voice_…) si no se guardó
+            if not str(dv.get('id', '')).startswith('voice'):
+                for v in r.get('voices', []):
+                    if dv.get('input', '')[:60] in json.dumps(v, ensure_ascii=False):
+                        dv['id'] = v.get('id') or v.get('name'); print('Recuperada', nombre, dv['id'])
+    except RuntimeError as e:
+        man['errores']['listar_propias'] = str(e)
+
 for d in plan.get('disenar', []):
     if d['id'] in man['voces_disenadas']: continue
     prompted = {'input': d['input'], **({'base_voice': d['base_voice']} if d.get('base_voice') else {})}
     try:
         r = llamar('voices', {'store': True, 'voice': {'model': 'gemini-3.8-flash-tts', 'type': 'prompted', 'prompted': prompted}})
-        man['voces_disenadas'][d['id']] = {'id': r.get('id') or r.get('name'), **d}
+        man['voces_disenadas'][d['id']] = {**d, 'id': r.get('id') or r.get('name'), 'respuesta': {k: v for k, v in r.items() if k not in ('sample_audio', 'sampleAudio')}}
         if audio_de(r.get('sample_audio') or r.get('sampleAudio') or {}): guardar_wav(audio_de(r.get('sample_audio') or r.get('sampleAudio')), sal / f"{d['id']}-preview.wav")
         print('Diseñada', d['id'], man['voces_disenadas'][d['id']]['id'])
     except RuntimeError as e:

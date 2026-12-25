@@ -1,5 +1,5 @@
 {
- "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo.",
+ "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo. Cupo gratis: 10 peticiones al día (se reinicia hacia las 09:00 de Madrid).",
  "espera_s": 8,
  "estilo_base": "Locutor masculino de España, castellano peninsular con la z y la c bien pronunciadas (sin seseo), tono natural de creador de contenido que habla a cámara, cercano y seguro, ritmo rápido y ágil; nada de doblaje, anuncio ni telediario.",
  "textos": {
@@ -52,27 +52,42 @@
    ]
   ]
  },
- "listar": true,
- "disenar": [
-  {
-   "id": "D-overton",
-   "input": "Hombre adulto de unos 35 años, de España (castellano peninsular, sin seseo). Voz grave y cálida, con cuerpo y algo de textura, muy natural y cercana, como un periodista joven que cuenta historias en redes: autoridad sin solemnidad, energía narrativa, ritmo rápido. Nada de locutor de radio o televisión convencional."
-  }
- ],
+ "listar": false,
+ "disenar": [],
  "muestras": [
   {
-   "id": "A-Charon",
-   "voz": "Charon",
+   "id": "A-es-es-concierge-4",
+   "voz": "es-es-concierge-4",
    "texto": "A"
   },
   {
-   "id": "A-Orus",
-   "voz": "Orus",
+   "id": "A-es-es-advisor-9",
+   "voz": "es-es-advisor-9",
    "texto": "A"
   },
   {
-   "id": "A-Fenrir",
-   "voz": "Fenrir",
+   "id": "A-es-es-techagent-4",
+   "voz": "es-es-techagent-4",
+   "texto": "A"
+  },
+  {
+   "id": "A-es-es-training-3",
+   "voz": "es-es-training-3",
+   "texto": "A"
+  },
+  {
+   "id": "A-es-es-assistant-3",
+   "voz": "es-es-assistant-3",
+   "texto": "A"
+  },
+  {
+   "id": "A-es-es-csagent-3",
+   "voz": "es-es-csagent-3",
+   "texto": "A"
+  },
+  {
+   "id": "A-D-overton",
+   "voz": "@D-overton",
    "texto": "A"
   },
   {
@@ -88,6 +103,16 @@
   {
    "id": "A-Sadaltager",
    "voz": "Sadaltager",
+   "texto": "A"
+  },
+  {
+   "id": "A-es-es-advisor-2",
+   "voz": "es-es-advisor-2",
+   "texto": "A"
+  },
+  {
+   "id": "A-es-es-podcaster-7",
+   "voz": "es-es-podcaster-7",
    "texto": "A"
   },
   {
@@ -119,11 +144,7 @@
    "id": "A-Iapetus",
    "voz": "Iapetus",
    "texto": "A"
-  },
-  {
-   "id": "A-D-overton",
-   "voz": "@D-overton",
-   "texto": "A"
   }
- ]
+ ],
+ "listar_propias": true
 }
