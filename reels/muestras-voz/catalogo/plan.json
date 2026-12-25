@@ -1,5 +1,5 @@
 {
- "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo. Cupo gratis: 10 peticiones al día (se reinicia hacia las 09:00 de Madrid).",
+ "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo. Cupo gratis: 10 peticiones al día (se reinicia hacia las 09:00 de Madrid). 25-12 12:29: Bitan eligió concierge-4 dinámica y canceló el resto del catálogo: solo pulir esta voz.",
  "espera_s": 8,
  "estilo_base": "Locutor masculino de España, castellano peninsular con la z y la c bien pronunciadas (sin seseo), tono natural de creador de contenido que habla a cámara, cercano y seguro, ritmo rápido y ágil; nada de doblaje, anuncio ni telediario.",
  "textos": {
@@ -56,106 +56,22 @@
  "disenar": [],
  "muestras": [
   {
-   "id": "A-es-es-concierge-4-dinamica",
+   "id": "A-concierge-4-dinamica",
    "voz": "es-es-concierge-4",
    "texto": "A",
    "estilo": "MUY dinámico y rápido: ritmo de TikTok, energía alta, frases encadenadas casi sin pausas, sonrisa en la voz, pero natural y sin gritar."
   },
   {
-   "id": "B-es-es-concierge-4",
+   "id": "A-concierge-4-complice",
+   "voz": "es-es-concierge-4",
+   "texto": "A",
+   "estilo": "Rápido y con chispa, como contándoselo a un colega con complicidad; graves cálidos, remata cada frase con seguridad, nada de pausas largas."
+  },
+  {
+   "id": "B-concierge-4",
    "voz": "es-es-concierge-4",
    "texto": "B",
    "estilo": "Ritmo rápido y con energía."
-  },
-  {
-   "id": "A-es-es-concierge-4",
-   "voz": "es-es-concierge-4",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-advisor-9",
-   "voz": "es-es-advisor-9",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-techagent-4",
-   "voz": "es-es-techagent-4",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-training-3",
-   "voz": "es-es-training-3",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-assistant-3",
-   "voz": "es-es-assistant-3",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-csagent-3",
-   "voz": "es-es-csagent-3",
-   "texto": "A"
-  },
-  {
-   "id": "A-D-overton",
-   "voz": "@D-overton",
-   "texto": "A"
-  },
-  {
-   "id": "A-Alnilam",
-   "voz": "Alnilam",
-   "texto": "A"
-  },
-  {
-   "id": "A-Rasalgethi",
-   "voz": "Rasalgethi",
-   "texto": "A"
-  },
-  {
-   "id": "A-Sadaltager",
-   "voz": "Sadaltager",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-advisor-2",
-   "voz": "es-es-advisor-2",
-   "texto": "A"
-  },
-  {
-   "id": "A-es-es-podcaster-7",
-   "voz": "es-es-podcaster-7",
-   "texto": "A"
-  },
-  {
-   "id": "A-Algenib",
-   "voz": "Algenib",
-   "texto": "A"
-  },
-  {
-   "id": "A-Gacrux",
-   "voz": "Gacrux",
-   "texto": "A"
-  },
-  {
-   "id": "A-Puck",
-   "voz": "Puck",
-   "texto": "A"
-  },
-  {
-   "id": "A-Algieba",
-   "voz": "Algieba",
-   "texto": "A"
-  },
-  {
-   "id": "A-Enceladus",
-   "voz": "Enceladus",
-   "texto": "A"
-  },
-  {
-   "id": "A-Iapetus",
-   "voz": "Iapetus",
-   "texto": "A"
   }
  ],
  "listar_propias": true
