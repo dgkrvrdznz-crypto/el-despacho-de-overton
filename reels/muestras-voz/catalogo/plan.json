@@ -1,0 +1,129 @@
+{
+ "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo.",
+ "espera_s": 8,
+ "estilo_base": "Locutor masculino de España, castellano peninsular con la z y la c bien pronunciadas (sin seseo), tono natural de creador de contenido que habla a cámara, cercano y seguro, ritmo rápido y ágil; nada de doblaje, anuncio ni telediario.",
+ "textos": {
+  "A": [
+   [
+    "Gancho directo.",
+    "Dos veces al año cambias la hora."
+   ],
+   [
+    "Pregunta que intriga.",
+    "¿Y si te digo que Europa votó acabar con esto hace siete años?"
+   ],
+   [
+    "Explicación informativa, clara.",
+    "En 2019, el Parlamento Europeo aprobó dejar de cambiar los relojes. Solo faltaba que los gobiernos se pusieran de acuerdo en el Consejo."
+   ],
+   [
+    "Revelación.",
+    "Y aquí viene lo bueno: no lo han hecho. La propuesta sigue atascada."
+   ],
+   [
+    "Conclusión contundente.",
+    "Así que la próxima vez que pierdas una hora de sueño, ya sabes a quién preguntar."
+   ]
+  ],
+  "B": [
+   [
+    "Intriga, voz algo más baja, como quien cuenta un secreto.",
+    "Hay una norma europea que ya está votada… y que nadie aplica."
+   ],
+   [
+    "Curiosidad, ligera sonrisa.",
+    "¿Cuál? La que acabaría con el cambio de hora."
+   ],
+   [
+    "Seriedad, informativo y firme.",
+    "El Parlamento Europeo la aprobó en 2019, por amplia mayoría. Desde entonces, los gobiernos no han sido capaces de ponerse de acuerdo."
+   ],
+   [
+    "Sorpresa genuina, sin exagerar.",
+    "Siete años después, seguimos cambiando los relojes dos veces al año."
+   ],
+   [
+    "Indignación contenida, enfatizando «millones» y «nadie».",
+    "Mientras tanto, millones de personas pierden una hora de sueño cada primavera. Y nadie da explicaciones."
+   ],
+   [
+    "Conclusión intensa y memorable, más lenta, marcando cada palabra.",
+    "Europa decide más de lo que crees. Y a veces, lo que no decide… también te afecta."
+   ]
+  ]
+ },
+ "listar": true,
+ "disenar": [
+  {
+   "id": "D-overton",
+   "input": "Hombre adulto de unos 35 años, de España (castellano peninsular, sin seseo). Voz grave y cálida, con cuerpo y algo de textura, muy natural y cercana, como un periodista joven que cuenta historias en redes: autoridad sin solemnidad, energía narrativa, ritmo rápido. Nada de locutor de radio o televisión convencional."
+  }
+ ],
+ "muestras": [
+  {
+   "id": "A-Charon",
+   "voz": "Charon",
+   "texto": "A"
+  },
+  {
+   "id": "A-Orus",
+   "voz": "Orus",
+   "texto": "A"
+  },
+  {
+   "id": "A-Fenrir",
+   "voz": "Fenrir",
+   "texto": "A"
+  },
+  {
+   "id": "A-Alnilam",
+   "voz": "Alnilam",
+   "texto": "A"
+  },
+  {
+   "id": "A-Rasalgethi",
+   "voz": "Rasalgethi",
+   "texto": "A"
+  },
+  {
+   "id": "A-Sadaltager",
+   "voz": "Sadaltager",
+   "texto": "A"
+  },
+  {
+   "id": "A-Algenib",
+   "voz": "Algenib",
+   "texto": "A"
+  },
+  {
+   "id": "A-Gacrux",
+   "voz": "Gacrux",
+   "texto": "A"
+  },
+  {
+   "id": "A-Puck",
+   "voz": "Puck",
+   "texto": "A"
+  },
+  {
+   "id": "A-Algieba",
+   "voz": "Algieba",
+   "texto": "A"
+  },
+  {
+   "id": "A-Enceladus",
+   "voz": "Enceladus",
+   "texto": "A"
+  },
+  {
+   "id": "A-Iapetus",
+   "voz": "Iapetus",
+   "texto": "A"
+  },
+  {
+   "id": "A-D-overton",
+   "voz": "@D-overton",
+   "texto": "A"
+  }
+ ]
+}
