@@ -1,0 +1,13 @@
+{
+ "voices": [
+  {
+   "id": "voice_yo1ss8c8n4mz",
+   "model": "models/gemini-3.8-flash-tts",
+   "type": "prompted",
+   "expire_time": "2027-12-25T12:03:53.602121991Z",
+   "prompted": {
+    "input": "Hombre adulto de unos 35 años, de España (castellano peninsular, sin seseo). Voz grave y cálida, con cuerpo y algo de textura, muy natural y cercana, como un periodista joven que cuenta historias en redes: autoridad sin solemnidad, energía narrativa, ritmo rápido. Nada de locutor de radio o televisión convencional."
+   }
+  }
+ ]
+}
