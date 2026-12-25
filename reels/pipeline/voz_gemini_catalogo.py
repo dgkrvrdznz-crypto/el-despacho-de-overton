@@ -92,7 +92,7 @@ for m in plan.get('muestras', []):
         if not dv: man['errores'][m['id']] = f'falta la voz diseñada {voz}'; continue
         voz = dv['id']
     tramos = plan['textos'][m['texto']]
-    contenido = [{'type': 'text', 'text': t, 'annotations': [{'type': 'speech_metadata', 'style': (plan['estilo_base'] + ' ' + e).strip()}]}
+    contenido = [{'type': 'text', 'text': t, 'annotations': [{'type': 'speech_metadata', 'style': (plan['estilo_base'] + ' ' + e + ' ' + m.get('estilo', '')).strip()}]}
                  for e, t in tramos]
     cuerpo = {'model': m.get('modelo', 'gemini-3.8-flash-tts'), 'input': [{'type': 'user_input', 'content': contenido}],
               'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': voz}]}}

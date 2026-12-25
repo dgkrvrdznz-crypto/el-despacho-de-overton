@@ -56,6 +56,18 @@
  "disenar": [],
  "muestras": [
   {
+   "id": "A-es-es-concierge-4-dinamica",
+   "voz": "es-es-concierge-4",
+   "texto": "A",
+   "estilo": "MUY dinámico y rápido: ritmo de TikTok, energía alta, frases encadenadas casi sin pausas, sonrisa en la voz, pero natural y sin gritar."
+  },
+  {
+   "id": "B-es-es-concierge-4",
+   "voz": "es-es-concierge-4",
+   "texto": "B",
+   "estilo": "Ritmo rápido y con energía."
+  },
+  {
    "id": "A-es-es-concierge-4",
    "voz": "es-es-concierge-4",
    "texto": "A"
