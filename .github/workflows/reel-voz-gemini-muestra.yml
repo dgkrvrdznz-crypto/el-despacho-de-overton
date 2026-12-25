@@ -6,7 +6,7 @@ name: Muestra de voz con Gemini (comparación)
 on:
   push:
     branches: ['claude/**']
-    paths: ['reels/muestras-voz/gemini.txt', 'reels/pipeline/voz_gemini_api.py', '.github/workflows/reel-voz-gemini-muestra.yml']
+    paths: ['reels/muestras-voz/gemini.txt']
 
 permissions:
   contents: read

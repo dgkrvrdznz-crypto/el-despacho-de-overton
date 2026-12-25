@@ -6,7 +6,7 @@ name: Muestras de voces (comparación)
 on:
   push:
     branches: ['claude/**']
-    paths: ['reels/muestras-voz/**', '.github/workflows/reel-voz-muestras.yml']
+    paths: ['reels/muestras-voz/caso.json']
 
 permissions:
   contents: read
