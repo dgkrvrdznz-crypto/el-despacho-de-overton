@@ -1,0 +1,571 @@
+{
+ "id": "28-fracaso-reparto-refugiados",
+ "formato": "explicador",
+ "tipo": "encargo",
+ "estetica": "explicador",
+ "_nota": "ENCARGO (serie «Fracasos de la UE» 3/5): NO publicar sin el sí explícito de Bitan. Gestor: r9.",
+ "gancho_pantalla": "El reparto que casi nadie cumplió",
+ "ficha": {
+  "fuentes": [
+   "Decisiones (UE) 2015/1523 y 2015/1601 del Consejo",
+   "Consejo, acta de la votación de 22-09-2015 (ST 12295/15)",
+   "Tribunal de Justicia, C-643/15 y C-647/15, 6-09-2017, comunicado 91/17",
+   "Tribunal de Justicia, C-715/17, C-718/17 y C-719/17, 2-04-2020, comunicado 40/20",
+   "Tribunal Supremo, sentencia 1168/2018, 9-07-2018 (resumen de la Abogacía Española y Asylum Law Database)",
+   "Gobierno de España, respuesta escrita 184/301, 26-07-2019 (Congreso)",
+   "Tribunal de Cuentas Europeo, Informe Especial 24/2019",
+   "Euronews, 16-06-2026 (opciones de solidaridad)"
+  ],
+  "afirmaciones": [
+   [
+    "España también incumplió",
+    "TS 1168/2018: declara incumplimiento parcial",
+    "confirmada",
+    "«en parte» en pantalla y pie"
+   ],
+   [
+    "Reparto obligatorio en 2015",
+    "Decisión 2015/1601; C-715/17: carácter vinculante",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Cuatro votaron que no",
+    "Chequia, Hungría, Rumanía y Eslovaquia; Finlandia se abstuvo",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Hungría y Eslovaquia perdieron",
+    "C-643/15 y C-647/15: recursos desestimados",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Hungría, cero; Polonia, cero",
+    "TJUE, comunicado 40/20; Tribunal de Cuentas Europeo",
+    "confirmada",
+    "«del reparto»: solo este plan"
+   ],
+   [
+    "Polonia había votado que sí",
+    "No figura entre los votos en contra ni la abstención (ST 12295/15)",
+    "confirmada (deducida del acta)",
+    "pie: cambió de Gobierno después"
+   ],
+   [
+    "Condenados en 2020, sin multa",
+    "C-715/17 y otros: declara el incumplimiento; ninguna sanción en esa sentencia",
+    "confirmada",
+    "pie: «en esa sentencia»"
+   ],
+   [
+    "A España le tocaban 19.449; llegaron 1.359",
+    "TS 1168/2018; Gobierno, 26-07-2019 (1.124 de Grecia y 235 de Italia)",
+    "confirmada",
+    "pie: el Gobierno defendía 9.323"
+   ],
+   [
+    "160.000 y menos de 35.000",
+    "Tribunal de Cuentas Europeo: 34.705",
+    "confirmada",
+    "pie: objetivo legal 98.256 y otras causas"
+   ],
+   [
+    "Hoy cada país elige",
+    "Reglamento (UE) 2024/1351; Euronews 16-06-2026",
+    "confirmada",
+    "pie: con deducciones"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Directo, seguro, ritmo vivo, ironía seca.",
+  "frases": [
+   {
+    "t": "¿Crees que solo Hungría incumplió con los refugiados? ‖ España también.",
+    "pausa": 0.4,
+    "vel": 1.14
+   },
+   {
+    "t": "En dos mil quince, Europa aprobó un reparto obligatorio.",
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Cuatro países votaron que no. ‖ Y perdieron.",
+    "pausa": 0.35,
+    "vel": 1.1
+   },
+   {
+    "t": "Hungría y Eslovaquia fueron al Tribunal. ‖ Y perdieron otra vez.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "¿A cuántos acogió Hungría del reparto? ‖ A cero.",
+    "pausa": 0.3,
+    "vel": 1.1
+   },
+   {
+    "t": "¿Y Polonia, que había votado que sí? ‖ También cero.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "El Tribunal los condenó, ya en dos mil veinte. ‖ ¿La multa? Ninguna.",
+    "pausa": 0.45,
+    "vel": 1.1
+   },
+   {
+    "t": "Ahora, España. ‖ Le tocaban diecinueve mil. Llegaron mil trescientos.",
+    "pausa": 0.35,
+    "vel": 1.08
+   },
+   {
+    "t": "Lo dijo el Supremo: ‖ incumplió.",
+    "pausa": 0.45,
+    "vel": 1.06
+   },
+   {
+    "t": "En total, Europa prometió repartir ciento sesenta mil. ‖ Movió menos de treinta y cinco mil.",
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Y hoy? ‖ Cada país elige: acoger, pagar o mandar ayuda.",
+    "pausa": 0.4,
+    "vel": 1.1
+   },
+   {
+    "t": "Mándaselo a quien solo señale a Hungría.",
+    "pausa": 0.3,
+    "vel": 1.08
+   },
+   {
+    "t": "Porque no fue ‖ solo Hungría.",
+    "pausa": 0,
+    "vel": 1.04
+   }
+  ],
+  "texto": "¿Crees que solo Hungría incumplió con los refugiados? España también. En dos mil quince, Europa aprobó un reparto obligatorio. Cuatro países votaron que no. Y perdieron. Hungría y Eslovaquia fueron al Tribunal. Y perdieron otra vez. ¿A cuántos acogió Hungría del reparto? A cero. ¿Y Polonia, que había votado que sí? También cero. El Tribunal los condenó, ya en dos mil veinte. ¿La multa? Ninguna. Ahora, España. Le tocaban diecinueve mil. Llegaron mil trescientos. Lo dijo el Supremo: incumplió. En total, Europa prometió repartir ciento sesenta mil. Movió menos de treinta y cinco mil. ¿Y hoy? Cada país elige: acoger, pagar o mandar ayuda. Mándaselo a quien solo señale a Hungría. Porque no fue solo Hungría."
+ },
+ "resaltar": [
+  "solo Hungría",
+  "España también",
+  "obligatorio",
+  "votaron que no",
+  "perdieron",
+  "otra vez",
+  "A cero",
+  "votado que sí",
+  "También cero",
+  "condenó",
+  "Ninguna",
+  "diecinueve mil",
+  "mil trescientos",
+  "incumplió",
+  "ciento sesenta mil",
+  "treinta y cinco mil",
+  "acoger",
+  "pagar",
+  "mandar ayuda"
+ ],
+ "banda": {
+  "giro": "Ahora España",
+  "golpes": [
+   "A cero",
+   "También cero",
+   "Ninguna"
+  ],
+  "bpm": 108,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Crees que",
+   "tipo": "ref_dedos",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "espana": "España también"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "espana",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "En dos mil quince",
+   "tipo": "ref_votacion",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "obligatorio": "obligatorio",
+    "no": "votaron que",
+    "pierden": "perdieron Hungría"
+   },
+   "sonidos": [
+    {
+     "en": "obligatorio",
+     "s": "sello",
+     "v": 0.5
+    },
+    {
+     "en": "no",
+     "s": "corte",
+     "v": 0.45
+    },
+    {
+     "en": "pierden",
+     "s": "triste",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "doc",
+     "globo"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Hungría y Eslovaquia",
+   "tipo": "ref_rebote",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "tribunal": "Tribunal Y",
+    "pierden": "perdieron otra"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "tribunal",
+     "s": "mazo",
+     "v": 0.4
+    },
+    {
+     "en": "pierden",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "A cuántos",
+   "tipo": "ref_ceros",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "hcero": "A cero",
+    "polonia": "Y Polonia",
+    "si": "votado que",
+    "pcero": "cero El"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "hcero",
+     "s": "golpe",
+     "v": 0.55
+    },
+    {
+     "en": "polonia",
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "pcero",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "lupa",
+     "doc",
+     "ojo",
+     "globo"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "El Tribunal los",
+   "tipo": "ref_multa",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "condeno": "condenó",
+    "multa": "La multa",
+    "ninguna": "Ninguna"
+   },
+   "sonidos": [
+    {
+     "en": "condeno",
+     "s": "mazo",
+     "v": 0.55
+    },
+    {
+     "en": "multa",
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "ninguna",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "balanza",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Ahora España",
+   "tipo": "ref_sillas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "tocaban": "diecinueve mil",
+    "llegaron": "mil trescientos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "acorde",
+     "v": 0.25
+    },
+    {
+     "en": "tocaban",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "llegaron",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "ojo",
+     "doc",
+     "reloj",
+     "lupa"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Lo dijo",
+   "tipo": "ref_supremo",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "incumplio": "incumplió En"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "incumplio",
+     "s": "mazo",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "En total",
+   "tipo": "ref_milpuntos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "prometio": "ciento sesenta",
+    "movio": "treinta y cinco"
+   },
+   "sonidos": [
+    {
+     "en": "prometio",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "movio",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "globo",
+     "lupa"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y hoy",
+   "tipo": "ref_botones",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "acoger": "acoger",
+    "pagar": "pagar",
+    "ayuda": "mandar ayuda"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "acoger",
+     "s": "corte",
+     "v": 0.45
+    },
+    {
+     "en": "pagar",
+     "s": "corte",
+     "v": 0.45
+    },
+    {
+     "en": "ayuda",
+     "s": "corte",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien solo",
+    "perfil": "señale"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Cómo sobrevive Europa",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Porque no",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "¿Crees que solo Hungría incumplió con los refugiados? España también.\n\nFracasos de la UE, 3 de 5: el reparto de 2015.\n\nEn septiembre de 2015 la UE decidió repartir hasta 160.000 solicitantes de asilo que estaban en Italia y Grecia. Chequia, Hungría, Rumanía y Eslovaquia votaron en contra de la decisión principal. Finlandia se abstuvo.\n\n· Hungría y Eslovaquia la recurrieron y perdieron en 2017.\n· Hungría no acogió a nadie de ese reparto. Polonia, que no votó en contra y cambió de Gobierno unas semanas después, tampoco. Chequia, a 12 personas.\n· En 2020 el Tribunal de Justicia declaró que los tres habían incumplido. Esa sentencia no llevaba multa.\n· A España le tocaban 19.449 personas, según el Tribunal Supremo. Llegaron 1.359 (el Gobierno calculaba su compromiso en 9.323). En 2018 el Supremo declaró que España había incumplido en parte.\n\nEl total: 34.705 reubicados. La cifra que acabó siendo obligatoria fue menor que la anunciada, 98.256. Y no todo fue falta de voluntad: el Tribunal de Cuentas Europeo también señala que se registró a pocos candidatos y que faltaban medios.\n\nDesde junio de 2026 las reglas son otras: cada país puede elegir entre acoger, pagar o mandar ayuda, y algunos tienen rebajas.\n\nMándaselo a quien solo señale a Hungría.\n\nFuentes: Consejo de la UE, Tribunal de Justicia, Tribunal Supremo, Gobierno de España y Tribunal de Cuentas Europeo.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Refugiados #Hungría #España #DerechoUE"
+}
