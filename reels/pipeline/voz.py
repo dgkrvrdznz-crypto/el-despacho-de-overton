@@ -5,7 +5,9 @@
    y detecta palabras mal pronunciadas comparando con el guion.
 Salida: public/<id>/voz.wav, public/<id>/palabras.json, public/<id>/informe-voz.txt
 Motores: piper (gratis, local), google (Chirp 3 HD, clave en GOOGLE_TTS_KEY),
-gemini (Gemini-TTS con instrucciones de tono, misma clave).
+gemini (Gemini-TTS por Cloud: bloqueado en Reels), gemini-api (VOZ OFICIAL desde el 25-12-2026: Gemini TTS por la API de
+AI Studio, voz es-es-concierge-4, clave GEMINI_API_KEY, plan gratis de 10 audios al día; se acelera x1,2 y se recortan las
+pausas, la versión que eligió Bitan; si falla o se agota el cupo, sale con Chirp 3 HD Fenrir de reserva).
 """
 import argparse, base64, difflib, json, os, re, subprocess, sys, unicodedata, urllib.error, urllib.request, wave
 from pathlib import Path
@@ -76,9 +78,68 @@ def sintetiza(cuerpo_input, vel, f):
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize', data=json.dumps(cuerpo).encode(), headers=cab)
     f.write_bytes(base64.b64decode(json.load(urllib.request.urlopen(req, timeout=180))['audioContent']))
 
+# Gemini TTS por la API de AI Studio (voz elegida por Bitan el 25-12-2026: es-es-concierge-4 «dinámica»).
+GEMINI_VOZ = 'es-es-concierge-4'
+GEMINI_ESTILO = ('Locutor masculino de España, castellano peninsular con la z y la c bien pronunciadas (sin seseo), '
+                 'tono natural de creador de contenido que habla a cámara, cercano y seguro, ritmo rápido y ágil; '
+                 'nada de doblaje, anuncio ni telediario.')
+GEMINI_POST = ('silenceremove=start_periods=1:stop_periods=-1:stop_duration=0.22:stop_threshold=-40dB:stop_silence=0.12,'
+               'atempo=1.2')  # acelerado x1,2 y pausas recortadas: la versión «dinámica» que eligió Bitan
+
+def gemini_api(salida):
+    import time
+    clave = os.environ.get('GEMINI_API_KEY')
+    if not clave: raise RuntimeError('no hay GEMINI_API_KEY en este entorno')
+    texto = re.sub(r'\s+', ' ', ' '.join(para_voz(fr).replace('‖', ',') for fr in frases)).strip()
+    cuerpo = {'model': 'gemini-3.8-flash-tts',
+              'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': texto,
+                         'annotations': [{'type': 'speech_metadata', 'style': caso['voz'].get('instrucciones_gemini') or GEMINI_ESTILO}]}]}],
+              'response_format': {'type': 'audio'},
+              'generation_config': {'speech_config': [{'voice': a.voz if (a.voz or '').startswith(('es-', 'voice_')) else GEMINI_VOZ}]}}
+    for intento in range(5):
+        req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions', data=json.dumps(cuerpo).encode(),
+                                     headers={'Content-Type': 'application/json', 'x-goog-api-key': clave})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=300)); break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode('utf8', 'replace')[:600]
+            if e.code in (429, 500, 503) and intento < 4 and 'per day' not in msg.lower():
+                time.sleep(20 * (intento + 1)); continue
+            raise RuntimeError(f'{e.code}: {msg}')
+    def busca(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('data'), str) and len(o['data']) > 1000: return o['data']
+            o = list(o.values())
+        if isinstance(o, list):
+            for x in o:
+                d = busca(x)
+                if d: return d
+    datos = busca(r)
+    if not datos: raise RuntimeError('respuesta sin audio')
+    bruto = base64.b64decode(datos); crudo = tmp / 'gemini.wav'
+    if bruto[:4] == b'RIFF': crudo.write_bytes(bruto)
+    else:
+        with wave.open(str(crudo), 'wb') as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000); wf.writeframes(bruto)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(crudo), '-af',
+                    'silenceremove=start_periods=1:start_threshold=-45dB,' + GEMINI_POST + ',areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5',
+                    '-ar', '48000', '-ac', '1', str(salida)], check=True)
+
 voz = sal / 'voz.wav'
 nota_ipa = ''
-if modo == 'continuo' and a.motor == 'google':
+hecho = False
+if a.motor == 'gemini-api':
+    try:
+        gemini_api(voz); hecho = True; modo = 'gemini'
+        nota_ipa = f'voz {GEMINI_VOZ} (Gemini TTS, x1,2 y pausas recortadas)'
+        print('Gemini TTS:', nota_ipa)
+    except Exception as e:
+        print(f'AVISO: Gemini TTS falló ({e}). Sale con la voz de reserva Chirp 3 HD Fenrir.')
+        a.motor = 'google'; a.voz = 'es-ES-Chirp3-HD-Fenrir'; modo = caso['voz'].get('modo') or 'continuo'
+        reserva = f'RESERVA FENRIR: Gemini falló ({str(e)[:160]})'
+if hecho:
+    pass
+elif modo == 'continuo' and a.motor == 'google':
     # 1. Guion ENTERO en una sola llamada: la entonación fluye de una frase a otra (antes cada frase arrancaba de cero).
     #    Pausas con las marcas oficiales de Chirp 3 HD en el campo markup; nombres difíciles en IPA (customPronunciations).
     def marca(p):
@@ -137,6 +198,7 @@ if modo == 'continuo' and a.motor == 'google':
     vel = ' / '.join(f'{v:g}' for _, v in bloques)
     nota_ipa = f'IPA aceptada: {", ".join(f"{k}=/{v}/" for k, v in usados.items()) or "ninguna"}' + (f' · rechazada: {", ".join(quitados)}' if quitados else '')
     (tmp / 'markup.txt').write_text(markup)
+    if 'reserva' in globals(): nota_ipa = reserva + ' · ' + nota_ipa
     print(f'Modo continuo · velocidad {vel} · {nota_ipa}')
 else:
     # 1. Sistema anterior: locución frase a frase, normalizada a 24 kHz mono

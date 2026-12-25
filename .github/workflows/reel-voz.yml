@@ -1,6 +1,7 @@
 name: Voz de un Reel
 
-# Locuta el guion de un caso con Google Chirp 3 HD (tramo gratis; Gemini-TTS solo a mano y con permiso de Bitan) y deja el audio como artefacto
+# Locuta el guion de un caso con la voz oficial: Gemini TTS es-es-concierge-4 «dinámica» (API de AI Studio, plan gratis,
+# secreto GEMINI_API_KEY; elegida por Bitan el 25-12-2026), con Chirp 3 HD Fenrir de reserva si falla, y deja el audio como artefacto
 # para escucharlo. Necesita el secreto GOOGLE_TTS_KEY (GitHub → Settings → Secrets → Actions).
 on:
   push:
@@ -20,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voz: [Fenrir]  # voz oficial elegida por Bitan (16-12-2026)
+        voz: [concierge-4]  # voz oficial elegida por Bitan el 25-12-2026 (antes Fenrir, que queda de reserva automática)
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -30,6 +31,7 @@ jobs:
       - name: Locutar y comprobar pronunciación
         env:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           cd reels
           CASOS="${{ inputs.caso }}"
@@ -43,7 +45,11 @@ jobs:
               python3 pipeline/dialogo.py "$CASO"   # Gemini con tope de 2 € (solo personajes)
               mkdir -p ../salida-voz/_gasto && cp gemini-gasto.json ../salida-voz/_gasto/
             else
-              python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+              if [ "${{ matrix.voz }}" = "concierge-4" ]; then
+                python3 pipeline/voz.py "$CASO" --motor gemini-api   # si Gemini falla, voz.py sale con Fenrir y lo anota en informe-voz.txt
+              else
+                python3 pipeline/voz.py "$CASO" --motor google --voz "es-ES-Chirp3-HD-${{ matrix.voz }}"
+              fi
             fi
             mkdir -p "../salida-voz/$CASO"
             cp "public/$CASO/voz.wav" "public/$CASO/palabras.json" "public/$CASO/informe-voz.txt" "../salida-voz/$CASO/"

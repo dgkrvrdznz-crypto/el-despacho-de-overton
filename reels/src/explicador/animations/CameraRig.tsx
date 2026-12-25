@@ -7,7 +7,12 @@ import { clamp, easeInOutCubic } from './easing';
 import { ZONA } from '../theme/tokens';
 
 const val = (ks: Camara[], f: number, k: keyof Camara, def: number) => {
-  const pts = ks.filter((c) => c[k] !== undefined);
+  // tiempos estrictamente crecientes: con una voz más rápida dos claves pueden caer en el mismo fotograma
+  const pts = ks.filter((c) => c[k] !== undefined).reduce<Camara[]>((acc, c) => {
+    const prev = acc[acc.length - 1];
+    acc.push(prev && c.t <= prev.t ? { ...c, t: prev.t + 0.001 } : c);
+    return acc;
+  }, []);
   if (!pts.length) return def;
   if (pts.length === 1) return pts[0][k] as number;
   return interpolate(f, pts.map((c) => c.t), pts.map((c) => c[k] as number), { ...clamp, easing: easeInOutCubic });

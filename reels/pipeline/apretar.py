@@ -1,13 +1,15 @@
 """Acorta una voz ya grabada: recorta los silencios largos y acelera un poco, y ajusta palabras.json.
 Uso: python3 pipeline/apretar.py <id> [aceleración, 1.03 por defecto, máximo 1.06]
-Lee reels/voces/casos/voz-Fenrir/<id>/ y escribe en public/<id>/. Después hay que repetir banda.py y subtitulos.py."""
+Solo para voces Fenrir (la de Gemini ya sale acelerada y sin pausas: se copia tal cual).
+Lee reels/voces/casos/voz-concierge-4/<id>/ (reserva Fenrir) o, si no existe, voz-Fenrir/<id>/ y escribe en public/<id>/. Después hay que repetir banda.py y subtitulos.py."""
 import json, os, subprocess, sys, tempfile, wave
 import numpy as np
 
 cid = sys.argv[1]
 vel = min(float(sys.argv[2]) if len(sys.argv) > 2 else 1.03, 1.06)
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ori, des = f'{raiz}/voces/casos/voz-Fenrir/{cid}/', f'{raiz}/public/{cid}/'
+des = f'{raiz}/public/{cid}/'
+ori = next(d for d in (f'{raiz}/voces/casos/voz-{v}/{cid}/' for v in ('concierge-4', 'Fenrir')) if os.path.isdir(d))
 os.makedirs(des, exist_ok=True)
 with wave.open(ori + 'voz.wav') as w:
     par = w.getparams()

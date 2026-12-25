@@ -56,7 +56,7 @@ Se puede mejorar un detalle (más profundidad, mejor animación, un objeto más 
 ## 6. Receta técnica
 ```
 pip install scipy text2num
-# voz: push de caso.json → workflow → copiar reels/voces/casos/voz-Fenrir/<id>/ a public/<id>/
+# voz: push de caso.json → workflow → copiar reels/voces/casos/voz-concierge-4/<id>/ a public/<id>/ (mirar informe-voz.txt: si pone RESERVA FENRIR, Gemini falló y conviene pasar apretar.py)
 python3 pipeline/banda.py <id> && python3 pipeline/subtitulos.py <id>
 T=0,2,5,… node render.mjs <id> --fotogramas     # revisar antes del render completo (unos 4 min)
 HILOS=4 node render.mjs <id>
