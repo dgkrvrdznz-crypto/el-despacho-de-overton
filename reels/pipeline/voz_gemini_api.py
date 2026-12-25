@@ -4,7 +4,7 @@ Uso: python3 pipeline/voz_gemini_api.py <carpeta con caso.json> <salida.wav> [--
 Solo para comparar voces (23-12-2026). Los Reels diarios siguen con Chirp 3 HD (voz.py) hasta que Bitan decida;
 Gemini en Reels necesita su permiso (17-12-2026: solo personajes, tope 2 €).
 """
-import argparse, base64, io, json, os, sys, urllib.error, urllib.request, wave
+import argparse, base64, io, json, os, sys, time, urllib.error, urllib.request, wave
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -26,10 +26,14 @@ cuerpo = {
 }
 req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions', data=json.dumps(cuerpo).encode(),
                              headers={'Content-Type': 'application/json', 'x-goog-api-key': clave})
-try:
-    r = json.load(urllib.request.urlopen(req, timeout=300))
-except urllib.error.HTTPError as e:
-    sys.exit(f'Error {e.code}: {e.read().decode()[:800]}')
+for intento in range(6):  # 503 (demanda alta) y 429 (límite) suelen ser pasajeros
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=300)); break
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode()[:800]
+        if e.code in (429, 500, 503) and intento < 5:
+            print(f'Error {e.code}, reintento en {20 * (intento + 1)} s'); time.sleep(20 * (intento + 1)); continue
+        sys.exit(f'Error {e.code}: {msg}')
 
 def buscar(o):  # primer campo "data" en base64 dentro de la respuesta
     if isinstance(o, dict):
