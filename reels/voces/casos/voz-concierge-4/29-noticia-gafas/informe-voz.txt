@@ -1,0 +1,2 @@
+Duración: 42.1 s · motor: google · modo: continuo · RESERVA FENRIR: Gemini falló (429: {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 16h45m45s or upgrade you) · IPA aceptada: ninguna
+Palabras: 118 · diferencias detectadas: 0
