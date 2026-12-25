@@ -37,7 +37,7 @@ export const RefBuscador: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
     <AbsoluteFill style={{ background: RC.claro }}>
       {Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 960, top: 1500 + rnd(i + 3) * 300, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.45 + rnd(i + 2) * 0.3})`, opacity: 0.7 }}><Hoja w={120} lineas={4} /></div>)}
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.3, y: 95 }, { t: Math.round(fps * 1.2), scale: 1.2, y: 75 }, { t: tR, scale: 1.0, y: 0 }, { t: tR + 18, scale: 1.1, y: 20 }, { t: dur, scale: 1.14, y: 10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.3, y: 95 }, { t: Math.round(fps * 1.2), scale: 1.2, y: 75 }, { t: tR, scale: 1.0, y: 0 }, { t: tR + 18, scale: 1.1, y: 20 }, { t: dur, scale: 1.14, y: 10 }]}>
         <div style={{ position: 'absolute', left: 90, right: 230, top: 520, height: 110, borderRadius: 999, background: '#fff', border: `5px solid ${RC.navy}`, display: 'flex', alignItems: 'center', gap: 18, padding: '0 28px', fontFamily: UI, transform: `scale(${0.94 + 0.06 * entra(f, fps, 0, 'leve')})` }}>
           <Lupa />
           <div style={{ fontWeight: 700, fontSize: 40, color: RC.tinta, flex: 1 }}>{q.slice(0, n)}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>|</span></div>
@@ -62,7 +62,7 @@ export const RefRecorte: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} />
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.25, y: 120, rot: -3 }, { t: tRes, scale: 1.05, y: 20, rot: -1 }, { t: dur, scale: 0.98, y: -10, rot: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.25, y: 120, rot: -3 }, { t: tRes, scale: 1.05, y: 20, rot: -1 }, { t: dur, scale: 0.98, y: -10, rot: 0 }]}>
         <div style={{ position: 'absolute', left: 780, top: 1250, width: 200, height: 200, borderRadius: '50%', boxShadow: 'inset 0 0 0 24px #F1E6D1, 0 6px 14px rgba(0,0,0,.2)', background: '#F6EEDD', border: '14px solid rgba(110,70,30,.25)' }} />
         <div style={{ position: 'absolute', left: 120, top: 520, width: 640, height: 820, background: '#F3EBD8', boxShadow: '0 3px 3px rgba(0,0,0,.1), 0 22px 44px rgba(60,40,10,.3)', transform: `rotate(-2deg) translate(${sh.x}px, ${sh.y}px)`, padding: 40, fontFamily: SERIF, color: '#2a2219' }}>
           <div style={{ fontSize: 30, letterSpacing: '.2em', textAlign: 'center', borderBottom: '3px double #2a2219', paddingBottom: 10 }}>ANUNCIOS OFICIALES</div>
@@ -121,7 +121,7 @@ export const RefViaje: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={keys}>
+      <CameraRig centro={450} keys={keys}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <path d={`M${pos(0)[0]} ${pos(0)[1]} L${pos(1)[0]} ${pos(1)[1]} L${pos(2)[0]} ${pos(2)[1]}`} stroke="#9AA3B5" strokeWidth={6} strokeDasharray="18 16" fill="none" />
           {CIUDAD.map((b, k) => { const [a, c] = iso(b.x, b.y); return <g key={'c' + k} transform={`translate(${840 + a} ${1170 + c})`} opacity={0.75}>{b.arbol ? <Arbol x={0} y={0} s={1.1} /> : <Caja x={-45} y={-40} w={90} d={80} h={b.h} c={b.c} ventanas={{ filas: Math.max(1, Math.round(b.h / 28)), cols: 3, color: '#AFC0D6' }} />}</g>; })}
@@ -152,7 +152,7 @@ export const RefSentencia: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: NAVY }}>
       {Array.from({ length: 16 }).map((_, i) => { const a = rnd(i) * Math.PI * 2 + f / 90; const r = 430 + rnd(i + 3) * 200; return <div key={i} style={{ position: 'absolute', left: 540 + Math.cos(a) * r - 50, top: 980 + Math.sin(a) * r * 1.2 - 60, transform: `scale(${0.4 + rnd(i + 2) * 0.3}) rotate(${f * (rnd(i) - 0.5) * 3}deg)`, opacity: 0.55 }}><Hoja w={100} lineas={4} /></div>; })}
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.3, y: 140, rot: 4 }, { t: tR, scale: 1.05, y: 20, rot: 0 }, { t: dur, scale: 1.12, y: 0, rot: -1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.3, y: 140, rot: 4 }, { t: tR, scale: 1.05, y: 20, rot: 0 }, { t: dur, scale: 1.12, y: 0, rot: -1 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}><g transform={`translate(560 ${1640 + (1 - e) * 300}) scale(3.1)`}><Sede tipo="tribunal" f={f} /></g></svg>
         {[-13, 11, -6].map((g, k) => <div key={k} style={{ position: 'absolute', left: 210 + g * 9, top: 535, transformOrigin: '50% 90%', transform: `rotate(${g * tween(f, 6 + k * 4, 24 + k * 4, 0, 1, Easing.out(Easing.back(1.4)))}deg)`, filter: 'brightness(.86)' }}><Hoja w={560} titulo=" " lineas={17} /></div>)}
         <div style={{ position: 'absolute', left: 210, top: 520, transform: `translateY(${(1 - e) * 400}px) rotate(${-2 + e * 1}deg)` }}><Hoja w={560} titulo="Sentencia" sub="Tribunal de Justicia de la UE · 13 de mayo de 2014" destacado="Asunto C-131/12" lineas={11} /></div>
@@ -174,7 +174,7 @@ export const RefTijeras: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} />
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.2, y: 70, rot: -2 }, { t: tS, scale: 1.12, y: 30, rot: 0 }, { t: dur, scale: 1.06, y: 10, rot: 1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.2, y: 70, rot: -2 }, { t: tS, scale: 1.12, y: 30, rot: 0 }, { t: dur, scale: 1.06, y: 10, rot: 1 }]}>
         {/* solicitud de retirada: se marca sola */}
         <div style={{ position: 'absolute', left: 190, top: 1115, width: 600, background: '#fff', padding: '26px 32px', boxShadow: '0 22px 44px rgba(60,40,10,.3)', fontFamily: UI, color: RC.tinta, transform: `rotate(3deg) translateY(${(1 - entra(f, fps, 6, 'leve')) * 500}px)` }}>
           <div style={{ fontWeight: 800, fontSize: 32, borderBottom: `5px solid ${RC.navy}`, paddingBottom: 10 }}>Solicitud de retirada</div>
@@ -219,7 +219,7 @@ export const RefBalanza: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.2, y: 100 }, { t: tP, scale: 1.05, y: 20 }, { t: dur, scale: 1.12, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.2, y: 100 }, { t: tP, scale: 1.05, y: 20 }, { t: dur, scale: 1.12, y: 0 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           <rect x={520} y={700} width={20} height={600} fill="#9DB4FF" /><rect x={400} y={1290} width={260} height={30} rx={10} fill="#9DB4FF" />
           <g transform={`rotate(${inc} 530 700)`}><rect x={160} y={690} width={740} height={18} rx={9} fill="#fff" /><circle cx={530} cy={700} r={20} fill="#fff" /></g>

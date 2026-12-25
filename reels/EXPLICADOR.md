@@ -37,7 +37,7 @@ El mapa usa fronteras reales (Natural Earth 1:50m, dominio público) precalculad
 3. **Una idea por plano y plano corto:** ninguna escena dura más de 4-5 s sin un subestado nuevo (beat). Si una frase dura más, se parte en dos escenas.
 4. **Cada dato tiene su metáfora visual:** países que se encienden, recibo con importes «?», sello, interruptor que corta, móvil que marca. El texto en pantalla no repite la locución palabra por palabra: la resume (+0 €, «No están en la UE»).
 5. **Sonido diseñado:** whoosh en barridos, golpe en píldoras, sello en sellos, monedas al subir cifras, corte en interruptores, tecleo en marcadores. Música propia (`banda.py`, estilo animado) con el giro en la frase del «pero».
-6. **Zonas seguras:** nada importante por encima de y=250, a la derecha de x=850 ni por debajo de y=1500.
+6. **Zonas seguras:** lo importante, entre x=140 y x=940 (simétrico respecto a x=540), y entre y=285 y y=1500. Ver §4.4.
 7. **Mezcla final:** `loudnorm I=-15 TP=-2` + `alimiter` a 192 kHz (ver `auditoria`). `qa.py` debe salir sin bloqueos (30 o 60 fps).
 8. **Revisión antes de dar nota:** hoja de fotogramas (`T=… node render.mjs <id> --fotogramas`) de cada escena y beat. Corregir solapes, textos cortados y huecos vacíos. La nota se da con defectos concretos; nunca se pone un 10 automático.
 9. **Publicar** según «PUBLICACIÓN AUTOMÁTICA» de ESTANDAR.md: los diarios, si superan el control; el resto, con el sí de Bitan.
@@ -99,3 +99,11 @@ Reglas de la serie:
 ### 4.3 Atajos (25-12-2026)
 - `python3 pipeline/apretar.py <id> 1.03`: recorta pausas largas y acelera un poco la voz ya grabada (máximo 1,06). Después, repetir `banda.py` y `subtitulos.py`.
 - `TRAMO=220-575 node render.mjs <id>`: rehace solo esos fotogramas, sin sonido, para corregir una escena; se une al render completo con `trim` y `concat` en la conversión final.
+
+### 4.4 Centrado en Instagram (25-12-2026)
+
+- **Origen del fallo:** para esquivar los botones de Instagram se dejaban 230 px libres solo a la derecha, así que escenas, subtítulos y marca de agua se componían en torno a x=450 en vez de 540. El zoom de la cámara acercaba además el lado izquierdo al borde, y la cámara giraba hasta 0,8 grados.
+- **Arreglo en el sistema:** `CameraRig` lleva el contenido al eje (`centro={450}` en las escenas antiguas; las nuevas se dibujan en 540 y no lo ponen), ignora `x` y `rot` salvo `libre`, y los subtítulos, la franja de datos y la marca de agua van centrados. `ZONA` (theme/tokens.ts) es simétrica.
+- **Fondos:** los suelos y paredes dentro de la cámara van de x=-260 a 1340, para que el desplazamiento no deje huecos.
+- **Control:** `node render.mjs <id> --centrado` (unos 10 s) mide dos momentos por escena; `PASO=30` recorre todo el vídeo. Falla si el conjunto se desvía más de 30 px del eje, si un texto queda a menos de 60 px del borde, si hay un hueco en el fondo o si una escena no se puede medir. Con `PASO` pueden salir avisos de un sello en pleno golpe de entrada: se miran y, si duran unos fotogramas, valen.
+- Las escenas de vídeos ya publicados (RefSchrems, RefReloj, RefFinal, RefConstitucion, RefChorizo) no se han revisado una a una: si se reutiliza una, tiene que pasar el control.

@@ -13,7 +13,7 @@ export const SubtitulosAcumula: React.FC<{ words: SubWord[]; oscuro: boolean; ve
   if (gi < 0) return null; const g = grupos[gi];
   const suave = oscuro ? 'rgba(200,212,245,.62)' : 'rgba(60,72,100,.5)'; const fuerte = oscuro ? '#FFFFFF' : '#1A2342';
   return (
-    <div style={{ position: 'absolute', left: 90, right: 230, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 14px', fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ position: 'absolute', left: 160, right: 160, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px 14px', fontFamily: "'Inter', sans-serif" }}>
       {g.map((w, k) => {
         const dicha = ms >= w.startMs - 30; if (!dicha) return null;
         const ahora = ms < w.endMs + 60 && (k === g.length - 1 || ms < g[k + 1].startMs - 20);

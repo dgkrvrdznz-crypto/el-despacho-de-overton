@@ -72,7 +72,7 @@ export const RefLeyes: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
     <AbsoluteFill style={{ background: RC.claro }}>
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}><PuntosPais id={pais} x={20} y={520} w={1040} c="#B8C3D6" f={f} /></svg>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.35, y: 60, rot: -2 }, { t: Math.round(fps * 0.8), scale: 1.12, y: 30, rot: 0 }, { t: tV, scale: 1.0, y: 0 }, { t: tV + 14, scale: 1.06, y: 10 }, { t: dur, scale: 1.1, y: 0, rot: 1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.35, y: 60, rot: -2 }, { t: Math.round(fps * 0.8), scale: 1.12, y: 30, rot: 0 }, { t: tV, scale: 1.0, y: 0 }, { t: tV + 14, scale: 1.06, y: 10 }, { t: dur, scale: 1.1, y: 0, rot: 1 }]}>
         <div style={{ transform: `translate(${sh.x}px, ${sh.y}px)`, position: 'absolute', inset: 0 }}>
           {leyes.slice(0, 4).map((l, k) => { const e = entra(f + 16, fps, k * 4, 'leve'); const q = pos[k]; return (
             <Ficha key={k} l={l} w={370} style={{ position: 'absolute', left: q.x, top: q.y, transform: `translate(${(k % 2 ? 1 : -1) * (1 - e) * 700}px, ${(1 - e) * 200}px) rotate(${q.r + (1 - e) * 30}deg)` }} />); })}
@@ -104,7 +104,7 @@ export const RefCorona: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: NAVY }}>
       {Array.from({ length: 14 }).map((_, i) => { const a = rnd(i) * Math.PI * 2 + f / 110; const r = 460 + rnd(i + 3) * 180; return <div key={i} style={{ position: 'absolute', left: 540 + Math.cos(a) * r - 40, top: 1000 + Math.sin(a) * r * 1.2 - 50, transform: `scale(${0.35 + rnd(i + 2) * 0.3}) rotate(${f * (rnd(i) - 0.5) * 2}deg)`, opacity: 0.5 }}><Hoja w={100} lineas={4} /></div>; })}
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.28, y: 120, rot: 3 }, { t: tA, scale: 1.05, y: 30 }, { t: tS, scale: 1.0, y: -20 }, { t: dur, scale: 1.08, y: -30, rot: -1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.28, y: 120, rot: 3 }, { t: tA, scale: 1.05, y: 30 }, { t: tS, scale: 1.0, y: -20 }, { t: dur, scale: 1.08, y: -30, rot: -1 }]}>
         {/* palacio al fondo, abajo: quién hereda qué */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible', opacity: 0.9 }}><g transform={`translate(600 ${1820 + (1 - e) * 300}) scale(2.4)`}>
           <Caja x={-130} y={-70} w={260} d={140} h={60} c="#E8E2D2" ventanas={{ filas: 2, cols: 9, color: '#8A7550' }} />
@@ -163,7 +163,7 @@ export const RefMulta: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} />
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.22, y: 90, rot: -2 }, { t: tM, scale: 1.08, y: 30 }, { t: tC + 10, scale: 1.0, y: 0, x: 0 }, { t: dur, scale: 1.06, y: -10, rot: 1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.22, y: 90, rot: -2 }, { t: tM, scale: 1.08, y: 30 }, { t: tC + 10, scale: 1.0, y: 0, x: 0 }, { t: dur, scale: 1.06, y: -10, rot: 1 }]}>
         {/* móvil con una publicación de burla (genérica, sin símbolos reales) */}
         <div style={{ position: 'absolute', left: 150 - lado * 70, top: 520, width: 470, height: 860, borderRadius: 60, background: '#14171E', padding: 18, boxShadow: '0 30px 60px rgba(40,20,0,.4)', transform: `rotate(${-5 - lado * 3}deg) translate(${sh.x}px, ${sh.y}px) scale(${1 - lado * 0.12})` }}>
           <div style={{ width: '100%', height: '100%', borderRadius: 44, background: '#fff', overflow: 'hidden', fontFamily: UI, position: 'relative' }}>
@@ -216,7 +216,7 @@ export const RefUrna: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
       {Array.from({ length: 40 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1080, top: 480 + rnd(i + 9) * 520, width: 4, height: 4, borderRadius: 2, background: '#fff', opacity: 0.3 + 0.5 * Math.abs(Math.sin(f / 20 + i)) }} />)}
       <div style={{ position: 'absolute', left: 760, top: 520, width: 120, height: 120, borderRadius: '50%', background: '#FFF6D6', boxShadow: '0 0 80px 20px rgba(255,246,214,.35)' }}><div style={{ position: 'absolute', left: 30, top: -8, width: 120, height: 120, borderRadius: '50%', background: '#1A2E6E' }} /></div>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.3, y: 100, x: -40 }, { t: tP, scale: 1.08, y: 20, x: 0 }, { t: tC, scale: 1.12, y: -10 }, { t: dur, scale: 1.04, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.3, y: 100, x: -40 }, { t: tP, scale: 1.08, y: 20, x: 0 }, { t: tC, scale: 1.12, y: -10 }, { t: dur, scale: 1.04, y: 0 }]}>
         {/* colegio electoral isométrico con calle */}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <g transform="translate(560 1210)">
@@ -276,7 +276,7 @@ export const RefPalomas: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: 'linear-gradient(#CFE3F5, #E9EDF2 60%)' }}>
       {Array.from({ length: 5 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: ((i * 260 + f * (0.4 + i * 0.1)) % 1400) - 200, top: 520 + i * 60, width: 220, height: 60, borderRadius: 40, background: 'rgba(255,255,255,.8)' }} />)}
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.35, x: 540 - A[0], y: 960 - A[1] + 80 }, { t: Math.round(tT * 0.5), scale: 1.05, x: 0, y: 40 }, { t: tT, scale: 1.15, x: 540 - B[0] + 120, y: 960 - B[1] + 120 }, { t: tR, scale: 1.0, x: 0, y: 0 }, { t: dur, scale: 1.04, x: 0, y: -10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.35, x: 540 - A[0], y: 960 - A[1] + 80 }, { t: Math.round(tT * 0.5), scale: 1.05, x: 0, y: 40 }, { t: tT, scale: 1.15, x: 540 - B[0] + 120, y: 960 - B[1] + 120 }, { t: tR, scale: 1.0, x: 0, y: 0 }, { t: dur, scale: 1.04, x: 0, y: -10 }]}>
         <div style={{ position: 'absolute', inset: 0, transform: `translateY(${-sube * 180}px)` }}>
           <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
             <g transform="translate(540 1180) scale(1.5)">
@@ -320,7 +320,7 @@ export const RefQuitar: React.FC<EscenaProps> = ({ dur, p, fps }) => {
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} />
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.15, y: 40, rot: 2 }, { t: dur, scale: 1.02, y: 0, rot: -1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.15, y: 40, rot: 2 }, { t: dur, scale: 1.02, y: 0, rot: -1 }]}>
         {leyes.slice(0, 4).map((l, k) => { const e = entra(f, fps, k * 3, 'leve'); return <Ficha key={k} l={l} style={{ position: 'absolute', left: pos[k].x, top: pos[k].y, transform: `rotate(${pos[k].r}deg) scale(${0.8 + 0.2 * e})`, opacity: e }} />; })}
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}><text x={540} y={1420} textAnchor="middle" fontFamily={MANO} fontWeight={700} fontSize={120} fill={ROJO} opacity={tween(f, 6, 16)} transform={`rotate(-4 540 1400)`}>¿cuál sobra?</text></svg>
         <div style={{ position: 'absolute', left: mx, top: my, transform: 'rotate(35deg)', filter: 'drop-shadow(6px 12px 6px rgba(0,0,0,.35))' }}>
@@ -341,7 +341,7 @@ export const RefSerie: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
   const n = Math.round(interpolate(f, [tQ - 6, tQ + 40], [0, 26], { ...clamp, easing: Easing.out(Easing.cubic) }));
   return (
     <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 55%, ${RC.navy2}, ${RC.navy} 70%)` }}>
-      <CameraRig keys={[{ t: 0, scale: 2.6, x: 540 - c0[0], y: 960 - c0[1] }, { t: Math.round(tQ * 0.7), scale: 2.3, x: 540 - c0[0], y: 960 - c0[1] }, { t: tQ + 20, scale: 1.0, x: 0, y: -60 }, { t: dur, scale: 1.06, x: 10, y: -70 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 2.6, x: 540 - c0[0], y: 960 - c0[1] }, { t: Math.round(tQ * 0.7), scale: 2.3, x: 540 - c0[0], y: 960 - c0[1] }, { t: tQ + 20, scale: 1.0, x: 0, y: -60 }, { t: dur, scale: 1.06, x: 10, y: -70 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           {D.map((d, i) => { const es = d[3] === pais; const o = enc(d); return <circle key={i} cx={d[0]} cy={d[1]} r={es ? 4.4 : d[2] ? 3.1 + 1.2 * o : 2.4} fill={es ? RC.amarillo : d[2] ? (o > 0.3 ? '#FFFFFF' : '#7F92C9') : '#4C5FA3'} opacity={es ? 1 : d[2] ? 0.35 + 0.65 * o : 0.45} />; })}
           <g transform={`translate(${c0[0]} ${c0[1] - 34}) scale(${entra(f, fps, 6, 'golpe') * 0.5})`}><circle r={40} fill={RC.verde} /><path d="M-18 0 L-5 13 L20 -14" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" /></g>

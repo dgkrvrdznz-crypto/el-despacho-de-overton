@@ -36,7 +36,7 @@ export const RefFirma: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.1, x: 40, y: 0, rot: -1 }, { t: tt - 10, scale: 1.04, y: 0 }, { t: tt + 4, scale: 1.1, y: 0, rot: 0.6 }, { t: tc + 4, scale: 1.16, y: 10 }, { t: dur, scale: 1.12, y: 10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.1, x: 40, y: 0, rot: -1 }, { t: tt - 10, scale: 1.04, y: 0 }, { t: tt + 4, scale: 1.1, y: 0, rot: 0.6 }, { t: tc + 4, scale: 1.16, y: 10 }, { t: dur, scale: 1.12, y: 10 }]}>
         <svg width={1080} height={1920} style={LLENO}><g transform={`translate(${sh.x} ${sh.y})`}>
           <g style={{ filter: 'drop-shadow(16px 26px 16px rgba(60,40,10,.4))' }}><rect x={40} y={620} width={820} height={840} rx={56} fill="#A86B34" /><rect x={40} y={600} width={820} height={840} rx={56} fill="#C98B4E" /><circle cx={130} cy={690} r={30} fill="#8A5526" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M70 ${800 + i * 130} Q450 ${770 + i * 130} 830 ${805 + i * 130}`} stroke="#B4783E" strokeWidth={6} fill="none" />)}</g>
           <g transform="translate(330 960) scale(1.55)"><Chorizo f={f} cara /></g>
@@ -64,7 +64,7 @@ export const RefEscaparate: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.08, x: 34, y: 10 }, { t: tm - 6, scale: 1.02, x: 4 }, { t: tm + 6, scale: 1.08, x: 30 }, { t: dur, scale: 1.04, x: 16 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.08, x: 34, y: 10 }, { t: tm - 6, scale: 1.02, x: 4 }, { t: tm + 6, scale: 1.08, x: 30 }, { t: dur, scale: 1.04, x: 16 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <rect x={20} y={600} width={840} height={850} rx={20} fill="#5E3B19" /><rect x={46} y={640} width={788} height={786} fill="#FFF3D6" />{Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M${46 + i * 60} 640 V1426`} stroke="#F3E1B6" strokeWidth={18} />)}
           {[1010, 1400].map((y) => <g key={y}><rect x={46} y={y} width={788} height={34} fill="#A06A34" /><rect x={46} y={y + 30} width={788} height={10} fill="#6B4420" /></g>)}
@@ -89,7 +89,7 @@ export const RefCarguero: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(#E9EDF2 0 22%, #CFE3F7 55%)' }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, x: 30, y: 10 }, { t: tm, scale: 1.03 }, { t: tn, scale: 1.02 }, { t: dur, scale: 1.09, x: -20 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, x: 30, y: 10 }, { t: tm, scale: 1.03 }, { t: tn, scale: 1.02 }, { t: dur, scale: 1.09, x: -20 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <circle cx={760} cy={640} r={74} fill="#FFE08A" />{[[80, 620, 1], [560, 560, 0.8], [360, 700, 0.6]].map(([cx, cy, s], i) => <g key={i} transform={`translate(${cx + f * 0.5 * s} ${cy}) scale(${s})`} fill="#fff"><circle r={52} /><circle cx={60} cy={-18} r={66} /><circle cx={130} r={50} /><rect x={-10} y={0} width={150} height={52} rx={26} /></g>)}
           {ola(1370, '#7FB0E8', 1.1, 34)}
@@ -116,7 +116,7 @@ export const RefDni: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.13, y: 10, rot: 1 }, { t: t - 4, scale: 1.02, y: 0 }, { t: t + 6, scale: 1.1, y: 0, rot: -0.8 }, { t: dur, scale: 1.06, rot: -1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.13, y: 10, rot: 1 }, { t: t - 4, scale: 1.02, y: 0 }, { t: t + 6, scale: 1.1, y: 0, rot: -0.8 }, { t: dur, scale: 1.06, rot: -1 }]}>
         <div style={{ position: 'absolute', left: 56, top: 600, width: 800, height: 520, background: 'linear-gradient(120deg, #EAF4FF, #D3E6FB)', border: '8px solid #fff', borderRadius: 40, boxShadow: '0 30px 50px rgba(60,40,10,.45)', transform: `rotate(-2deg) translateY(${(1 - e) * 200}px)`, fontFamily: UI, overflow: 'hidden' }}>
           <div style={{ background: '#1D6FC2', color: '#fff', fontWeight: 900, fontSize: 40, padding: '14px 34px', display: 'flex', justifyContent: 'space-between' }}><span>CARNÉ DE QUESO</span><svg width={92} height={56} viewBox="0 0 92 56">{Array.from({ length: 9 }).map((_, i) => <rect key={i} y={i * 6.22} width={92} height={6.3} fill={i % 2 ? '#fff' : '#0D5EAF'} />)}<rect width={32} height={31} fill="#0D5EAF" /><path d="M16 0 V31 M0 15.5 H32" stroke="#fff" strokeWidth={6} /></svg></div>
           <div style={{ display: 'flex', padding: '30px 34px', gap: 34 }}><div style={{ width: 310, height: 340, background: '#fff', borderRadius: 20, border: '5px solid #A9C6E8', display: 'grid', placeItems: 'center' }}><svg width={300} height={300} viewBox="-165 -160 340 320"><Feta f={f} cara /></svg></div><div>{campo('Nombre', 'Feta')}{campo('Nacida en', 'Grecia')}{campo('Protegida en', 'toda la UE')}</div></div>
@@ -138,7 +138,7 @@ export const RefEspejo: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, x: 50, y: 0 }, { t: te - 10, scale: 1.04, x: 10 }, { t: tr, scale: 1.08, x: -20, y: 10 }, { t: dur, scale: 1.05, x: -10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, x: 50, y: 0 }, { t: te - 10, scale: 1.04, x: 10 }, { t: tr, scale: 1.08, x: -20, y: 10 }, { t: dur, scale: 1.05, x: -10 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <polygon points="610,440 260,1500 960,1500" fill="rgba(255,240,170,.13)" />
           <path d="M-60 1420 H1140 V2000 H-60Z" fill="#8A5A2B" /><path d="M-60 1420 H1140" stroke="#B9803E" strokeWidth={14} />{[0, 1, 2, 3].map((i) => <g key={i}><rect x={40 + i * 262} y={1610} width={236} height={230} rx={14} fill="#A06A34" stroke="#6B4420" strokeWidth={6} /><circle cx={158 + i * 262} cy={1725} r={16} fill={ORO} /></g>)}
@@ -165,10 +165,10 @@ export const RefApellido: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.15, y: 30 }, { t: tl, scale: 1.05, y: 10 }, { t: ta, scale: 1.03, y: -10 }, { t: tc + 6, scale: 1.1, y: -30 }, { t: dur, scale: 1.07, y: -30 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.15, y: 30 }, { t: tl, scale: 1.05, y: 10 }, { t: ta, scale: 1.03, y: -10 }, { t: tc + 6, scale: 1.1, y: -30 }, { t: dur, scale: 1.07, y: -30 }]}>
         <svg width={1080} height={1920} style={LLENO}>
-          <rect x={-60} y={520} width={1200} height={910} fill="#DCE6F4" />{Array.from({ length: 48 }).map((_, i) => <rect key={i} x={-50 + (i % 8) * 146} y={530 + Math.floor(i / 8) * 150} width={138} height={142} rx={6} fill={(i + Math.floor(i / 8)) % 2 ? '#E9F0FA' : '#D2DEF0'} />)}
-          <rect x={-60} y={540} width={1200} height={30} rx={15} fill="#7F8CA6" />
+          <rect x={-260} y={520} width={1600} height={910} fill="#DCE6F4" />{Array.from({ length: 48 }).map((_, i) => <rect key={i} x={-50 + (i % 8) * 146} y={530 + Math.floor(i / 8) * 150} width={138} height={142} rx={6} fill={(i + Math.floor(i / 8)) % 2 ? '#E9F0FA' : '#D2DEF0'} />)}
+          <rect x={-260} y={540} width={1600} height={30} rx={15} fill="#7F8CA6" />
           {[[60, 0.9], [835, 0.95], [1110, 0.8]].map(([x, s], i) => <g key={i} transform={`translate(${x} ${745}) rotate(${Math.sin(f / 17 + i * 2) * 4} 0 -200) scale(${s})`} opacity={0.75}><path d="M0 -190 V-230" stroke="#EADBB6" strokeWidth={9} /><Chorizo /></g>)}
           <g transform={`translate(${445 + sh.x} ${800 + sh.y}) rotate(${os} 0 -240) scale(1.32)`}><path d="M0 -180 V-190" stroke="#7F8CA6" strokeWidth={12} /><Chorizo f={f} cara /></g>
           <path d="M-60 1590 H1140 V2000 H-60Z" fill="#A06A34" /><path d="M-60 1590 H1140" stroke="#6B4420" strokeWidth={12} />{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${120 + i * 270} ${1720 + (i % 2) * 50})`}><ellipse cy={40} rx={120} ry={34} fill="#6B4420" /><path d="M-104 30 Q-90 -60 0 -62 Q90 -60 104 30Z" fill="#E0A652" stroke="#A8691F" strokeWidth={6} />{[-46, 0, 46].map((q) => <path key={q} d={`M${q - 14} -30 q14 14 28 0`} stroke="#A8691F" strokeWidth={7} fill="none" />)}</g>)}
@@ -191,7 +191,7 @@ export const RefCupula: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.32, x: -20, y: -40 }, { t: tf - 6, scale: 1.24, x: -20, y: -40 }, { t: tf + 12, scale: 0.98, x: 0, y: 0 }, { t: dur, scale: 1.04 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.32, x: -20, y: -40 }, { t: tf - 6, scale: 1.24, x: -20, y: -40 }, { t: tf + 12, scale: 0.98, x: 0, y: 0 }, { t: dur, scale: 1.04 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <g transform="translate(97 154) scale(.78)">{D.map((d, i) => <circle key={i} cx={d[0] * 0.8 + 70} cy={d[1] * 0.8 + 200} r={d[2] ? 4.4 : 2.6} fill={d[2] ? '#fff' : '#4C5FA3'} opacity={d[2] ? 0.95 : 0.5} />)}
           <g transform="translate(470 1060)"><path d="M-385 330 V10 A385 400 0 0 1 385 10 V330 Q0 400 -385 330Z" fill="rgba(150,200,255,.16)" stroke="#BFE0FF" strokeWidth={9} /><path d="M-310 10 A310 320 0 0 1 -60 -300" stroke="rgba(255,255,255,.65)" strokeWidth={16} fill="none" strokeLinecap="round" /><rect x={-405} y={322} width={810} height={46} rx={20} fill={ORO} /></g>
@@ -212,7 +212,7 @@ export const RefLupa: React.FC<EscenaProps> = ({ dur, beats }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.08, y: 0, rot: -1 }, { t: t - 12, scale: 1.04 }, { t: t + 8, scale: 1.16, y: -10, rot: 0.6 }, { t: dur, scale: 1.2, y: -10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.08, y: 0, rot: -1 }, { t: t - 12, scale: 1.04 }, { t: t + 8, scale: 1.16, y: -10, rot: 0.6 }, { t: dur, scale: 1.2, y: -10 }]}>
         <div style={{ position: 'absolute', left: 70, top: 560, width: 760, height: 1010, background: '#FFFDF4', borderRadius: 8, boxShadow: '0 30px 50px rgba(60,40,10,.42)', transform: 'rotate(-2deg)', padding: '40px 50px', fontFamily: SERIF, color: RC.tinta }}><div style={{ fontFamily: UI, fontWeight: 800, fontSize: 28, color: ROJO }}>SECCIÓN 3202</div><div style={{ fontSize: 62, lineHeight: 1.05, marginBottom: 24 }}>Lista de nombres</div>{['asiago', 'chorizo', 'feta', 'gorgonzola', 'gouda', 'grana', 'mortadella', 'pancetta', 'parmesan'].map((n) => <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 24, height: 78, borderBottom: '3px solid #E6E0CC', fontSize: 52, color: '#59627C' }}><span style={{ width: 14, height: 14, borderRadius: 7, background: '#A9B1C4' }} />{n}<span style={{ flex: 1, height: 9, background: '#EDE8D8', borderRadius: 4 }} /></div>)}</div>
         <svg width={1080} height={1920} style={{ ...LLENO, filter: 'drop-shadow(18px 28px 16px rgba(60,40,10,.4))' }}><g transform={`translate(${x} ${y})`}>
           <g transform="rotate(42)"><rect x={250} y={-34} width={420} height={68} rx={30} fill="#3A2412" /><rect x={232} y={-26} width={60} height={52} fill={ORO} /><g transform="translate(470 0)"><rect x={-110} y={-74} width={230} height={148} rx={60} fill={PIEL} stroke="#C08A62" strokeWidth={6} />{[0, 1, 2].map((i) => <path key={i} d={`M${-52 + i * 56} -70 V60`} stroke="#C08A62" strokeWidth={6} />)}<rect x={110} y={-90} width={50} height={180} rx={14} fill="#fff" /><rect x={150} y={-104} width={560} height={208} rx={24} fill={AZUL} />{[0, 1, 2].map((i) => <Estrella key={i} x={215 + i * 78} y={0} r={26} />)}</g></g>

@@ -72,7 +72,7 @@ export const RefPuente: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.1, y: 0 }, { t: t - 4, scale: 1.0, y: 0 }, { t: t + 18, scale: 1.08, y: -20 }, { t: dur, scale: 1.02, y: -10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.1, y: 0 }, { t: t - 4, scale: 1.0, y: 0 }, { t: t + 18, scale: 1.08, y: -20 }, { t: dur, scale: 1.02, y: -10 }]}>
         <div style={{ position: 'absolute', left: -300, width: 1700, top: 1330, height: 900, background: 'linear-gradient(#24439F, #13286B 60%)', borderTop: '8px solid #4F7BEA' }} />
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           {Array.from({ length: 26 }).map((_, i) => <path key={i} d={`M${rnd(i) * 1150 - 60 + Math.sin(f / 25 + i) * 14} ${1385 + rnd(i + 30) * 480} q 17 -13 34 0 t 34 0 t 34 0`} stroke="#6F93F2" strokeWidth={6} fill="none" opacity={0.6} strokeLinecap="round" />)}
@@ -102,7 +102,7 @@ export const RefCable: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, y: 75, x: 40 }, { t: Math.round(dur * 0.45), scale: 1.05, y: 0 }, { t: t, scale: 1.14, y: 70, x: -10 }, { t: dur, scale: 1.08, y: 30 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, y: 75, x: 40 }, { t: Math.round(dur * 0.45), scale: 1.05, y: 0 }, { t: t, scale: 1.14, y: 70, x: -10 }, { t: dur, scale: 1.08, y: 30 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <polygon points="-420,1010 500,480 1500,1010 560,1580" fill="#BCD3F2" /><polygon points="-420,1010 560,1580 560,1620 -420,1050" fill="#8FB0DD" /><polygon points="560,1580 1500,1010 1500,1050 560,1620" fill="#7C9FD0" />
           {Array.from({ length: 24 }).map((_, i) => { const [a, b] = iso((rnd(i) - 0.5) * 900, (rnd(i + 40) - 0.5) * 900); return <path key={i} d={`M${540 + a} ${1030 + b + Math.sin(f / 20 + i) * 4} q 14 -10 28 0 t 28 0`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.7} />; })}
@@ -130,7 +130,7 @@ export const RefReclamacion: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, y: 40, rot: -2 }, { t: t, scale: 1.04, y: 10, rot: 0 }, { t: dur, scale: 1.1, y: 0, rot: 1 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, y: 40, rot: -2 }, { t: t, scale: 1.04, y: 10, rot: 0 }, { t: dur, scale: 1.1, y: 0, rot: 1 }]}>
         {[7, -5].map((r, i) => <div key={i} style={{ position: 'absolute', left: 170, top: 530, transform: `rotate(${r}deg)`, filter: 'brightness(.93)' }}><Hoja w={610} lineas={24} /></div>)}
         <div style={{ position: 'absolute', left: 150, top: 520 + (1 - e) * 200, width: 640, height: 880, background: '#fff', boxShadow: '0 24px 50px rgba(60,40,10,.35)', transform: `rotate(-2deg) translate(${sh.x}px,${sh.y}px)`, padding: 44, fontFamily: UI, color: RC.tinta }}>
           <div style={{ display: 'flex', gap: 22, alignItems: 'center', borderBottom: `7px solid ${RC.verde}`, paddingBottom: 20 }}><svg width={86} height={86} viewBox="-100 -110 200 230"><path d={ESCUDO} fill={RC.verde} /><path d="M-36 0 L-8 30 L42 -32" stroke="#fff" strokeWidth={18} fill="none" /></svg><div><div style={{ fontWeight: 900, fontSize: 36, lineHeight: 1.05 }}>Autoridad de protección de datos</div><div style={{ fontWeight: 700, fontSize: 28, color: RC.verde }}>Irlanda</div></div></div>
@@ -153,7 +153,7 @@ export const RefAnulado: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.1, y: 45 }, { t: Math.round(dur * 0.42), scale: 1.02, y: 0 }, { t: t + 4, scale: 1.1, y: 0 }, { t: dur, scale: 1.04, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.1, y: 45 }, { t: Math.round(dur * 0.42), scale: 1.02, y: 0 }, { t: t + 4, scale: 1.1, y: 0 }, { t: dur, scale: 1.04, y: 0 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}><g transform="translate(500 1345) scale(3.5)"><polygon points={[iso(-150, -120), iso(150, -120), iso(150, 120), iso(-150, 120)].map((q) => q.join(',')).join(' ')} fill="#2A4AB0" /><Arbol x={-125} y={70} s={0.8} /><Arbol x={125} y={-70} s={0.8} /><Sede tipo="tribunal" f={f} /></g></svg>
         <div style={{ position: 'absolute', left: 215, top: 545, transform: `translate(${sh.x}px, ${sh.y + (1 - e) * -160}px) rotate(-2deg) scale(${0.85 + e * 0.15})` }}>
           <div style={{ clipPath: izq, transformOrigin: '20% 100%', transform: `translate(${-k * 62}px, ${k * 26}px) rotate(${-k * 9}deg)` }}><Acuerdo titulo={p.titulo || 'Puerto seguro'} anio={p.anio || '2000'} w={500} /></div>
@@ -175,7 +175,7 @@ export const RefEscudo: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.16, y: 60 }, { t: tv, scale: 1.04, y: 0 }, { t: t - 4, scale: 1.12, y: -30 }, { t: dur, scale: 1.02, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.16, y: 60 }, { t: tv, scale: 1.04, y: 0 }, { t: t - 4, scale: 1.12, y: -30 }, { t: dur, scale: 1.02, y: 0 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <g transform="translate(500 1330)"><Caja x={-420} y={-250} w={840} d={500} h={46} c="#D3DBE7" /></g>
           {[[-330, -190], [-200, -190], [-70, -190], [60, -190], [190, -190], [320, -190]].map(([x, y], i) => <g key={i} transform="translate(500 1284)"><Caja x={x} y={y} w={90} d={110} h={210 + rnd(i) * 130} c="#8FA2C4" ventanas={{ filas: 8, cols: 3, color: (Math.floor(f / 10) + i) % 3 ? '#D9F7E4' : AMARILLO }} /></g>)}
@@ -199,7 +199,7 @@ export const RefMotivos: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.08, y: 45, rot: -1 }, { t: t2 - 6, scale: 1.1, y: 55, rot: 0 }, { t: t2 + 16, scale: 1.0, y: 0 }, { t: dur, scale: 1.04, y: -20, rot: 0.6 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.08, y: 45, rot: -1 }, { t: t2 - 6, scale: 1.1, y: 55, rot: 0 }, { t: t2 + 16, scale: 1.0, y: 0 }, { t: dur, scale: 1.04, y: -20, rot: 0.6 }]}>
         {carp('1', 'Vigilancia', ROJO, <svg width={700} height={280} viewBox="0 0 700 280" style={{ marginTop: 4 }}>
           <rect x={10} y={110} width={670} height={84} rx={42} fill="#E3E7EE" /><rect x={10} y={110} width={Math.max(84, 670 * b)} height={84} rx={42} fill={b > 0.62 ? ROJO : '#2F6BFF'} />
           <g transform={`translate(${10 + 670 * b - 44} 152) scale(1.25)`}><path d="M-24 0 Q0 -22 24 0 Q0 22 -24 0Z" fill="#fff" /><circle r={8} fill="#1C1F26" /></g>
@@ -221,7 +221,7 @@ export const RefMaletas: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 40 }, { t: t, scale: 1.04, y: 0 }, { t: dur, scale: 1.1, y: -10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 40 }, { t: t, scale: 1.04, y: 0 }, { t: dur, scale: 1.1, y: -10 }]}>
         <div style={{ position: 'absolute', left: 90, top: 520, width: 750, background: '#0E1838', borderRadius: 24, padding: '22px 30px', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, color: AMARILLO, boxShadow: '0 22px 44px rgba(20,30,60,.35)' }}>
           <div style={{ color: '#fff', fontFamily: UI, fontWeight: 800, fontSize: 34 }}>Salidas internacionales</div>
           {[['TUS FOTOS'], ['MENSAJES'], ['UBICACIÓN']].map(([a], i) => { const ok = f >= t + i * 9; return <div key={a} style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #2A3A72', marginTop: 12, paddingTop: 12, fontSize: 31 }}><span>{a}</span><span style={{ color: ok ? '#5FE08A' : '#fff' }}>{ok ? 'CON ESCUDO' : 'UE → EE. UU.'}</span></div>; })}
@@ -251,7 +251,7 @@ export const RefTercero: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
     <AbsoluteFill style={{ background: NAVY }}>
       <div style={{ position: 'absolute', left: 725 - 330, top: 400, width: 660, height: 1100, background: 'linear-gradient(rgba(245,232,75,.0), rgba(245,232,75,.26))', clipPath: 'polygon(42% 0, 58% 0, 100% 100%, 0 100%)' }} />
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.18, x: 80, y: -20 }, { t: Math.round(dur * 0.4), scale: 1.02, y: 0 }, { t: t + 6, scale: 1.12, x: -50, y: 20 }, { t: dur, scale: 1.04, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.18, x: 80, y: -20 }, { t: Math.round(dur * 0.4), scale: 1.02, y: 0 }, { t: t + 6, scale: 1.12, x: -50, y: 20 }, { t: dur, scale: 1.04, y: 0 }]}>
         {P.map((q, i) => { const e = entra(f + 12, fps, i * 7, 'leve'); const top = 1390 - q.h * e; return <React.Fragment key={i}>
           <div style={{ position: 'absolute', left: q.x, top, width: 250, height: 1200, background: i === 2 ? '#C8A85A' : '#5F78BC', boxShadow: 'inset -26px 0 0 rgba(0,0,0,.14)', borderTop: `18px solid ${i === 2 ? '#E9D08A' : '#8FA6E0'}`, textAlign: 'center', fontFamily: UI, color: i === 2 ? RC.tinta : '#fff' }}><div style={{ fontWeight: 900, fontSize: 96, lineHeight: 1.05 }}>{i + 1}</div><div style={{ fontWeight: 800, fontSize: 28, lineHeight: 1.1, padding: '0 14px' }}>{q.n}</div><div style={{ fontWeight: 700, fontSize: 25, marginTop: 6 }}>{q.a}</div></div>
           {q.roto ? <div style={{ position: 'absolute', left: q.x + 8, top: top - 232 }}>{[0, 1].map((k) => <div key={k} style={{ position: 'absolute', left: 0, top: 0, clipPath: k ? 'polygon(52% 0,100% 0,100% 100%,46% 100%,58% 60%,44% 35%)' : 'polygon(0 0,52% 0,44% 35%,58% 60%,46% 100%,0 100%)', transform: `translate(${k ? 24 : -14}px, ${k ? 26 : 12}px) rotate(${k ? 20 : -15}deg)` }}><div style={{ width: 215, height: 215, background: '#FBF8EF', border: '7px solid #B8B3A4', padding: 18 }}>{[90, 70, 80, 60, 76].map((w, z) => <div key={z} style={{ height: 11, background: '#C5BEAC', width: `${w}%`, marginBottom: 18 }} />)}</div></div>)}</div>

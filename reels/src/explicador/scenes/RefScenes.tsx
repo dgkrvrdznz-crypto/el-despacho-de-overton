@@ -29,7 +29,7 @@ export const RefMapa: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
   const enGente = f >= tH - 4;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 55%, ${RC.navy2}, ${RC.navy} 70%)` }}>
-      <CameraRig keys={[{ t: 0, scale: 2.4, x: 540 - bx[0], y: 960 - bx[1] }, { t: Math.round(fps * 1.6), scale: 2.2, x: 540 - bx[0], y: 960 - bx[1] }, { t: tP + 10, scale: 1.0, x: 0, y: -60 }, { t: dur, scale: 1.08, x: 10, y: -80 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 2.4, x: 540 - bx[0], y: 960 - bx[1] }, { t: Math.round(fps * 1.6), scale: 2.2, x: 540 - bx[0], y: 960 - bx[1] }, { t: tP + 10, scale: 1.0, x: 0, y: -60 }, { t: dur, scale: 1.08, x: 10, y: -80 }]}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           {D.map((d, i) => { const o = enc(d); return <circle key={i} cx={d[0]} cy={d[1]} r={d[2] ? 3.1 + 1.2 * o : 2.4} fill={d[2] ? (o > 0.3 ? '#FFFFFF' : '#7F92C9') : '#4C5FA3'} opacity={d[2] ? 0.35 + 0.65 * o : 0.45} />; })}
           {(['Bruselas', 'Estrasburgo', 'Luxemburgo'] as const).map((n, k) => { const [x, y] = P[n]; const o = tween(f, tP + 14 + k * 4, tP + 22 + k * 4); return <g key={n} opacity={o}><circle cx={x} cy={y} r={7} fill="none" stroke="#fff" strokeWidth={2} /><circle cx={x} cy={y} r={2.5} fill="#fff" /></g>; })}
@@ -83,7 +83,7 @@ export const RefCiudad: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   ];
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
-      <CameraRig keys={keys}>
+      <CameraRig centro={450} keys={keys}>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           {/* suelo: losas isométricas suaves */}
           {EDIFICIOS.map((e, k) => { const [x, y] = pos(k); const s = [iso(-130, -110), iso(130, -110), iso(130, 110), iso(-130, 110)].map(([a, b]) => `${x + a},${y + b}`).join(' '); return <polygon key={'s' + k} points={s} fill="#DCE2EA" />; })}
@@ -188,7 +188,7 @@ export const RefMesa: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(90% 70% at 50% 45%, #E2C597, #C9A46E 80%)' }}>
       <AbsoluteFill style={{ backgroundImage: 'repeating-linear-gradient(92deg, rgba(120,80,30,.10) 0 2px, transparent 2px 23px), repeating-linear-gradient(88deg, rgba(255,240,210,.12) 0 1px, transparent 1px 41px)' }} />
-      <CameraRig keys={[{ t: 0, scale: 1.15, y: 60, rot: -2 }, { t: dur, scale: 1.0, y: 0, rot: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.15, y: 60, rot: -2 }, { t: dur, scale: 1.0, y: 0, rot: 0 }]}>
         <div style={{ position: 'absolute', left: 820, top: 330, width: 210, height: 210, borderRadius: '50%', border: '16px solid rgba(110,70,30,.25)', boxShadow: 'inset 0 0 0 26px #F1E6D1, 0 6px 14px rgba(0,0,0,.2)', background: '#F6EEDD' }} />
         <div style={{ position: 'absolute', left: 150, top: 1480, width: 360, height: 18, background: 'linear-gradient(#F2C14E, #D9A52E)', transform: 'rotate(-24deg)', borderRadius: 4, boxShadow: '0 4px 6px rgba(0,0,0,.2)' }}><div style={{ position: 'absolute', right: -26, top: 0, borderLeft: '26px solid #E8D2A8', borderTop: '9px solid transparent', borderBottom: '9px solid transparent' }} /></div>
         <div style={{ position: 'absolute', left: 170, top: 620, width: 680, height: 880, background: '#FFFDF8', boxShadow: '0 3px 3px rgba(0,0,0,.1), 0 22px 44px rgba(60,40,10,.28)', transform: 'rotate(-1.5deg)', padding: 40, fontFamily: UI }}>
@@ -254,7 +254,7 @@ export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
       <Muro op={0.55} />
       <AbsoluteFill style={{ background: 'linear-gradient(#E9EDF2 0 21%, rgba(233,237,242,.25) 27% 100%)' }} />
       {Array.from({ length: 0 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1000, top: 1250 + rnd(i + 3) * 500, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.5 + rnd(i + 2) * 0.3})`, opacity: 0.85 }}><Hoja w={120} lineas={4} /></div>)}
-      <CameraRig keys={[{ t: 0, scale: 1.15, y: 120 }, { t: tP, scale: 1.0, y: 0 }, { t: dur, scale: 1.0, y: -80 }]}>
+      <CameraRig centro={500} keys={[{ t: 0, scale: 1.15, y: 120 }, { t: tP, scale: 1.0, y: 0 }, { t: dur, scale: 1.0, y: -80 }]}>
         <div style={{ position: 'absolute', left: 110, right: 190, top: 540, background: '#fff', border: borde, borderRadius: 22, padding: '24px 30px', fontFamily: UI, boxShadow: '0 10px 24px rgba(20,30,60,.12)' }}>
           <div style={{ fontWeight: 800, fontSize: 36, color: RC.tinta, lineHeight: 1.15 }}>{p.titulo || 'La directiva de salarios mínimos'}</div>
           <div style={{ fontSize: 24, color: RC.gris, marginTop: 6 }}>{p.sub || 'Análisis · Directiva (UE) 2022/2041'}</div>

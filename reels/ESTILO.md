@@ -26,7 +26,7 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 - **El relleno cuenta algo del caso.** Si se puede cambiar por el de otro vídeo sin que se note, no vale.
 - **Movimiento continuo:** cámara siempre en marcha (`CameraRig`), un beat nuevo cada 1-2 s, deriva suave del entorno. Corte seco solo al cambiar de registro, cada 3-8 s.
 - **Registros alternados:** nunca dos escenas seguidas con el mismo fondo.
-- Zona segura: lo importante entre y=250 y y=1440, y sin pasar de x=850.
+- **Centrado (Bitan, 25-12-2026, obligatorio):** el eje de todo es x=540. Las escenas nuevas se dibujan en torno a 540, con lo importante entre x=140 y x=940 (márgenes iguales) y entre y=285 y y=1440. Queda anulado el límite antiguo de x=850: obligaba a dibujar en torno a 450 y todo salía 90 px a la izquierda. La cámara no gira ni se desplaza de lado; documentos, paneles y marcadores van rectos (sellos, etiquetas y sobres sí pueden ir inclinados). Antes de publicar: `node render.mjs <id> --centrado` sin fallos.
 
 ## 3. Lo que SÍ cambia: recursos nuevos para cada guion
 No se copian las escenas de Google Spain. Se conserva el lenguaje y se dibujan objetos, edificios y lugares propios del tema: al menos 4 nuevos por vídeo. Pueden repetirse los elementos de serie (sede del Tribunal, hoja de sentencia, cierre), siempre con otra composición.

@@ -44,7 +44,7 @@ export const RefVotoHora: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10 }, { t: t - 6, scale: 1.02, y: 0 }, { t: t + 10, scale: 1.12, y: 40 }, { t: dur, scale: 1.08, y: 30 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10 }, { t: t - 6, scale: 1.02, y: 0 }, { t: t + 10, scale: 1.12, y: 40 }, { t: dur, scale: 1.08, y: 30 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           {[0, 1, 2, 3, 4, 5].map((r) => <path key={r} d={`M${540 - 370 - r * 85} ${1420 + r * 105} A${370 + r * 85} ${230 + r * 42} 0 0 1 ${540 + 370 + r * 85} ${1420 + r * 105} L${540 + 370 + r * 85} 2000 L${540 - 370 - r * 85} 2000 Z`} fill={['#24439F', '#1F3C93', '#1B3587', '#172F7B', '#13286B', '#112460'][r]} stroke="#4F7BEA" strokeWidth={4} />)}
           {[0, 1, 2, 3, 4, 5].flatMap((r) => Array.from({ length: 7 + r }).map((_, i) => { const n = 7 + r, a = Math.PI * (0.1 + 0.8 * i / (n - 1)); const x = 540 - Math.cos(a) * (370 + r * 85), y = 1420 + r * 105 - Math.sin(a) * (230 + r * 42); const up = entra(f + 24, fps, rnd(i + r * 9) * 26, 'leve'); return <g key={`${r}-${i}`} transform={`translate(${x} ${y + 45}) scale(${0.72 + r * 0.08})`}><path d="M-44 55 Q-42 -14 0 -14 Q42 -14 44 55Z" fill={['#2F6BFF', '#F2811D', '#7A4FD0', '#1E8E3E', '#9DB4FF'][(i * 3 + r) % 5]} /><circle cy={-42} r={28} fill="#E8B894" /><g transform={`translate(34 ${10 - up * 74})`}><rect x={-5} y={0} width={10} height={62} fill="#fff" /><circle r={30} fill={RC.verde} stroke="#fff" strokeWidth={5} /><path d="M-13 0 L-4 10 L14 -11" stroke="#fff" strokeWidth={7} fill="none" /></g></g>; }))}
@@ -63,7 +63,7 @@ export const RefConsulta: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10, rot: -1 }, { t: tm, scale: 1.02, y: 0 }, { t: t, scale: 1.1, y: 0, rot: 1 }, { t: dur, scale: 1.05, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10, rot: -1 }, { t: tm, scale: 1.02, y: 0 }, { t: t, scale: 1.1, y: 0, rot: 1 }, { t: dur, scale: 1.05, y: 0 }]}>
         {Array.from({ length: 62 }).map((_, i) => { const e = tween(f + 30, i * 2.6, i * 2.6 + 26, 0, 1, Easing.in(Easing.quad)); const fila = Math.floor(i / 9); return <div key={i} style={{ position: 'absolute', left: -40 + (i % 9) * 118 + rnd(i) * 60, top: interpolate(e, [0, 1], [-300, 1560 - fila * 92 + rnd(i + 5) * 60]), transform: `rotate(${(rnd(i + 9) - 0.5) * 70 + (1 - e) * 200}deg)` }}><Sobre w={190} c={['#fff', '#FFF3C9', '#DCE8FF', '#FBDDE2'][i % 4]} /></div>; })}
         <div style={{ position: 'absolute', left: 110, top: 520, width: 720, background: '#0E1838', borderRadius: 34, padding: '34px 30px', textAlign: 'center', fontFamily: UI, color: '#fff', boxShadow: '0 28px 54px rgba(60,40,10,.4)', transform: `translate(${sh.x}px,${sh.y}px) rotate(-1.5deg)` }}>
           <div style={{ fontWeight: 800, fontSize: 38, color: '#9DB4FF' }}>¿Quitamos el cambio de hora?</div>
@@ -107,7 +107,7 @@ export const RefFecha: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, y: -50 }, { t: Math.round(dur * 0.4), scale: 1.0, y: 0 }, { t: t + 6, scale: 1.1, y: 30 }, { t: dur, scale: 1.05, y: 10 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, y: -50 }, { t: Math.round(dur * 0.4), scale: 1.0, y: 0 }, { t: t + 6, scale: 1.1, y: 30 }, { t: dur, scale: 1.05, y: 10 }]}>
         <svg width={1080} height={1920} style={LLENO}><g transform="translate(520 1390) scale(3.1)"><polygon points={[iso(-150, -130), iso(150, -130), iso(150, 130), iso(-150, 130)].map((q) => q.join(',')).join(' ')} fill="#2A4AB0" /><Caja x={-110} y={-100} w={210} d={60} h={52} c="#D8DCE3" ventanas={{ filas: 3, cols: 9, color: '#7FA6CF' }} /><Cilindro x={-10} y={10} r={56} h={112} c="#C9D6E8" franjas={6} /><Cilindro x={-10} y={10} z={112} r={40} h={14} c="#AFC0D6" /><Caja x={60} y={40} w={60} d={60} h={34} c="#E8E2D2" ventanas={{ filas: 2, cols: 3 }} /><Bandera x={110} y={-60} z={0} f={f} alto={80} /><Arbol x={-120} y={80} /><Arbol x={-85} y={110} s={0.8} /></g></svg>
         <div style={{ position: 'absolute', left: 190, top: 530, width: 560, height: 540, transform: `translate(${sh.x}px,${sh.y}px) rotate(-2deg)` }}>
           {hoja('2021', {}, true)}
@@ -157,7 +157,7 @@ export const RefEstudio: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10, rot: 1 }, { t: t, scale: 1.02, y: 0, rot: 0 }, { t: t31, scale: 1.08, y: -40 }, { t: dur, scale: 1.04, y: -20, rot: -0.6 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10, rot: 1 }, { t: t, scale: 1.02, y: 0, rot: 0 }, { t: t31, scale: 1.08, y: -40 }, { t: dur, scale: 1.04, y: -20, rot: -0.6 }]}>
         {tomos.map((x, i) => { const e = entra(f + 22, fps, i * 11, 'leve'); return <div key={x} style={{ position: 'absolute', left: 110 + (i % 2 ? 34 : 0) + (rnd(i) - 0.5) * 30, top: 1000 - i * 104 - (1 - e) * 700, width: 660, height: 100, opacity: e > 0.02 ? 1 : 0, background: ['#1C3488', RC.verde, ROJO, '#F2811D', '#7A4FD0'][i], borderRadius: 12, boxShadow: '0 16px 24px rgba(60,40,10,.35)', transform: `rotate(${(rnd(i + 3) - 0.5) * 4}deg)`, display: 'flex', alignItems: 'center', fontFamily: UI, fontWeight: 800, fontSize: 38, color: '#fff', paddingLeft: 40 }}><div style={{ position: 'absolute', right: 0, top: 8, bottom: 8, width: 66, background: 'repeating-linear-gradient(#fff 0 5px, #D5DAE3 5px 8px)' }} />{x}</div>; })}
         {anios.map((a, i) => { const e = entra(f, fps, t + i * Math.max(4, Math.round((t31 - t) / 5)), 'golpe'); const u = i === 4; return <div key={a} style={{ position: 'absolute', left: 62 + i * 160, top: 1160 + (i % 2) * 18, width: 148, height: 210, opacity: e > 0.02 ? 1 : 0, background: '#fff', borderRadius: 14, boxShadow: '0 14px 24px rgba(60,40,10,.35)', transform: `scale(${e * (u ? 1.16 : 1)}) rotate(${(rnd(i + 20) - 0.5) * 9}deg)`, textAlign: 'center', fontFamily: UI, overflow: 'hidden' }}><div style={{ height: 46, background: u ? ROJO : RC.navy }} /><div style={{ fontWeight: 900, fontSize: 54, color: u ? ROJO : RC.navy, marginTop: 12 }}>{a}</div><svg width={66} height={66} viewBox="-30 -30 60 60"><circle r={24} fill="none" stroke={RC.tinta} strokeWidth={5} /><path d="M0 -14 V0 L10 8" stroke={RC.tinta} strokeWidth={5} fill="none" strokeLinecap="round" /></svg></div>; })}
       </CameraRig>

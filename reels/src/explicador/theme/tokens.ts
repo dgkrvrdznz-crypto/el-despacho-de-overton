@@ -37,5 +37,7 @@ export const SOMBRA = {
 
 export const R = { s: 12, m: 22, l: 34, pill: 999 };
 
-// Zonas seguras 1080x1920: subtítulos arriba (10-22 %), nada útil en los 230 px derechos ni bajo 1500.
-export const ZONA = { W: 1080, H: 1920, subsTop: 250, derecha: 230, abajo: 1500 };
+// Zonas seguras 1080x1920, SIMÉTRICAS respecto al eje x=540 (25-12-2026). Lo importante, entre x=140 y x=940: así el
+// margen es igual a los dos lados y los botones de Instagram (desde x≈950, mitad inferior) no lo tapan. En vertical,
+// de y=285 (recorte 4:5 del feed; el 3:4 del perfil corta en 240) a y=1500.
+export const ZONA = { W: 1080, H: 1920, CX: 540, izq: 140, der: 940, lado: 140, subsTop: 285, derecha: 140, abajo: 1500 };

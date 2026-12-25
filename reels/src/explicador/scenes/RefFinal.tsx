@@ -31,7 +31,7 @@ export const RefApagado: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.1, y: 50 }, { t: t - 8, scale: 1.0, y: 30 }, { t: t + 12, scale: 1.12, y: 40 }, { t: dur, scale: 1.08, y: 40 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.1, y: 50 }, { t: t - 8, scale: 1.0, y: 30 }, { t: t + 12, scale: 1.12, y: 40 }, { t: dur, scale: 1.08, y: 40 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <g transform={`translate(${sh.x} ${sh.y})`}>
             <rect x={48} y={520} width={860} height={1260} rx={46} fill="#0B1740" /><rect x={36} y={500} width={860} height={1260} rx={46} fill="#D5DCE8" stroke="#8E9BB6" strokeWidth={6} />
@@ -65,7 +65,7 @@ export const RefCaduca: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10, rot: 1 }, { t: tr - 4, scale: 1.02, y: 0 }, { t: tr + 8, scale: 1.12, y: 0, rot: -1.2 }, { t: dur, scale: 1.06, y: -10, rot: -0.4 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10, rot: 1 }, { t: tr - 4, scale: 1.02, y: 0 }, { t: tr + 8, scale: 1.12, y: 0, rot: -1.2 }, { t: dur, scale: 1.06, y: -10, rot: -0.4 }]}>
         <div style={{ position: 'absolute', left: 84, top: 560, width: 620, height: 830, background: '#14307F', borderRadius: '10px 26px 26px 10px', boxShadow: '26px 34px 44px rgba(60,40,10,.45), inset 18px 0 0 rgba(0,0,0,.22)', transform: `translate(${sh.x}px,${sh.y}px) rotate(-3deg)` }}>
           <div style={{ position: 'absolute', inset: '26px 26px 26px 48px', border: `4px solid ${ORO}`, borderRadius: 12, textAlign: 'center', color: '#fff', fontFamily: SERIF }}>
             <svg width={210} height={210} viewBox="-105 -105 210 210" style={{ marginTop: 22 }}><Aro r={78} e={15} giro={f / 160} /></svg>
@@ -96,10 +96,10 @@ export const RefSalida: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.1, y: 0 }, { t: tp, scale: 1.02, y: 0 }, { t: tu, scale: 1.05, x: -20 }, { t: dur, scale: 1.13, x: -50, y: -20 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.1, y: 0 }, { t: tp, scale: 1.02, y: 0 }, { t: tu, scale: 1.05, x: -20 }, { t: dur, scale: 1.13, x: -50, y: -20 }]}>
         <svg width={1080} height={1920} style={LLENO}>
-          <rect x={-60} y={640} width={1200} height={790} fill="#C9D6EC" /><g opacity={0.6}>{Array.from({ length: 60 }).map((_, i) => <rect key={i} x={-60 + (i % 10) * 122 + (Math.floor(i / 10) % 2) * 60} y={650 + Math.floor(i / 10) * 132} width={112} height={122} fill="#D9E3F4" />)}</g>
-          <rect x={-60} y={1420} width={1200} height={600} fill="#8FA4C9" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${540 + (i - 2) * 190} 1420 L${540 + (i - 2) * 520} 2000`} stroke="#A9BAD9" strokeWidth={7} />)}<rect x={-60} y={1405} width={1200} height={24} fill="#6E84AE" />
+          <rect x={-260} y={640} width={1600} height={790} fill="#C9D6EC" /><g opacity={0.6}>{Array.from({ length: 60 }).map((_, i) => <rect key={i} x={-60 + (i % 10) * 122 + (Math.floor(i / 10) % 2) * 60} y={650 + Math.floor(i / 10) * 132} width={112} height={122} fill="#D9E3F4" />)}</g>
+          <rect x={-260} y={1420} width={1600} height={600} fill="#8FA4C9" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${540 + (i - 2) * 190} 1420 L${540 + (i - 2) * 520} 2000`} stroke="#A9BAD9" strokeWidth={7} />)}<rect x={-260} y={1405} width={1600} height={24} fill="#6E84AE" />
           <g transform="translate(200 860)"><rect x={-125} y={-125} width={250} height={250} rx={18} fill="#1F45B8" /><Aro r={82} e={17} giro={f / 120} /></g>
           {/* puerta */}
           <rect x={478} y={800} width={360} height={620} fill="#5C6E95" /><rect x={500} y={822} width={316} height={598} fill="#DFF3FF" /><circle cx={720} cy={930} r={50} fill="#FFE08A" /><path d="M500 1300 Q600 1240 700 1295 T816 1280 V1420 H500Z" fill="#7FC48A" /><path d={`M640 1420 Q690 1340 672 1290`} stroke="#EBD9A8" strokeWidth={34} fill="none" />
@@ -125,7 +125,7 @@ export const RefEngranajes: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10 }, { t: tp, scale: 1.0, y: 0 }, { t: tc, scale: 1.1, x: -40, y: -40 }, { t: tm, scale: 1.04, y: -20 }, { t: dur, scale: 1.08, y: -20 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10 }, { t: tp, scale: 1.0, y: 0 }, { t: tc, scale: 1.1, x: -40, y: -40 }, { t: tm, scale: 1.04, y: -20 }, { t: dur, scale: 1.08, y: -20 }]}>
         <svg width={1080} height={1920} style={LLENO}><g transform={`translate(${sh.x + sm.x} ${sh.y + sm.y})`}>
           <Rueda x={60} y={1520} r={190} n={14} a={-g * 1.5} c="#3F63C8" /><Rueda x={930} y={1640} r={230} n={16} a={-g * 1.1} c="#2F54B8" /><Rueda x={60} y={760} r={150} n={12} a={-g * 1.7} c="#365BC2" /><Rueda x={480} y={1740} r={170} n={13} a={g * 1.6} c="#5478DA" />
           <Rueda x={360} y={1090} r={285} n={20} a={g} c={ORO}><circle r={185} fill="#1F45B8" stroke="#fff" strokeWidth={8} /><Aro r={132} e={24} /></Rueda>
@@ -147,7 +147,7 @@ export const RefVetos: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: MADERA }}>
       <AbsoluteFill style={{ backgroundImage: VETAS }} /><Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10, rot: -1 }, { t: t, scale: 1.03, y: 0 }, { t: dur, scale: 1.1, y: -10, rot: 0.8 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10, rot: -1 }, { t: t, scale: 1.03, y: 0 }, { t: dur, scale: 1.1, y: -10, rot: 0.8 }]}>
         {Array.from({ length: vis }).map((_, i) => { const e = tween(f, i < 12 ? -20 : -10 + (i / 48) * (t + 44) - 6, i < 12 ? -10 : -10 + (i / 48) * (t + 44) + 5, 0, 1, Easing.out(Easing.cubic)); const x = -40 + rnd(i) * 760, y = 1560 - (i / 48) * 560 + rnd(i + 30) * 120; return <div key={i} style={{ position: 'absolute', left: x, top: y - (1 - e) * 300, opacity: e, width: 270, height: 340, background: ['#fff', '#FFF6DC', '#EAF1FF'][i % 3], borderRadius: 8, boxShadow: '0 14px 22px rgba(60,40,10,.32)', transform: `rotate(${(rnd(i + 9) - 0.5) * 56}deg)`, padding: 24 }}><div style={{ height: 20, width: '60%', background: RC.navy, borderRadius: 4, marginBottom: 16 }} />{[0, 1, 2, 3, 4, 5].map((k) => <div key={k} style={{ height: 9, width: `${70 + ((k * 31 + i * 7) % 30)}%`, background: '#C9D0DD', borderRadius: 4, marginBottom: 13 }} />)}<div style={{ position: 'absolute', left: 28, top: 126, border: `8px solid ${ROJO}`, color: ROJO, borderRadius: 12, fontFamily: UI, fontWeight: 900, fontSize: 64, lineHeight: 1.1, padding: '0 12px', transform: 'rotate(-14deg)', background: 'rgba(255,255,255,.7)' }}>VETO</div></div>; })}
         <svg width={1080} height={1920} style={LLENO}><g transform={`translate(${735} ${1130 - baja * 90}) rotate(9)`} style={{ filter: 'drop-shadow(16px 26px 14px rgba(60,40,10,.4))' }}><rect x={-105} y={0} width={210} height={54} rx={12} fill="#3A2412" /><rect x={-95} y={50} width={190} height={22} fill={ROJO} /><path d="M-62 0 Q-30 -60 -34 -120 H34 Q30 -60 62 0Z" fill="#8A5A2B" /><circle cy={-150} r={62} fill="#A06A34" /><circle cx={-18} cy={-170} r={17} fill="rgba(255,255,255,.35)" /></g></svg>
         <div style={{ position: 'absolute', left: 80, top: 670, background: '#0E1838', borderRadius: 32, padding: '12px 44px 26px', color: '#fff', fontFamily: UI, textAlign: 'center', boxShadow: '0 26px 48px rgba(60,40,10,.45)', transform: `rotate(-2deg) scale(${entra(f, fps, t - 18, 'golpe')})` }}><div style={{ fontWeight: 900, fontSize: 250, lineHeight: 1, color: AMARILLO, fontVariantNumeric: 'tabular-nums' }}>{n}</div><div style={{ fontWeight: 800, fontSize: 46 }}>vetos desde 2011</div><div style={{ fontWeight: 600, fontSize: 25, color: '#9DB4FF', marginTop: 8 }}>Recuento: EU Veto Tracker (UCL)</div></div>
@@ -163,7 +163,7 @@ export const RefVeintisiete: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.12, y: 10 }, { t: ts, scale: 1.02, y: 0 }, { t: t + 4, scale: 1.12, y: -10 }, { t: dur, scale: 1.07, y: 0 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.12, y: 10 }, { t: ts, scale: 1.02, y: 0 }, { t: t + 4, scale: 1.12, y: -10 }, { t: dur, scale: 1.07, y: 0 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           {Array.from({ length: 9 }).map((_, i) => <g key={i} transform={`translate(${-20 + i * 135} ${1800 - (i % 3) * 26})`}>{Array.from({ length: 5 + (i * 3) % 5 }).map((_, k) => <g key={k}><ellipse cy={-k * 24} rx={66} ry={24} fill="#D9A92E" /><ellipse cy={-k * 24 - 8} rx={66} ry={24} fill="#F7CE55" stroke="#B9861A" strokeWidth={3} /></g>)}</g>)}
           <g transform={`translate(${sh.x} ${sh.y})`}>
@@ -187,7 +187,7 @@ export const RefSieteDiez: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.14, y: -20 }, { t: t + 10, scale: 1.02, y: 0 }, { t: tg, scale: 1.06, y: -10 }, { t: dur, scale: 1.1, y: -20 }]}>
+      <CameraRig centro={450} keys={[{ t: 0, scale: 1.14, y: -20 }, { t: t + 10, scale: 1.02, y: 0 }, { t: tg, scale: 1.06, y: -10 }, { t: dur, scale: 1.1, y: -20 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           <g transform="translate(455 1130) scale(2.35)"><polygon points={[iso(-190, -150), iso(170, -150), iso(170, 190), iso(-190, 190)].map((q) => q.join(',')).join(' ')} fill="#2A4AB0" /><Caja x={-170} y={-130} w={90} d={90} h={96} c="#D8DCE3" ventanas={{ filas: 4, cols: 4 }} /><Caja x={-60} y={-130} w={110} d={70} h={66} c="#E8E2D2" ventanas={{ filas: 3, cols: 5 }} /><Cilindro x={105} y={-85} r={34} h={82} c="#C9D6E8" franjas={4} /><Bandera x={60} y={-40} z={0} f={f} alto={92} /><Bandera x={-60} y={-40} z={0} f={f + 9} alto={92} /><Caja x={-170} y={0} w={60} d={80} h={50} c="#C98F6B" ventanas={{ filas: 2, cols: 3 }} /><Arbol x={-70} y={20} /><Arbol x={130} y={0} /><Arbol x={145} y={40} s={0.8} /></g>
           <path d="M-60 1390 Q540 1290 1140 1390 V2000 H-60Z" fill="#1F3C93" /><path d="M-60 1390 Q540 1290 1140 1390" stroke="#4F7BEA" strokeWidth={8} fill="none" />

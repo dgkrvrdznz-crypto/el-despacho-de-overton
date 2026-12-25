@@ -108,7 +108,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => 
       {/* Marca de agua (regla fija): símbolo durante el vídeo; el cierre ya muestra la web */}
       {esc.map(({ e }, i) => FINAL.has(e.tipo) ? null : (
         <Sequence key={'m' + i} from={f0(i)} durationInFrames={f1(i) - f0(i)}>
-          <div style={{ position: 'absolute', left: 48, top: 1520, display: 'flex', alignItems: 'center', gap: 12, padding: '6px 20px 6px 12px', borderRadius: 16, background: FONDO[fondoDe(e)].oscuro ? 'rgba(13,24,66,.82)' : 'rgba(255,255,255,.86)' }}>
+          <div style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap', top: 1520, display: 'flex', alignItems: 'center', gap: 12, padding: '6px 20px 6px 12px', borderRadius: 16, background: FONDO[fondoDe(e)].oscuro ? 'rgba(13,24,66,.82)' : 'rgba(255,255,255,.86)' }}>
             <Marco tam={54} tinta={FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta} azul="#4F7BEA" />
             <span style={{ fontFamily: T.ui, fontWeight: 700, fontSize: 24, color: FONDO[fondoDe(e)].oscuro ? '#EAE7DC' : C.tinta }}>eldespachodeoverton.es</span>
           </div>

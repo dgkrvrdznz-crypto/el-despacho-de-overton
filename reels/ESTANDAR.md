@@ -33,7 +33,7 @@ Comprobación antes de cada vídeo: las tres skills cargadas · instrucciones re
 - **Forma:** 0-2 s gancho (movimiento en el primer fotograma) · 2-7 s lo que está en juego · cuerpo con una idea por beat y cambio de plano en cada beat · últimos 3 s el pago y UNA sola petición · última frase con eco de una palabra del gancho (bucle). 15-45 s.
 - **Beats:** `beats.py guion.txt --target <s>` hasta que no queden avisos (gancho >3 s, beat >4 s, tramo sin nada concreto, sin bucle). **Ningún plano de más de 4 s** (sustituye a la tolerancia anterior).
 - **Rótulo del gancho:** en pantalla desde el fotograma 1, 6 palabras o menos (campo `gancho_pantalla` del caso). Rótulos de 6 palabras o menos.
-- **Zona segura 1080x1920:** nada por encima de y=230 ni por debajo de y=1440, y 230 px libres a la derecha (subtítulos, rótulos y marca de agua). Sustituye al límite anterior de 1150-1600.
+- **Zona segura 1080x1920 (25-12-2026):** simétrica: lo importante entre x=140 y x=940 y entre y=285 y y=1440. Sustituye a los «230 px libres a la derecha», que descentraban todo. Control obligatorio antes de publicar: `node render.mjs <id> --centrado` (EXPLICADOR.md §4.4).
 - **Voz:** perfil en ~/.claude/instagram/voice.md (escrito a partir de nuestros Reels publicados). Guion pasado por /instagram-agent:ig-human antes de grabar.
 - **Números antes que adjetivos; nunca inventar.** Coincide con nuestra regla.
 - Registro en ~/.claude/instagram/log.md (fecha, fórmula, primera frase) cuando Bitan dice sí.

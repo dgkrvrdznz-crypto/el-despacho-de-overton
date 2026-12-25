@@ -35,7 +35,7 @@ const Icono: React.FC<{ n: string; c: string; fondo: string; s?: number }> = ({ 
 
 // ── Franja de datos (abajo, dentro de la zona segura) ───────────────────────────────────────────────
 const Datos: React.FC<{ datos: string[]; oscuro: boolean; f: number; fps: number }> = ({ datos, oscuro, f, fps }) => (
-  <div style={{ position: 'absolute', left: 60, right: 230, top: 1420, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+  <div style={{ position: 'absolute', left: 140, right: 140, top: 1420, display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
     {datos.slice(0, 3).map((d, i) => {
       const e = pop(f, Math.round(fps * (0.5 + i * 0.55)), fps);
       return <div key={d} style={{ fontFamily: MONO, fontWeight: 700, fontSize: 25, letterSpacing: '.02em', color: oscuro ? NAVY : '#fff', background: oscuro ? '#F5E84B' : NAVY, borderRadius: 10, padding: '8px 16px', transform: `translateY(${(1 - e) * 30}px) scale(${0.6 + e * 0.4})`, opacity: e, boxShadow: '0 8px 18px rgba(0,0,0,.18)' }}>{d}</div>;
@@ -124,7 +124,7 @@ const Gris: React.FC<{ s: AmbienteSpec; f: number; fps: number; dur: number }> =
         <path d="M960 520 C 1060 820, 1040 1160, 930 1380" fill="none" stroke="rgba(30,142,62,.45)" strokeWidth={4} strokeDasharray="10 14" strokeDashoffset={f * 1.2} />
       </svg>
       {it(1, 0, 955, 800, <Icono n={ic[0]} c="#fff" fondo={NAVY} />)}
-      {it(2, Math.round(fps * 0.4), 950, 420, <Icono n={ic[1]} c={NAVY} fondo="#fff" s={84} />)}
+      {it(2, Math.round(fps * 0.4), 40, 420, <Icono n={ic[1]} c={NAVY} fondo="#fff" s={84} />)}
       {it(3, Math.round(fps * 0.8), 20, 1290, <Icono n={ic[2]} c="#fff" fondo={VERDE} s={84} />)}
       {it(4, Math.round(fps * 1.0), 960, 1230, <Icono n={ic[3] || 'doc'} c={NAVY} fondo="#fff" s={80} />)}
       {n[0] && it(5, Math.round(fps * 0.6), 50, 1620, chip(n[0], '#fff'))}
@@ -158,7 +158,7 @@ const Marino: React.FC<{ s: AmbienteSpec; f: number; fps: number; dur: number }>
       {n[1] && <div style={{ position: 'absolute', left: 1030, top: 560 + interpolate(f, [0, dur], [0, 60]), fontFamily: UI, fontWeight: 900, fontSize: 150, color: 'transparent', WebkitTextStroke: '3px rgba(255,255,255,.18)', whiteSpace: 'nowrap', transform: 'rotate(90deg)', transformOrigin: '0 0' }}>{n[1]}</div>}
       {it(1, Math.round(fps * 0.2), 30, 470, <Icono n={ic[0]} c={NAVY} fondo="#F5E84B" s={88} />)}
       {it(2, Math.round(fps * 0.6), 40, 1250, <Icono n={ic[1]} c="#fff" fondo="rgba(255,255,255,.14)" s={84} />)}
-      {it(3, Math.round(fps * 0.9), 960, 1290, <Icono n={ic[2] || 'globo'} c="#fff" fondo={VERDE} s={80} />)}
+      {it(3, Math.round(fps * 0.9), 984, 1290, <Icono n={ic[2] || 'globo'} c="#fff" fondo={VERDE} s={80} />)}
       {/* folios desenfocados que flotan en las esquinas */}
       {[[-90, 230, -16, 0], [880, 1700, 12, 1], [700, -90, 8, 2]].map(([x, y, r, k]) => (
         <div key={k} style={{ position: 'absolute', left: x + Math.sin(f / 60 + k) * 14, top: y + Math.cos(f / 70 + k) * 14, width: 260, height: 330, background: '#fff', transform: `rotate(${r}deg)`, filter: 'blur(7px)', opacity: 0.35, borderRadius: 6 }} />

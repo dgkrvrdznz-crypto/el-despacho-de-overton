@@ -13,7 +13,7 @@ export const DynamicSubtitles: React.FC<{ words: SubWord[]; modo?: ModoSub; acen
   const op = interpolate(frameGrupo, [0, 5], [0, 1], clamp);
   const tinta = oscuro ? C.tintaClara : C.tinta;
   return (
-    <div style={{ position: 'absolute', left: 70, right: ZONA.derecha - 40, top: ZONA.subsTop, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 16px', transform: `scale(${pop})`, opacity: op }}>
+    <div style={{ position: 'absolute', left: ZONA.lado, right: ZONA.lado, top: ZONA.subsTop, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 16px', transform: `scale(${pop})`, opacity: op }}>
       {grupo.map((w, k) => {
         const on = k === activa; const enf = w.emphasis;
         const color = on && modo === 'pill' ? (oscuro ? C.tinta : C.tintaClara) : enf ? acento : tinta;
