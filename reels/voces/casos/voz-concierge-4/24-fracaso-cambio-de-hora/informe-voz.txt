@@ -1,0 +1,4 @@
+Duración: 31.3 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 122 · diferencias detectadas: 2
+  guion «coma» → se oye «,»
+  guion «tarde dos veces al año.» → se oye «(nada)»
