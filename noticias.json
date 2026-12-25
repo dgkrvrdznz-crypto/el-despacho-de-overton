@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:29:11.105Z",
+ "updated": "2026-12-25T14:04:58.667Z",
  "sources": [
   {
    "id": "tjue",
@@ -23,6 +23,99 @@
   }
  ],
  "items": [
+  {
+   "t": "Finland says downed unmanned object likely Russian missile",
+   "url": "https://www.rapporteur.com/news/finland-says-downed-unmanned-object-likely-russian-missile/",
+   "date": "2026-12-25T12:05:56.000Z",
+   "src": "euractiv",
+   "pais": "fi"
+  },
+  {
+   "t": "Weight-loss drugs challenge Christmas habits",
+   "url": "https://www.rapporteur.com/news/weight-loss-drugs-challenge-christmas-habits/",
+   "date": "2026-12-25T05:00:29.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "The risks of online bets on clinical trials",
+   "url": "https://www.rapporteur.com/news/the-risks-of-online-bets-on-clinical-trials/",
+   "date": "2026-12-25T05:00:15.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Macron says he asked Iranian president to stop ‘hostile actions’ against France",
+   "url": "https://www.rapporteur.com/news/macron-says-he-asked-iranian-president-to-stop-hostile-actions-against-france/",
+   "date": "2026-12-24T15:17:35.000Z",
+   "src": "euractiv",
+   "pais": "fr"
+  },
+  {
+   "t": "US mulls building warships in Turkey",
+   "url": "https://www.rapporteur.com/news/us-mulls-building-warships-in-turkey/",
+   "date": "2026-12-24T14:24:48.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Dutch court bans Meta smart glasses over privacy concerns",
+   "url": "https://www.rapporteur.com/news/dutch-court-bans-meta-smart-glasses-over-privacy-concerns/",
+   "date": "2026-12-24T13:29:08.000Z",
+   "src": "euractiv",
+   "pais": "nl"
+  },
+  {
+   "t": "Germany explores new curbs on drug discounts amid EU dispute",
+   "url": "https://www.rapporteur.com/news/germany-explores-new-curbs-on-drug-discounts-amid-eu-dispute/",
+   "date": "2026-12-24T10:04:51.000Z",
+   "src": "euractiv",
+   "pais": "de"
+  },
+  {
+   "t": "European leaders call for two-week Christmas truce in Ukraine",
+   "url": "https://www.rapporteur.com/news/european-leaders-call-for-two-week-christmas-truce-in-ukraine/",
+   "date": "2026-12-24T08:59:27.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Let them eat foie gras! France falls out over Christmas hampers",
+   "url": "https://www.rapporteur.com/news/let-them-eat-foie-gras-frances-falls-out-over-christmas-hampers/",
+   "date": "2026-12-24T05:00:58.000Z",
+   "src": "euractiv",
+   "pais": "fr"
+  },
+  {
+   "t": "EXCLUSIVE: Cloud sovereignty triggers divisions inside Europe’s right",
+   "url": "https://www.rapporteur.com/news/exclusive-cloud-sovereignty-triggers-divisions-inside-europes-right/",
+   "date": "2026-12-24T05:00:16.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Controversy is served: the food fights on your Christmas table",
+   "url": "https://www.rapporteur.com/news/controversy-is-served-the-food-fights-on-your-christmas-table/",
+   "date": "2026-12-24T03:00:25.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "More than 150 UK defence sites become anti-drone zones",
+   "url": "https://www.rapporteur.com/news/more-than-150-uk-defence-sites-become-anti-drone-zones/",
+   "date": "2026-12-24T00:01:57.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Belgium tells US envoy to show ‘restraint’ amid F-35 row",
+   "url": "https://www.rapporteur.com/news/belgium-tells-us-envoy-to-show-restraint-amid-f-35-row/",
+   "date": "2026-12-23T17:07:33.000Z",
+   "src": "euractiv",
+   "tema": "diplomacia",
+   "pais": "be"
+  },
+  {
+   "t": "EU debt rules leave Swedish patients struggling to get their medicines [Partner Content]",
+   "url": "https://www.rapporteur.com/news/eu-debt-rules-leave-swedish-patients-struggling-to-get-their-medicines/",
+   "date": "2026-12-23T16:51:56.000Z",
+   "src": "euractiv",
+   "tema": "economia",
+   "pais": "se"
+  },
   {
    "t": "German pharmaceutical trade association warns against supply disruption",
    "url": "https://www.rapporteur.com/news/german-pharmaceutical-trade-association-warns-against-supply-disruption/",
@@ -461,96 +554,6 @@
    "date": "2026-12-18T12:25:32.000Z",
    "src": "politico",
    "pais": "de"
-  },
-  {
-   "t": "Greek court acquits ex-minister in farm funds scandal, defying EU prosecutor",
-   "url": "https://www.rapporteur.com/news/greek-court-acquits-ex-minister-in-farm-funds-scandal-defying-eu-prosecutor/",
-   "date": "2026-12-18T12:01:29.000Z",
-   "src": "euractiv",
-   "pais": "gr"
-  },
-  {
-   "t": "EPP gets lead negotiator role on EU’s quantum law",
-   "url": "https://www.rapporteur.com/news/epp-gets-lead-negotiator-role-on-eus-quantum-law/",
-   "date": "2026-12-18T12:00:49.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Conservatives take charge of EU oil security overhaul",
-   "url": "https://www.rapporteur.com/news/conservatives-take-charge-of-eu-oil-security-overhaul/",
-   "date": "2026-12-18T11:49:13.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Copenhagen, Paris explore Aster missile production",
-   "url": "https://www.rapporteur.com/news/copenhagen-paris-explore-aster-missile-production/",
-   "date": "2026-12-18T11:42:39.000Z",
-   "src": "euractiv",
-   "pais": "fr"
-  },
-  {
-   "t": "The European Commission waited eight years to end the cage age. Hens should not wait twelve more. [Promoted Content]",
-   "url": "https://www.rapporteur.com/opinion/the-european-commission-waited-eight-years-to-end-the-cage-age-hens-should-not-wait-twelve-more/",
-   "date": "2026-12-18T11:00:56.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Ireland braces for up to 1,000 flu admissions a week as winter peak nears [Partner Content]",
-   "url": "https://www.rapporteur.com/news/ireland-braces-for-up-to-1000-flu-admissions-a-week-as-winter-peak-nears/",
-   "date": "2026-12-18T10:53:00.000Z",
-   "src": "euractiv",
-   "pais": "ie"
-  },
-  {
-   "t": "Ukraine hits Crimea bridge to Russia with fresh strike",
-   "url": "https://www.rapporteur.com/news/ukraine-hits-crimea-bridge-to-russia-with-fresh-strike/",
-   "date": "2026-12-18T10:45:44.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Belgium’s government crisis puts €4bn F-35 purchase at risk",
-   "url": "https://www.rapporteur.com/news/belgiums-government-crisis-puts-e4bn-f-35-purchase-at-risk/",
-   "date": "2026-12-18T10:31:53.000Z",
-   "src": "euractiv",
-   "pais": "be"
-  },
-  {
-   "t": "Ukraine strikes Crimean Bridge again, Russian authorities say",
-   "url": "https://www.politico.eu/article/ukraine-strikes-crimean-bridge-again-halting-traffic/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-18T08:50:33.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "EU’s palm oil suppliers face human rights and deforestation complaints as new rules loom",
-   "url": "https://www.politico.eu/article/eu-palm-oil-human-rights-deforestation-complaints-new-rules/?utm_source=RSS_Feed&utm_medium=RSS&utm_campaign=RSS_Syndication",
-   "date": "2026-12-18T05:00:00.000Z",
-   "src": "politico"
-  },
-  {
-   "t": "Human rights violations in Tunisia, the West Bank and Afghanistan",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/",
-   "date": "2026-12-17T12:54:37.000Z",
-   "src": "pe",
-   "tema": "economia"
-  },
-  {
-   "t": "From online shopping to cloud services: EU and South Korea cut digital barriers",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/",
-   "date": "2026-12-17T11:23:11.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "Made in Europe: MEPs ready to start negotiations",
-   "url": "https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/",
-   "date": "2026-12-17T11:23:01.000Z",
-   "src": "pe"
-  },
-  {
-   "t": "187/2026 : 17 diciembre 2026 - Conclusiones de la Abogada General ante el Tribunal de Justicia Tamara Ćapeta en el asunto C-529/25",
-   "url": "https://curia.europa.eu/site/jcms/p1_1000091321",
-   "date": "2026-12-17T09:21:17.000Z",
-   "src": "tjue",
-   "tema": "sentencia"
   }
  ]
 }
