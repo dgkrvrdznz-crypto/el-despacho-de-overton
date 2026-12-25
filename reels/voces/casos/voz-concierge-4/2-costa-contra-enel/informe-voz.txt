@@ -1,0 +1,4 @@
+Duración: 34.4 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 130 · diferencias detectadas: 2
+  guion «1962:» → se oye «mil novecientos sesenta y dos .»
+  guion «siguió.» → se oye «consiguió.»
