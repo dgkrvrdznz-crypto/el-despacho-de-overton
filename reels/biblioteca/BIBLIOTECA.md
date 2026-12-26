@@ -1,0 +1,99 @@
+# Biblioteca visual de los Reels: manual de uso para Claude
+
+994 piezas dibujadas en código (SVG/React) en el estilo fijo de la serie (reels/ESTILO.md, referencia Google Spain v2).
+Página para verlas y buscarlas: https://claude.ai/artifact/QLzzfsop28SvQ24TQqXvJA (privada de Bitan).
+
+## 1. Dónde está cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Código de las piezas | `src/biblioteca/*.tsx` (personajes, sedes, escenas, objetos, conceptos, fondos, mapas, graficos, iconos, banderas) |
+| Registro con metadatos | `src/biblioteca/registro.tsx` → `ACTIVOS` |
+| API para los Reels | `src/biblioteca/index.tsx`: `Activo`, `activo(id)`, `buscar()`, y los componentes sueltos (`Persona`, `Mapa`, `Bandera`, `PintaSede`…) |
+| Catálogo | `biblioteca/catalogo.json` y `biblioteca/catalogo.csv` (todos los campos del encargo) |
+| SVG y PNG transparentes | `biblioteca/svg/` (en git) y `biblioteca/png/` (se generan, no van a git) |
+| Página de consulta | `biblioteca/pagina/` (index.html + datos.json + svg-<CAT>.json) |
+| Regenerar todo | `node biblioteca/construir.mjs` (`--sin-png`, `--solo=PREFIJO`, `--hoja=A,B` para hojas de contactos en /tmp/bib) |
+
+Nombre de archivo = id: `CATEGORIA_QUIEN_VARIANTE_NN`, por ejemplo `PERSONAJE_PUTIN_RETRATO_SERIO_01`.
+
+| Categoría | Piezas | Lienzo | Notas |
+|---|---|---|---|
+| PERSONAJE | 65 políticos × 8 variantes (retrato serio, hablando, enfado, sorpresa, atril, mesa, cuerpo entero, con bandera) | 600×800 (atril y cuerpo más alto) | Personas reales con cara, en ilustración, nunca fotorrealista |
+| JURISTA | 20 × 4 (retrato, hablando, estrado, cuerpo) | igual | Vitoria, Grocio, Lemkin, Lauterpacht, Cassese, Higgins… |
+| FIGURA | 20 × 4 | igual | Sin cara: jueces, diplomáticos, casco azul, refugiado, periodista… |
+| INSTITUCION | 35 sedes reales (sin Moncloa) | 900×900 | Isométrico con plaza, árboles y banderas |
+| INTERIOR / ESCENA | 8 salas + 19 escenas | 1080×1920 | Fondo completo; franja de subtítulos libre |
+| CONCEPTO | 31 | 900×900 | Metáforas visuales de conceptos de DIP |
+| OBJETO | 46 | 600×600 | Objetos exentos con sombra |
+| FONDO | 18 | 1080×1920 | Cambiar de fondo = cambiar de registro y de contraste |
+| MAPA | 18 | 1080×1080 | Fronteras reales (Natural Earth), sin rótulos |
+| GRAFICO | 16 | 900×900 | Sin cifras escritas; datos reales con la prop `v` |
+| ICONO | 51 | 300×300 | Disco de color + pictograma blanco |
+| BANDERA | 70 | 360×260 | Países, organizaciones y banderas históricas |
+
+## 2. Cómo usarlas en un Reel
+
+```tsx
+import { Activo, buscar, Persona, PERSONAS, Mapa, GRAFICOS, FONDOS } from '../biblioteca';
+// Pieza tal cual, en su lienzo: el svg pone el tamaño, la composición lo coloca y lo anima
+<svg viewBox="0 0 600 800" style={{ position: 'absolute', left: 240, top: 600, width: 600 }}>
+  <Activo id="PERSONAJE_MERKEL_HABLANDO_01" f={frame} />
+</svg>
+// Variante libre de un personaje: pose y gesto a medida
+<Persona fi={PERSONAS.merkel} pose="senala" gesto="duda" f={frame} />
+// Mapa con otros países resaltados; enMapa(id, lon, lat) da el punto en pantalla para una chincheta
+<Mapa id="ORIENTE_MEDIO" f={frame} resaltar={{ Israel: '#D6304A' }} />
+// Gráfico con datos REALES (0-1) y la cifra rotulada encima por el Reel, con fuente
+{GRAFICOS.BARRAS_VERTICALES.pinta(frame, [0.31, 0.44, 0.52])}
+```
+
+Todas las piezas son deterministas: el mismo `f` da el mismo dibujo, así que valen para el render de Remotion. Las animaciones de entrada terminan hacia f=60-120 (la vista fija se pinta en f=120).
+
+## 3. Elegir según el guion
+
+1. Lee el guion beat a beat y escribe para cada uno la idea en 2-3 palabras (quién, dónde, qué concepto, qué dato, qué emoción).
+2. Busca: `buscar('veto consejo')`, `buscar('tensión', { cat: 'ESCENA' })`, o en la página con el mismo texto. Mira `funcion` y `usoReel` antes de elegir.
+3. Una pieza por idea. Si la idea es una persona real, su PERSONAJE con el gesto que pida la frase (enfado para un choque, sorpresa para el giro, atril para una declaración).
+4. Sitúa con INSTITUCION o MAPA, explica con CONCEPTO u OBJETO, cuantifica con GRAFICO, remata con ICONO en listas.
+5. Cambia de FONDO al cambiar de registro (mesa → gris → marino → cierre) para que el contraste cambie de un bloque a otro.
+
+## 4. Evitar la repetición
+
+- Antes de elegir, mira la tabla «Repertorio» de reels/ESTANDAR.md: no repetir la misma pieza para el mismo tipo de idea de un vídeo a otro.
+- `buscar(texto, { excluir: [...ids ya usados] })` y apunta los ids usados en el Repertorio tras cada Reel.
+- Un mismo personaje puede salir varias veces en un vídeo, pero con variantes distintas (retrato → hablando → atril).
+- Ningún plano de más de 4 s con la misma pieza sin movimiento.
+
+## 5. Combinar
+
+- Capas: FONDO (atrás) → INSTITUCION / MAPA / INTERIOR → PERSONAJE / OBJETO / CONCEPTO → GRAFICO / ICONO → rótulos y subtítulos del Reel.
+- Las piezas transparentes (todas salvo FONDO, INTERIOR, ESCENA y MAPA) van sobre cualquier fondo. Sobre fondos oscuros (marino, carbón) funcionan mejor personajes con ropa clara y objetos de colores vivos.
+- Las escenas aceptan personas reales: `<ESCENAS.APRETON_MANOS.c f={f} a={PERSONAS.sanchez} b={PERSONAS.macron} paises={['es','fr']} />`.
+- Composición: todo centrado en el eje x=540, lo importante entre x=140 y x=940 y entre y=470 y y=1440; la franja y=280-460 es de los subtítulos.
+
+## 6. Animar
+
+Cada ficha trae `animacion` con una propuesta. Reglas generales: entrada con muelle (spring) en 8-12 fotogramas, cámara que se acerca despacio, nada gira ni se desplaza en lateral (control de centrado de reels-centrado). Pasa siempre `f={frame}` para que ondeen banderas, parpadeen los personajes y se tracen las líneas.
+
+## 7. Detectar que una pieza no encaja
+
+Descártala y busca otra (o dibuja una nueva en el mismo archivo de su categoría) si:
+- su `aviso` choca con el guion (por ejemplo, una bandera histórica para hablar del presente, o un cargo que ya no ocupa);
+- su emoción contradice la frase (sonrisa en una tragedia);
+- la idea se entiende mejor con otra categoría (un dato pide GRAFICO, no CONCEPTO);
+- ya salió en el Reel anterior para la misma idea;
+- tapa la franja de subtítulos o se sale de x 140-940.
+
+## 8. Coherencia y representación correcta
+
+- Personas reales: solo en ilustración, con sus rasgos reconocibles; nunca ponerlas en una escena que no ocurrió sin rotular «Recreación». Las ESCENAS son genéricas: si llevan personas reales, rótulo «Recreación ilustrada» en pantalla.
+- Comprueba el cargo de la persona en la fecha del vídeo (el campo `aviso` dice si es un cargo que cambia) y busca en una fuente oficial si hay duda.
+- Mapas: las fronteras son de Natural Earth (de facto, simplificadas). En territorios disputados (Crimea, Gaza y Cisjordania, Kosovo, Taiwán, Sáhara Occidental) di su estatus en el rótulo.
+- Gráficos: los valores de muestra son inventados. Usa SIEMPRE datos reales con su fuente rotulada.
+- Ningún texto dentro de las piezas: todo rótulo lo pone el Reel, para poder traducir y corregir.
+- Banderas: los escudos complejos están simplificados; las históricas solo en contexto histórico.
+
+## 9. Añadir piezas nuevas
+
+Dibuja en el archivo de su categoría con la paleta `P` de base.tsx, añade la entrada a su registro (los metadatos son obligatorios: el catálogo y la página salen de ahí), corre `node biblioteca/construir.mjs --hoja=NUEVA` y revisa la hoja de contactos antes de dar la pieza por buena. Si la pieza es débil, se descarta.
