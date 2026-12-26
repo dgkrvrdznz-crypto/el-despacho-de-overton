@@ -1,0 +1,587 @@
+{
+ "id": "30-fracaso-grecia-euro",
+ "formato": "explicador",
+ "tipo": "encargo",
+ "estetica": "explicador",
+ "_nota": "ENCARGO (serie «Fracasos de la UE» 4/5): NO publicar sin el sí explícito de Bitan. Gestor: r10.",
+ "gancho_pantalla": "60 € al día de tu banco",
+ "ficha": {
+  "fuentes": [
+   "Eurostat, SEC(2004) 1539 (22-11-2004): 1999, 3,4 % en vez de 1,8 %",
+   "Comisión, COM(2010) 1",
+   "ESM, explainer y factsheet de Grecia (288.700 M€; paro 27,5 % en julio de 2013; préstamos 2034-2060)",
+   "ESMT White Paper 16-02 (Rocholl y Stahmer, 2016)",
+   "Reed Smith, Client Alert 2015-179 (60 € por tarjeta y día)",
+   "Ministerio del Interior griego, 5-07-2015 (61,31 %)"
+  ],
+  "afirmaciones": [
+   [
+    "60 € al día",
+    "Límite por tarjeta y día desde el 28-06-2015; las tarjetas extranjeras, exentas",
+    "confirmada",
+    "pie: «un griego»"
+   ],
+   [
+    "Límite 3, declaró menos de 2, eran más de 3",
+    "SEC(2004) 1539: 1999, 1,8 → 3,4 %",
+    "confirmada",
+    "1999 fue el año de referencia de la entrada (2001)"
+   ],
+   [
+    "Bruselas se enteró cuando ya estaba dentro",
+    "Informe del 22-11-2004; Grecia en el euro desde el 1-01-2001",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Menos de 5 de cada 100 al presupuesto",
+    "ESMT: 9.700 de 215.900 M€, dos primeros programas",
+    "confirmada (estudio)",
+    "atribuir en pantalla y pie"
+   ],
+   [
+    "El resto, acreedores y bancos",
+    "ESMT: 64 % deuda e intereses, 17 % recapitalización, 14 % incentivos a acreedores",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Paro por encima del 27 %",
+    "ESM: 27,5 % en julio de 2013",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "61 % no",
+    "61,31 %",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Ocho días después aceptó otro rescate",
+    "Cumbre del euro del 13-07-2015 (acuerdo; contrato en agosto)",
+    "confirmada",
+    "«aceptó», no «firmó»"
+   ],
+   [
+    "En 2060 seguirán pagando",
+    "ESM: vencimientos 2034-2060; EFSF, después",
+    "confirmada (calendario)",
+    "en pantalla «según el calendario»; amortizaciones anticipadas en el pie"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, irónico, ritmo vivo.",
+  "frases": [
+   {
+    "t": "*Sesenta euros* al día. Lo máximo que te deja sacar… ‖{0.4} *tu propio banco*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Grecia, dos mil quince.",
+    "tono": "gravedad",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "Para entrar en el euro, el déficit no podía pasar del tres. Grecia declaró menos de dos.",
+    "tono": "ironia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Eran *más de tres*. Y Bruselas se enteró… ‖{0.5} cuando ya estaba *dentro*.",
+    "tono": "sarcasmo",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "Llegaron dos rescates. De cada cien euros, menos de cinco llegaron al presupuesto griego.",
+    "tono": "indignacion",
+    "silencio": 0.2,
+    "pausa": 0.2,
+    "vel": 1.12
+   },
+   {
+    "t": "El resto, a *acreedores y bancos*.",
+    "tono": "indignacion",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "El paro pasó del veintisiete por ciento.",
+    "tono": "gravedad",
+    "silencio": 0.5,
+    "pausa": 0.5,
+    "vel": 1.12,
+    "ritmo": 0.96
+   },
+   {
+    "t": "Entonces preguntaron al pueblo: ¿aceptáis las condiciones?",
+    "tono": "expectacion",
+    "silencio": 0.55,
+    "pausa": 0.55,
+    "vel": 1.12
+   },
+   {
+    "t": "*No*. Con el sesenta y uno por ciento.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Ocho días después, su Gobierno aceptó… ‖{0.45} *otro rescate*.",
+    "tono": "incredulidad",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Y en dos mil sesenta, seguirán pagando.",
+    "tono": "sorpresa",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien crea que el euro es solo una moneda.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Y pregúntale qué haría con… ‖{0.4} *sesenta euros*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Sesenta euros al día. Lo máximo que te deja sacar… tu propio banco. Grecia, dos mil quince. Para entrar en el euro, el déficit no podía pasar del tres. Grecia declaró menos de dos. Eran más de tres. Y Bruselas se enteró… cuando ya estaba dentro. Llegaron dos rescates. De cada cien euros, menos de cinco llegaron al presupuesto griego. El resto, a acreedores y bancos. El paro pasó del veintisiete por ciento. Entonces preguntaron al pueblo: ¿aceptáis las condiciones? No. Con el sesenta y uno por ciento. Ocho días después, su Gobierno aceptó… otro rescate. Y en dos mil sesenta, seguirán pagando. Mándaselo a quien crea que el euro es solo una moneda. Y pregúntale qué haría con… sesenta euros."
+ },
+ "resaltar": [
+  "Sesenta euros",
+  "tu propio banco",
+  "del tres",
+  "menos de dos",
+  "más de tres",
+  "dentro",
+  "menos de cinco",
+  "acreedores y bancos",
+  "veintisiete por ciento",
+  "No Con",
+  "sesenta y uno por ciento",
+  "Ocho días",
+  "otro rescate",
+  "dos mil sesenta",
+  "sesenta euros"
+ ],
+ "banda": {
+  "giro": "El paro",
+  "golpes": [
+   "más de tres",
+   "acreedores",
+   "No Con"
+  ],
+  "bpm": 106,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Sesenta euros",
+   "tipo": "ref_cajero",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "maximo": "Lo máximo",
+    "banco": "tu propio"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.5
+    },
+    {
+     "en": "banco",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "candado",
+     "reloj"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Grecia dos",
+   "tipo": "ref_cola",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": 0.5,
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Para entrar",
+   "tipo": "ref_limbo",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "tres": "tres",
+    "declaro": "Grecia declaró",
+    "dos": "dos",
+    "eran": "Eran más"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "declaro",
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "dos",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "eran",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "lupa",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y Bruselas",
+   "tipo": "ref_dentro",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "entero": "enteró",
+    "dentro": "dentro"
+   },
+   "sonidos": [
+    {
+     "en": "dentro",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "lupa",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Llegaron dos",
+   "tipo": "ref_reparto",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "cien": "cada cien",
+    "cinco": "menos de cinco",
+    "resto": "El resto",
+    "bancos": "acreedores"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "cien",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "cinco",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "bancos",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "El paro",
+   "tipo": "ref_paro",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "pct": "veintisiete"
+   },
+   "sonidos": [],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "ojo",
+     "doc",
+     "reloj",
+     "lupa"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Entonces preguntaron",
+   "tipo": "ref_urnagriega",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "aceptais": "aceptáis",
+    "no": "No Con",
+    "pct": "sesenta y uno"
+   },
+   "sonidos": [
+    {
+     "en": "no",
+     "s": "golpe",
+     "v": 0.65
+    },
+    {
+     "en": "pct",
+     "s": "piezas",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "doc",
+     "balanza"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Ocho días",
+   "tipo": "ref_ochodias",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "acepto": "aceptó",
+    "otro": "otro rescate"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "otro",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y en dos",
+   "tipo": "ref_sesentaanos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "anio": "dos mil sesenta",
+    "pagando": "seguirán"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "pagando",
+     "s": "triste",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "crea",
+    "perfil": "solo una"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Europa en riesgo existencial permanente",
+    "sub": "Ensayo"
+   }
+  },
+  {
+   "en": "Y pregúntale",
+   "tipo": "ref_cajero",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "maximo": "qué haría",
+    "banco": "sesenta euros"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "banco",
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "props": {
+    "final": true
+   },
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "candado",
+     "reloj"
+    ],
+    "notas": [
+     ""
+    ]
+   }
+  },
+  {
+   "en": "sesenta euros",
+   "tarde": 1.5,
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "Sesenta euros al día. En el verano de 2015, era lo máximo que un griego podía sacar del cajero, de su propio dinero. Los bancos estuvieron cerrados casi tres semanas.\n\nCómo se llegó hasta ahí:\n\n· Las cuentas. En 1999, año que se miró para entrar en el euro, Grecia declaró un déficit del 1,8 %. El límite era el 3 %. En 2004, con Grecia ya dentro, Eurostat lo corrigió: 3,4 %.\n· Los rescates. Según un estudio de la escuela ESMT de Berlín, de los 215.900 millones de los dos primeros, menos del 5 % llegó al presupuesto griego. El resto pagó deudas e intereses, recapitalizó bancos y cubrió incentivos a inversores.\n· El paro llegó al 27,5 % en 2013.\n· El referéndum. El 5 de julio de 2015, el 61,31 % votó no a las condiciones. El 13 de julio, su Gobierno pactó un tercer rescate.\n· La factura. Los préstamos del fondo de rescate europeo vencen hasta 2060. Grecia está devolviendo una parte antes de tiempo.\n\n¿Fracaso de Europa, de los gobiernos griegos o de los dos? Los defensores del rescate recuerdan que Grecia siguió en el euro, salió del programa en 2018 y vuelve a crecer.\n\nMándaselo a quien crea que el euro es solo una moneda. Y pregúntale qué haría con sesenta euros.\n\nFuentes: Eurostat (SEC(2004) 1539), Mecanismo Europeo de Estabilidad, ESMT (WP 16-02) y Ministerio del Interior griego.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Grecia #Euro #Economía #Historia"
+}
