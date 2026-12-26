@@ -52,7 +52,7 @@ if (modo === 'leer') {
       if (!sinRespuesta.length) continue;
       pendientes.push({
         publicacion: { id: m.id, enlace: m.permalink, pie: (m.caption || '').split('\n')[0].slice(0, 160) },
-        responder_a: top.id, // id al que se publica la respuesta (primer nivel)
+        responder_a: top.id, // hilo de primer nivel donde se publica; en «comentario» va el último de sin_respuesta
         hilo, sin_respuesta: sinRespuesta.map((x) => x.id),
       });
     }
@@ -62,8 +62,9 @@ if (modo === 'leer') {
   console.log(`@${yo}: ${leidos} hilos leídos, ${pendientes.length} con algo por contestar`);
   for (const p of pendientes) {
     const ult = p.hilo[p.hilo.length - 1];
-    console.log(`- ${p.responder_a} · @${ult.usuario}: ${ult.texto.slice(0, 100)}`);
-    console.log(`  hilo: ${p.hilo.map((x) => `@${x.usuario} ${x.fecha}`).join(' | ')}`);
+    // El id que se pone en «comentario» al responder es el último sin respuesta, no el del primer nivel.
+    console.log(`- ${p.sin_respuesta[p.sin_respuesta.length - 1]} · @${ult.usuario}: ${ult.texto.slice(0, 100)}`);
+    console.log(`  hilo: ${p.hilo.map((x) => `@${x.usuario} ${x.fecha}: ${x.texto.slice(0, 160)}`).join(' | ')}`);
   }
 } else if (modo === 'responder') {
   if (!archivo) { console.error('Falta el archivo de respuestas'); process.exit(1); }
