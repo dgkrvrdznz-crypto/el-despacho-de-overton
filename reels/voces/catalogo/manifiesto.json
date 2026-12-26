@@ -135,6 +135,60 @@
     "total_thought_tokens": 0,
     "initial_input_tokens": 97
    }
+  },
+  "E-concierge-4-tonos-es": {
+   "id": "E-concierge-4-tonos-es",
+   "voz": "es-es-concierge-4",
+   "texto": "E_es",
+   "voz_api": "es-es-concierge-4",
+   "uso": {
+    "total_tokens": 1542,
+    "total_input_tokens": 203,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 203
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1339,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 1339
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 203
+   }
+  },
+  "E-concierge-4-tonos-en": {
+   "id": "E-concierge-4-tonos-en",
+   "voz": "es-es-concierge-4",
+   "texto": "E_en",
+   "voz_api": "es-es-concierge-4",
+   "uso": {
+    "total_tokens": 1590,
+    "total_input_tokens": 203,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 203
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1387,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 1387
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 203
+   }
   }
  },
  "voces_disenadas": {
