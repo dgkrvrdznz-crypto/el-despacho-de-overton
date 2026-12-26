@@ -75,3 +75,12 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
 - «indignacion» no suena más fuerte que «sorpresa»: `*énfasis*` y frases muy cortas.
 - La ironía con «levanta una ceja» sonaba a pregunta: corregida en TONOS. Comprobar en la transcripción que las frases irónicas no salen con «¿?».
 
+## 7. Música y pausas (corrección de Bitan, 26-12-2026)
+
+«Hay ciertos momentos de vídeo donde la música se para y las pausas son rarillas.» Medido en el Reel 31: la música caía al 12 % en las 16 pausas marcadas, y además se callaba 0,35 s antes del giro. Y cada pausa pedida se sumaba a la que ya trae la voz: pedíamos 0,45 s y se oían hasta 0,8.
+
+- La música **nunca se para**. Sostiene las pausas; con el tono solo varía entre el 80 y el 110 %, con transiciones de un segundo. Esto sustituye los porcentajes de la tabla de tonos.
+- Antes del giro baja un poco y vuelve; no hay corte.
+- `interpreta.py` limita la pausa **total** que se oye: 0,5 s en las tres más largas y 0,3 s en el resto. Se marca menos y se deja que la voz respire.
+- Al auditar: medir los huecos de la voz y comprobar que la música sigue sonando en cada uno.
+
