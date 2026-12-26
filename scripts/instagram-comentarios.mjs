@@ -63,6 +63,7 @@ if (modo === 'leer') {
   for (const p of pendientes) {
     const ult = p.hilo[p.hilo.length - 1];
     console.log(`- ${p.responder_a} · @${ult.usuario}: ${ult.texto.slice(0, 100)}`);
+    console.log(`  hilo: ${p.hilo.map((x) => `@${x.usuario} ${x.fecha}`).join(' | ')}`);
   }
 } else if (modo === 'responder') {
   if (!archivo) { console.error('Falta el archivo de respuestas'); process.exit(1); }
