@@ -2,7 +2,9 @@
 // Cada mapa encuadra una región y destaca los países indicados; el resto queda en gris de contexto.
 import React from 'react';
 import { geoMercator, geoEqualEarth, geoOrthographic, geoPath, geoCentroid } from 'd3-geo';
+import { feature } from 'topojson-client';
 import { paises, ligero } from './geo';
+import ccaa from './datos/espana-ccaa.json';
 import { P, tono } from './base';
 
 const S = 1080;
@@ -72,3 +74,27 @@ export const Mapa: React.FC<{ id: string; f?: number; mar?: string; tierra?: str
 /** Coordenadas en pantalla de un punto geográfico en un mapa (para poner chinchetas o etiquetas encima). */
 export const enMapa = (id: string, lon: number, lat: number) => proyeccion(MAPAS[id])([lon, lat]);
 export { geoCentroid };
+
+// ── España por comunidades autónomas ──────────────────────────────────────────────────────────────────
+// Límites del Instituto Geográfico Nacional (CC BY 4.0, ign.es) a través de es-atlas (MIT). Canarias va en un recuadro.
+
+type Region = { id: string; d: string; c: [number, number] };
+let REGIONES: Region[] | null = null;
+export const regiones = (): Region[] => {
+  if (REGIONES) return REGIONES;
+  const t = ccaa as unknown as TopoJSON.Topology;
+  const fc = feature(t, t.objects.autonomous_regions) as unknown as GeoJSON.FeatureCollection;
+  const punto = (b: number[][]) => ({ type: 'MultiPoint', coordinates: b }) as never;
+  const pen = geoMercator().fitExtent([[50, 90], [S - 50, 850]], punto([[-9.3, 35.9], [4.35, 43.8]]));
+  const can = geoMercator().fitExtent([[60, 890], [460, 1040]], punto([[-18.2, 27.6], [-13.4, 29.45]]));
+  REGIONES = fc.features.map((ft) => { const g = geoPath(String(ft.id) === '05' ? can : pen); return { id: String(ft.id), d: ligero(g(ft), 1), c: g.centroid(ft) }; });
+  return REGIONES;
+};
+/** Códigos INE: 01 Andalucía, 02 Aragón, 03 Asturias, 04 Baleares, 05 Canarias, 06 Cantabria, 07 CyL, 08 CLM, 09 Cataluña,
+ *  10 C. Valenciana, 11 Extremadura, 12 Galicia, 13 Madrid, 14 Murcia, 15 Navarra, 16 País Vasco, 17 La Rioja, 18 Ceuta, 19 Melilla. */
+export const MapaEspana: React.FC<{ f?: number; colores?: Record<string, string>; base?: string; mar?: string; escalonado?: boolean }> = ({ f = 0, colores = {}, base = '#E6DFCF', mar = '#DCE6F0', escalonado = true }) => (
+  <g>
+    <rect width={S} height={S} fill={mar} /><rect x={40} y={872} width={440} height={186} rx={14} fill="none" stroke="#A9B4C8" strokeWidth={4} />
+    {regiones().map((r, i) => { const v = escalonado ? Math.max(0, Math.min(1, (f - i * 3) / 10)) : 1; const c = colores[r.id]; return <g key={r.id}><path d={r.d} fill={base} stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" />{c && <path d={r.d} fill={c} opacity={v} stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" />}</g>; })}
+  </g>
+);

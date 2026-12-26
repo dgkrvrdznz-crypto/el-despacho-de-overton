@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblioteca visual de los Reels</title>
-<meta name="claude:search" content="Galería buscable de casi mil ilustraciones planas para vídeos verticales sobre derecho internacional y geopolítica: personajes, sedes institucionales, salas, escenas, objetos, conceptos, fondos, mapas, gráficos, iconos y banderas. Se filtra por categoría y se busca por palabra clave, emoción o función; cada pieza abre una ficha con su nombre de archivo, uso y avisos. Parecida a un banco de imágenes o a un catálogo de recursos gráficos.">
+<meta name="claude:search" content="Galería buscable de más de mil quinientas ilustraciones planas para vídeos verticales sobre derecho internacional, geopolítica y política española: personajes, sedes institucionales, salas, escenas, objetos, conceptos, fondos, mapas, gráficos, iconos y banderas. Se filtra por categoría y se busca por palabra clave, emoción o función; cada pieza abre una ficha con su nombre de archivo, uso y avisos. Parecida a un banco de imágenes o a un catálogo de recursos gráficos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +72,7 @@ dialog::backdrop{background:#0008}
 </header>
 <div class="barra band">
   <div class="fila">
-    <input id="q" type="search" placeholder="Buscar: Putin, veto, sanciones, tensión, Gaza, mapa…" aria-label="Buscar en la biblioteca" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar: Feijóo, Putin, investidura, veto, Gaza, mapa…" aria-label="Buscar en la biblioteca" autocomplete="off">
     <select id="reg" aria-label="Registro"><option value="">Todos los registros</option><option value="gris">Gris</option><option value="marino">Marino</option><option value="mesa">Mesa</option><option value="cierre">Cierre</option></select>
     <select id="tipo" aria-label="Tipo"><option value="">Real y genérico</option><option value="real">Persona o lugar real</option><option value="genérico">Genérico o simbólico</option></select>
   </div>
@@ -95,16 +95,18 @@ const guarda=()=>{try{localStorage.setItem('bib-filtros',JSON.stringify({cat,reg
 const url=id=>urls[id];
 const vista=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const im=e.target;const u=url(im.dataset.id);if(u){im.src=u;vista.unobserve(im)}}),{rootMargin:'600px'});
 
+const ES='politica-es',esEs=a=>(a.claves||[]).includes('política española');
+const enCat=a=>!cat||(cat===ES?esEs(a):a.cat===cat);
 function pinta(){
   const q=norm($('q').value).split(/\s+/).filter(Boolean),reg=$('reg').value,tipo=$('tipo').value;
-  const L=D.filter(a=>(!cat||a.cat===cat)&&(!reg||a.registro===reg)&&(!tipo||(tipo==='real'?a.real==='real':a.real!=='real'))&&q.every(w=>a._b.includes(w)));
-  $('estado').textContent=`${L.length} de ${D.length} piezas`+(cat?` en ${NOMBRES[cat]||cat}`:'');
+  const L=D.filter(a=>enCat(a)&&(!reg||a.registro===reg)&&(!tipo||(tipo==='real'?a.real==='real':a.real!=='real'))&&q.every(w=>a._b.includes(w)));
+  $('estado').textContent=`${L.length} de ${D.length} piezas`+(cat?` en ${cat===ES?'Política española':NOMBRES[cat]||cat}`:'');
   $('rejilla').innerHTML=L.length?L.map(a=>`<button class="c" data-id="${esc(a.id)}"><div class="v"><img data-id="${esc(a.id)}" alt="${esc(a.quien)}" loading="lazy"></div><b>${esc(a.quien)}</b><span>${esc(a.id)}</span></button>`).join(''):'<p class="vacio">Nada coincide. Prueba con otra palabra o quita filtros.</p>';
   $('rejilla').querySelectorAll('img').forEach(im=>{const u=url(im.dataset.id);if(u)im.src=u;else vista.observe(im)});
 }
 function chips(){
   const n={};D.forEach(a=>n[a.cat]=(n[a.cat]||0)+1);
-  $('chips').innerHTML=[['',D.length,'Todo'],...Object.keys(NOMBRES).filter(k=>n[k]).map(k=>[k,n[k],NOMBRES[k]])].map(([k,c,t])=>`<button data-c="${k}" aria-pressed="${k===cat}">${t}<small>${c}</small></button>`).join('');
+  $('chips').innerHTML=[['',D.length,'Todo'],[ES,D.filter(esEs).length,'Política española'],...Object.keys(NOMBRES).filter(k=>n[k]).map(k=>[k,n[k],NOMBRES[k]])].map(([k,c,t])=>`<button data-c="${k}" aria-pressed="${k===cat}">${t}<small>${c}</small></button>`).join('');
 }
 function ficha(id){
   const a=D.find(x=>x.id===id);if(!a)return;
@@ -114,7 +116,7 @@ function ficha(id){
   const cop=(t,b)=>navigator.clipboard?.writeText(t).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo copiar'});
   $('cp').onclick=e=>cop(a.id,e.target);$('cc').onclick=e=>cop(a.codigo,e.target);$('cx').onclick=()=>$('dlg').close();
   if(!url(a.id))pend[a.id]=1;
-  $('dlg').showModal();
+  $('dlg').showModal();$('dlg').scrollTop=0;
 }
 $('q').addEventListener('input',pinta);
 $('reg').addEventListener('change',()=>{guarda();pinta()});$('tipo').addEventListener('change',()=>{guarda();pinta()});
@@ -123,7 +125,7 @@ $('rejilla').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)fi
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 function mosaico(){
-  const ids=['PERSONAJE_MERKEL_RETRATO_SERIO_01','PERSONAJE_ZELENSKI_HABLANDO_01','INSTITUCION_CIJ_PALACIO_PAZ_01','PERSONAJE_SANCHEZ_RETRATO_SERIO_01'];
+  const ids=['PERSONAJE_FEIJOO_RETRATO_SERIO_01','PERSONAJE_ZELENSKI_HABLANDO_01','INSTITUCION_CIJ_PALACIO_PAZ_01','PERSONAJE_SANCHEZ_RETRATO_SERIO_01'];
   $('mosaico').innerHTML=ids.map(i=>`<div><img data-m="${i}" alt=""></div>`).join('');
 }
 function listo(id){

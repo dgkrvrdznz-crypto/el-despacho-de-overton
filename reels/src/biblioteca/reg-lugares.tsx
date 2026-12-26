@@ -23,7 +23,8 @@ export const REG_SEDES: Activo[] = Object.entries(SEDES).map(([k, s]) => ({
 }));
 
 import { ESCENAS } from './escenas';
-export const REG_ESCENAS: Activo[] = Object.entries(ESCENAS).map(([k, e]) => ({
+import { ESCENAS_ES } from './escenas-es';
+const escena = (mapa: string) => ([k, e]: [string, (typeof ESCENAS)[string]]): Activo => ({
   id: `${e.cat}_${k}_01`, cat: e.cat, sub: e.cat === 'INTERIOR' ? 'interior institucional' : 'escena diplomática',
   quien: e.nombre, desc: `${e.nombre}. Composición vertical completa con la franja de subtítulos libre.`,
   aparece: e.nombre + (e.cat === 'ESCENA' ? '; figuras sin cara por defecto (se pueden sustituir por personajes reales con las props a y b).' : '.'),
@@ -32,5 +33,6 @@ export const REG_ESCENAS: Activo[] = Object.entries(ESCENAS).map(([k, e]) => ({
   w: 1080, h: 1920, transparente: false, tipo: e.cat === 'ESCENA' ? 'recreación ilustrada' : 'ilustración', real: e.cat === 'INTERIOR' ? 'real' : 'genérico',
   aviso: ['No es una fotografía de un hecho real. Si se pone a personas reales, rotular «recreación».', e.aviso ?? ''].filter(Boolean).join(' '),
   animacion: e.anim, registro: e.registro,
-  pinta: (f: number) => <e.c f={f} />, codigo: `<svg viewBox="0 0 1080 1920"><ESCENAS.${k}.c f={f} a={PERSONAS.x} b={PERSONAS.y} paises={['es','fr']} /></svg>`,
-}));
+  pinta: (f: number) => <e.c f={f} />, codigo: `<svg viewBox="0 0 1080 1920"><${mapa}.${k}.c f={f} a={PERSONAS.x} b={PERSONAS.y} paises={['es','fr']} /></svg>`,
+});
+export const REG_ESCENAS: Activo[] = [...Object.entries(ESCENAS).map(escena('ESCENAS')), ...Object.entries(ESCENAS_ES).map(escena('ESCENAS_ES'))];

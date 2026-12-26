@@ -1,6 +1,6 @@
 # Biblioteca visual de los Reels: manual de uso para Claude
 
-994 piezas dibujadas en código (SVG/React) en el estilo fijo de la serie (reels/ESTILO.md, referencia Google Spain v2).
+1.542 piezas dibujadas en código (SVG/React) en el estilo fijo de la serie (reels/ESTILO.md, referencia Google Spain v2).
 Página para verlas y buscarlas: https://claude.ai/artifact/QLzzfsop28SvQ24TQqXvJA (privada de Bitan).
 
 ## 1. Dónde está cada cosa
@@ -19,18 +19,18 @@ Nombre de archivo = id: `CATEGORIA_QUIEN_VARIANTE_NN`, por ejemplo `PERSONAJE_PU
 
 | Categoría | Piezas | Lienzo | Notas |
 |---|---|---|---|
-| PERSONAJE | 65 políticos × 8 variantes (retrato serio, hablando, enfado, sorpresa, atril, mesa, cuerpo entero, con bandera) | 600×800 (atril y cuerpo más alto) | Personas reales con cara, en ilustración, nunca fotorrealista |
+| PERSONAJE | 128 personajes políticos × 8 variantes (retrato serio, hablando, enfado, sorpresa, atril, mesa, cuerpo entero, con bandera) | 600×800 (atril y cuerpo más alto) | Personas reales con cara, en ilustración, nunca fotorrealista |
 | JURISTA | 20 × 4 (retrato, hablando, estrado, cuerpo) | igual | Vitoria, Grocio, Lemkin, Lauterpacht, Cassese, Higgins… |
 | FIGURA | 20 × 4 | igual | Sin cara: jueces, diplomáticos, casco azul, refugiado, periodista… |
-| INSTITUCION | 35 sedes reales (sin Moncloa) | 900×900 | Isométrico con plaza, árboles y banderas |
-| INTERIOR / ESCENA | 8 salas + 19 escenas | 1080×1920 | Fondo completo; franja de subtítulos libre |
+| INSTITUCION | 44 sedes reales (Moncloa incluida) | 900×900 | Isométrico con plaza, árboles y banderas |
+| INTERIOR / ESCENA | 8 salas + 33 escenas | 1080×1920 | Fondo completo; franja de subtítulos libre |
 | CONCEPTO | 31 | 900×900 | Metáforas visuales de conceptos de DIP |
 | OBJETO | 46 | 600×600 | Objetos exentos con sombra |
 | FONDO | 18 | 1080×1920 | Cambiar de fondo = cambiar de registro y de contraste |
-| MAPA | 18 | 1080×1080 | Fronteras reales (Natural Earth), sin rótulos |
-| GRAFICO | 16 | 900×900 | Sin cifras escritas; datos reales con la prop `v` |
+| MAPA | 20 | 1080×1080 | Fronteras reales (Natural Earth), sin rótulos |
+| GRAFICO | 17 | 900×900 | Sin cifras escritas; datos reales con la prop `v` |
 | ICONO | 51 | 300×300 | Disco de color + pictograma blanco |
-| BANDERA | 70 | 360×260 | Países, organizaciones y banderas históricas |
+| BANDERA | 90 | 360×260 | Países, organizaciones, comunidades autónomas (`es_an`, `es_ct`…) y banderas históricas |
 
 ## 2. Cómo usarlas en un Reel
 
@@ -97,3 +97,17 @@ Descártala y busca otra (o dibuja una nueva en el mismo archivo de su categorí
 ## 9. Añadir piezas nuevas
 
 Dibuja en el archivo de su categoría con la paleta `P` de base.tsx, añade la entrada a su registro (los metadatos son obligatorios: el catálogo y la página salen de ahí), corre `node biblioteca/construir.mjs --hoja=NUEVA` y revisa la hoja de contactos antes de dar la pieza por buena. Si la pieza es débil, se descarta.
+
+## 10. Política española
+
+`buscar('política española')` (o el filtro del mismo nombre en la página) devuelve todo lo que sigue.
+
+- **Personajes** (`personajes-es.ts`): PP, Vox, PSOE y Gobierno, izquierda, partidos territoriales, presidentes autonómicos, Casa Real e históricos. Claves: `feijoo`, `ayuso`, `abascal`, `yolanda_diaz`, `rufian`, `puigdemont`…
+- **Escenas** (`escenas-es.tsx`): investidura, votación, moción de censura, cara a cara, consultas del Rey, jura, Consejo de Ministros, noche electoral, colegio electoral, mitin, pasillos, pacto, comisión de investigación y pódcast. Salen sin cara; para poner a alguien: `<ESCENAS_ES.DEBATE_INVESTIDURA.c f={f} a={PERSONAS.feijoo} />`, siempre con el rótulo «Recreación ilustrada».
+- **Mapa** por comunidades: `<MapaEspana f={f} colores={{ '01': '#1E8E3E' }} />`, con los códigos del INE (01 Andalucía … 17 La Rioja, 18 Ceuta, 19 Melilla). Fuente que hay que citar: IGN, CC BY 4.0 (vía es-atlas).
+- **Congreso**: `GRAFICO_CONGRESO_2026_01` lleva el reparto real de las generales del 29-11-2026 según prensa; comprobar en el BOE antes de rotular.
+
+Reglas propias:
+- Los cargos están comprobados a **26-12-2026** y van a cambiar: investidura prevista en enero de 2027, ministros en funciones, congresos de PSOE y Podemos. Comprobar el cargo en cada vídeo y corregir `rol` en la ficha.
+- Mismo trato gráfico para todos los partidos: elegir gestos por lo que dice la frase, no por el color político.
+- `feijoo_cazadora` es una PARODIA pedida por Bitan (cazadora de parches, cadenas y pendiente; parches inventados). Solo en piezas de humor y con el rótulo «sátira»; nunca en una noticia. Para todo lo demás, `feijoo`.
