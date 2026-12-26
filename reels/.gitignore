@@ -7,3 +7,5 @@ public/[0-9]*/
 !public/0-promo/
 public/0-promo/*
 !public/0-promo/web/
+
+__pycache__/
