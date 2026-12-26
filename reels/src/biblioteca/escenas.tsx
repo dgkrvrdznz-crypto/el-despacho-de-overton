@@ -10,8 +10,8 @@ const W = 1080, H = 1920;
 export type EscenaProps = { f?: number; a?: Ficha; b?: Ficha; paises?: string[] };
 
 /** Coloca una persona con el centro de la cabeza en (x,y) y escala s. */
-export const PS: React.FC<{ fi: Ficha; x: number; y: number; s?: number; pose?: Pose; gesto?: Gesto; giro?: number; f?: number; op?: number }> = ({ fi, x, y, s = 1, pose = 'busto', gesto = 'serio', giro = 0, f = 0, op = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={op}><Persona fi={fi} pose={pose} gesto={gesto} giro={giro} f={f} /></g>
+export const PS: React.FC<{ fi: Ficha; x: number; y: number; s?: number; pose?: Pose; gesto?: Gesto; giro?: number; f?: number; op?: number; fase?: number }> = ({ fi, x, y, s = 1, pose = 'busto', gesto = 'serio', giro = 0, f = 0, op = 1, fase = Math.round(x * 0.31 + y * 0.07) }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={op}><Persona fi={fi} pose={pose} gesto={gesto} giro={giro} f={f} fase={fase} /></g>
 );
 export const Fondo: React.FC<{ c1: string; c2: string }> = ({ c1, c2 }) => { const id = 'fd' + c1.slice(1) + c2.slice(1); return <><defs><radialGradient id={id} cx="50%" cy="42%" r="75%"><stop offset="0" stopColor={c1} /><stop offset="1" stopColor={c2} /></radialGradient></defs><rect width={W} height={H} fill={`url(#${id})`} /></>; };
 export const Mastil: React.FC<{ x: number; y: number; pais: string; f: number; alto?: number; w?: number }> = ({ x, y, pais, f, alto = 520, w = 150 }) => (
@@ -124,7 +124,7 @@ export const ApretonManos: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.diploma
     <Fondo c1="#2D4FA0" c2="#13286B" />
     <Mastil x={150} y={1420} pais={paises[0]} f={f} alto={880} w={200} /><Mastil x={930} y={1420} pais={paises[1]} f={f} alto={880} w={200} />
     <Moqueta y={1400} c="#6E2233" />
-    <PS fi={a} x={288} y={760} s={0.7} pose="saluda" giro={0.5} f={f} /><PS fi={b} x={792} y={760} s={0.7} pose="saluda" giro={-0.5} f={f + 20} />
+    <PS fi={a} x={288} y={760} s={0.7} pose="saluda" giro={0.5} f={f} /><PS fi={b} x={792} y={760} s={0.7} pose="saluda" giro={-0.5} f={f} />
     {[0, 1, 2, 3].map((k) => <Flash key={k} x={[120, 980, 260, 860][k]} y={[1500, 1560, 1700, 1680][k]} f={f} k={k} />)}
     <Cabezas n={7} x0={40} x1={1040} y={1720} r={34} colores={['#1B1D22', '#2A2E38', '#3A3F4A']} f={f} />
   </g>
@@ -179,7 +179,7 @@ export const AbandonaCumbre: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.minis
     <rect x={760} y={560} width={260} height={820} fill="#8C6A48" /><rect x={780} y={580} width={220} height={800} fill="#FFF4D6" /><polygon points="780,580 1000,580 1000,1380 780,1380" fill="#FFE9A8" opacity={0.6} />
     <MesaFrente x={40} y={1080} w={600} h={200} c="#7A5232" />
     {[120, 270, 420].map((x, i) => <g key={i}><rect x={x} y={930} width={90} height={150} rx={14} fill="#3A4E78" />{i === 1 && <rect x={x - 6} y={924} width={102} height={40} rx={10} fill="#D6304A" opacity={0.85} />}</g>)}
-    <PS fi={a} x={690} y={820} s={0.62} pose="cuerpo" giro={0.7} f={f} />
+    <PS fi={a} x={690} y={820} s={0.62} pose="camina" giro={0.7} f={f} />
     <path d="M300 1000 q20 -30 40 0" stroke="#D6304A" strokeWidth={8} fill="none" /><Moqueta y={1400} c="#5B6B84" />
   </g>
 );
@@ -283,7 +283,7 @@ export const Evacuacion: React.FC<EscenaProps> = ({ f = 0 }) => (
     <rect width={W} height={H} fill="url(#cielo-ev)" /><rect y={1100} width={W} height={H - 1100} fill="#9AA3AE" /><path d="M0 1500 L1080 1300" stroke="#F4F1EA" strokeWidth={10} strokeDasharray="60 40" />
     <g transform="translate(560 900)"><path d="M-460 120 Q-480 60 -400 40 L380 20 Q480 30 500 90 Q480 140 380 150 L-400 160 Q-470 160 -460 120Z" fill="#F4F6F8" /><path d="M-60 60 L180 -180 L260 -180 L120 70Z" fill="#DCE1E8" /><path d="M-60 140 L200 300 L280 300 L120 140Z" fill="#C9D0DA" /><path d="M-430 60 L-470 -100 L-400 -100 L-340 50Z" fill="#5B6B84" />{Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={-300 + i * 44} cy={72} r={10} fill="#5B6B84" />)}<rect x={260} y={60} width={40} height={70} rx={6} fill="#5B6B84" /></g>
     <path d="M840 1060 L700 1320 L760 1320 L880 1080Z" fill="#7D8696" />
-    {Array.from({ length: 7 }).map((_, i) => { const x = 120 + i * 90 + ((f * 1.2) % 90); return <g key={i} transform={`translate(${x} ${1420 - i * 14}) scale(.5)`}><Persona fi={[FIGURAS.refugiado, FIGURAS.ciudadano, FIGURAS.ciudadana, FIGURAS.trabajador][i % 4]} pose="cuerpo" giro={0.6} f={f + i * 9} /></g>; })}
+    {Array.from({ length: 7 }).map((_, i) => { const x = 120 + i * 90 + ((f * 1.2) % 90); return <g key={i} transform={`translate(${x} ${1420 - i * 14}) scale(.5)`}><Persona fi={[FIGURAS.refugiado, FIGURAS.ciudadano, FIGURAS.ciudadana, FIGURAS.trabajador][i % 4]} pose="camina" giro={0.6} f={f + i * 9} /></g>; })}
   </g>
 );
 export const MisionPaz: React.FC<EscenaProps> = ({ f = 0 }) => (

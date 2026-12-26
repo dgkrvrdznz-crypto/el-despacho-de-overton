@@ -50,7 +50,7 @@ const SalonPalacio: React.FC<{ f: number }> = ({ f }) => (
   </g>
 );
 const ConsultasRey: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.diplomatico, b = FIGURAS.ministro }) => (
-  <g><SalonPalacio f={f} /><PS fi={a} x={300} y={830} s={0.7} pose="saluda" giro={0.5} f={f} /><PS fi={b} x={780} y={830} s={0.7} pose="saluda" giro={-0.5} f={f + 15} />{[0, 1, 2].map((k) => <Flash key={k} x={[130, 950, 540][k]} y={1700} f={f} k={k} />)}</g>
+  <g><SalonPalacio f={f} /><PS fi={a} x={300} y={830} s={0.7} pose="saluda" giro={0.5} f={f} /><PS fi={b} x={780} y={830} s={0.7} pose="saluda" giro={-0.5} f={f} />{[0, 1, 2].map((k) => <Flash key={k} x={[130, 950, 540][k]} y={1700} f={f} k={k} />)}</g>
 );
 const JuraCargo: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ministro }) => (
   <g><SalonPalacio f={f} /><PS fi={a} x={540} y={880} s={0.78} pose="busto" gesto="serio" f={f} />

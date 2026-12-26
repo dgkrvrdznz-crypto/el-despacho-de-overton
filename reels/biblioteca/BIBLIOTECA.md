@@ -1,6 +1,6 @@
 # Biblioteca visual de los Reels: manual de uso para Claude
 
-1.542 piezas dibujadas en código (SVG/React) en el estilo fijo de la serie (reels/ESTILO.md, referencia Google Spain v2).
+1.947 piezas dibujadas en código (SVG/React) en el estilo fijo de la serie (reels/ESTILO.md, referencia Google Spain v2).
 Página para verlas y buscarlas: https://claude.ai/artifact/QLzzfsop28SvQ24TQqXvJA (privada de Bitan).
 
 ## 1. Dónde está cada cosa
@@ -19,14 +19,14 @@ Nombre de archivo = id: `CATEGORIA_QUIEN_VARIANTE_NN`, por ejemplo `PERSONAJE_PU
 
 | Categoría | Piezas | Lienzo | Notas |
 |---|---|---|---|
-| PERSONAJE | 128 personajes políticos × 8 variantes (retrato serio, hablando, enfado, sorpresa, atril, mesa, cuerpo entero, con bandera) | 600×800 (atril y cuerpo más alto) | Personas reales con cara, en ilustración, nunca fotorrealista |
+| PERSONAJE | 128 personajes políticos × 11 variantes (retrato serio, hablando, enfado, sorpresa, atril, mesa, cuerpo entero, con bandera, caminando, aplaudiendo, saludando) | 600×800 (atril y cuerpo más alto) | Personas reales con cara, en ilustración, nunca fotorrealista |
 | JURISTA | 20 × 4 (retrato, hablando, estrado, cuerpo) | igual | Vitoria, Grocio, Lemkin, Lauterpacht, Cassese, Higgins… |
 | FIGURA | 20 × 4 | igual | Sin cara: jueces, diplomáticos, casco azul, refugiado, periodista… |
 | INSTITUCION | 44 sedes reales (Moncloa incluida) | 900×900 | Isométrico con plaza, árboles y banderas |
 | INTERIOR / ESCENA | 8 salas + 33 escenas | 1080×1920 | Fondo completo; franja de subtítulos libre |
 | CONCEPTO | 31 | 900×900 | Metáforas visuales de conceptos de DIP |
 | OBJETO | 46 | 600×600 | Objetos exentos con sombra |
-| FONDO | 18 | 1080×1920 | Cambiar de fondo = cambiar de registro y de contraste |
+| FONDO | 39 | 1080×1920 | Cambiar de fondo = cambiar de registro y de contraste |
 | MAPA | 20 | 1080×1080 | Fronteras reales (Natural Earth), sin rótulos |
 | GRAFICO | 17 | 900×900 | Sin cifras escritas; datos reales con la prop `v` |
 | ICONO | 51 | 300×300 | Disco de color + pictograma blanco |
@@ -74,7 +74,21 @@ Todas las piezas son deterministas: el mismo `f` da el mismo dibujo, así que va
 
 ## 6. Animar
 
-Cada ficha trae `animacion` con una propuesta. Reglas generales: entrada con muelle (spring) en 8-12 fotogramas, cámara que se acerca despacio, nada gira ni se desplaza en lateral (control de centrado de reels-centrado). Pasa siempre `f={frame}` para que ondeen banderas, parpadeen los personajes y se tracen las líneas.
+Todas las figuras se mueven solas con `f={frame}` (30 fps). El motor está en `movimiento.ts`: gesto con preparación, golpe, pausa y regreso; el hombro manda y codo, muñeca y dedo llegan tarde; los ojos se adelantan a la cabeza; parpadeo irregular.
+
+| Prop de `Persona` | Para qué |
+|---|---|
+| `fase` | Desfase en fotogramas. Con dos figuras en el mismo plano, dar una distinta a cada una (`PS` en las escenas ya lo hace). Excepción: el apretón de manos (`saluda`) usa el mismo `f` en las dos. |
+| `energia` | 1 normal, 0 quieta, 1,5 muy expresiva. Bajar a 0,4 en momentos graves o si hay texto que leer. |
+| `voz` | Apertura de la boca (0-1) según el volumen de la voz real en ese fotograma (`visualizeAudio` o `getWaveformPortion` de @remotion/media-utils). Usarla siempre que hable quien suena; sin ella la boca sigue un patrón de sílabas. |
+
+Cuándo ocurre cada gesto (contando desde el `f` que recibe la figura; restar para que caiga en la palabra):
+- `atril` + `habla`: la mano sube en 10-28, marca el compás con el dedo, dice «no» en 84-144, baja en 164-186. Ciclo de 200.
+- `busto` + `habla`: mano visible en 4-216, ciclo de 240. `enfado`: puño en 14-106. `sorpresa`: salto en 0 y manos abiertas en 3-104.
+- `mesa`: abre la mano en 20-108 y tamborilea en 130-190. `cuerpo`: gesticula en 146-236.
+- `camina`: en el sitio; escalar de 0,8 a 1 para que avance hacia la cámara, por ejemplo sobre `FONDOS.PASILLO_PODER`. `aplaude`: palmada cada 13 fotogramas.
+
+Lo demás de cada ficha está en `animacion`. Entrada con muelle en 8-12 fotogramas; la cámara no gira ni se desplaza en lateral (reels-centrado). Los fondos también se mueven con `f`: si el plano lleva mucho texto, pasarles `f * 0.5`.
 
 ## 7. Detectar que una pieza no encaja
 
