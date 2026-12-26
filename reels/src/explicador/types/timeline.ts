@@ -12,7 +12,7 @@ export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | '
   | 'ref_firma' | 'ref_escaparate' | 'ref_carguero' | 'ref_dni' | 'ref_espejo' | 'ref_apellido' | 'ref_cupula' | 'ref_lupa'
   | 'ref_taximetro' | 'ref_cunado' | 'ref_lucecita' | 'ref_grabadas' | 'ref_alegato' | 'ref_plano' | 'ref_recurso' | 'ref_sonrie'
   | 'ref_cajero' | 'ref_cola' | 'ref_limbo' | 'ref_dentro' | 'ref_rescates' | 'ref_paro' | 'ref_urnagriega' | 'ref_ochodias' | 'ref_sesentaanos'
-  | 'ref_undia' | 'ref_crono' | 'ref_nomina' | 'ref_techo' | 'ref_palacio' | 'ref_culpa' | 'ref_buscar' | 'ref_novotado' | 'ref_milagro' | 'ref_mentira' | 'ref_consultas' | 'ref_articulo' | 'ref_mandaselo'
+  | 'ref_undia' | 'ref_crono' | 'ref_nomina' | 'ref_techo' | 'ref_palacio' | 'ref_culpa' | 'ref_buscar' | 'ref_novotado' | 'ref_milagro' | 'ref_mentira' | 'ref_consultas' | 'ref_articulo' | 'ref_ranking' | 'ref_arbitro' | 'ref_mandaselo'
   | 'ref_dedos' | 'ref_votacion' | 'ref_rebote' | 'ref_ceros' | 'ref_multaley' | 'ref_sillas' | 'ref_supremo' | 'ref_milpuntos' | 'ref_botones';
 export type Transicion = 'corte' | 'barrido' | 'zoom';
 

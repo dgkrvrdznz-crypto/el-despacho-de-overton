@@ -112,6 +112,8 @@ export const BANDERAS: Record<string, { nombre: string; d: Dib; aviso?: string }
   ee: { nombre: 'Estonia', d: () => hor('#0072CE', '#000', '#fff') }, lv: { nombre: 'Letonia', d: lv }, lt: { nombre: 'Lituania', d: () => hor('#FDB913', '#006A44', '#C1272D') },
   gr: { nombre: 'Grecia', d: gr }, cz: { nombre: 'Chequia', d: cz },
   se: { nombre: 'Suecia', d: () => nordica('#006AA7', '#FECC00') }, fi: { nombre: 'Finlandia', d: () => nordica('#fff', '#002F6C') },
+  is: { nombre: 'Islandia', d: () => nordica('#02529C', '#DC1E35', '#fff') },
+  nz: { nombre: 'Nueva Zelanda', d: () => <><rect width={W} height={H} fill="#012169" /><svg width={150} height={100} viewBox="0 0 300 200" preserveAspectRatio="none">{gb()}</svg>{[[225, 42, 15], [190, 88, 14], [258, 78, 12], [225, 156, 17]].map(([x, y, r], i) => <polygon key={i} points={estrella(x, y, r)} fill="#CC142B" stroke="#fff" strokeWidth={4} />)}</> },
   dk: { nombre: 'Dinamarca', d: () => nordica('#C8102E', '#fff') }, no: { nombre: 'Noruega', d: () => nordica('#BA0C2F', '#00205B', '#fff') },
   ch: { nombre: 'Suiza', d: ch, aviso: 'La bandera suiza real es cuadrada.' }, gb: { nombre: 'Reino Unido', d: gb, aviso: 'Union Jack simplificada (aspas centradas).' },
   us: { nombre: 'Estados Unidos', d: us }, ca: { nombre: 'Canadá', d: ca }, mx: { nombre: 'México', d: mx, aviso: 'Escudo reducido a una forma esquemática.' },

@@ -126,13 +126,13 @@ export const RefTecho: React.FC<EscenaProps> = ({ dur, beats }) => {
 
 // ── 5. El Palacio Real: 3.418 estancias que se apagan ───────────────────────────────────────────────
 export const RefPalacio: React.FC<EscenaProps> = ({ dur, beats }) => {
-  const f = useCurrentFrame(), tm = beats.mil ?? 30, tv = beats.vive ?? Math.round(dur * 0.65), n = Math.round(tween(f, 0, tm + 34, 200, 3418)), sh = shake(f, 0, 4, 12, 16), casa = tween(f, tv + 6, tv + 24, 0, 1, muelle);
+  const f = useCurrentFrame(), tm = beats.mil ?? 30, tv = beats.vive ?? Infinity, n = Math.round(tween(f, 0, tm + 34, 200, 3418)), sh = shake(f, 0, 4, 12, 16), casa = f < tv ? 0 : tween(f, tv + 6, tv + 24, 0, 1, muelle);
   const VEN = Array.from({ length: 4 }).flatMap((_, r) => Array.from({ length: 13 }).map((__, c) => ({ r, c, x: 104 + c * 67.5, y: 742 + r * 112 })));
   return (
     <AbsoluteFill style={{ background: 'linear-gradient(#0C1A48, #1C3488 60%, #13286B)' }}>
       <svg width={1080} height={1920} style={LLENO}><rect y={1200} width={1080} height={720} fill="#0E1D55" />{Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M540 1240 L${-700 + i * 310} 1920`} stroke="#27409C" strokeWidth={4} />)}</svg>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.05, y: 0 }, { t: tm + 20, scale: 1.0, y: 0 }, { t: tv, scale: 1.0, y: 0 }, { t: dur, scale: 1.04, y: 0 }]}>
+      <CameraRig keys={[{ t: 0, scale: 1.05, y: 0 }, { t: tm + 20, scale: 1.0, y: 0 }, { t: dur, scale: 1.04, y: 0 }]}>
         <svg width={1080} height={1920} style={LLENO}><g transform={`translate(${sh.x} ${sh.y})`}>
           <path d="M-260 1240 H1340" stroke="#5F7CE0" strokeWidth={6} />
           <rect x={64} y={700} width={952} height={540} fill="#E9E2D2" /><rect x={64} y={1180} width={952} height={60} fill="#CFC4AC" />
@@ -293,6 +293,50 @@ export const RefArticulo: React.FC<EscenaProps> = ({ dur, beats }) => {
           <g transform={`translate(780 1290) scale(${golpe(f, t)})`}><circle r={82} fill={RC.verde} /><path d="M-38 2 L-10 32 L42 -30" fill="none" stroke="#fff" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" /></g>
         </svg>
       </CameraRig>
+    </AbsoluteFill>
+  );
+};
+
+// ── La defensa, 1: seis de las diez mejores democracias son monarquías ──────────────────────────────
+// Democracy Index 2025 (Economist Intelligence Unit, 7-04-2026): Luxemburgo y Canadá empatan en el noveno puesto.
+const TOP: [string, string, number][] = [['no', 'Noruega', 1], ['nz', 'Nueva Zelanda', 1], ['dk', 'Dinamarca', 1], ['is', 'Islandia', 0], ['fi', 'Finlandia', 0], ['se', 'Suecia', 1], ['ie', 'Irlanda', 0], ['ch', 'Suiza', 0], ['lu', 'Luxemburgo', 1], ['ca', 'Canadá', 1]];
+const Corona: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s})`}><path d="M-34 22 L-42 -20 L-19 -2 L0 -32 L19 -2 L42 -20 L34 22Z" fill="#FFD617" stroke="#B98F12" strokeWidth={4} strokeLinejoin="round" /><rect x={-34} y={22} width={68} height={11} rx={4} fill="#E8B90E" />{[-42, 0, 42].map((x) => <circle key={x} cx={x} cy={x ? -23 : -35} r={6} fill={ROJO} />)}</g>;
+export const RefRanking: React.FC<EscenaProps> = ({ dur, beats }) => {
+  const f = useCurrentFrame(), t = beats.mon ?? Math.round(dur * 0.7);
+  return (
+    <AbsoluteFill style={{ background: NAVY }}>
+      <Detras />
+      <CameraRig keys={[{ t: 0, scale: 1.03, y: 24 }, { t: t - 4, scale: 0.98, y: 24 }, { t: t + 8, scale: 1.03, y: 24 }, { t: dur, scale: 1.0, y: 24 }]}>
+        <svg width={1080} height={1920} style={LLENO}>
+          <T x={540} y={536} s={50}>Las 10 mejores democracias</T>
+          {TOP.map(([k, n, m], i) => { const e = tween(f, i * 4 - 10, i * 4 + 6, 0, 1, muelle), y = 566 + i * 82, on = m && f >= t + i * 2, gris = f >= t && !m; return <g key={k} transform={`translate(${(1 - e) * -90} 0)`} opacity={Math.min(1, Math.max(0, e)) * (gris ? 0.42 : 1)}>
+            <rect x={150} y={y} width={780} height={72} rx={16} fill={on ? AMARILLO : '#fff'} /><T x={206} y={y + 51} s={42} c={RC.navy} f={MONO} w={700}>{i > 7 ? 9 : i + 1}</T>
+            <g transform={`translate(256 ${y + 11}) scale(.42)`}><Bandera pais={k} w={176} f={f / 2} /></g><T x={356} y={y + 51} s={44} c={RC.tinta} a="start" w={800}>{n}</T>
+            {on && <g transform={`translate(866 ${y + 36}) scale(${tween(f, t + i * 2, t + 10 + i * 2, 0, 0.82, muelle)})`}><Corona /></g>}</g>; })}
+        </svg>
+      </CameraRig>
+      <Centro y={1604}><div style={{ fontFamily: UI, fontWeight: 700, fontSize: 28, color: '#fff', background: 'rgba(16,18,24,.72)', borderRadius: 8, padding: '7px 18px' }}>Fuente: Democracy Index 2025, The Economist (EIU)</div></Centro>
+    </AbsoluteFill>
+  );
+};
+
+// ── La defensa, 2: el árbitro ───────────────────────────────────────────────────────────────────────
+export const RefArbitro: React.FC<EscenaProps> = ({ dur, beats }) => {
+  const f = useCurrentFrame(), tv = beats.votos ?? 50, tf = beats.fav ?? 90, tn = beats.nadie ?? Math.round(dur * 0.65);
+  const Ficha: React.FC<{ x: number; t: number; txt: string; hijo: React.ReactNode }> = ({ x, t, txt, hijo }) => <g transform={`translate(${x} 620)`}><rect x={-160} y={-105} width={320} height={210} rx={22} fill="#fff" stroke={RC.navy} strokeWidth={6} />{hijo}<T y={82} s={44} c={RC.navy}>{txt}</T>{f >= t && <path d="M-120 -70 L120 70 M120 -70 L-120 70" stroke={ROJO} strokeWidth={20} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - tween(f, t, t + 10)} />}</g>;
+  return (
+    <AbsoluteFill style={{ background: RC.claro }}>
+      <Detras />
+      <CameraRig keys={[{ t: 0, scale: 1.0, y: 0 }, { t: tn, scale: 1.0, y: 0 }, { t: tn + 14, scale: 1.05, y: 0 }, { t: dur, scale: 1.02, y: 0 }]}>
+        <svg width={1080} height={1920} style={LLENO}>
+          <rect x={130} y={960} width={820} height={470} rx={26} fill="#2E9A55" />{[0, 2, 4].map((i) => <rect key={i} x={130 + i * 164} y={960} width={164} height={470} fill="#fff" opacity={0.07} />)}<path d="M540 960 V1430 M160 990 H920 V1400 H160Z" fill="none" stroke="#fff" strokeWidth={7} opacity={0.85} /><circle cx={540} cy={1195} r={120} fill="none" stroke="#fff" strokeWidth={7} opacity={0.85} />
+          {[0, 1].map((i) => <React.Fragment key={i}><Fig fi={{ ...FIGURAS[['ministro', 'diplomatica'][i]], trajeC: '#1F6FC4' }} pose="senala" gesto="enfado" giro={0.5} x={218 + i * 108} y={1010 + i * 90} s={0.3} f={f / 2} fase={i * 19} energia={1.4} /><Fig fi={{ ...FIGURAS[['diplomatico', 'funcionario'][i]], ropa: 'traje', trajeC: '#C4233B' }} pose="senala" gesto="enfado" giro={-0.5} x={862 - i * 108} y={1010 + i * 90} s={0.3} f={f / 2} fase={9 + i * 23} energia={1.4} /></React.Fragment>)}
+          <Fig fi={REY_2026} pose="brazos" gesto="serio" x={540} y={930} s={0.52} f={f / 2} />
+          {f < tn ? <><Ficha x={350} t={tv + 8} txt="Votos" hijo={<><rect x={-56} y={-74} width={112} height={92} rx={8} fill="#D9E1F0" /><path d="M-30 -30 L-8 -8 L34 -54" fill="none" stroke={RC.verde} strokeWidth={13} strokeLinecap="round" /></>} /><Ficha x={730} t={tf + 8} txt="Favores" hijo={<><rect x={-66} y={-72} width={132} height={88} rx={8} fill="#F2D9A8" stroke="#B98F50" strokeWidth={5} /><path d="M-66 -70 L0 -22 L66 -70" fill="none" stroke="#B98F50" strokeWidth={5} /></>} /></>
+            : <g transform={`translate(540 625) scale(${tween(f, tn, tn + 12, 0.7, 1, muelle)})`}><rect x={-390} y={-115} width={780} height={230} rx={22} fill="#fff" stroke={RC.navy} strokeWidth={6} /><T y={-38} s={44} c={RC.navy}>Constitución, art. 56</T><T y={64} s={76} c={RC.tinta} f={SERIF} w={400}>«arbitra y modera»</T></g>}
+        </svg>
+      </CameraRig>
+      <Recreacion />
     </AbsoluteFill>
   );
 };
