@@ -1,0 +1,859 @@
+{
+ "id": "31-encargo-discurso-rey",
+ "formato": "explicador",
+ "tipo": "encargo",
+ "estetica": "explicador",
+ "_nota": "ENCARGO (Bitan, 26-12-2026): NO publicar sin su sí explícito.",
+ "gancho_pantalla": "Trabaja 1 día al año*",
+ "ficha": {
+  "fuentes": [
+   "Texto íntegro del mensaje de Navidad 2026: Infobae (agencias), Interdiario y Demócrata, contrastados",
+   "Demócrata e Infobae, 24-12-2026: 8 min 48 s y 1.173 palabras",
+   "Infobae, 12-02-2026 (Casa de S. M. el Rey): asignación de 290.000 €",
+   "Turismo de Madrid (visitmadrid.es): Palacio Real, 3.418 estancias",
+   "Constitución Española, arts. 56, 62 d) y 99.1",
+   "Infobae y The Objective, 23-12-2026: consultas del 28 y 29 de diciembre",
+   "Agencias/COPE, 15-06-2024 (datos de Zarzuela): 3.984 actividades en diez años",
+   "Economist Intelligence Unit, Democracy Index 2025",
+   "El Cronista, Moncloa.com y Mundiario, 25-12-2026: reacciones"
+  ],
+  "afirmaciones": [
+   [
+    "Trabaja un día al año",
+    "Hipérbole pedida por Bitan; el propio vídeo la desmiente y el rótulo lleva asterisco «*exageración»",
+    "falsa a propósito",
+    "desmentir en voz, pantalla y pie"
+   ],
+   [
+    "8 min 48 s",
+    "Demócrata e Infobae; 10:57 con himnos",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Cobra 290.000 €",
+    "Asignación anual 2026, bruta",
+    "confirmada",
+    "«al año» en pantalla"
+   ],
+   [
+    "Más de 3.000 habitaciones",
+    "3.418 estancias",
+    "confirmada",
+    "cifra exacta en pantalla"
+   ],
+   [
+    "No vive ahí",
+    "Reside en La Zarzuela; el Palacio Real se usa para actos",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Falla la sociedad",
+    "Literal: «en algo estamos fallando como sociedad», si se normaliza el enfrentamiento",
+    "confirmada",
+    "cita literal en pantalla"
+   ],
+   [
+    "Ni corrupción ni violencia machista",
+    "Ninguna de las dos expresiones aparece (dos textos íntegros)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Defendió la democracia del 78; nadie le votó",
+    "Cita la Constitución y «nuestra democracia»; la Corona es hereditaria (art. 57.1). Matiz: la Constitución, con la monarquía parlamentaria, se aprobó en referéndum el 6-12-1978",
+    "confirmada",
+    "matiz en pantalla y pie"
+   ],
+   [
+    "PP y PSOE lo respaldaron",
+    "Feijóo: «lúcido y reconfortante»; Espadas: «valorar positivamente»",
+    "confirmada",
+    "el pie recoge la crítica de Ana Redondo"
+   ],
+   [
+    "Seis de las diez mejores democracias son monarquías",
+    "Democracy Index 2025, Economist Intelligence Unit (7-04-2026): Noruega, Nueva Zelanda, Dinamarca, Suecia, Luxemburgo y Canadá",
+    "confirmada",
+    "índice y año en pantalla"
+   ],
+   [
+    "Quien no pide votos no debe favores",
+    "Argumento de los defensores (p. ej. A. Huertas, El Español, 24-08-2026)",
+    "opinión atribuida",
+    "decir «sus defensores dicen»"
+   ],
+   [
+    "Este lunes recibe a los partidos",
+    "28 y 29 de diciembre, La Zarzuela",
+    "confirmada",
+    "caduca el 28-12"
+   ],
+   [
+    "Árbitro",
+    "Art. 56.1: «arbitra y modera el funcionamiento regular de las instituciones»; arts. 62 d) y 99.1",
+    "confirmada",
+    "cita literal en pantalla"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, irónico, ritmo vivo.",
+  "frases": [
+   {
+    "t": "El Rey trabaja *un día* al año.",
+    "tono": "ironia",
+    "silencio": 0.25,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Este año, ocho minutos y *cuarenta y ocho segundos*.",
+    "tono": "sarcasmo",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Cobra doscientos noventa mil euros.",
+    "tono": "sarcasmo",
+    "silencio": 0.3,
+    "pausa": 0.4,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Habló de la crisis de la vivienda… ‖{0.5} desde un palacio de *tres mil habitaciones*.",
+    "tono": "incredulidad",
+    "silencio": 0.3,
+    "pausa": 0.4,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "¿Y quién falla, con tanta bronca? La sociedad. O sea, todos. ‖{0.45} O sea, *nadie*.",
+    "tono": "ironia",
+    "silencio": 0.3,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Corrupción? Ni la palabra. ¿Violencia machista? Tampoco.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.45,
+    "vel": 1.12,
+    "ritmo": 0.97
+   },
+   {
+    "t": "¿Lo más irónico? Defendió la democracia del setenta y ocho… ‖{0.5} alguien a quien *nadie votó*.",
+    "tono": "incredulidad",
+    "silencio": 0.3,
+    "pausa": 0.4,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "PP y PSOE lo respaldaron. Los dos. Eso sí es un *milagro de Navidad*.",
+    "tono": "sarcasmo",
+    "silencio": 0.3,
+    "pausa": 0.4,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Vale, *he mentido*. Toca defenderlo.",
+    "tono": "sorpresa",
+    "silencio": 0.25,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Seis de las diez mejores democracias del mundo… ‖{0.45} son *monarquías*.",
+    "tono": "sorpresa",
+    "silencio": 0.25,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Sus defensores dicen: quien no pide votos, no debe favores.",
+    "tono": "contundencia",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Por eso no señaló a *nadie*.",
+    "tono": "contundencia",
+    "silencio": 0.25,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Este lunes arbitra: recibe a los partidos y propondrá candidato.",
+    "tono": "neutro",
+    "silencio": 0.25,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Mándaselo a un monárquico y a un republicano.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12,
+    "ritmo": 1.06
+   },
+   {
+    "t": "Y que discutan… ‖{0.4} *un día* al año.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12,
+    "ritmo": 1.06
+   }
+  ],
+  "texto": "El Rey trabaja un día al año. Este año, ocho minutos y cuarenta y ocho segundos. Cobra doscientos noventa mil euros. Habló de la crisis de la vivienda… desde un palacio de tres mil habitaciones. ¿Y quién falla, con tanta bronca? La sociedad. O sea, todos. O sea, nadie. ¿Corrupción? Ni la palabra. ¿Violencia machista? Tampoco. ¿Lo más irónico? Defendió la democracia del setenta y ocho… alguien a quien nadie votó. PP y PSOE lo respaldaron. Los dos. Eso sí es un milagro de Navidad. Vale, he mentido. Toca defenderlo. Seis de las diez mejores democracias del mundo… son monarquías. Sus defensores dicen: quien no pide votos, no debe favores. Por eso no señaló a nadie. Este lunes arbitra: recibe a los partidos y propondrá candidato. Mándaselo a un monárquico y a un republicano. Y que discutan… un día al año."
+ },
+ "resaltar": [
+  "un día",
+  "ocho minutos",
+  "cuarenta y ocho segundos",
+  "doscientos noventa mil euros",
+  "crisis de la vivienda",
+  "tres mil habitaciones",
+  "La sociedad",
+  "todos",
+  "nadie",
+  "Corrupción",
+  "Violencia machista",
+  "setenta y ocho",
+  "nadie votó",
+  "milagro de Navidad",
+  "he mentido",
+  "Este lunes",
+  "candidato",
+  "Seis de las diez",
+  "monarquías",
+  "favores",
+  "monárquico",
+  "republicano"
+ ],
+ "banda": {
+  "giro": "Vale he",
+  "golpes": [
+   "tres mil",
+   "nadie",
+   "mentido"
+  ],
+  "bpm": 104,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "El Rey trabaja",
+   "tipo": "ref_undia",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "dia": "un día"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "dia",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Este año",
+   "tipo": "ref_crono",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "min": "ocho minutos",
+    "seg": "cuarenta y ocho"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "seg",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Cobra",
+   "tipo": "ref_nomina",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "cifra": "doscientos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "cifra",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Habló de",
+   "tipo": "ref_techo",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "vivienda": "vivienda"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "desde un",
+   "tipo": "ref_palacio",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "mil": "tres mil"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "mil",
+     "s": "piezas",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y quién falla",
+   "tipo": "ref_culpa",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "soc": "La sociedad",
+    "todos": "todos",
+    "nadie": "nadie"
+   },
+   "sonidos": [
+    {
+     "en": "soc",
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "todos",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "nadie",
+     "s": "triste",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Corrupción",
+   "tipo": "ref_buscar",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "ni": "Ni la",
+    "viol": "Violencia",
+    "tamp": "Tampoco"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "ni",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "viol",
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "tamp",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Lo más",
+   "tipo": "ref_novotado",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "dem": "Defendió",
+    "nadie": "alguien a"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "dem",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "nadie",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "PP y PSOE",
+   "tipo": "ref_milagro",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "dos": "Los dos",
+    "mil": "milagro"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "mil",
+     "s": "acorde",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Vale",
+   "tipo": "ref_mentira",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "men": "mentido"
+   },
+   "sonidos": [
+    {
+     "en": "men",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Seis de",
+   "tipo": "ref_ranking",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "mon": "son"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "mon",
+     "s": "piezas",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Sus defensores",
+   "tipo": "ref_arbitro",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "votos": "votos",
+    "fav": "favores",
+    "nadie": "Por eso"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "votos",
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "fav",
+     "s": "golpe",
+     "v": 0.4
+    },
+    {
+     "en": "nadie",
+     "s": "whoosh",
+     "v": 0.3
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Este lunes",
+   "tipo": "ref_consultas",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "rec": "recibe",
+    "cand": "candidato"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "rec",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "cand",
+     "s": "golpe",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_mandaselo",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "mon": "monárquico",
+    "rep": "republicano"
+   },
+   "sonidos": [
+    {
+     "en": "mon",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "rep",
+     "s": "golpe",
+     "v": 0.35
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y que discutan",
+   "tipo": "ref_undia",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "dia": "un día al"
+   },
+   "sonidos": [
+    {
+     "en": "dia",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "ojo",
+     "balanza"
+    ],
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   },
+   "props": {
+    "final": true
+   }
+  },
+  {
+   "en": "un día al",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.4
+  }
+ ],
+ "pie": "El Rey trabaja un día al año. Es una exageración, y el vídeo la desmiente: Zarzuela contó 3.984 actividades en sus diez primeros años de reinado.\n\nLo que no exageramos del discurso de Nochebuena:\n\n· Duró 8 minutos y 48 segundos.\n· Su asignación en 2026 es de 290.000 € al año.\n· Habló de la crisis de la vivienda, «que impide atender la necesidad básica de un techo», desde el Palacio Real: 3.418 estancias. Él vive en La Zarzuela.\n· Sobre el enfrentamiento, dijo que si se normaliza «en algo estamos fallando como sociedad». No señaló a nadie.\n· Las palabras «corrupción» y «violencia machista» no aparecen.\n· Defendió la democracia de 1978 desde un cargo hereditario, que no se vota (art. 57). El matiz: la Constitución que lo recoge sí se votó, en el referéndum del 6 de diciembre de 1978.\n· PP y PSOE lo valoraron bien, aunque la ministra Ana Redondo echó en falta a las víctimas de violencia machista. PNV: «lo de siempre». IU: «vacío».\n\nLa otra cara:\n\n· Seis de las diez democracias mejor puntuadas del mundo son monarquías: Noruega, Nueva Zelanda, Dinamarca, Suecia, Luxemburgo y Canadá (Democracy Index 2025, The Economist). Que lo sean no prueba que sea gracias a la Corona.\n· Sus defensores dicen que, como no se presenta a elecciones, no debe favores a ningún partido.\n· La Constitución le pide ser árbitro (art. 56) y, según ellos, por eso no señala a nadie.\n· El 28 y el 29 de diciembre recibe a los partidos y después propondrá candidato a la Presidencia (arts. 62 y 99).\n\n¿Le toca mojarse o callarse? Mándaselo a un monárquico y a un republicano.\n\nEscenas: recreación ilustrada.\nFuentes: texto íntegro del mensaje, Casa del Rey, Constitución Española y prensa del 24 y 25 de diciembre.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#FelipeVI #España #Monarquía #Política #Constitución"
+}

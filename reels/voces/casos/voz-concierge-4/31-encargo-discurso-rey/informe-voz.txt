@@ -1,0 +1,7 @@
+Duración: 49.2 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 141 · diferencias detectadas: 5
+  guion «mil» → se oye «. cero»
+  guion «mil» → se oye «. cero»
+  guion «PP» → se oye «Pepe»
+  guion «PSOE» → se oye «Pessoa»
+  guion «discutan…» → se oye «acudan?»
