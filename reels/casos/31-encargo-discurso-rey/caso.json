@@ -106,7 +106,7 @@
    {
     "t": "El Rey trabaja *un día* al año.",
     "tono": "ironia",
-    "silencio": 0.35,
+    "silencio": 0.25,
     "pausa": 0.35,
     "vel": 1.12
    },
@@ -115,33 +115,36 @@
     "tono": "sarcasmo",
     "silencio": 0.3,
     "pausa": 0.3,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Cobra doscientos noventa mil euros.",
     "tono": "sarcasmo",
-    "silencio": 0.4,
+    "silencio": 0.3,
     "pausa": 0.4,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Habló de la crisis de la vivienda… ‖{0.5} desde un palacio de *tres mil habitaciones*.",
     "tono": "incredulidad",
-    "silencio": 0.4,
+    "silencio": 0.3,
     "pausa": 0.4,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "¿Y quién falla, con tanta bronca? La sociedad. O sea, todos. ‖{0.45} O sea, *nadie*.",
     "tono": "ironia",
-    "silencio": 0.4,
+    "silencio": 0.3,
     "pausa": 0.4,
     "vel": 1.12
    },
    {
     "t": "¿Corrupción? Ni la palabra. ¿Violencia machista? Tampoco.",
     "tono": "gravedad",
-    "silencio": 0.45,
+    "silencio": 0.35,
     "pausa": 0.45,
     "vel": 1.12,
     "ritmo": 0.97
@@ -149,65 +152,74 @@
    {
     "t": "¿Lo más irónico? Defendió la democracia del setenta y ocho… ‖{0.5} alguien a quien *nadie votó*.",
     "tono": "incredulidad",
-    "silencio": 0.4,
+    "silencio": 0.3,
     "pausa": 0.4,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "PP y PSOE lo respaldaron. Los dos. Eso sí es un *milagro de Navidad*.",
     "tono": "sarcasmo",
-    "silencio": 0.4,
+    "silencio": 0.3,
     "pausa": 0.4,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Vale, *he mentido*. Toca defenderlo.",
     "tono": "sorpresa",
-    "silencio": 0.35,
+    "silencio": 0.25,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Seis de las diez mejores democracias del mundo… ‖{0.45} son *monarquías*.",
     "tono": "sorpresa",
-    "silencio": 0.35,
+    "silencio": 0.25,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Sus defensores dicen: quien no pide votos, no debe favores.",
     "tono": "contundencia",
     "silencio": 0.25,
     "pausa": 0.25,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Por eso no señaló a *nadie*.",
     "tono": "contundencia",
-    "silencio": 0.35,
+    "silencio": 0.25,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Este lunes arbitra: recibe a los partidos y propondrá candidato.",
     "tono": "neutro",
-    "silencio": 0.35,
+    "silencio": 0.25,
     "pausa": 0.35,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Mándaselo a un monárquico y a un republicano.",
     "tono": "complicidad",
     "silencio": 0.25,
     "pausa": 0.25,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    },
    {
     "t": "Y que discutan… ‖{0.4} *un día* al año.",
     "tono": "ironia",
     "silencio": 0,
     "pausa": 0,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 1.06
    }
   ],
   "texto": "El Rey trabaja un día al año. Este año, ocho minutos y cuarenta y ocho segundos. Cobra doscientos noventa mil euros. Habló de la crisis de la vivienda… desde un palacio de tres mil habitaciones. ¿Y quién falla, con tanta bronca? La sociedad. O sea, todos. O sea, nadie. ¿Corrupción? Ni la palabra. ¿Violencia machista? Tampoco. ¿Lo más irónico? Defendió la democracia del setenta y ocho… alguien a quien nadie votó. PP y PSOE lo respaldaron. Los dos. Eso sí es un milagro de Navidad. Vale, he mentido. Toca defenderlo. Seis de las diez mejores democracias del mundo… son monarquías. Sus defensores dicen: quien no pide votos, no debe favores. Por eso no señaló a nadie. Este lunes arbitra: recibe a los partidos y propondrá candidato. Mándaselo a un monárquico y a un republicano. Y que discutan… un día al año."

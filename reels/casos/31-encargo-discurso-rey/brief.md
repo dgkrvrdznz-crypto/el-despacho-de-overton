@@ -14,14 +14,15 @@ Skills cargadas: ig-reel, ig-story, ab-testing.
 | Cobra 290.000 € | sarcasmo | cifra que sube, billetes que caen |
 | crisis de la vivienda… | incredulidad, silencio 0,5 | el techo se aleja de dos jóvenes |
 | palacio de tres mil habitaciones | incredulidad | fachada iluminada, contador a 3.418 |
-| ni siquiera vive | incredulidad | las ventanas se apagan, aparece La Zarzuela |
 | la sociedad, todos, nadie | ironía, silencio 0,45 | «Se busca»: doce caras, doce círculos, cartel vacío |
 | ¿Corrupción? ¿Violencia machista? | gravedad | buscador del discurso: 0 y 0, sin chistes |
 | democracia del 78… nadie votó (idea de Bitan, 26-12 14:13) | incredulidad, silencio 0,5 | el Rey en el atril y una urna con 0 votos; matiz del referéndum de 1978 |
 | milagro de Navidad | sarcasmo | PP y PSOE aplauden con gorro, estrella |
 | he mentido | sorpresa | sello MENTIRA sobre el gancho |
-| este lunes también trabaja | sorpresa | consultas en palacio, partido a partido |
-| la Constitución | contundencia | artículo 99.1 subrayado |
+| seis de las diez mejores democracias… son monarquías | sorpresa, silencio 0,45 | Democracy Index 2025: seis filas se encienden con corona |
+| quien no pide votos, no debe favores | contundencia (atribuido a sus defensores) | el Rey de árbitro entre dos equipos; se tachan «Votos» y «Favores» |
+| por eso no señaló a nadie | contundencia | art. 56: «arbitra y modera» |
+| este lunes arbitra | neutro | consultas en palacio, partido a partido |
 | monárquico y republicano | complicidad | los dos y un móvil en medio |
 | un día al año | ironía, silencio 0,4 | el mismo calendario, los dos discutiendo |
 
@@ -35,3 +36,7 @@ Ronda 2 (voz nueva con la frase de Bitan): subtítulo «70 y 8…» (arreglado e
 Medido: 46,3 s, -15,9 LUFS, pico -2,4 dBTP, sin negros ni congelados, 15 cortes de 2,9 s de media, 10 bloques de tono sin avisos. Un plano de 5,1 s (13,5 s, «Se busca») con cuatro cambios dentro.
 Nota: 88/100 (gancho 12, guion 14, rigor 11, visual 11, originalidad 8, montaje 8, widgets 7, locución 6, sonido 4, técnica 7). Entretenimiento 9, visual 9. Flojo: el gancho da 42 en hookscore y depende de que se entienda la exageración. La voz no la ha escuchado nadie: solo está medida y transcrita.
 Caduca: «Este lunes» deja de valer el 28-12.
+
+## Versión 2 (26-12, tarde): la defensa de la monarquía
+Bitan pidió añadir el otro lado para que no fuera descarado. El giro «he mentido» abre ahora un bloque de defensa de unos 13 s. Fuentes: Democracy Index 2025 (EIU, 7-04-2026: Noruega, Nueva Zelanda, Dinamarca, Suecia, Luxemburgo y Canadá entre las diez primeras; España, 22.ª) y el argumento de neutralidad de A. Huertas (El Español, 24-08-2026). El ranking muestra coincidencia, no causa: lo dice el pie. Salen «ni siquiera vive» y el plano del artículo 99 para no pasar de 50 s.
+Medido (v2): 49,7 s, -15,6 LUFS, pico -2,2 dBTP, sin negros ni congelados, 16 cortes de 2,9 s de media, centrado sin fallos, 0 avisos de expresión. Nota: 88/100 (misma rúbrica; gana equilibrio y rigor, pierde algo de ritmo por durar 3 s más).
