@@ -16,3 +16,11 @@ Equilibrio: falla quien falseó las cuentas, falla quien no las miró a tiempo y
 | Ocho días después… otro rescate | incredulidad, silencio | hojas que caen del 5 al 13; documento y sello |
 | Dos mil sesenta | sorpresa | quien nació en 2015 cumple 45 con el saco a cuestas |
 | ¿Qué haría con… sesenta euros? | ironía | vuelve el cajero (bucle) |
+
+Gancho (traducción fiel, hookscore): 53 OK. «Nadie te cuenta…» da 80, pero ya se usó en otros Reels.
+
+## Auditoría
+Ronda 1 (vídeo entero): el limbo se quedaba quieto cuatro segundos y la papeleta llegaba tarde, con media pantalla vacía. Rehechas: moneda de premio, barra que baja con el límite y papeleta que entra desde el principio.
+Ronda 2 (archivo final): sin fallos. 45,0 s, -15,5 LUFS, pico -2,3 dBFS, sin congelados ni negros, centrado correcto en reposo (se salen un instante un rótulo que entra y una hoja que cae).
+Voz: Gemini concierge-4, segunda toma, transcripción idéntica al guion y sin frases irónicas convertidas en pregunta. Claude no puede oírla.
+Nota: 88/100 (entretenimiento 9, visual 9, rigor 9, gancho 8, voz 9 según medidas).
