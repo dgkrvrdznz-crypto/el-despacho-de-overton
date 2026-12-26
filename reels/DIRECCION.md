@@ -67,3 +67,11 @@ node render.mjs <id> --centrado          # y luego hoja de fotogramas y render
 10. ¿La estructura y el tipo de chiste son distintos de los dos Reels anteriores?
 
 Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea la publicación automática.
+
+## 6. Lo que se ha medido de la voz (26-12-2026, tres audios reales del otro hilo; medición, no escucha)
+- Un audio con varios tonos funciona y mantiene la misma voz. `<chuckle>` y `<sigh>` no se leen como palabras.
+- Con tonos dura más: 38,9 s ya acelerado frente a unos 30. **Guion de 95 a 105 palabras**, no 118.
+- «gravedad» no frena sola: frase corta y silencio (o `ritmo` 0.95).
+- «indignacion» no suena más fuerte que «sorpresa»: `*énfasis*` y frases muy cortas.
+- La ironía con «levanta una ceja» sonaba a pregunta: corregida en TONOS. Comprobar en la transcripción que las frases irónicas no salen con «¿?».
+

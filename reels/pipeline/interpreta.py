@@ -19,13 +19,13 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 TONOS = {
     'neutro': '',
-    'ironia': 'Aquí irónico y seco, como quien levanta una ceja; deja caer la palabra clave.',
+    'ironia': 'Aquí irónico y seco, frase afirmativa que cae al final, sin subir la entonación; deja caer la palabra clave con desgana.',
     'sarcasmo': 'Aquí sarcástico, afilado, con falsa admiración, sin exagerar.',
     'indignacion': 'Aquí indignado: firme, con más energía y golpes secos en las palabras clave.',
     'incredulidad': 'Aquí incrédulo, con vergüenza ajena, como quien no puede creer lo que está contando.',
     'sorpresa': 'Aquí sorprendido, la entonación sube en la revelación.',
     'gravedad': 'Aquí serio y sobrio, más grave y más despacio.',
-    'expectacion': 'Aquí bajando la voz y frenando, para crear expectación.',
+    'expectacion': 'Aquí en voz baja y contenida, casi en confidencia, tono más grave.',
     'complicidad': 'Aquí cómplice y juguetón, con media sonrisa, como contándoselo a un amigo.',
     'contundencia': 'Aquí rotundo y tajante, frase cerrada hacia abajo.',
 }
