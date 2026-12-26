@@ -2,7 +2,7 @@
 
 Sustituye la música General MIDI (musica.py) por una base de «informativo moderno» sintetizada aquí mismo:
 pulso de bajo, pad de acordes desafinado y filtrado, reloj de hi-hat, y efectos en los puntos del guion
-(subida antes del giro, silencio de 0,35 s y golpe en el giro, cierre). Al ser 100 % propia no hay licencias
+(subida antes del giro, leve bajada sin parar y golpe en el giro, cierre). Al ser 100 % propia no hay licencias
 que revisar ni riesgo de reclamación de derechos en Instagram.
 
 caso.json → "banda": {"giro": "trampa", "golpes": ["noventa", "Trescientos"], "bpm": 100, "tono": "la"}
@@ -123,12 +123,13 @@ def main(cid):
                + filtro(rng.standard_normal(ng), 2500) * np.exp(-tg * 7) * 0.25)
     for g in golpes: pon(impacto, g - 0.02, 0.8)
     if giro:
-        # subida de ruido 2 s antes, silencio total 0,35 s y golpe fuerte al decir la palabra
+        # subida de ruido 2 s antes y golpe fuerte al decir la palabra
         nr = int(2.0 * SR)
         sub = filtro(rng.standard_normal(nr), 3000) * np.linspace(0, 1, nr) ** 2 * 0.12
         pon(sub, max(0, giro - 2.35))
-        a, b = int((giro - 0.35) * SR), int(giro * SR)
-        L[a:b] *= np.linspace(1, 0, b - a) ** 4; R[a:b] *= np.linspace(1, 0, b - a) ** 4
+        # la base baja un poco y vuelve, sin llegar a pararse (Bitan, 26-12: el corte total se notaba raro)
+        a, b, c = int(max(0, giro - 0.5) * SR), int(giro * SR), int(min(dur, giro + 0.25) * SR)
+        g = np.concatenate([np.linspace(1, 0.6, b - a), np.linspace(0.6, 1, c - b)]); L[a:c] *= g; R[a:c] *= g
         pon(impacto, giro, 1.2)
     # mezcla: suavizado de extremos, normaliza el pico a -3 dBFS (el render la baja con musica_vol)
     est = np.stack([L, R], 1)

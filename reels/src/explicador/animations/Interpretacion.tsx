@@ -12,15 +12,15 @@ export type DatosVoz = { tonos?: { tono: Tono; s: number; e: number }[]; enfasis
 // luz: oscurecido de los bordes · mus: volumen de la música · tiembla: px de sacudida en el golpe
 const R: Record<Tono, { golpe: number; empuje: number; luz: number; mus: number; tiembla: number }> = {
   neutro: { golpe: 0.02, empuje: 0, luz: 0, mus: 1, tiembla: 0 },
-  ironia: { golpe: 0.035, empuje: 0.03, luz: 0, mus: 0.7, tiembla: 0 },        // se acerca despacio, como quien mira de reojo
-  sarcasmo: { golpe: 0.045, empuje: 0.02, luz: 0, mus: 0.6, tiembla: 0 },
-  indignacion: { golpe: 0.045, empuje: 0.01, luz: 0.12, mus: 1.25, tiembla: 7 },
-  incredulidad: { golpe: 0.02, empuje: -0.04, luz: 0, mus: 0.55, tiembla: 0 }, // se aleja: «¿esto va en serio?»
-  sorpresa: { golpe: 0.05, empuje: 0, luz: 0, mus: 1.15, tiembla: 0 },
-  gravedad: { golpe: 0.012, empuje: 0.015, luz: 0.3, mus: 0.5, tiembla: 0 },
-  expectacion: { golpe: 0.04, empuje: 0.035, luz: 0.24, mus: 0.45, tiembla: 0 },
-  complicidad: { golpe: 0.02, empuje: 0, luz: 0, mus: 0.9, tiembla: 0 },
-  contundencia: { golpe: 0.04, empuje: 0, luz: 0, mus: 1.15, tiembla: 3 },
+  ironia: { golpe: 0.035, empuje: 0.03, luz: 0, mus: 0.9, tiembla: 0 },        // se acerca despacio, como quien mira de reojo
+  sarcasmo: { golpe: 0.045, empuje: 0.02, luz: 0, mus: 0.88, tiembla: 0 },
+  indignacion: { golpe: 0.045, empuje: 0.01, luz: 0.12, mus: 1.1, tiembla: 7 },
+  incredulidad: { golpe: 0.02, empuje: -0.04, luz: 0, mus: 0.88, tiembla: 0 }, // se aleja: «¿esto va en serio?»
+  sorpresa: { golpe: 0.05, empuje: 0, luz: 0, mus: 1.08, tiembla: 0 },
+  gravedad: { golpe: 0.012, empuje: 0.015, luz: 0.3, mus: 0.8, tiembla: 0 },
+  expectacion: { golpe: 0.04, empuje: 0.035, luz: 0.24, mus: 0.8, tiembla: 0 },
+  complicidad: { golpe: 0.02, empuje: 0, luz: 0, mus: 0.95, tiembla: 0 },
+  contundencia: { golpe: 0.04, empuje: 0, luz: 0, mus: 1.08, tiembla: 3 },
 };
 const lim = (x: number) => Math.min(1, Math.max(0, x));
 const suave = (x: number) => { const k = lim(x); return k * k * (3 - 2 * k); };
@@ -32,7 +32,7 @@ export const estado = (d: DatosVoz, t: number) => {
     const fin = T[i + 1]?.s ?? x.e + 0.3; // el tono dura hasta que empieza el siguiente: incluye su silencio
     const peso = suave((t - x.s + 0.1) / 0.25) * (1 - suave((t - fin + 0.1) / 0.25)); if (!peso) return;
     const r = R[x.tono] || R.neutro; const av = lim((t - x.s) / Math.max(0.4, fin - x.s));
-    zoom += peso * (r.empuje >= 0 ? r.empuje * av : -r.empuje * (1 - av)); luz += peso * r.luz; mus += peso * (r.mus - 1);
+    zoom += peso * (r.empuje >= 0 ? r.empuje * av : -r.empuje * (1 - av)); luz += peso * r.luz;
   });
   (d.enfasis || []).forEach((s) => {
     const dt = t - s; if (dt < -0.05 || dt > 0.6) return;
@@ -40,10 +40,12 @@ export const estado = (d: DatosVoz, t: number) => {
     const e = dt < 0.06 ? suave((dt + 0.05) / 0.11) : Math.exp(-(dt - 0.06) * 7);
     zoom += r.golpe * e; tx += r.tiembla * e * Math.sin(dt * 75);
   });
-  (d.silencios || []).forEach(({ s, e }) => { // en el silencio la música casi desaparece: que se oiga el hueco
-    if (e - s < 0.25) return; const p = suave((t - s + 0.08) / 0.1) * (1 - suave((t - e + 0.02) / 0.06)); mus *= 1 - 0.88 * p;
-  });
-  return { zoom: 1 + Math.min(0.08, zoom), luz: Math.min(0.35, luz), mus: Math.max(0.05, mus), tx };
+  // La música NO se corta en los silencios (Bitan, 26-12: «la música se para y las pausas son rarillas»): sostiene la pausa.
+  // Sigue el tono de cada frase, pero con poca diferencia y transiciones de un segundo, para que no se note el escalón.
+  let sm = 0, sp = 0;
+  for (let k = -5; k <= 5; k++) { const u = t + k * 0.1; const x = T.find((y, i) => u >= y.s - 0.1 && u < (T[i + 1]?.s ?? y.e + 0.3) - 0.1); const w = 1 - Math.abs(k) / 6; sm += w * (R[x?.tono || 'neutro'] || R.neutro).mus; sp += w; }
+  mus = sm / sp;
+  return { zoom: 1 + Math.min(0.08, zoom), luz: Math.min(0.35, luz), mus, tx };
 };
 
 export const Respuesta: React.FC<{ d: DatosVoz; children: React.ReactNode }> = ({ d, children }) => {

@@ -5,7 +5,7 @@ En caso.json, voz.frases[]:
   - tono     uno de TONOS (abajo). Gemini recibe cada bloque de frases con su propio estilo, todo en UNA llamada (un audio del cupo).
   - *palabra* énfasis: Gemini la recibe en mayúsculas; en pantalla no cambia, pero la cámara da un golpe corto.
   - ‖{0.5}   silencio exacto de 0,5 s en ese punto (‖ sin número es una coma: respiración corta).
-  - silencio  silencio exacto (s) DESPUÉS de la frase.  - ritmo  0.85 (más lento) a 1.1 (más rápido).
+  - silencio  silencio (s) DESPUÉS de la frase. Se limita el total que se oye: 0,5 s en las 3 más largas y 0,3 s en el resto (ver respira()).  - ritmo  0.85 (más lento) a 1.1 (más rápido).
   - <sigh>, <chuckle>, <gasp>, <pff>, <tsk>…  vocalizaciones reales de Gemini (siempre en inglés, con cuentagotas).
 Los silencios y el ritmo se aplican DESPUÉS de generar la voz, así que se retocan sin gastar cupo:
   python3 pipeline/interpreta.py <id>      → vuelve a montar public/<id>/ desde voz-base.wav y palabras-base.json
@@ -77,9 +77,17 @@ def plan(frases):
     return tonos, enf, cortes, ritmos, k
 
 
-def monta(frases, wav, datos, salida):
+def respira(cortes, n, fuertes=3):
+    """Pausas naturales (Bitan, 26-12: «las pausas son rarillas»). Lo que se oye es la pausa pedida MÁS la que ya trae la voz,
+    así que se limita el total: las tres más largas del guion, 0,5 s; el resto, 0,3 s. "pausas": "exactas" en voz lo anula."""
+    top = sorted((k for k in cortes if 0 < k < n), key=lambda k: (-cortes[k], k))[:fuertes]
+    return {k: 0.5 if k in top else 0.3 for k in cortes}
+
+
+def monta(frases, wav, datos, salida, exactas=False):
     """Aplica silencios y ritmo al audio y mueve los tiempos. Devuelve el diccionario de palabras.json."""
     tonos, enf, cortes, ritmos, n = plan(frases); ps = [dict(p) for p in datos['palabras']]
+    tope = {} if exactas else respira(cortes, n)
     if n != len(ps): sys.exit(f'El guion tiene {n} palabras y la voz {len(ps)}: la voz es de otra versión del guion.')
     with wave.open(str(wav)) as w:
         par = w.getparams(); x = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, par.nchannels)
@@ -91,13 +99,23 @@ def monta(frases, wav, datos, salida):
         if b - a < 2 * v: a, b = a - v, b + v
         a, b = max(0, a), min(len(x), b); e = np.convolve(m[a:b], np.ones(v) / v, 'valid')
         return a + int(e.argmin()) + v // 2
+    umbral = 0.04 * np.percentile(m, 95); mv = np.convolve(m, np.ones(int(0.01 * sr)) / int(0.01 * sr), 'same')
+    def hueco(c):  # silencio que ya trae la voz alrededor del corte (en muestras)
+        a = b = min(c, len(mv) - 1)
+        while a > 0 and mv[a - 1] < umbral: a -= 1
+        while b < len(mv) - 1 and mv[b + 1] < umbral: b += 1
+        return a, b
     puntos = sorted({0, len(ps), *cortes, *(i for r, i, _ in ritmos if i), *(f for r, _, f in ritmos)})
     # solo se corta donde cambia algo
     rit = lambda k: next((r for r, i, f in ritmos if i <= k < f), 1)
     puntos = [k for k in puntos if k in (0, len(ps)) or k in cortes or rit(k) != rit(k - 1)]
     out, sil, t = [], [], 0.0; ultimo = 0; f10 = int(0.008 * sr)
     for a, b in zip(puntos, puntos[1:]):
-        fin = max(ultimo, corte(b)); s = x[ultimo:fin].astype(np.float32); r = rit(a)
+        fin = max(ultimo, corte(b)); sigue = fin; pausa = cortes.get(b, 0)
+        if b in tope and 0 < b < len(ps):
+            h0, h1 = hueco(fin); q = (h1 - h0) / sr; pausa = min(pausa, max(0, tope[b] - q))
+            if q > tope[b]: quita = int((q - tope[b]) * sr / 2); mitad = (h0 + h1) // 2; fin, sigue = max(ultimo, mitad - quita), mitad + quita
+        s = x[ultimo:fin].astype(np.float32); r = rit(a)
         if r != 1 and len(s):
             with tempfile.TemporaryDirectory() as d:
                 e0, s0 = f'{d}/a.wav', f'{d}/b.wav'
@@ -109,9 +127,9 @@ def monta(frases, wav, datos, salida):
         if len(s2) > 2 * f10: g = np.linspace(0, 1, f10)[:, None]; s2[:f10] *= g; s2[-f10:] *= g[::-1]
         ini = ultimo / sr
         for p in ps[a:b]: p['s'] = round(t + max(0, p['s'] - ini) * esc, 3); p['e'] = round(t + max(0, p['e'] - ini) * esc, 3)
-        out.append(s2); t += len(s2) / sr; ultimo = fin
-        if cortes.get(b):
-            h = int(cortes[b] * sr); out.append(np.zeros((h, par.nchannels), np.float32)); sil.append({'s': round(t, 3), 'e': round(t + h / sr, 3)}); t += h / sr
+        out.append(s2); t += len(s2) / sr; ultimo = sigue
+        if pausa > 0.02:
+            h = int(pausa * sr); out.append(np.zeros((h, par.nchannels), np.float32)); sil.append({'s': round(t, 3), 'e': round(t + h / sr, 3)}); t += h / sr
     y = np.concatenate(out).clip(-32768, 32767).astype('<i2')
     with wave.open(str(salida), 'wb') as w: w.setparams(par); w.writeframes(y.tobytes())
     return {**{k: v for k, v in datos.items() if k != 'subs'}, 'duracion': round(len(y) / sr, 3), 'palabras': ps,
@@ -124,6 +142,6 @@ if __name__ == '__main__':
     caso = json.loads((RAIZ / 'casos' / cid / 'caso.json').read_text()); ori = RAIZ / 'voces/casos/voz-concierge-4' / cid
     if (ori / 'voz-base.wav').exists():
         for f in ('voz-base.wav', 'palabras-base.json', 'informe-voz.txt'): shutil.copy(ori / f, pub / f)
-    d = monta(caso['voz']['frases'], pub / 'voz-base.wav', json.loads((pub / 'palabras-base.json').read_text()), pub / 'voz.wav')
+    d = monta(caso['voz']['frases'], pub / 'voz-base.wav', json.loads((pub / 'palabras-base.json').read_text()), pub / 'voz.wav', caso['voz'].get('pausas') == 'exactas')
     (pub / 'palabras.json').write_text(json.dumps(d, ensure_ascii=False, indent=1))
     print(f"{d['duracion']} s · silencios {len(d['silencios'])} · énfasis {len(d['enfasis'])} · tonos: {' → '.join(x['tono'] for x in d['tonos'])}\nAhora: banda.py, subtitulos.py y expresion.py")

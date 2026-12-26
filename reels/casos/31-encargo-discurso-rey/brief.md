@@ -40,3 +40,5 @@ Caduca: «Este lunes» deja de valer el 28-12.
 ## Versión 2 (26-12, tarde): la defensa de la monarquía
 Bitan pidió añadir el otro lado para que no fuera descarado. El giro «he mentido» abre ahora un bloque de defensa de unos 13 s. Fuentes: Democracy Index 2025 (EIU, 7-04-2026: Noruega, Nueva Zelanda, Dinamarca, Suecia, Luxemburgo y Canadá entre las diez primeras; España, 22.ª) y el argumento de neutralidad de A. Huertas (El Español, 24-08-2026). El ranking muestra coincidencia, no causa: lo dice el pie. Salen «ni siquiera vive» y el plano del artículo 99 para no pasar de 50 s.
 Medido (v2): 49,7 s, -15,6 LUFS, pico -2,2 dBTP, sin negros ni congelados, 16 cortes de 2,9 s de media, centrado sin fallos, 0 avisos de expresión. Nota: 88/100 (misma rúbrica; gana equilibrio y rigor, pierde algo de ritmo por durar 3 s más).
+
+Sonido corregido (26-12, 19:30, aviso de Bitan sobre otro Reel): la música caía hasta unos 25 dB en las pausas; ahora se mantiene (DIRECCION.md §7). Imagen y voz idénticas a las aprobadas. -15,8 LUFS, pico -2,2 dBTP. `render.mjs <id> --sonido` saca solo la mezcla.
