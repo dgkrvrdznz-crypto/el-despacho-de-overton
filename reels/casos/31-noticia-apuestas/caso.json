@@ -1,0 +1,558 @@
+{
+ "id": "31-noticia-apuestas",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "gancho_pantalla": "Medicamento: hagan sus apuestas",
+ "ficha": {
+  "fuentes": [
+   "Ministerio de Derechos Sociales, Consumo y Agenda 2030, 26-05-2026",
+   "ESMA, 3-07-2026",
+   "Becker's Hospital Review, 21-12-2026",
+   "NPR, 7-08-2026",
+   "Yahoo Finance/Moneywise, 17-08-2026 (cita de Califf al NYT)"
+  ],
+  "afirmaciones": [
+   [
+    "Se apuesta sobre la aprobación de fármacos contra el cáncer",
+    "NPR 7-08-2026 (Kalshi: cáncer de mama; Polymarket: daraxonrasib)",
+    "confirmada (prensa)",
+    "la apuesta es sobre la aprobación, no sobre si cura"
+   ],
+   [
+    "Más de 250 en dos años",
+    "Becker's 21-12-2026, citando estudio vía NYT",
+    "confirmada (prensa)",
+    "atribuir en pantalla"
+   ],
+   [
+    "Desde julio, una acepta apuestas sobre ensayos",
+    "Kalshi, piloto del 16-07-2026, 13 contratos",
+    "confirmada",
+    "límites en pantalla y pie"
+   ],
+   [
+    "Defensa de la empresa",
+    "Becker's: útil para investigación; personal y pacientes excluidos",
+    "confirmada",
+    "dar su versión"
+   ],
+   [
+    "Violación de la conducta científica",
+    "Robert Califf al NYT (28-07-2026): «a breach of scientific conduct»",
+    "confirmada",
+    "traducción fiel, atribuida"
+   ],
+   [
+    "España ordenó bloquear las dos webs en mayo, por no tener licencia",
+    "dsca.gob.es, nota del 26-05-2026; BOE",
+    "confirmada (oficial)",
+    "medida cautelar; no afirmar que siga igual"
+   ],
+   [
+    "Depende de la pregunta",
+    "ESMA, 3-07-2026: «depends on the question»",
+    "confirmada (oficial)",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Cercano, irónico, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Medicamento contra el cáncer. ¿Lo aprobarán? ‖{0.45} *Hagan sus apuestas*.",
+    "tono": "expectacion",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "No es un chiste. Se puede apostar, como en el partido del domingo.",
+    "tono": "incredulidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos webs. Más de *doscientas cincuenta* apuestas sobre fármacos, en dos años.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y desde julio, una acepta apuestas sobre ensayos… ‖{0.45} con *pacientes*.",
+    "tono": "gravedad",
+    "silencio": 0.5,
+    "pausa": 0.5,
+    "vel": 1.12,
+    "ritmo": 0.96
+   },
+   {
+    "t": "La empresa dice que da información útil. Y que nadie del ensayo puede jugar.",
+    "tono": "complicidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 1.04
+   },
+   {
+    "t": "Un exdirector de la agencia del medicamento de Estados Unidos lo llama… ‖{0.35} *violación de la conducta científica*.",
+    "tono": "indignacion",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12,
+    "ritmo": 1.05
+   },
+   {
+    "t": "En mayo, España ordenó *bloquear* las dos webs.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Por los pacientes? ‖{0.4} No. Por no tener… *licencia*.",
+    "tono": "sarcasmo",
+    "silencio": 0.45,
+    "pausa": 0.45,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Y Europa? Dice que depende… ‖{0.45} de la *pregunta*.",
+    "tono": "ironia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien apuesta por todo.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Y pregúntale si aquí… ‖{0.4} también *haría su apuesta*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Medicamento contra el cáncer. ¿Lo aprobarán? Hagan sus apuestas. No es un chiste. Se puede apostar, como en el partido del domingo. Dos webs. Más de doscientas cincuenta apuestas sobre fármacos, en dos años. Y desde julio, una acepta apuestas sobre ensayos… con pacientes. La empresa dice que da información útil. Y que nadie del ensayo puede jugar. Un exdirector de la agencia del medicamento de Estados Unidos lo llama… violación de la conducta científica. En mayo, España ordenó bloquear las dos webs. ¿Por los pacientes? No. Por no tener… licencia. ¿Y Europa? Dice que depende… de la pregunta. Mándaselo a quien apuesta por todo. Y pregúntale si aquí… también haría su apuesta."
+ },
+ "resaltar": [
+  "Hagan sus apuestas",
+  "No es un chiste",
+  "doscientas cincuenta",
+  "con pacientes",
+  "nadie del ensayo",
+  "violación de la conducta científica",
+  "bloquear",
+  "licencia",
+  "depende",
+  "de la pregunta",
+  "haría su apuesta"
+ ],
+ "banda": {
+  "giro": "Y desde julio",
+  "golpes": [
+   "doscientas",
+   "violación",
+   "bloquear"
+  ],
+  "bpm": 108,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Medicamento",
+   "tipo": "ref_ruleta",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "pregunta": "Lo aprobarán",
+    "apuestas": "Hagan"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.45
+    },
+    {
+     "en": "apuestas",
+     "s": "piezas",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "ojo",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "No es",
+   "tipo": "ref_gol",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "chute": "apostar",
+    "gol": "partido"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "chute",
+     "s": "silbato",
+     "v": 0.4
+    },
+    {
+     "en": "gol",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Dos webs",
+   "tipo": "ref_estanteria",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "cifra": "doscientas",
+    "anos": "en dos años"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "cifra",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "doc",
+     "ojo",
+     "reloj"
+    ]
+   }
+  },
+  {
+   "en": "Y desde julio",
+   "tipo": "ref_ensayo",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "ensayos": "ensayos",
+    "pacientes": "con pacientes"
+   },
+   "sonidos": [],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "reloj",
+     "doc"
+    ]
+   }
+  },
+  {
+   "en": "La empresa",
+   "tipo": "ref_normas",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "util": "información",
+    "nadie": "nadie",
+    "jugar": "jugar"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "util",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "jugar",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Un exdirector",
+   "tipo": "ref_matraz",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "llama": "lo llama",
+    "violacion": "violación",
+    "conducta": "conducta"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "violacion",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "ojo",
+     "doc",
+     "balanza"
+    ]
+   }
+  },
+  {
+   "en": "En mayo",
+   "tipo": "ref_bloqueadas",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "bloquear": "bloquear",
+    "webs": "las dos webs"
+   },
+   "sonidos": [
+    {
+     "en": "bloquear",
+     "s": "golpe",
+     "v": 0.6
+    },
+    {
+     "en": "webs",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "candado",
+     "escudo"
+    ]
+   }
+  },
+  {
+   "en": "Por los pacientes",
+   "tipo": "ref_licencia",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "no": "No Por",
+    "licencia": "licencia"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "corte",
+     "v": 0.45
+    },
+    {
+     "en": "licencia",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y Europa",
+   "tipo": "ref_pregunta",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "depende": "depende",
+    "pregunta": "de la pregunta"
+   },
+   "sonidos": [
+    {
+     "en": "depende",
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "pregunta",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "balanza",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien",
+    "perfil": "por todo"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "La Ley de Servicios Digitales",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Y pregúntale",
+   "tipo": "ref_ruleta",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "pregunta": "si aquí",
+    "apuestas": "haría su"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "apuestas",
+     "s": "piezas",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "ojo",
+     "globo"
+    ]
+   },
+   "props": {
+    "final": true
+   }
+  },
+  {
+   "en": "haría su",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.5
+  }
+ ],
+ "pie": "Medicamento contra el cáncer. ¿Lo aprobarán? Hagan sus apuestas. Existe: en webs como Kalshi y Polymarket se compra un «sí» o un «no» sobre si la agencia del medicamento de Estados Unidos (FDA) dará el visto bueno a un tratamiento.\n\nLo que hay detrás:\n\n· Un estudio académico contó más de 250 mercados sobre fármacos en dos años, con 1,8 millones de dólares negociados según una de sus medidas (lo recogió The New York Times).\n· Desde el 16 de julio, Kalshi prueba apuestas ligadas a ensayos clínicos. Defiende que son útiles para la investigación y pone límites: solo ensayos avanzados y con todos los pacientes ya inscritos, y sin apuestas del personal, los reguladores ni los propios pacientes. Polymarket dice que no admite apuestas sobre resultados de estudios, pero sí sobre aprobaciones.\n· Robert Califf, que dirigió la FDA, lo llama «una violación de la conducta científica».\n· España ordenó el 26 de mayo bloquear las dos webs, como medida cautelar, por operar sin licencia de juego.\n· El supervisor europeo de los mercados (ESMA) recordó el 3 de julio que depende de la pregunta: si el contrato es un producto financiero, se aplican las prohibiciones de vender opciones binarias a particulares; si no, puede ser una apuesta sujeta a la ley de cada país.\n· En Estados Unidos, legisladores de los dos partidos presentaron el 16 de diciembre un proyecto para prohibir estas apuestas.\n\n¿Información útil o negocio con la enfermedad? Te leo.\n\nMándaselo a quien apuesta por todo. Y pregúntale si aquí también haría su apuesta.\n\nFuentes: Ministerio de Derechos Sociales, Consumo y Agenda 2030 (26-05-2026), ESMA (03-07-2026), Becker's Hospital Review, NPR y The New York Times. Noticia vía Euractiv.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #España #Salud #Apuestas #Derecho"
+}
