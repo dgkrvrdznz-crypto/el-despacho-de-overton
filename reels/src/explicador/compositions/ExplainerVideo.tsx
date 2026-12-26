@@ -26,6 +26,7 @@ import { RefEstreno, RefDesplegable, RefBloque, RefBolas, RefEtiqueta, RefCinta,
 import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, RefCupula, RefLupa } from '../scenes/RefChorizo';
 import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta as RefMultaCero, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
 import { RefTaximetro, RefCunado, RefLucecita, RefGrabadas, RefAlegato, RefPlano, RefRecurso, RefSonrie } from '../scenes/RefGafas';
+import { RefCajero, RefCola, RefLimbo, RefDentro, RefRescates, RefParo, RefUrnaGriega, RefOchoDias, RefSesentaAnos } from '../scenes/RefGrecia';
 import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
 import { norm } from '../../util';
@@ -47,6 +48,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_estreno: RefEstreno, ref_desplegable: RefDesplegable, ref_bloque: RefBloque, ref_bolas: RefBolas, ref_etiqueta: RefEtiqueta, ref_cinta: RefCinta, ref_parlamentos: RefParlamentos, ref_irlanda: RefIrlanda,
   ref_firma: RefFirma, ref_escaparate: RefEscaparate, ref_carguero: RefCarguero, ref_dni: RefDni, ref_espejo: RefEspejo, ref_apellido: RefApellido, ref_cupula: RefCupula, ref_lupa: RefLupa,
   ref_taximetro: RefTaximetro, ref_cunado: RefCunado, ref_lucecita: RefLucecita, ref_grabadas: RefGrabadas, ref_alegato: RefAlegato, ref_plano: RefPlano, ref_recurso: RefRecurso, ref_sonrie: RefSonrie,
+  ref_cajero: RefCajero, ref_cola: RefCola, ref_limbo: RefLimbo, ref_dentro: RefDentro, ref_rescates: RefRescates, ref_paro: RefParo, ref_urnagriega: RefUrnaGriega, ref_ochodias: RefOchoDias, ref_sesentaanos: RefSesentaAnos,
   ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMultaCero, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
 };
 const FINAL = new Set(['outro', 'ref_cierre']);

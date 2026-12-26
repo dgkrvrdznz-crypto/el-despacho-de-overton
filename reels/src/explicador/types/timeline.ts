@@ -11,6 +11,7 @@ export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | '
   | 'ref_estreno' | 'ref_desplegable' | 'ref_bloque' | 'ref_bolas' | 'ref_etiqueta' | 'ref_cinta' | 'ref_parlamentos' | 'ref_irlanda'
   | 'ref_firma' | 'ref_escaparate' | 'ref_carguero' | 'ref_dni' | 'ref_espejo' | 'ref_apellido' | 'ref_cupula' | 'ref_lupa'
   | 'ref_taximetro' | 'ref_cunado' | 'ref_lucecita' | 'ref_grabadas' | 'ref_alegato' | 'ref_plano' | 'ref_recurso' | 'ref_sonrie'
+  | 'ref_cajero' | 'ref_cola' | 'ref_limbo' | 'ref_dentro' | 'ref_rescates' | 'ref_paro' | 'ref_urnagriega' | 'ref_ochodias' | 'ref_sesentaanos'
   | 'ref_dedos' | 'ref_votacion' | 'ref_rebote' | 'ref_ceros' | 'ref_multaley' | 'ref_sillas' | 'ref_supremo' | 'ref_milpuntos' | 'ref_botones';
 export type Transicion = 'corte' | 'barrido' | 'zoom';
 

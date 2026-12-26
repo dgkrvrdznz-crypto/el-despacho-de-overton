@@ -98,7 +98,7 @@
     "vel": 1.12
    },
    {
-    "t": "Eran *más de tres*. Y Bruselas se enteró… ‖{0.5} cuando ya estaba *dentro*.",
+    "t": "Eran *más de tres*. Y Bruselas lo descubrió… ‖{0.5} cuando ya estaba *dentro*.",
     "tono": "sarcasmo",
     "silencio": 0.45,
     "pausa": 0.45,
@@ -119,7 +119,7 @@
     "vel": 1.12
    },
    {
-    "t": "El paro pasó del veintisiete por ciento.",
+    "t": "Y el paro superó el veintisiete por ciento.",
     "tono": "gravedad",
     "silencio": 0.5,
     "pausa": 0.5,
@@ -169,7 +169,7 @@
     "vel": 1.12
    }
   ],
-  "texto": "Sesenta euros al día. Lo máximo que te deja sacar… tu propio banco. Grecia, dos mil quince. Para entrar en el euro, el déficit no podía pasar del tres. Grecia declaró menos de dos. Eran más de tres. Y Bruselas se enteró… cuando ya estaba dentro. Llegaron dos rescates. De cada cien euros, menos de cinco llegaron al presupuesto griego. El resto, a acreedores y bancos. El paro pasó del veintisiete por ciento. Entonces preguntaron al pueblo: ¿aceptáis las condiciones? No. Con el sesenta y uno por ciento. Ocho días después, su Gobierno aceptó… otro rescate. Y en dos mil sesenta, seguirán pagando. Mándaselo a quien crea que el euro es solo una moneda. Y pregúntale qué haría con… sesenta euros."
+  "texto": "Sesenta euros al día. Lo máximo que te deja sacar… tu propio banco. Grecia, dos mil quince. Para entrar en el euro, el déficit no podía pasar del tres. Grecia declaró menos de dos. Eran más de tres. Y Bruselas lo descubrió… cuando ya estaba dentro. Llegaron dos rescates. De cada cien euros, menos de cinco llegaron al presupuesto griego. El resto, a acreedores y bancos. Y el paro superó el veintisiete por ciento. Entonces preguntaron al pueblo: ¿aceptáis las condiciones? No. Con el sesenta y uno por ciento. Ocho días después, su Gobierno aceptó… otro rescate. Y en dos mil sesenta, seguirán pagando. Mándaselo a quien crea que el euro es solo una moneda. Y pregúntale qué haría con… sesenta euros."
  },
  "resaltar": [
   "Sesenta euros",
@@ -189,7 +189,7 @@
   "sesenta euros"
  ],
  "banda": {
-  "giro": "El paro",
+  "giro": "Y el paro",
   "golpes": [
    "más de tres",
    "acreedores",
@@ -321,7 +321,7 @@
    "fondo": "navy",
    "trans": "corte",
    "beats": {
-    "entero": "enteró",
+    "entero": "descubrió",
     "dentro": "dentro"
    },
    "sonidos": [
@@ -344,7 +344,7 @@
   },
   {
    "en": "Llegaron dos",
-   "tipo": "ref_reparto",
+   "tipo": "ref_rescates",
    "preset": "postal_dossier",
    "fondo": "cream",
    "trans": "corte",
@@ -386,7 +386,7 @@
    }
   },
   {
-   "en": "El paro",
+   "en": "Y el paro",
    "tipo": "ref_paro",
    "preset": "geo_metrics",
    "fondo": "slate",
