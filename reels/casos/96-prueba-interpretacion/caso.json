@@ -1,0 +1,418 @@
+{
+ "id": "96-prueba-interpretacion",
+ "formato": "explicador",
+ "tipo": "serie",
+ "serie": "Fracasos de la UE · 1 de 5",
+ "estetica": "explicador",
+ "_nota": "Prueba de interpretación de la voz (26-12). No se publica.",
+ "gancho_pantalla": "Fracasos de la UE · 1",
+ "ficha": {
+  "fuentes": [
+   "Comisión Europea, 31-08-2018 (consulta)",
+   "Tribunal de Cuentas Europeo, Informe Especial 14/2019, apartados 15, 55, 81, 88 y 89",
+   "Parlamento Europeo, 26-03-2019, P8_TA(2019)0225",
+   "Consejo de la UE, documento 10045/26, 03-06-2026",
+   "Consejo de la UE, página «Seasonal time changes» (20-08-2026)",
+   "Comunicación de la Comisión, DOUE C/2026/1660, 18-03-2026"
+  ],
+  "afirmaciones": [
+   [
+    "El Parlamento votó el 26-03-2019 suprimir el cambio, con el último en 2021",
+    "P8_TA(2019)0225",
+    "confirmada",
+    "«Europa votó» se precisa en la escena del Parlamento"
+   ],
+   [
+    "4,6 millones de respuestas, 84 % a favor",
+    "Comisión 31-08-2018; TCE 14/2019, apdos. 15 y 88",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El 70 % de las respuestas llegó de Alemania",
+    "TCE 14/2019, apdos. 55 y 89",
+    "confirmada",
+    "«siete de cada diez»"
+   ],
+   [
+    "La Comisión propuso la supresión el 12-09-2018",
+    "Documento 10045/26",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "El Consejo no ha fijado posición",
+    "Página del Consejo, 20-08-2026",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Estudio lanzado en febrero de 2026, con final previsto a finales de 2026",
+    "Documento 10045/26",
+    "confirmada",
+    "comprobar el mismo día que no se haya publicado"
+   ],
+   [
+    "Calendario de cambios 2027-2031 publicado en el DOUE el 18-03-2026",
+    "DOUE, C/2026/1660, 18-03-2026",
+    "confirmada",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Irónico, seguro, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Europa votó acabar con el cambio de hora en dos mil diecinueve.",
+    "tono": "neutro"
+   },
+   {
+    "t": "Tu reloj ‖{0.35} *ni se enteró*.",
+    "tono": "ironia",
+    "silencio": 0.35
+   },
+   {
+    "t": "Todo empezó con una consulta de la Comisión: ‖ cuatro coma seis *millones* de respuestas.",
+    "tono": "neutro"
+   },
+   {
+    "t": "El ochenta y cuatro por ciento dijo *basta*.",
+    "tono": "contundencia",
+    "silencio": 0.2
+   },
+   {
+    "t": "Pero ojo: siete de cada diez venían de un solo país. ‖{0.6} *Alemania*.",
+    "tono": "expectacion",
+    "ritmo": 0.94,
+    "silencio": 0.3
+   },
+   {
+    "t": "Aun así, Bruselas propuso el final.",
+    "tono": "neutro"
+   },
+   {
+    "t": "Y el Parlamento Europeo le puso fecha: ‖ dos mil *veintiuno*.",
+    "tono": "neutro"
+   },
+   {
+    "t": "Solo faltaban los gobiernos.",
+    "tono": "expectacion",
+    "silencio": 0.5
+   },
+   {
+    "t": "¿Verano para siempre? ¿O invierno para siempre?",
+    "tono": "complicidad"
+   },
+   {
+    "t": "Nunca se pusieron de acuerdo.",
+    "tono": "incredulidad",
+    "silencio": 0.3
+   },
+   {
+    "t": "Siete años después, todavía lo están *estudiando*.",
+    "tono": "sarcasmo",
+    "silencio": 0.3
+   },
+   {
+    "t": "Y el calendario oficial de cambios ya llega hasta dos mil treinta y uno.",
+    "tono": "incredulidad"
+   },
+   {
+    "t": "Mándaselo a quien llega tarde dos veces al año.",
+    "tono": "complicidad"
+   },
+   {
+    "t": "Porque Europa votó. ‖{0.45} <chuckle> Y tu reloj *ni se enteró*.",
+    "tono": "ironia"
+   }
+  ],
+  "texto": "Europa votó acabar con el cambio de hora en dos mil diecinueve. Tu reloj ni se enteró. Todo empezó con una consulta de la Comisión: cuatro coma seis millones de respuestas. El ochenta y cuatro por ciento dijo basta. Pero ojo: siete de cada diez venían de un solo país. Alemania. Aun así, Bruselas propuso el final. Y el Parlamento Europeo le puso fecha: dos mil veintiuno. Solo faltaban los gobiernos. ¿Verano para siempre? ¿O invierno para siempre? Nunca se pusieron de acuerdo. Siete años después, todavía lo están estudiando. Y el calendario oficial de cambios ya llega hasta dos mil treinta y uno. Mándaselo a quien llega tarde dos veces al año. Porque Europa votó. Y tu reloj ni se enteró."
+ },
+ "resaltar": [
+  "acabar",
+  "ni se enteró",
+  "basta",
+  "un solo país",
+  "Alemania",
+  "dos mil veintiuno",
+  "los gobiernos",
+  "Verano para siempre",
+  "invierno para siempre",
+  "Nunca",
+  "estudiando",
+  "dos mil treinta y uno",
+  "Mándaselo"
+ ],
+ "banda": {
+  "giro": "Solo faltaban",
+  "golpes": [
+   "Pero ojo",
+   "Nunca se"
+  ],
+  "bpm": 112,
+  "tono": "sol",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Europa votó",
+   "tipo": "ref_votohora",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "reloj": "Tu reloj"
+   },
+   "sonidos": [
+    {
+     "en": 0.05,
+     "s": "golpes",
+     "v": 0.35
+    },
+    {
+     "en": "reloj",
+     "s": "silbato",
+     "v": 0.25
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj"
+    ],
+    "notas": [
+     "2019"
+    ]
+   }
+  },
+  {
+   "en": "Todo empezó",
+   "tipo": "ref_consulta",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "millones": "cuatro coma",
+    "basta": "dijo basta"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "millones",
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "basta",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero ojo",
+   "tipo": "ref_origen",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "alemania": "Alemania"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "alemania",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "iconos": [
+     "globo",
+     "lupa",
+     "ojo",
+     "doc"
+    ],
+    "notas": [
+     "70 %",
+     "2018",
+     "4 jul - 16 ago"
+    ]
+   }
+  },
+  {
+   "en": "Aun así",
+   "tipo": "ref_fecha",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "ep": "Parlamento",
+    "fecha": "dos mil veintiuno"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "ep",
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "fecha",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "iconos": [
+     "reloj",
+     "doc",
+     "balanza"
+    ],
+    "notas": [
+     "2021"
+    ],
+    "datos": [
+     "26·03·2019"
+    ]
+   }
+  },
+  {
+   "en": "Solo faltaban",
+   "tipo": "ref_sogatira",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "verano": "Verano para",
+    "invierno": "invierno para",
+    "nunca": "Nunca se"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "verano",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "invierno",
+     "s": "golpe",
+     "v": 0.35
+    },
+    {
+     "en": "nunca",
+     "s": "triste",
+     "v": 0.4
+    }
+   ]
+  },
+  {
+   "en": "Siete años",
+   "tipo": "ref_estudio",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "calendario": "Y el calendario",
+    "fin": "dos mil treinta"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.45
+    },
+    {
+     "en": "calendario",
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "fin",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "¿Y si…?",
+     "",
+     "otra vez"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien llega",
+    "perfil": "dos veces"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Fracasos de la UE: el cambio de hora",
+    "sub": "Serie · 1 de 5"
+   }
+  },
+  {
+   "en": "Porque Europa",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ]
+  }
+ ],
+ "pie": "El Parlamento Europeo votó en 2019 acabar con el cambio de hora. El último debía ser en octubre de 2021. Tu reloj ni se enteró.\n\nFracasos de la UE, capítulo 1.\n\nLa consulta de la Comisión recibió 4,6 millones de respuestas y el 84 % pedía quitarlo. El dato que casi nadie cuenta: el 70 % llegó de Alemania. El Tribunal de Cuentas Europeo criticó que no se explicara, y recordó que participó menos del 1 % de los ciudadanos de la UE.\n\nLa Comisión propuso el final en septiembre de 2018 y el Parlamento lo apoyó. Falta el Consejo, donde están los gobiernos: no ha fijado posición. En 2026 la Comisión encargó otro estudio, y el calendario oficial de cambios ya llega hasta 2031.\n\nFuentes: Tribunal de Cuentas Europeo, Informe Especial 14/2019; Parlamento Europeo, P8_TA(2019)0225; Consejo, documento 10045/26; DOUE C/2026/1660.\n\n¿Verano o invierno? Dilo en comentarios.\n\nMás en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #CambioDeHora #ParlamentoEuropeo #Consejo #Europa"
+}

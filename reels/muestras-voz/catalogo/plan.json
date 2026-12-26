@@ -1,5 +1,5 @@
 {
- "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo. Cupo gratis: 10 peticiones al día (se reinicia hacia las 09:00 de Madrid). 25-12 12:29: Bitan eligió concierge-4 dinámica y canceló el resto del catálogo: solo pulir esta voz.",
+ "_nota": "Catálogo de voces de Gemini TTS (Bitan, 25-12-2026). Solo muestras: no cambia la voz de producción. Textos sobre el cambio de hora: PE 26-03-2019 (410 a favor), propuesta atascada en el Consejo. Cupo gratis: 10 peticiones al día (se reinicia hacia las 09:00 de Madrid). 25-12 12:29: Bitan eligió concierge-4 dinámica y canceló el resto del catálogo: solo pulir esta voz. 26-12: prueba de tonos (Estrasburgo: 12 plenos/año, ~114 M€/año según el Tribunal de Cuentas 2014, cambiar la sede exige unanimidad).",
  "espera_s": 8,
  "estilo_base": "Locutor masculino de España, castellano peninsular con la z y la c bien pronunciadas (sin seseo), tono natural de creador de contenido que habla a cámara, cercano y seguro, ritmo rápido y ágil; nada de doblaje, anuncio ni telediario.",
  "textos": {
@@ -50,29 +50,105 @@
     "Conclusión intensa y memorable, más lenta, marcando cada palabra.",
     "Europa decide más de lo que crees. Y a veces, lo que no decide… también te afecta."
    ]
+  ],
+  "E_es": [
+   [
+    "Aquí bajando la voz y frenando, para crear expectación.",
+    "Doce veces al año, el Parlamento Europeo hace las maletas."
+   ],
+   [
+    "Aquí irónico y seco, como quien levanta una ceja; deja caer la palabra clave.",
+    "Eurodiputados, funcionarios, cajas y más cajas… rumbo a Estrasburgo. Para cuatro días."
+   ],
+   [
+    "Aquí incrédulo, con vergüenza ajena, como quien no puede creer lo que está contando.",
+    "Y luego, de vuelta a Bruselas. Cada mes. Sí, CADA mes."
+   ],
+   [
+    "Aquí serio y sobrio, más grave y más despacio.",
+    "No es un capricho: lo exigen los Tratados. La sede oficial está en Estrasburgo, y allí se celebran doce plenos al año."
+   ],
+   [
+    "Aquí bajando la voz y frenando, para crear expectación.",
+    "¿Y cuánto cuesta esta mudanza?"
+   ],
+   [
+    "Aquí sorprendido, la entonación sube en la revelación.",
+    "Unos ciento catorce millones de euros al año, según el Tribunal de Cuentas Europeo."
+   ],
+   [
+    "Aquí indignado: firme, con más energía y golpes secos en las palabras clave.",
+    "Ciento catorce MILLONES. Cada año. Para mover a la misma gente entre dos edificios."
+   ],
+   [
+    "Aquí sarcástico, afilado, con falsa admiración, sin exagerar.",
+    "Pero tranquilo, que para cambiarlo solo hace falta que los veintisiete países se pongan de acuerdo. Facilísimo."
+   ],
+   [
+    "Aquí cómplice y juguetón, con media sonrisa, como contándoselo a un amigo.",
+    "<chuckle> Spoiler: Francia dice que no."
+   ],
+   [
+    "Aquí rotundo y tajante, frase cerrada hacia abajo.",
+    "Así que la próxima vez que te hablen de ahorrar en Europa… <sigh> pregunta por la mudanza de Estrasburgo."
+   ]
+  ],
+  "E_en": [
+   [
+    "Here lower the voice and slow down to build suspense.",
+    "Doce veces al año, el Parlamento Europeo hace las maletas."
+   ],
+   [
+    "Here dry and ironic, like raising an eyebrow; let the key word drop.",
+    "Eurodiputados, funcionarios, cajas y más cajas… rumbo a Estrasburgo. Para cuatro días."
+   ],
+   [
+    "Here incredulous and embarrassed, as if you cannot believe what you are telling.",
+    "Y luego, de vuelta a Bruselas. Cada mes. Sí, CADA mes."
+   ],
+   [
+    "Here serious and sober, deeper and slower.",
+    "No es un capricho: lo exigen los Tratados. La sede oficial está en Estrasburgo, y allí se celebran doce plenos al año."
+   ],
+   [
+    "Here lower the voice and slow down to build suspense.",
+    "¿Y cuánto cuesta esta mudanza?"
+   ],
+   [
+    "Here genuinely surprised, intonation rises on the reveal.",
+    "Unos ciento catorce millones de euros al año, según el Tribunal de Cuentas Europeo."
+   ],
+   [
+    "Here indignant: firm, more energy, hard hits on the key words.",
+    "Ciento catorce MILLONES. Cada año. Para mover a la misma gente entre dos edificios."
+   ],
+   [
+    "Here sarcastic and sharp, with fake admiration, without overdoing it.",
+    "Pero tranquilo, que para cambiarlo solo hace falta que los veintisiete países se pongan de acuerdo. Facilísimo."
+   ],
+   [
+    "Here playful and complicit, half-smiling, like telling a friend.",
+    "<chuckle> Spoiler: Francia dice que no."
+   ],
+   [
+    "Here blunt and final, sentence closing downward.",
+    "Así que la próxima vez que te hablen de ahorrar en Europa… <sigh> pregunta por la mudanza de Estrasburgo."
+   ]
   ]
  },
  "listar": false,
  "disenar": [],
  "muestras": [
   {
-   "id": "A-concierge-4-dinamica",
+   "id": "E-concierge-4-tonos-es",
    "voz": "es-es-concierge-4",
-   "texto": "A",
-   "estilo": "MUY dinámico y rápido: ritmo de TikTok, energía alta, frases encadenadas casi sin pausas, sonrisa en la voz, pero natural y sin gritar."
+   "texto": "E_es"
   },
   {
-   "id": "A-concierge-4-complice",
+   "id": "E-concierge-4-tonos-en",
    "voz": "es-es-concierge-4",
-   "texto": "A",
-   "estilo": "Rápido y con chispa, como contándoselo a un colega con complicidad; graves cálidos, remata cada frase con seguridad, nada de pausas largas."
-  },
-  {
-   "id": "B-concierge-4",
-   "voz": "es-es-concierge-4",
-   "texto": "B",
-   "estilo": "Ritmo rápido y con energía."
+   "texto": "E_en"
   }
  ],
- "listar_propias": true
+ "listar_propias": false
 }
