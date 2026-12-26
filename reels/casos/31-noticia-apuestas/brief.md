@@ -17,3 +17,9 @@ Equilibrio: se da la versión de la empresa y sus límites. El paciente aparece 
 | ¿También haría su apuesta? | ironía | vuelve la ruleta (bucle) |
 
 Gancho (traducción fiel, hookscore): 50 OK, justo en el mínimo; dos de sus marcas son falsas (toma «Will» y «Place» por nombres). Las otras variantes dan de 20 a 52. Se elige la interpretada porque son dos golpes y una orden, y se entiende sin contexto.
+
+## Auditoría
+Ronda 1 (vídeo entero): la tarjeta de la cita rozaba el subtítulo de dos líneas y no decía a quién se lo dijo; la ruleta final empezaba vacía. Corregido.
+Ronda 2 (archivo final): sin fallos. 41,8 s, -15,2 LUFS, pico -2,2 dBFS, sin congelados ni negros, centrado correcto en reposo.
+Voz: Gemini concierge-4; la primera transcripción oyó «doscientos» y la segunda, «250»; se da por buena. Claude no puede oírla.
+Nota: 87/100 (entretenimiento 9, visual 9, rigor 9, gancho 8, voz 9 según medidas).

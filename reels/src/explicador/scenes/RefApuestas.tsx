@@ -40,7 +40,7 @@ export const RefRuleta: React.FC<EscenaProps> = ({ dur, beats, p }) => {
             <circle r={196} fill="#3A2010" /><circle r={196} fill="none" stroke={ORO} strokeWidth={8} /><g transform={`rotate(${-f * 1.4}) scale(1.45)`}><Capsula l={210} /></g>
             <g transform={`translate(${Math.cos(ang) * rr} ${Math.sin(ang) * rr}) rotate(${(ang * 180) / Math.PI + 90})`} style={{ filter: 'drop-shadow(0 6px 6px rgba(0,0,0,.4))' }}><Capsula l={92} c={AMARILLO} /></g></g>
           {/* fichas que caen sobre el tapete */}
-          {[[230, 1370, ROJO], [340, 1412, AZUL], [450, 1366, ORO], [630, 1366, '#7A4FD0'], [740, 1412, ROJO], [850, 1370, AZUL]].map(([x, y, c], i) => { const k = tween(f, t - 6 + i * 3, t + 6 + i * 3, i < 2 && !fin ? 1 : 0, 1, Easing.bounce); return <g key={i} transform={`translate(${x} ${Number(y) - (1 - k) * 1700})`}>{[0, 1, 2].map((j) => <g key={j} transform={`translate(0 ${-j * 15}) scale(1.15 .95)`}><Ficha c={String(c)} /></g>)}</g>; })}
+          {[[230, 1370, ROJO], [340, 1412, AZUL], [450, 1366, ORO], [630, 1366, '#7A4FD0'], [740, 1412, ROJO], [850, 1370, AZUL]].map(([x, y, c], i) => { const k = tween(f, t - 6 + i * 3, t + 6 + i * 3, i < 2 ? 1 : 0, 1, Easing.bounce); return <g key={i} transform={`translate(${x} ${Number(y) - (1 - k) * 1700})`}>{[0, 1, 2].map((j) => <g key={j} transform={`translate(0 ${-j * 15}) scale(1.15 .95)`}><Ficha c={String(c)} /></g>)}</g>; })}
         </svg>
         {!fin && <Centro top={486}><Pill t="Medicamento contra el cáncer" c="#fff" tc={RC.navy} s={46} style={rel} /></Centro>}
         <Centro top={1204}><Pill t={fin ? '¿Aquí también?' : '¿Lo aprobarán?'} c={AMARILLO} tc={RC.navy} s={64} style={{ ...rel, transform: `scale(${f < tp ? 0 : golpe(f, tp)})` }} /></Centro>
@@ -159,7 +159,7 @@ export const RefMatraz: React.FC<EscenaProps> = ({ dur, beats }) => {
             {roto && <path d={`M150 -14 Q${200 + baja * 90} -8 ${210 + baja * 110} 16 H${-190 - baja * 90} Q-190 -6 -150 -8Z`} fill="#8E7AB8" />}
             {!roto && <g transform={`translate(${Math.sin(cae * 6) * 8} ${-770 + cae * 520 - (f < tl - 6 ? Math.abs(Math.sin(f / 9)) * 16 : 0)}) scale(${1 - cae * 0.28})`}><Ficha r={72} /></g>}</g>
         </g></svg>
-        <div style={{ position: 'absolute', left: 160, top: 496, width: 760, opacity: roto ? 1 : 0, transform: `scale(${golpe(f, t)})`, background: '#fff', borderRadius: 26, padding: '22px 30px 24px', textAlign: 'center', boxShadow: '0 18px 36px rgba(20,30,60,.28)' }}><div style={{ fontFamily: SERIF, fontSize: 66, lineHeight: 1.04, color: ROJO }}>«Una violación de la conducta científica»</div><div style={{ fontFamily: UI, fontWeight: 800, fontSize: 32, color: RC.navy, marginTop: 10 }}>Robert Califf · dirigió la FDA</div></div>
+        <div style={{ position: 'absolute', left: 160, top: 522, width: 760, opacity: roto ? 1 : 0, transform: `scale(${golpe(f, t)})`, background: '#fff', borderRadius: 26, padding: '22px 30px 24px', textAlign: 'center', boxShadow: '0 18px 36px rgba(20,30,60,.28)' }}><div style={{ fontFamily: SERIF, fontSize: 66, lineHeight: 1.04, color: ROJO }}>«Una violación de la conducta científica»</div><div style={{ fontFamily: UI, fontWeight: 800, fontSize: 32, color: RC.navy, marginTop: 10 }}>Robert Califf, exdirector de la FDA, al NYT</div></div>
         <Centro top={1424}><Pill t="FDA: agencia del medicamento de EE. UU." c={RC.navy} s={34} style={{ ...rel, opacity: tween(f, 6, 16) }} /></Centro>
       </CameraRig>
     </AbsoluteFill>
