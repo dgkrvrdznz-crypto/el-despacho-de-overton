@@ -235,10 +235,12 @@
     }
    ],
    "ambiente": {
-    "tipo": "mesa",
+    "tipo": "gris",
+    "iconos": [
+     "ojo",
+     "globo"
+    ],
     "notas": [
-     "",
-     "",
      ""
     ]
    }
