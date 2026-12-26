@@ -28,3 +28,10 @@ Skills cargadas: ig-reel, ig-story, ab-testing.
 **Ganchos** (hookscore, traducción fiel): «Nobody tells you what the King left out» 83; «The King works one day a year» 42,2; «housing crisis from a palace» 40,6. Se usa el de 42,2 porque lo dictó Bitan; el de 83 queda como alternativa.
 **A/B (EXPERIMENTOS).** Porque los ganchos informativos retienen poco, creemos que una provocación desmentida a mitad subirá la retención media en público no seguidor. Métrica: retención media; secundaria: compartidos; control: comentarios negativos y dejados de seguir. Orientativo.
 **Recursos nuevos:** 13 escenas en `RefRey.tsx`; biblioteca: Felipe VI, 14 figuras, CONSULTAS_REY, CORCHO_INVESTIGACION, NIEVE_CIUDAD, sede ZARZUELA, banderas.
+
+## Auditoría (26-12-2026)
+Ronda 1 (fotogramas): «Recreación ilustrada» bajo la marca de agua, círculo del 24-12 descentrado, subtítulos de dos líneas pisando la tele y la Constitución, La Zarzuela tapada por su rótulo, edificio asimétrico en el plano del techo. Corregido; centrado sin fallos.
+Ronda 2 (voz nueva con la frase de Bitan): subtítulo «70 y 8…» (arreglado en `subtitulos.py`) y «Te lo manda» por «Se lo manda»: esa frase sale de la primera toma.
+Medido: 46,3 s, -15,9 LUFS, pico -2,4 dBTP, sin negros ni congelados, 15 cortes de 2,9 s de media, 10 bloques de tono sin avisos. Un plano de 5,1 s (13,5 s, «Se busca») con cuatro cambios dentro.
+Nota: 88/100 (gancho 12, guion 14, rigor 11, visual 11, originalidad 8, montaje 8, widgets 7, locución 6, sonido 4, técnica 7). Entretenimiento 9, visual 9. Flojo: el gancho da 42 en hookscore y depende de que se entienda la exageración. La voz no la ha escuchado nadie: solo está medida y transcrita.
+Caduca: «Este lunes» deja de valer el 28-12.

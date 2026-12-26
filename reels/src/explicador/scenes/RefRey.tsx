@@ -45,7 +45,7 @@ export const RefUnDia: React.FC<EscenaProps> = ({ dur, beats, p }) => {
             {Array.from({ length: n }).map((_, d) => { const x = x0 + (d % 7) * 24, y = y0 + 28 + Math.floor(d / 7) * 25, es = m === 11 && d === 23; return <rect key={d} x={x} y={y} width={19} height={19} rx={4} fill={es ? ROJO : '#D5DCE8'} transform={es ? `translate(${x + 9.5} ${y + 9.5}) scale(${1 + 0.9 * aro + (f > t ? Math.sin((f - t) / 7) * 0.12 : 0)}) translate(${-x - 9.5} ${-y - 9.5})` : undefined} />; })}</g>; })}
           {fin ? <><Fig fi={FIGURAS.ciudadano} pose="senala" gesto="enfado" giro={0.5} x={330} y={1345} s={0.44} f={f / 2} fase={8} energia={1.4} /><Fig fi={FIGURAS.manifestante} pose="senala" gesto="enfado" giro={-0.5} x={750} y={1345} s={0.44} f={f / 2} fase={27} energia={1.4} /></>
             : <Fig fi={REY_2026} pose="saludo" gesto="sonrisa" x={500} y={1160} s={0.78} f={f / 2} />}
-          <ellipse cx={806} cy={1207} rx={62} ry={52} fill="none" stroke={ROJO} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - aro} transform="rotate(-8 806 1207)" />
+          {aro > 0.01 && <ellipse cx={806} cy={1207} rx={62} ry={52} fill="none" stroke={ROJO} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - aro} transform="rotate(-8 806 1207)" />}
         </g></svg>
         <Centro y={478}><div style={{ fontFamily: UI, fontWeight: 900, fontSize: 116, letterSpacing: '-.04em', color: tinta, lineHeight: 1 }}>1 día al año{fin ? '' : <span style={{ color: ROJO }}>*</span>}</div></Centro>
         {!fin && <Centro y={596}><div style={{ fontFamily: UI, fontWeight: 700, fontSize: 36, color: '#4A5670' }}><span style={{ color: ROJO }}>*</span>exageración</div></Centro>}

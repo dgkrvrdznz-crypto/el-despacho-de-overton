@@ -35,8 +35,9 @@ def main(cid):
             txt = ' '.join(p['w'] for p in ps[i:j])
             if j - i == 1 and re.fullmatch(r'(primer|segund|tercer|cuart|quint|sext|septim|octav|noven|decim)[oa]?s?', W[i]): continue  # los ordinales sueltos se quedan en letra
             if re.search(r'\b(cientos|miles|millares|decenas)\b', txt.lower()): continue  # «cientos de mujeres» es una cantidad vaga: nunca «100 de mujeres»
-            out = alpha2digit(txt, 'es')
-            if j - i > 1 and re.fullmatch(r'[¿¡]?\d[\d.,]*[.,:;!?]?', out):
+            cola = '…' if txt.endswith('…') else ''  # con puntos suspensivos pegados, «setenta y ocho…» salía «70 y 8…»
+            out = alpha2digit(txt[:-1] if cola else txt, 'es') + cola
+            if j - i > 1 and re.fullmatch(r'[¿¡]?\d[\d.,]*[.,:;!?…]?', out):
                 mejor = (j, out); break
             if j - i == 1 and out != txt and re.search(r'\d', out):
                 mejor = (j, out); break
