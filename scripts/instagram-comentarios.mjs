@@ -37,12 +37,14 @@ if (modo === 'leer') {
   for (const m of lista.data || []) {
     if (!m.comments_count) continue;
     const c = await llamar('GET', `${m.id}/comments`, {
-      fields: 'id,text,username,timestamp,replies.limit(50){id,text,username,timestamp}', limit: '50',
+      fields: 'id,text,username,timestamp', limit: '50',
     });
     for (const top of c.data || []) {
       leidos++;
+      // Las respuestas se piden aparte: el campo anidado «replies» puede venir incompleto (26-12 no traía la nuestra).
+      const resp = await llamar('GET', `${top.id}/replies`, { fields: 'id,text,username,timestamp', limit: '100' });
       const hilo = [{ id: top.id, usuario: top.username, texto: top.text, fecha: top.timestamp },
-        ...((top.replies?.data) || []).map((r) => ({ id: r.id, usuario: r.username, texto: r.text, fecha: r.timestamp }))]
+        ...(resp.data || []).map((r) => ({ id: r.id, usuario: r.username, texto: r.text, fecha: r.timestamp }))]
         .sort((a, b) => a.fecha.localeCompare(b.fecha));
       let ultimaNuestra = -1;
       hilo.forEach((x, i) => { if (x.usuario === yo) ultimaNuestra = i; });
