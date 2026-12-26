@@ -74,9 +74,10 @@ if (modo === 'leer') {
       const info = await llamar('GET', comentario, { fields: 'timestamp,parent_id' });
       const destino = info.parent_id || comentario;
       // No repetir: si ya hay una respuesta nuestra en el hilo posterior a ese comentario, se salta.
-      const hilo = await llamar('GET', `${destino}/replies`, { fields: 'username,timestamp', limit: '100' });
-      if ((hilo.data || []).some((x) => x.username === yo && x.timestamp > info.timestamp)) {
-        console.log(`Ya contestado, se salta: ${comentario}`); continue;
+      const hilo = await llamar('GET', `${destino}/replies`, { fields: 'id,username,timestamp', limit: '100' });
+      const previa = (hilo.data || []).find((x) => x.username === yo && x.timestamp > info.timestamp);
+      if (previa) {
+        console.log(`Ya contestado, se salta: ${comentario} (comentario ${info.timestamp}, padre ${info.parent_id || '-'}; nuestra ${previa.id} ${previa.timestamp})`); continue;
       }
       if (simular) { console.log(`Simulación, se respondería: ${comentario}`); continue; }
       const r = await llamar('POST', `${destino}/replies`, { message: texto.trim() });
