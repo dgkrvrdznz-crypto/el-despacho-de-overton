@@ -21,6 +21,11 @@ await build({
   outfile: path.join(RAIZ, 'node_modules/.cache/bib/exportar.mjs'), jsx: 'automatic', logLevel: 'error', external: ['react', 'react/*', 'react-dom', 'react-dom/*'],
   nodePaths: [path.join(RAIZ, 'node_modules')], absWorkingDir: RAIZ,
 });
+// Motor de movimiento de la página: las mismas piezas de React, dibujadas en vivo.
+await build({
+  entryPoints: [path.join(RAIZ, 'src/biblioteca/animar.tsx')], bundle: true, minify: true, platform: 'browser', format: 'iife',
+  outfile: path.join(AQUI, 'pagina/animar.js'), jsx: 'automatic', logLevel: 'error', define: { 'process.env.NODE_ENV': '"production"' }, absWorkingDir: RAIZ,
+});
 const { exportar } = await import(pathToFileURL(path.join(RAIZ, 'node_modules/.cache/bib/exportar.mjs')).href + '?t=' + Date.now());
 let activos = exportar();
 if (solo) activos = activos.filter((a) => a.id.startsWith(solo));
@@ -53,14 +58,20 @@ if (!sinPng || hoja) {
   await pg.setContent('<html><body style="margin:0;background:transparent"><div id="c"></div></body></html>');
   if (!sinPng) {
     if (!solo) for (const f of fs.readdirSync(PNG)) fs.unlinkSync(path.join(PNG, f));
-    let i = 0;
-    for (const a of activos) {
-      const esc = a.w > 1100 || a.h > 1100 ? Math.min(1080 / a.w, 1920 / a.h, 1) : 1;
-      await pg.evaluate(({ svg, w, h }) => { const c = document.getElementById('c'); c.innerHTML = svg; const s = c.firstChild; s.setAttribute('width', w); s.setAttribute('height', h); c.style.width = w + 'px'; c.style.height = h + 'px'; }, { svg: a.svg, w: Math.round(a.w * esc), h: Math.round(a.h * esc) });
-      await pg.setViewportSize({ width: Math.max(200, Math.round(a.w * esc)), height: Math.max(200, Math.round(a.h * esc)) });
-      await (await pg.$('#c')).screenshot({ path: path.join(PNG, a.id + '.png'), omitBackground: a.transparente });
-      if (++i % 100 === 0) console.log(`  ${i} PNG`);
-    }
+    let i = 0; const cola = [...activos];
+    // Tres pestañas a la vez: con 4 núcleos es el punto en el que deja de compensar abrir más
+    await Promise.all([0, 1, 2].map(async () => {
+      const pg = await nav.newPage({ viewport: { width: 1200, height: 1200 } });
+      await pg.setContent('<html><body style="margin:0;background:transparent"><div id="c"></div></body></html>');
+      for (let a; (a = cola.shift());) {
+        const esc = a.w > 1100 || a.h > 1100 ? Math.min(1080 / a.w, 1920 / a.h, 1) : 1;
+        await pg.evaluate(({ svg, w, h }) => { const c = document.getElementById('c'); c.innerHTML = svg; const s = c.firstChild; s.setAttribute('width', w); s.setAttribute('height', h); c.style.width = w + 'px'; c.style.height = h + 'px'; }, { svg: a.svg, w: Math.round(a.w * esc), h: Math.round(a.h * esc) });
+        await pg.setViewportSize({ width: Math.max(200, Math.round(a.w * esc)), height: Math.max(200, Math.round(a.h * esc)) });
+        await (await pg.$('#c')).screenshot({ path: path.join(PNG, a.id + '.png'), omitBackground: a.transparente });
+        if (++i % 100 === 0) console.log(`  ${i} PNG`);
+      }
+      await pg.close();
+    }));
   }
   if (hoja) {
     const sel = activos.filter((a) => hoja.split(',').some((h) => a.id.includes(h)) || a.cat === hoja);

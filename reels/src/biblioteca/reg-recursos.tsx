@@ -2,7 +2,7 @@
 import React from 'react';
 import type { Activo } from './base';
 import { FONDOS } from './fondos';
-import { MAPAS, Mapa } from './mapas';
+import { MAPAS, Mapa, MapaEspana } from './mapas';
 import { GRAFICOS } from './graficos';
 import { ICONOS } from './iconos';
 import { BANDERAS, Bandera } from './banderas';
@@ -22,11 +22,23 @@ export const REG_MAPAS: Activo[] = Object.entries(MAPAS).map(([k, m]) => ({
   aviso: ['Fronteras de Natural Earth (de facto, simplificadas): no prejuzgan disputas.', m.aviso ?? ''].filter(Boolean).join(' '), animacion: 'Zoom lento hacia la zona; los países clave se encienden uno a uno; las flechas se trazan.', registro: 'gris',
   pinta: (f: number) => <Mapa id={k} f={f} />, codigo: `<svg viewBox="0 0 1080 1080"><Mapa id="${k}" f={f} resaltar={{ Spain: '#D6304A' }} /></svg>`,
 }));
+const COL_CCAA = ['#1E8E3E', '#D9A441', '#3B7DD8', '#5B2C83', '#F2C53D', '#A3352E', '#B5553A', '#8A1C2B', '#C8A85A', '#E4702A', '#2F5D50', '#4A9AC8', '#D6304A', '#6E2233', '#B0202E', '#1E7A4A', '#7BB83A', '#8C877C', '#5B6B84'];
+const PP = ['01', '02', '04', '06', '07', '10', '11', '12', '13', '14', '17', '18', '19'];
+const ESPANA: { k: string; nombre: string; colores: Record<string, string>; claves: string[]; funcion: string; aviso: string }[] = [
+  { k: 'ESPANA_CCAA', nombre: 'España por comunidades autónomas', colores: Object.fromEntries(COL_CCAA.map((c, i) => [String(i + 1).padStart(2, '0'), c])), claves: ['comunidades autónomas', 'España', 'autonomías'], funcion: 'Situar una comunidad o comparar territorios; colorear solo las que se nombran.', aviso: 'Los colores no representan partidos.' },
+  { k: 'ESPANA_GOBIERNOS_2026', nombre: 'Gobiernos autonómicos por partido (diciembre de 2026)', colores: { ...Object.fromEntries(PP.map((i) => [i, '#2F6FD0'])), '03': '#D6304A', '08': '#D6304A', '09': '#D6304A', '15': '#D6304A', '16': '#1E7A4A', '05': '#F2C53D' }, claves: ['gobiernos autonómicos', 'PP', 'PSOE', 'PNV', 'Coalición Canaria', 'poder territorial', 'España'], funcion: 'Quién preside cada comunidad: azul PP, rojo PSOE-PSC, verde PNV, amarillo Coalición Canaria.', aviso: 'Presidencias a 26-12-2026, no todos los socios de gobierno: volver a comprobar tras las autonómicas de 2027.' },
+];
+export const REG_MAPAS_ES: Activo[] = ESPANA.map((m) => ({
+  id: `MAPA_${m.k}_01`, cat: 'MAPA', sub: 'mapa de España', quien: m.nombre, desc: `${m.nombre}, sin rótulos, con Canarias en un recuadro.`, aparece: 'Las 17 comunidades, Ceuta y Melilla.', emocion: 'contexto geográfico', funcion: m.funcion,
+  usoReel: 'Rotular encima las comunidades que nombre la voz.', claves: [...m.claves, 'mapa'], estilo: 'Mapa plano, mar claro y límites blancos.', w: 1080, h: 1080, transparente: false, tipo: 'ilustración', real: 'real',
+  aviso: `${m.aviso} Límites: Instituto Geográfico Nacional (CC BY 4.0), citar la fuente.`, animacion: 'Las comunidades se colorean una a una con f.', registro: 'gris',
+  pinta: (f: number) => <MapaEspana f={f} colores={m.colores} />, codigo: `<svg viewBox="0 0 1080 1080"><MapaEspana f={f} colores={{ '13': '#D6304A' }} /></svg>`,
+}));
 export const REG_GRAFICOS: Activo[] = Object.entries(GRAFICOS).map(([k, g]) => ({
   id: `GRAFICO_${k}_01`, cat: 'GRAFICO', sub: 'gráfico de datos', quien: g.nombre, desc: `${g.nombre}, sin cifras escritas: los datos reales se pasan con la prop v y las cifras se rotulan encima.`,
   aparece: g.nombre + '.', emocion: g.emocion, funcion: g.funcion, usoReel: 'Un dato por plano; rotular la cifra con la fuente debajo.',
   claves: [...g.claves, 'gráfico', 'datos'], estilo: 'Tarjeta blanca redondeada con sombra, colores de la serie.', w: 900, h: 900, transparente: true, tipo: 'ilustración', real: 'genérico',
-  aviso: 'Los valores de muestra son inventados: pasar siempre los datos reales con su fuente.', animacion: g.anim, registro: 'gris',
+  aviso: g.aviso ?? 'Los valores de muestra son inventados: pasar siempre los datos reales con su fuente.', animacion: g.anim, registro: 'gris',
   pinta: (f: number) => <g transform="translate(450 450)">{g.pinta(f)}</g>, codigo: `<svg viewBox="-450 -450 900 900">{GRAFICOS.${k}.pinta(f, [0.3, 0.6, 0.9])}</svg>`,
 }));
 export const REG_ICONOS: Activo[] = Object.entries(ICONOS).map(([k, i]) => ({

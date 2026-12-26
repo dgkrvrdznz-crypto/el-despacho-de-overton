@@ -65,6 +65,39 @@ const am: Dib = () => hor('#D90012', '#0033A0', '#F2A800');
 const az: Dib = () => <>{hor('#0092BC', '#E4002B', '#00AF66')}<circle cx={144} cy={100} r={22} fill="#fff" /><circle cx={151} cy={100} r={18} fill="#E4002B" /><polygon points={estrella(172, 100, 9, -90, 8, 0.5)} fill="#fff" /></>;
 const lv: Dib = () => <><rect width={W} height={H} fill="#9E3039" /><rect y={80} width={W} height={40} fill="#fff" /></>;
 
+// Comunidades autónomas (escudos omitidos o reducidos a una forma)
+const barras = (x = 0) => <>{Array.from({ length: 9 }).map((_, i) => <rect key={i} x={x} y={(H / 9) * i} width={W - x} height={H / 9 + 0.5} fill={i % 2 ? '#DA121A' : '#FCDD09'} />)}</>;
+const castillo = (x: number, y: number, k: number, c: string) => <path transform={`translate(${x} ${y}) scale(${k})`} d="M-20 20 V-4 H-24 V-16 H-16 V-10 H-12 V-16 H-8 V-26 H-4 V-20 H4 V-26 H8 V-16 H12 V-10 H16 V-16 H24 V-4 H20 V20 H6 V8 Q0 0 -6 8 V20Z" fill={c} />;
+/** León rampante mirando al asta: melena, cuerpo erguido, zarpas y cola con borla. */
+const leon = (x: number, y: number, k: number, c: string) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`} fill={c} stroke={c} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M-10 -14 Q6 -14 9 0 Q13 10 10 16 L0 16 Q-2 6 -8 0Z" strokeWidth={1} />
+    <path d="M-5 -4 L-17 -7 L-21 -11 M-5 2 L-15 4 L-20 1 M4 14 L-5 18 L-6 26 L-12 26 M9 13 L13 20 L9 27 L3 27" strokeWidth={4.5} fill="none" />
+    <path d="M10 13 Q24 14 19 1 Q15 -9 22 -17" strokeWidth={2.6} fill="none" /><circle cx={22} cy={-19} r={3.6} stroke="none" />
+    <path d="M-2 -29 L2 -26 L6 -26 L6 -21 L9 -17 L6 -13 L6 -8 L0 -8 L-5 -6 L-7 -11 L-15 -12 L-13 -15 L-17 -18 L-12 -22 L-9 -27 L-5 -26Z" strokeWidth={1.5} />
+    <circle cx={-8} cy={-19} r={1.3} fill="#fff" stroke="none" />
+  </g>
+);
+const comunidades: Record<string, { nombre: string; d: Dib; aviso?: string }> = {
+  es_an: { nombre: 'Andalucía', d: () => hor('#006633', '#fff', '#006633'), aviso: 'Sin el escudo.' },
+  es_ar: { nombre: 'Aragón', d: () => <>{barras()}<path d="M70 58 H118 V112 Q118 140 94 148 Q70 140 70 112Z" fill="#fff" stroke="#8A6A2A" strokeWidth={3} /><path d="M94 62 V142 M74 100 H114" stroke="#C60B1E" strokeWidth={7} /></>, aviso: 'Escudo reducido a una forma esquemática.' },
+  es_as: { nombre: 'Asturias', d: () => <><rect width={W} height={H} fill="#0066FF" /><path d="M110 40 V160 M66 84 H154" stroke="#F7D116" strokeWidth={14} /><path d="M98 40 H122 M98 160 H122 M66 72 V96 M154 72 V96" stroke="#F7D116" strokeWidth={8} /></>, aviso: 'Cruz de la Victoria simplificada.' },
+  es_ib: { nombre: 'Islas Baleares', d: () => <>{barras()}<rect width={100} height={100} fill="#5B2C83" />{castillo(50, 54, 1.4, '#fff')}</>, aviso: 'Castillo simplificado.' },
+  es_cn: { nombre: 'Canarias', d: () => ver('#fff', '#0768A9', '#FFCC00'), aviso: 'Sin el escudo.' },
+  es_cb: { nombre: 'Cantabria', d: () => hor('#fff', '#DA121A'), aviso: 'Sin el escudo.' },
+  es_cm: { nombre: 'Castilla-La Mancha', d: () => <><rect width={W} height={H} fill="#fff" /><rect width={150} height={H} fill="#A3123A" />{castillo(75, 100, 2.3, '#F2C53D')}</>, aviso: 'Castillo simplificado.' },
+  es_cl: { nombre: 'Castilla y León', d: () => <><rect width={W} height={H} fill="#fff" /><rect width={150} height={100} fill="#A3123A" /><rect x={150} y={100} width={150} height={100} fill="#A3123A" />{castillo(75, 52, 1.6, '#F2C53D')}{castillo(225, 152, 1.6, '#F2C53D')}{leon(225, 50, 1.5, '#7A2A6E')}{leon(75, 150, 1.5, '#7A2A6E')}</>, aviso: 'Castillos y leones simplificados.' },
+  es_ct: { nombre: 'Cataluña', d: () => barras() },
+  es_ex: { nombre: 'Extremadura', d: () => hor('#00843D', '#fff', '#000'), aviso: 'Sin el escudo.' },
+  es_ga: { nombre: 'Galicia', d: () => <><rect width={W} height={H} fill="#fff" /><path d="M0 0 H46 L300 170 V200 H254 L0 30Z" fill="#0099CC" /></>, aviso: 'Sin el escudo.' },
+  es_md: { nombre: 'Comunidad de Madrid', d: () => <><rect width={W} height={H} fill="#C60B1E" />{[0, 1, 2, 3].map((i) => <React.Fragment key={i}>{E(75 + i * 50, 72, 18, '#fff')}</React.Fragment>)}{[0, 1, 2].map((i) => <React.Fragment key={i}>{E(100 + i * 50, 128, 18, '#fff')}</React.Fragment>)}</> },
+  es_mc: { nombre: 'Región de Murcia', d: () => <><rect width={W} height={H} fill="#9C1C2E" />{[[40, 36], [84, 36], [40, 84], [84, 84]].map(([x, y]) => <React.Fragment key={x + '-' + y}>{castillo(x, y, 0.75, '#F2C53D')}</React.Fragment>)}{[[215, 128], [245, 128], [200, 150], [230, 150], [260, 150], [215, 172], [245, 172]].map(([x, y], i) => <path key={i} transform={`translate(${x} ${y})`} d="M-9 7 V-5 L-4 1 L0 -7 L4 1 L9 -5 V7Z" fill="#F2C53D" />)}</>, aviso: 'Castillos y coronas simplificados.' },
+  es_na: { nombre: 'Navarra', d: () => <><rect width={W} height={H} fill="#C60B1E" /><g stroke="#F2C53D" strokeWidth={6} fill="none"><path d="M118 66 H182 V120 Q182 146 150 154 Q118 146 118 120Z M150 66 V154 M118 106 H182 M118 66 L182 138 M182 66 L118 138" /></g><circle cx={150} cy={106} r={7} fill="#1E8E3E" /></>, aviso: 'Cadenas y corona simplificadas.' },
+  es_pv: { nombre: 'País Vasco', d: () => <><rect width={W} height={H} fill="#D52B1E" /><path d="M0 0 L300 200 M300 0 L0 200" stroke="#009B48" strokeWidth={26} /><path d="M150 0 V200 M0 100 H300" stroke="#fff" strokeWidth={26} /></> },
+  es_ri: { nombre: 'La Rioja', d: () => hor('#E1251B', '#fff', '#1E8E3E', '#FFD617'), aviso: 'Sin el escudo.' },
+  es_vc: { nombre: 'Comunidad Valenciana', d: () => <>{barras(84)}<rect width={76} height={H} fill="#0072CE" /><rect x={76} width={8} height={H} fill="#DA121A" />{[30, 80, 130, 180].map((y) => <path key={y} d={`M62 ${y - 16} L76 ${y} L62 ${y + 16}Z`} fill="#F2C53D" />)}</>, aviso: 'Corona simplificada.' },
+};
+
 export const BANDERAS: Record<string, { nombre: string; d: Dib; aviso?: string }> = {
   ue: { nombre: 'Unión Europea', d: ue }, onu: { nombre: 'Naciones Unidas', d: onu, aviso: 'Emblema simplificado (globo y laureles esquemáticos).' },
   otan: { nombre: 'OTAN', d: otan }, union_africana: { nombre: 'Unión Africana', d: uafr, aviso: 'Silueta de África simplificada.' },
@@ -96,6 +129,8 @@ export const BANDERAS: Record<string, { nombre: string; d: Dib; aviso?: string }
   kp: { nombre: 'Corea del Norte', d: kp }, kr: { nombre: 'Corea del Sur', d: kr }, in: { nombre: 'India', d: ind }, vn: { nombre: 'Vietnam', d: vn },
   za: { nombre: 'Sudáfrica', d: za }, gh: { nombre: 'Ghana', d: gh }, gm: { nombre: 'Gambia', d: gm }, ng: { nombre: 'Nigeria', d: ng },
   et: { nombre: 'Etiopía', d: et }, ma: { nombre: 'Marruecos', d: ma },
+  es_rep: { nombre: 'Segunda República Española (histórica)', d: () => hor('#C60B1E', '#FFC400', '#5B2C83'), aviso: 'Bandera histórica (1931-1939), sin el escudo.' },
+  ...comunidades,
 };
 
 /** Bandera rectangular de 300x200 (escalable con w). Con `ondea` se curva y se mueve con el fotograma. */
