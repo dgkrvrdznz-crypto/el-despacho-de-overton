@@ -1,4 +1,2 @@
-Duración: 39.8 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
-Palabras: 121 · diferencias detectadas: 2
-  guion «se» → se oye «(nada)»
-  guion «paro» → se oye «baro»
+Duración: 41.8 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 122 · diferencias detectadas: 0
