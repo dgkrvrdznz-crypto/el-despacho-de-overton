@@ -80,7 +80,6 @@ export const RefTele: React.FC<EscenaProps> = ({ dur, beats }) => {
 const FUERA = [3, 8, 11, 17, 20, 26, 29, 34, 38, 41, 45, 52, 56, 60, 67, 71, 74, 83, 88, 92, 97], YA = [8, 20, 34, 45, 60, 74, 92];
 export const RefMultitud: React.FC<EscenaProps> = ({ dur, beats }) => {
   const f = useCurrentFrame(), t = beats.cifra ?? Math.round(dur * 0.25), ty = beats.ya ?? Math.round(dur * 0.55), ts = beats.esp ?? Math.round(dur * 0.85), sh = shake(f, ts, 6, 9, 12);
-  const n = (10.43 * tween(f, t - 12, t + 14, 0, 1, easeInOutCubic)).toFixed(2).replace('.', ',');
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Detras />
@@ -89,7 +88,7 @@ export const RefMultitud: React.FC<EscenaProps> = ({ dur, beats }) => {
           <rect x={140} y={760} width={800} height={628} rx={30} fill="#fff" stroke={GRIS} strokeWidth={6} />
           {Array.from({ length: 100 }).map((_, i) => { const x = 202 + (i % 20) * 35.6 + (Math.floor(i / 20) % 2) * 0, y = 896 + Math.floor(i / 20) * 110; const o = FUERA.indexOf(i), es = YA.indexOf(i); const k = o >= 0 ? tween(f, t - 6 + o, t + 2 + o) : 0, k2 = es >= 0 ? tween(f, ty + es * 3, ty + 8 + es * 3, 0, 1, muelle) : 0; const salto = o >= 0 ? Math.sin(Math.min(1, k) * Math.PI) * 16 : 0; return <g key={i} transform={`translate(${x} ${y - salto + Math.sin(f / 13 + i) * 1.5}) scale(${0.48 + k * 0.05 + k2 * 0.1})`} opacity={0.5 + 0.5 * k}><Muneco c={k2 > 0.5 ? ROJO : k > 0.5 ? '#F2811D' : '#C3CFE3'} pelo={k > 0.5 ? '#4A2F1D' : '#A9B8D3'} />{k2 > 0.05 && <g transform={`translate(0 -58) scale(${k2})`}><rect x={-22} y={-15} width={44} height={30} rx={4} fill={AMARILLO} stroke="#fff" strokeWidth={3} /><rect x={-22} y={-15} width={44} height={8} fill="#C60B1E" /><rect x={-22} y={7} width={44} height={8} fill="#C60B1E" /></g>}</g>; })}
         </g></svg>
-        <Centro y={492}><div style={{ textAlign: 'center', fontFamily: UI, fontWeight: 900, color: RC.navy }}><div style={{ fontSize: 150, lineHeight: 1, letterSpacing: '-.04em', fontVariantNumeric: 'tabular-nums' }}>{n} M</div><div style={{ fontSize: 40, color: '#4A5670', marginTop: 6 }}>nacieron en el extranjero</div></div></Centro>
+        <Centro y={492}><div style={{ textAlign: 'center', fontFamily: UI, fontWeight: 900, color: RC.navy }}>{f < t ? <div style={{ fontSize: 84, lineHeight: 1.15, letterSpacing: '-.03em', marginTop: 44 }}>100 vecinos</div> : <><div style={{ fontSize: 150, lineHeight: 1, letterSpacing: '-.04em', transform: `scale(${golpe(f, t)})` }}>10,43 M</div><div style={{ fontSize: 40, color: '#4A5670', marginTop: 6 }}>nacieron en el extranjero</div></>}</div></Centro>
         <Placa t="21 de cada 100 vecinos" y={724} c="#F2811D" s={42} e={golpe(f, t + 8)} />
         <Placa t="3,44 M ya son españoles" y={1352} c={ROJO} s={50} e={golpe(f, ts)} />
         <Centro y={1444}><div style={{ fontFamily: UI, fontWeight: 700, fontSize: 28, color: '#4A5670' }}>INE, 1 de octubre de 2026</div></Centro>
@@ -157,7 +156,7 @@ export const RefListaVox: React.FC<EscenaProps> = ({ dur, beats }) => {
           <clipPath id="tribuna"><rect x={300} y={440} width={480} height={430} rx={30} /></clipPath><rect x={300} y={500} width={480} height={370} rx={30} fill="#C9D6EC" stroke={GRIS} strokeWidth={6} />
           <g clipPath="url(#tribuna)"><Fig fi={PERSONAS.abascal} pose="busto" gesto="habla" x={540} y={706} s={0.56} f={f / 2} /></g>
           <T x={540} y={536} s={26} c="#4A5670" w={800}>Abascal · Onda Cero, precampaña</T>
-          {GRUPOS.map(([n, id, b], i) => { const t = beats[b] ?? Math.round(dur * (0.35 + i * 0.16)), k = tween(f, t - 6, t + 6, 0, 1, muelle), x = 338 + (i % 2) * 404, y = 1052 + Math.floor(i / 2) * 252; return <g key={n} transform={`translate(${x} ${y})`}><rect x={-192} y={-112} width={384} height={232} rx={26} fill="#DCE5F3" stroke={GRIS} strokeWidth={4} strokeDasharray="14 12" />{k > 0.01 && <g transform={`scale(${k})`}><rect x={-192} y={-112} width={384} height={232} rx={26} fill="#fff" stroke={VERDE} strokeWidth={8} /><Pieza id={id} x={0} y={-30} w={185} f={f / 2} /><T y={98} s={36} c={RC.navy}>{n}</T></g>}</g>; })}
+          {GRUPOS.map(([n, id, b], i) => { const t = beats[b] ?? Math.round(dur * (0.35 + i * 0.16)), k = tween(f, t - 6, t + 6, 0, 1, muelle), x = 338 + (i % 2) * 404, y = 1052 + Math.floor(i / 2) * 252; return <g key={n} transform={`translate(${x} ${y})`}><rect x={-192} y={-112} width={384} height={232} rx={26} fill="#DCE5F3" stroke={GRIS} strokeWidth={4} strokeDasharray="14 12" />{k > 0.01 && <g transform={`scale(${k})`}><rect x={-192} y={-112} width={384} height={232} rx={26} fill="#fff" stroke={VERDE} strokeWidth={8} /><Pieza id={id} x={0} y={-30} w={185} f={f / 2} /><T y={98} s={33} c={RC.navy}>{n}</T></g>}</g>; })}
         </svg>
         <Placa t="«Individualizada, no masiva»" y={846} c={VERDE} s={46} e={golpe(f, beats.cita ?? 20)} />
       </CameraRig>
@@ -178,10 +177,10 @@ export const RefArticulo57: React.FC<EscenaProps> = ({ dur, beats }) => {
           <svg width={780} height={930} style={{ position: 'absolute', left: 0, top: 0 }}>
             <path d="M48 188 H732 M48 556 H732" stroke="#D9D2BC" strokeWidth={5} />
             <Pieza id="OBJETO_ESPOSAS_01" x={150} y={350} w={220} f={f / 2} /><T x={280} y={318} s={50} c={RC.navy} a="start">Delinquir</T><T x={280} y={368} s={29} c="#4A5670" w={700} a="start">pena de más de 1 año · art. 57.2</T>
-            <g transform={`translate(${(1 - k2) * 60} 0)`} opacity={Math.min(1, 0.25 + k2)}><Pieza id="OBJETO_BILLETES_01" x={150} y={718} w={220} f={f / 2} /><T x={280} y={686} s={50} c={RC.navy} a="start">Cobrar una ayuda</T><T x={280} y={736} s={29} c="#4A5670" w={700} a="start">no aparece en la lista</T></g>
+            <g transform={`translate(0 ${(1 - k2) * 26})`} opacity={Math.min(1, 0.25 + k2)}><Pieza id="OBJETO_BILLETES_01" x={150} y={718} w={220} f={f / 2} /><T x={280} y={686} s={50} c={RC.navy} a="start">Cobrar una ayuda</T><T x={280} y={736} s={29} c="#4A5670" w={700} a="start">no aparece en la lista</T></g>
           </svg>
           <Sello t="YA SE PUEDE" c={VERDE} x={490} y={458} s={66} k={golpe(f, t)} />
-          <Sello t="NO" c={ROJO} x={490} y={830} s={84} k={golpe(f, tn)} giro={4} />
+          <Sello t="NO" c={ROJO} x={490} y={815} s={80} k={golpe(f, tn)} giro={4} />
         </div>
       </CameraRig>
     </AbsoluteFill>
@@ -190,7 +189,7 @@ export const RefArticulo57: React.FC<EscenaProps> = ({ dur, beats }) => {
 
 // ── 7b. Los votos ───────────────────────────────────────────────────────────────────────────────────
 export const RefUrnasVox: React.FC<EscenaProps> = ({ dur, beats }) => {
-  const f = useCurrentFrame(), t = beats.votos ?? Math.round(dur * 0.7), n = (4.56 * tween(f, 0, t, 0.3, 1, easeInOutCubic)).toFixed(2).replace('.', ',');
+  const f = useCurrentFrame(), t = beats.votos ?? Math.round(dur * 0.7), late = 1 + (f >= t ? 0.14 * Math.exp(-(f - t) / 9) : 0);
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
@@ -200,7 +199,7 @@ export const RefUrnasVox: React.FC<EscenaProps> = ({ dur, beats }) => {
           <path d="M250 1040 H830 L800 1430 H280Z" fill="#8FB1E6" opacity={0.55} /><path d="M286 1230 Q400 1190 540 1222 T794 1214 L784 1414 H296Z" fill="#fff" opacity={0.9} />{Array.from({ length: 12 }).map((_, i) => <rect key={i} x={316 + (i % 6) * 76} y={1240 + Math.floor(i / 6) * 74} width={92} height={56} rx={5} fill="#F4F6FB" stroke="#B4C2DB" strokeWidth={4} transform={`rotate(${(rnd(i + 9) - 0.5) * 34} ${360 + (i % 6) * 76} ${1268 + Math.floor(i / 6) * 74})`} />)}
           <path d="M250 1040 H830 L800 1430 H280Z" fill="none" stroke="#DCE6FA" strokeWidth={9} strokeLinejoin="round" /><rect x={226} y={1010} width={628} height={48} rx={14} fill="#5F7CE0" /><rect x={420} y={1024} width={240} height={16} rx={8} fill="#0A1230" />
         </svg>
-        <Centro y={500}><div style={{ textAlign: 'center', fontFamily: UI, fontWeight: 900, color: '#fff' }}><div style={{ fontSize: 150, lineHeight: 1, letterSpacing: '-.04em', color: AMARILLO, fontVariantNumeric: 'tabular-nums' }}>{n} M</div><div style={{ fontSize: 44 }}>de votos a Vox · 16,1 %</div></div></Centro>
+        <Centro y={500}><div style={{ textAlign: 'center', fontFamily: UI, fontWeight: 900, color: '#fff' }}><div style={{ fontSize: 150, lineHeight: 1, letterSpacing: '-.04em', color: AMARILLO, transform: `scale(${late})` }}>4,56 M</div><div style={{ fontSize: 44 }}>de votos a Vox · 16,1 %</div></div></Centro>
         <Centro y={1452}><div style={{ fontFamily: UI, fontWeight: 700, fontSize: 28, color: '#C9D6EC' }}>Generales del 29-11-2026, Interior</div></Centro>
       </CameraRig>
     </AbsoluteFill>
@@ -241,7 +240,7 @@ export const RefBarra: React.FC<EscenaProps> = ({ dur, beats }) => {
           <rect x={120} y={1170} width={840} height={46} rx={10} fill="#E9E1CC" /><rect x={140} y={1216} width={800} height={214} fill="#6B4028" />{Array.from({ length: 10 }).map((_, i) => <rect key={i} x={150 + i * 80} y={1230} width={64} height={186} rx={6} fill="#7A4A2E" />)}
           {[[230, 0], [850, 1]].map(([x, b]) => <g key={x} transform={`translate(${x} 1172)`}>{b ? <><path d="M-34 -92 H34 L28 0 H-28Z" fill="#F2B81D" /><rect x={-37} y={-106} width={74} height={24} rx={12} fill="#fff" /></> : <><path d="M-34 -48 H34 V-18 Q34 0 16 0 H-16 Q-34 0 -34 -18Z" fill="#fff" /><path d="M34 -38 Q56 -36 52 -22 Q48 -10 34 -14" stroke="#fff" strokeWidth={8} fill="none" />{[-12, 10].map((d) => <path key={d} d={`M${d} -62 q${8 * Math.sin(f / 9 + d)} -16 0 -34`} stroke="#fff" strokeWidth={5} opacity={0.6} fill="none" />)}</>}</g>)}
         </svg>
-        <Placa t="Hostelería: 1 de cada 3" y={494} c={RC.navy} s={52} e={golpe(f, 6)} />
+        <Placa t={f < t ? 'Hostelería: 1 de cada 3' : '1 de cada 3, extranjero'} y={494} c={RC.navy} s={52} e={f < t ? golpe(f, 6) : 1 + 0.12 * Math.exp(-(f - t) / 8)} />
         <div style={{ position: 'absolute', left: 0, width: 1080, top: 1206, height: 330 * sale, overflow: 'hidden', display: 'flex', justifyContent: 'center' }}><div style={{ position: 'relative', width: 560, height: 236, background: '#fff', textAlign: 'center', fontFamily: MONO, color: RC.navy, padding: '16px 0', borderBottom: `10px dashed ${GRIS}` }}><div style={{ fontWeight: 700, fontSize: 30 }}>SEGURIDAD SOCIAL</div><div style={{ fontFamily: UI, fontWeight: 900, fontSize: 88, lineHeight: 1.1, color: VERDE }}>3,7 M</div><div style={{ fontWeight: 700, fontSize: 32 }}>de extranjeros cotizan</div></div></div>
       </CameraRig>
     </AbsoluteFill>
