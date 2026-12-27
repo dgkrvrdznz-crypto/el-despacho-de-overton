@@ -1,6 +1,6 @@
-[["hemiciclo","search:Congreso de los Diputados",20],
- ["hemiciclo2","search:hemiciclo Congreso",12],
- ["senado","search:Senado de España",14],
- ["senado2","search:Palacio del Senado",10],
- ["cortes","Palacio de las Cortes",10],
- ["senado_cat","Palacio del Senado de España",10]]
+[["hemiciclo","search:Congreso Diputados hemiciclo",20],
+ ["senado","search:Senado Madrid",14],
+ ["cortes","Congress of Deputies of Spain",10],
+ ["hem_cat","Hemicycle of the Congress of Deputies of Spain",14],
+ ["sen_cat","Senate of Spain",10],
+ ["sen_pal","Palacio del Senado",10]]
