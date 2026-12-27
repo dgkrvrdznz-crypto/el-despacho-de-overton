@@ -1,5 +1,5 @@
-Duración: 35.2 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
-Palabras: 124 · diferencias detectadas: 3
-  guion «Exagero.» → se oye «Exajero.»
+Duración: 36.4 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 125 · diferencias detectadas: 3
   guion «rozar» → se oye «arrozar»
   guion «coma» → se oye «,»
+  guion «tres por ciento…» → se oye «(nada)»
