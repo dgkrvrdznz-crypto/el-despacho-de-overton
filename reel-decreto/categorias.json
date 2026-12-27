@@ -1,8 +1,6 @@
-[["hemiciclo","search:hemiciclo Congreso de los Diputados pleno",14],
- ["hemiciclo2","search:Congreso de los Diputados hemicycle Spain",10],
- ["congreso_fachada","search:Palacio de las Cortes Madrid fachada leones",8],
- ["senado","search:Palacio del Senado Madrid",8],
- ["senado_hemiciclo","search:Senado de España hemiciclo salón de plenos",10],
- ["tc","search:Tribunal Constitucional de España sede Madrid",8],
- ["votacion","search:votación Congreso de los Diputados",8],
- ["reloj","search:reloj Congreso de los Diputados",6]]
+[["hemiciclo","search:Congreso de los Diputados",20],
+ ["hemiciclo2","search:hemiciclo Congreso",12],
+ ["senado","search:Senado de España",14],
+ ["senado2","search:Palacio del Senado",10],
+ ["cortes","Palacio de las Cortes",10],
+ ["senado_cat","Palacio del Senado de España",10]]

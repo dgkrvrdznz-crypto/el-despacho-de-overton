@@ -17,6 +17,6 @@ jobs:
       - run: python3 -u reel-decreto/commons.py reel-decreto/categorias.json medios
       - name: Guardar en la rama
         run: |
-          rm -rf reel-decreto/medios && mv medios reel-decreto/medios
+          mkdir -p reel-decreto/medios && cp -r medios/. reel-decreto/medios/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reel-decreto/medios && git commit -m "Fotos de Commons para el Reel del decreto ley [skip ci]" && git push origin HEAD:${{ github.ref_name }}

@@ -22,7 +22,7 @@ for clave, cat, n in cats:
     else:
         r = get({**base, "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 60})
     pages = sorted((r.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: -(p.get("imageinfo", [{}])[0].get("width", 0)))
-    k = 0
+    print(clave, 'candidatas', len(pages)); k = 0
     for p in pages:
         ii = p.get("imageinfo", [{}])[0]
         if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 1400: continue
@@ -39,4 +39,4 @@ for clave, cat, n in cats:
         creditos.append({"clave": clave, "archivo": f"{clave}/{nombre}", "titulo": p["title"], "autor": artist, "licencia": lic, "url": ii.get("descriptionurl")})
         print(clave, nombre, p["title"], lic, artist[:40]); k += 1; time.sleep(1)
         if k >= n: break
-json.dump(creditos, open(out / "creditos.json", "w"), ensure_ascii=False, indent=1)
+json.dump(creditos, open(out / f"creditos-{Path(sys.argv[1]).stem}.json", "w"), ensure_ascii=False, indent=1)
