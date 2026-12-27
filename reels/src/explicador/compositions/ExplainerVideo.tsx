@@ -27,6 +27,7 @@ import { RefFirma, RefEscaparate, RefCarguero, RefDni, RefEspejo, RefApellido, R
 import { RefDedos, RefVotacion, RefRebote, RefCeros, RefMulta as RefMultaCero, RefSillas, RefSupremo, RefMilpuntos, RefBotones } from '../scenes/RefReparto';
 import { RefTaximetro, RefCunado, RefLucecita, RefGrabadas, RefAlegato, RefPlano, RefRecurso, RefSonrie } from '../scenes/RefGafas';
 import { RefRuleta, RefGol, RefEstanteria, RefEnsayo, RefNormas, RefMatraz, RefBloqueadas, RefLicencia, RefPregunta } from '../scenes/RefApuestas';
+import { RefContador, RefTele, RefMultitud, RefDosPalabras, RefVallaPub, RefListaVox, RefArticulo57, RefPortal, RefUrnasVox, RefBarra } from '../scenes/RefRemigracion';
 import { RefCajero, RefCola, RefLimbo, RefDentro, RefRescates, RefParo, RefUrnaGriega, RefOchoDias, RefSesentaAnos } from '../scenes/RefGrecia';
 import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
@@ -50,6 +51,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_firma: RefFirma, ref_escaparate: RefEscaparate, ref_carguero: RefCarguero, ref_dni: RefDni, ref_espejo: RefEspejo, ref_apellido: RefApellido, ref_cupula: RefCupula, ref_lupa: RefLupa,
   ref_taximetro: RefTaximetro, ref_cunado: RefCunado, ref_lucecita: RefLucecita, ref_grabadas: RefGrabadas, ref_alegato: RefAlegato, ref_plano: RefPlano, ref_recurso: RefRecurso, ref_sonrie: RefSonrie,
   ref_ruleta: RefRuleta, ref_gol: RefGol, ref_estanteria: RefEstanteria, ref_ensayo: RefEnsayo, ref_normas: RefNormas, ref_matraz: RefMatraz, ref_bloqueadas: RefBloqueadas, ref_licencia: RefLicencia, ref_pregunta: RefPregunta,
+  ref_contador: RefContador, ref_tele: RefTele, ref_multitud: RefMultitud, ref_dospalabras: RefDosPalabras, ref_valla_pub: RefVallaPub, ref_lista_vox: RefListaVox, ref_articulo57: RefArticulo57, ref_portal: RefPortal, ref_urnas_vox: RefUrnasVox, ref_barra: RefBarra,
   ref_cajero: RefCajero, ref_cola: RefCola, ref_limbo: RefLimbo, ref_dentro: RefDentro, ref_rescates: RefRescates, ref_paro: RefParo, ref_urnagriega: RefUrnaGriega, ref_ochodias: RefOchoDias, ref_sesentaanos: RefSesentaAnos,
   ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMultaCero, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,
 };
