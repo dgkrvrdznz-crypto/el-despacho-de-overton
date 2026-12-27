@@ -1,4 +1,4 @@
-// Escenas «referencia» para la Estrategia de Lisboa (28-12-2026), Fracasos de la UE 5/5: Europa como museo (cerrado al empezar, abierto al
+// Escenas «referencia» para la Estrategia de Lisboa (28-12-2026), Fracasos de la UE 5/5: el detector de mentiras (al empezar y al
 // acabar), la cartela, el tranvía de Lisboa, el tubo de ensayo, las cajas de «todo», los empleos, el salto del récord y la promesa en la vitrina.
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, Easing } from 'remotion';
@@ -26,35 +26,33 @@ const Sello: React.FC<{ t: string; c: string; x: number; y: number; s?: number; 
 const Fuente: React.FC<{ t: string; y?: number; c?: string }> = ({ t, y = 1444, c = '#4A5670' }) => <Centro y={y}><div style={{ fontFamily: UI, fontWeight: 700, fontSize: 28, color: c }}>{t}</div></Centro>;
 const pulso = (f: number, t: number, a = 0.12) => 1 + (f >= t ? a * Math.exp(-(f - t) / 9) : 0);
 
-// ── 1 y 10. El museo: agrietado y cerrado al empezar, abierto y con gente al acabar ─────────────────
-export const RefMuseo: React.FC<EscenaProps> = ({ dur, beats, p }) => {
-  const f = useCurrentFrame(), fin = !!p.final, tm = beats.museo ?? Math.round(dur * 0.4), t = beats.tu ?? Math.round(dur * 0.8);
-  const grieta = fin ? 0 : tween(f, 0, 14, 0.25, 1), abre = fin ? tween(f, t - 6, t + 10, 0, 1, easeInOutCubic) : 0, sh = shake(f, fin ? t : 2, 7, 12, 12), luz = fin ? 0.35 + 0.65 * abre : 0.2 + 0.05 * Math.sin(f / 5);
-  const kT = fin ? 0 : tween(f, t - 5, t + 7, 0, 1, muelle);
+// ── 1 y 10. El detector de mentiras: la aguja se va a «mentira» al empezar y se queda en medio al acabar ─────
+const PUBLICO = ['ciudadana', 'trabajador', 'sanitario', 'ciudadano', 'funcionario'] as const;
+export const RefDetector: React.FC<EscenaProps> = ({ dur, beats, p }) => {
+  const f = useCurrentFrame(), fin = !!p.final, t = beats.mentido ?? Math.round(dur * 0.45), t2 = beats.todos ?? Math.round(dur * 0.75);
+  const sh = shake(f, t, fin ? 4 : 9, 12, 12), k = tween(f, t - 5, t + 5, 0, 1, easeInOutCubic), k2 = tween(f, t2 - 10, t2 + 4, 0, 1, easeInOutCubic);
+  // La aguja: -62° es «mentira», +62° es «promesa».
+  const ang = fin ? (-62 * k + 124 * k2) * (1 - tween(f, t2 + 14, t2 + 30, 0, 1, easeInOutCubic)) + 3 * Math.sin(f / 5) : 20 - 82 * k + (f < t ? 9 * Math.sin(f / 2.6) : 2.5 * Math.sin(f / 1.7));
+  const mal = !fin && f >= t, onda = (x: number) => { const u = f * 9 - (940 - x), a = fin ? 20 : u > t * 9 ? 62 : 15; return 1062 + a * Math.sin(u / 17) * (0.55 + 0.45 * Math.sin(u / 41 + 1)); };
+  const arco = (a: number, b: number) => { const q = (g: number) => `${540 + 300 * Math.sin((g * Math.PI) / 180)} ${880 - 300 * Math.cos((g * Math.PI) / 180)}`; return `M${q(a)} A300 300 0 0 1 ${q(b)}`; };
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
-      <CameraRig keys={[{ t: 0, scale: 1.06, y: 10 }, { t: tm, scale: 1.0, y: 0 }, { t: t + 4, scale: 1.04, y: 6 }, { t: dur, scale: 1.01, y: 0 }]}>
-        <svg width={1080} height={1920} style={{ ...LLENO, filter: 'drop-shadow(0 22px 22px rgba(0,0,0,.35))' }}><g transform={`translate(${sh.x} ${sh.y})`}>
-          <rect x={-260} y={1390} width={1600} height={800} fill="#0A1230" />
-          {[0, 1, 2].map((i) => <rect key={i} x={150 + i * 26} y={1360 - i * 30} width={780 - i * 52} height={32} fill={i % 2 ? PIEDRA2 : PIEDRA} />)}
-          <rect x={214} y={740} width={652} height={560} fill="#1A2C63" />
-          <path d="M540 505 L930 690 H150 Z" fill={PIEDRA} /><path d="M540 540 L850 676 H230 Z" fill={PIEDRA2} /><rect x={150} y={690} width={780} height={62} fill={PIEDRA} />
-          <g transform="translate(540 636)"><circle r={42} fill={AZUL} /><Aro r={30} e={6} giro={f / 300} /></g>
-          <T x={540} y={738} s={50} c={RC.navy}>MUSEO DE EUROPA</T>
-          <rect x={372} y={800} width={336} height={500} fill="#0C1738" /><rect x={372} y={800} width={336} height={500} fill="#F5DF8E" opacity={luz * 0.8} />
-          <g transform="translate(540 1040)"><rect x={-92} y={120} width={184} height={140} fill={PIEDRA} /><rect x={-108} y={106} width={216} height={24} rx={6} fill={ORO} /><circle cy={0} r={78} fill={AZUL} /><g transform={`rotate(${f / 3})`}><Aro r={52} e={11} /></g><rect x={-100} y={-104} width={200} height={210} rx={10} fill="rgba(190,220,255,.20)" stroke="#CFE2FF" strokeWidth={5} /><path d="M-76 -82 L-20 -82 L-76 -10Z" fill="#fff" opacity={0.35} /></g>
-          <g transform={`translate(${372 - 160 * abre} 0)`} opacity={fin ? 1 - abre : 1}>{fin && <><rect x={0} y={800} width={168} height={500} fill="#5B4632" /><rect x={20} y={830} width={128} height={200} fill="#6E563E" /></>}</g>
-          <g transform={`translate(${540 + 160 * abre} 0)`} opacity={fin ? 1 - abre : 1}>{fin && <><rect x={0} y={800} width={168} height={500} fill="#5B4632" /><rect x={20} y={830} width={128} height={200} fill="#6E563E" /></>}</g>
-          {[214, 296, 716, 798].map((x) => <g key={x}><rect x={x} y={776} width={68} height={500} fill={PIEDRA} />{[14, 32, 50].map((d) => <rect key={d} x={x + d} y={786} width={6} height={480} fill={PIEDRA2} />)}<rect x={x - 8} y={752} width={84} height={26} fill={PIEDRA2} /><rect x={x - 8} y={1274} width={84} height={26} fill={PIEDRA2} /></g>)}
-          {!fin && <><path d="M560 508 L528 566 L572 612 L520 676 L566 742 L534 800" fill="none" stroke="#2A2118" strokeWidth={13} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - grieta} />
-            <path d="M812 752 L836 860 L806 960 L842 1080" fill="none" stroke="#2A2118" strokeWidth={9} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - grieta} />
-            {[0, 1, 2, 3, 4, 5].map((i) => { const c = Math.max(0, f - i * 3); return <rect key={i} x={470 + i * 34 + rnd(i) * 20} y={Math.min(1366, 700 + c * c * 0.9)} width={18 + rnd(i + 4) * 16} height={16} fill={PIEDRA2} transform={`rotate(0)`} />; })}
-            <path d="M250 1290 Q540 1360 830 1290" fill="none" stroke={ROJO} strokeWidth={14} />{[250, 830].map((x) => <g key={x}><rect x={x - 9} y={1240} width={18} height={128} fill={ORO} /><circle cx={x} cy={1236} r={16} fill={ORO} /></g>)}</>}
-          {fin && (['ciudadana', 'sanitario', 'trabajador', 'ciudadano'] as const).map((k, i) => { const a = tween(f, 0, dur, 0, 1), dx = i < 2 ? -1 : 1; return <Fig key={k} fi={FIGURAS[k]} pose="camina" gesto="sonrisa" giro={-dx * 0.5} x={540 + dx * (330 - (i % 2) * 120 - a * 40)} y={1160} s={0.25} f={f / 2} fase={i * 13} />; })}
+      <CameraRig keys={[{ t: 0, scale: 1.05, y: 8 }, { t: Math.max(2, t - 4), scale: 1.0, y: 0 }, { t: t + 4, scale: 1.04, y: 0 }, { t: dur, scale: 1.0, y: 0 }]}>
+        <svg width={1080} height={1920} style={{ ...LLENO, filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.35))' }}><g transform={`translate(${sh.x} ${sh.y})`}>
+          <path d="M160 900 A380 380 0 0 1 920 900 Z" fill="#22356F" stroke="#5F7CE0" strokeWidth={8} />
+          <path d={arco(-84, -30)} stroke={ROJO} strokeWidth={62} fill="none" /><path d={arco(-28, 28)} stroke={AMARILLO} strokeWidth={62} fill="none" /><path d={arco(30, 84)} stroke={VERDE} strokeWidth={62} fill="none" />
+          {Array.from({ length: 15 }).map((_, i) => <rect key={i} x={536} y={626} width={8} height={i % 7 ? 20 : 36} fill="#DCE8FF" transform={`rotate(${-77 + i * 11} 540 880)`} />)}
+          <g transform={`rotate(${ang} 540 880)`}><path d="M528 880 L540 604 L552 880Z" fill="#fff" /></g>
+          <rect x={140} y={900} width={800} height={326} rx={34} fill="#D7DEEC" /><rect x={140} y={1180} width={800} height={46} rx={23} fill="#A9B5CE" />
+          <rect x={180} y={944} width={720} height={212} rx={14} fill={PAPEL} />{Array.from({ length: 13 }).map((_, i) => { const x = 180 + ((i * 60 - f * 9) % 780 + 780) % 780; return x < 900 ? <rect key={i} x={x} y={944} width={3} height={212} fill="#E3D9BE" /> : null; })}{[996, 1050, 1104].map((y) => <rect key={y} x={180} y={y} width={720} height={3} fill="#E3D9BE" />)}
+          <clipPath id="papel"><rect x={180} y={944} width={720} height={212} /></clipPath><path clipPath="url(#papel)" d={Array.from({ length: 121 }).map((_, i) => `${i ? 'L' : 'M'}${180 + i * 6} ${onda(180 + i * 6).toFixed(1)}`).join('')} fill="none" stroke={mal ? ROJO : AZUL} strokeWidth={9} strokeLinejoin="round" />
+          <circle cx={540} cy={880} r={66} fill={AZUL} stroke="#fff" strokeWidth={7} /><g transform={`translate(540 880) rotate(${f / 3})`}><Aro r={44} e={9} /></g>
+          {PUBLICO.map((q, i) => { const e = fin ? 1 : golpe(f, t2 - 6 + i * 1.5); return e > 0 ? <Fig key={q} fi={FIGURAS[q]} pose="busto" gesto={fin ? 'duda' : 'sorpresa'} mira={0} x={220 + i * 160} y={1250 + (1 - Math.min(1, e)) * 60} s={0.38} f={f / 2} fase={i * 11} /> : null; })}
         </g></svg>
-        {!fin && <Centro y={1088}><div style={{ position: 'relative', opacity: kT > 0 ? 1 : 0, transform: `translateY(${(1 - kT) * 420}px) rotate(-3deg)`, width: 640, background: AMARILLO, borderRadius: 26, padding: '20px 34px 24px', textAlign: 'center', color: RC.navy, fontFamily: UI, fontWeight: 900, boxShadow: '0 24px 40px rgba(0,0,0,.45)', borderLeft: `18px dotted ${RC.navy}`, borderRight: `18px dotted ${RC.navy}` }}><div style={{ fontSize: 40, letterSpacing: '.18em' }}>ENTRADA</div><div style={{ fontSize: 86, lineHeight: 1.05, letterSpacing: '-.04em' }}>La pagas <span style={{ color: ROJO }}>tú</span></div></div></Centro>}
-        {fin && <Placa t={f >= t ? 'ABIERTO' : 'CERRADO'} y={806} c={f >= t ? VERDE : ROJO} s={70} e={pulso(f, t, 0.25)} />}
+        <div style={{ position: 'absolute', left: 178, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', transform: `scale(${fin ? pulso(f, t, 0.2) : pulso(f, t, 0.3)})`, background: ROJO, borderRadius: 14, padding: '4px 18px', opacity: fin ? 1 : mal ? 1 : 0.55 }}>MENTIRA</div>
+        <div style={{ position: 'absolute', right: 172, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', background: VERDE, borderRadius: 14, padding: '4px 18px', transform: `scale(${fin ? pulso(f, t2, 0.2) : 1})`, opacity: fin ? 1 : 0.55 }}>PROMESA</div>
+        {fin && <Placa t="Ponle tú el nombre" y={1140} c={AMARILLO} tc={RC.navy} s={60} e={golpe(f, beats.tu ?? Math.round(dur * 0.85))} />}
       </CameraRig>
     </AbsoluteFill>
   );
@@ -73,8 +71,8 @@ export const RefCartela: React.FC<EscenaProps> = ({ dur, beats }) => {
           <div style={{ margin: '26px auto 0', width: 520, height: 8, background: GRIS }} /><div style={{ margin: '18px auto 0', width: 420, height: 8, background: GRIS }} />
         </div>
         <div style={{ position: 'absolute', left: 150, width: 780, top: 510, height: 470, background: '#fff', borderRadius: 14, border: `12px solid ${ORO}`, boxSizing: 'border-box', boxShadow: '0 26px 44px rgba(60,40,10,.42)', padding: '34px 40px', textAlign: 'center', color: RC.navy, transform: `translate(${sh.x}px, ${sh.y}px)` }}>
-          <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 30, letterSpacing: '.12em', color: '#7A6A45' }}>SALA 1 · PIEZA ÚNICA</div>
-          <div style={{ marginTop: 16, fontFamily: SERIF, fontSize: 80, lineHeight: 1.02 }}>Europa ha fracasado.<br />Es un museo.</div>
+          <div style={{ fontFamily: UI, fontWeight: 800, fontSize: 30, letterSpacing: '.12em', color: '#7A6A45' }}>LO QUE DIRÍA MÁS DE UNO</div>
+          <div style={{ marginTop: 16, fontFamily: SERIF, fontSize: 80, lineHeight: 1.02 }}>Europa nos ha<br />mentido a todos</div>
         </div>
         <Sello t="EXAGERACIÓN" c={ROJO} x={540} y={884} s={88} k={Math.min(golpe(f, 2), 1.5)} />
       </CameraRig>

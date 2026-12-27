@@ -3,7 +3,7 @@
  "formato": "explicador",
  "tipo": "serie",
  "estetica": "explicador",
- "gancho_pantalla": "Europa ha fracasado: es un museo",
+ "gancho_pantalla": "Europa nos ha mentido a todos",
  "ficha": {
   "fuentes": [
    "Conclusiones del Consejo Europeo de Lisboa, 23 y 24-03-2000",
@@ -15,10 +15,10 @@
   ],
   "afirmaciones": [
    [
-    "Europa ha fracasado, es un museo y la entrada la pagas tú",
-    "Exageración propia",
-    "rotulada «Exageración» en pantalla y en el pie",
-    "no presentarla como cita"
+    "Europa nos ha mentido a todos (gancho de Bitan)",
+    "Exageración",
+    "se matiza en la frase siguiente, rotulada «Exageración» en pantalla y en el pie",
+    "no presentarla como cita ni como hecho probado"
    ],
    [
     "La economía más competitiva del mundo en diez años",
@@ -70,14 +70,14 @@
   "instrucciones": "Irónico y cómplice, ritmo vivo.",
   "frases": [
    {
-    "t": "Europa ha *fracasado*. Es un museo… ‖{0.3} y la entrada la pagas *tú*.",
+    "t": "Europa nos ha *mentido*… ‖{0.25} a *todos*.",
     "tono": "contundencia",
     "silencio": 0.35,
     "pausa": 0.35,
     "vel": 1.12
    },
    {
-    "t": "Exagero. Pero mira lo que *prometió*.",
+    "t": "Mentir es *mucho decir*. Pero mira lo que *prometió*.",
     "tono": "complicidad",
     "silencio": 0.3,
     "pausa": 0.3,
@@ -147,19 +147,19 @@
     "vel": 1.12
    },
    {
-    "t": "El museo… ‖{0.3} sigue *abierto*.",
+    "t": "Mentira… ‖{0.3} o promesa *pendiente*. Ponle tú *el nombre*.",
     "tono": "ironia",
     "silencio": 0,
     "pausa": 0,
     "vel": 1.12
    }
   ],
-  "texto": "Europa ha fracasado. Es un museo… y la entrada la pagas tú. Exagero. Pero mira lo que prometió. Lisboa, dos mil. Ser la economía más competitiva… del mundo. En diez años. La inversión en ciencia debía rozar el tres por ciento. En ocho años no subió… ni una décima. Su propio informe lo clavó: Lisboa abarca todo… y por tanto no abarca nada. Ahora, la defensa. Antes de la crisis se crearon dieciocho millones de empleos. Y hoy, el empleo en la Unión está en récord. Pero la ciencia va por el dos coma dos. Y aquel tres por ciento… sigue siendo una promesa. Mándaselo a quien diga que Europa está acabada. Y a quien diga que va de maravilla. El museo… sigue abierto."
+  "texto": "Europa nos ha mentido… a todos. Mentir es mucho decir. Pero mira lo que prometió. Lisboa, dos mil. Ser la economía más competitiva… del mundo. En diez años. La inversión en ciencia debía rozar el tres por ciento. En ocho años no subió… ni una décima. Su propio informe lo clavó: Lisboa abarca todo… y por tanto no abarca nada. Ahora, la defensa. Antes de la crisis se crearon dieciocho millones de empleos. Y hoy, el empleo en la Unión está en récord. Pero la ciencia va por el dos coma dos. Y aquel tres por ciento… sigue siendo una promesa. Mándaselo a quien diga que Europa está acabada. Y a quien diga que va de maravilla. Mentira… o promesa pendiente. Ponle tú el nombre."
  },
  "resaltar": [
-  "fracasado",
-  "museo",
-  "tú",
+  "mentido",
+  "todos",
+  "mucho decir",
   "prometió",
   "del mundo",
   "diez años",
@@ -170,7 +170,8 @@
   "una promesa",
   "acabada",
   "de maravilla",
-  "abierto"
+  "pendiente",
+  "el nombre"
  ],
  "banda": {
   "giro": "Ahora, la",
@@ -189,25 +190,29 @@
  "musica_vol": 0.18,
  "escenas": [
   {
-   "en": "Europa ha",
-   "tipo": "ref_museo",
+   "en": "Europa nos",
+   "tipo": "ref_detector",
    "preset": "institutional_map",
    "fondo": "navy",
    "trans": "corte",
    "beats": {
-    "museo": "museo y",
-    "entrada": "la entrada",
-    "tu": "pagas"
+    "mentido": "mentido a",
+    "todos": "todos Mentir"
    },
    "sonidos": [
     {
      "en": 0,
-     "s": "whoosh",
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "mentido",
+     "s": "silbato",
      "v": 0.3
     },
     {
-     "en": "tu",
-     "s": "maquina",
+     "en": "todos",
+     "s": "golpe",
      "v": 0.5
     }
    ],
@@ -223,7 +228,7 @@
    }
   },
   {
-   "en": "Exagero Pero",
+   "en": "Mentir es",
    "tipo": "ref_cartela",
    "preset": "postal_dossier",
    "fondo": "cream",
@@ -489,20 +494,25 @@
    }
   },
   {
-   "en": "El museo",
-   "tipo": "ref_museo",
+   "en": "Mentira o",
+   "tipo": "ref_detector",
    "preset": "institutional_map",
    "fondo": "navy",
    "trans": "corte",
    "beats": {
-    "museo": "museo sigue",
-    "entrada": "sigue",
-    "tu": "abierto"
+    "mentido": "Mentira o",
+    "todos": "promesa pendiente",
+    "tu": "Ponle tú"
    },
    "sonidos": [
     {
+     "en": "todos",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
      "en": "tu",
-     "s": "golpe",
+     "s": "sello",
      "v": 0.45
     }
    ],
@@ -521,7 +531,7 @@
    }
   },
   {
-   "en": "abierto",
+   "en": "nombre",
    "tipo": "ref_cierre",
    "preset": "postal_dossier",
    "fondo": "cream",
@@ -537,5 +547,5 @@
    "tarde": 1.2
   }
  ],
- "pie": "«Europa ha fracasado. Es un museo y la entrada la pagas tú». Es una exageración nuestra, no una cita. Pero sale de una promesa real.\n\nEn marzo de 2000, los líderes de la Unión se reunieron en Lisboa y se pusieron una meta para 2010: «convertirse en la economía basada en el conocimiento más competitiva y dinámica del mundo».\n\nQué falló:\n\n· La ciencia. En 2002 fijaron que la inversión en investigación se acercara al 3 % del PIB en 2010. Pasó del 1,82 % en 2000 al 1,9 % en 2008.\n· El empleo. La meta era acercarse al 70 %. Llegó al 66 % en 2008 y bajó con la crisis.\n· El reparto de culpas. El informe del grupo de Wim Kok, de 2004: «Lisboa abarca todo y por tanto no abarca nada».\n\nQué dicen sus defensores:\n\n· La Comisión hizo balance en 2010: admitió que las metas principales no se cumplirían, pero concluyó que el efecto fue positivo. Se crearon 18 millones de empleos antes de la crisis.\n· En 2025 trabajaba el 76,1 % de las personas de 20 a 64 años, el máximo desde que hay datos comparables (2009).\n\nY hoy la inversión en investigación está en el 2,2 % del PIB. La meta del 3 % sigue en pie.\n\nNi acabada ni de maravilla. Mándaselo a quien lo tenga demasiado claro.\n\nFuentes: Consejo Europeo de Lisboa (2000) y de Barcelona (2002), Comisión Europea (SEC(2010) 114), CORDIS (informe Kok) y Eurostat, con datos de 2025 recogidos por BTA y The Brussels Times.\n\nÚltimo capítulo de la serie «Fracasos de la UE». Más en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Europa #Economía #Ciencia #Historia"
+ "pie": "«Europa nos ha mentido a todos». Es una exageración nuestra: mentir exige querer engañar, y eso no está probado. Pero la promesa fue real.\n\nEn marzo de 2000, los líderes de la Unión se reunieron en Lisboa y se pusieron una meta para 2010: «convertirse en la economía basada en el conocimiento más competitiva y dinámica del mundo».\n\nQué falló:\n\n· La ciencia. En 2002 fijaron que la inversión en investigación se acercara al 3 % del PIB en 2010. Pasó del 1,82 % en 2000 al 1,9 % en 2008.\n· El empleo. La meta era acercarse al 70 %. Llegó al 66 % en 2008 y bajó con la crisis.\n· El reparto de culpas. El informe del grupo de Wim Kok, de 2004: «Lisboa abarca todo y por tanto no abarca nada».\n\nQué dicen sus defensores:\n\n· La Comisión hizo balance en 2010: admitió que las metas principales no se cumplirían, pero concluyó que el efecto fue positivo. Se crearon 18 millones de empleos antes de la crisis.\n· En 2025 trabajaba el 76,1 % de las personas de 20 a 64 años, el máximo desde que hay datos comparables (2009).\n\nY hoy la inversión en investigación está en el 2,2 % del PIB. La meta del 3 % sigue en pie.\n\n¿Mentira o promesa pendiente? Ponle tú el nombre en los comentarios.\n\nFuentes: Consejo Europeo de Lisboa (2000) y de Barcelona (2002), Comisión Europea (SEC(2010) 114), CORDIS (informe Kok) y Eurostat, con datos de 2025 recogidos por BTA y The Brussels Times.\n\nÚltimo capítulo de la serie «Fracasos de la UE». Más en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Europa #Economía #Ciencia #Historia"
 }
