@@ -48,11 +48,11 @@ export const RefDetector: React.FC<EscenaProps> = ({ dur, beats, p }) => {
           <rect x={180} y={944} width={720} height={212} rx={14} fill={PAPEL} />{Array.from({ length: 13 }).map((_, i) => { const x = 180 + ((i * 60 - f * 9) % 780 + 780) % 780; return x < 900 ? <rect key={i} x={x} y={944} width={3} height={212} fill="#E3D9BE" /> : null; })}{[996, 1050, 1104].map((y) => <rect key={y} x={180} y={y} width={720} height={3} fill="#E3D9BE" />)}
           <clipPath id="papel"><rect x={180} y={944} width={720} height={212} /></clipPath><path clipPath="url(#papel)" d={Array.from({ length: 121 }).map((_, i) => `${i ? 'L' : 'M'}${180 + i * 6} ${onda(180 + i * 6).toFixed(1)}`).join('')} fill="none" stroke={mal ? ROJO : AZUL} strokeWidth={9} strokeLinejoin="round" />
           <circle cx={540} cy={880} r={66} fill={AZUL} stroke="#fff" strokeWidth={7} /><g transform={`translate(540 880) rotate(${f / 3})`}><Aro r={44} e={9} /></g>
-          {PUBLICO.map((q, i) => { const e = fin ? 1 : golpe(f, t2 - 6 + i * 1.5); return e > 0 ? <Fig key={q} fi={FIGURAS[q]} pose="busto" gesto={fin ? 'duda' : 'sorpresa'} mira={0} x={220 + i * 160} y={1250 + (1 - Math.min(1, e)) * 60} s={0.38} f={f / 2} fase={i * 11} /> : null; })}
+          {PUBLICO.map((q, i) => { const h = f - t2 - i * 1.5, e = !fin && h > 0 ? Math.abs(Math.sin(h / 4.5)) * Math.exp(-h / 11) : 0; return <Fig key={q} fi={FIGURAS[q]} pose="busto" gesto={fin ? 'duda' : f >= t ? 'tension' : 'serio'} mira={0} x={220 + i * 160} y={1250 - e * 46} s={0.38} f={f / 2} fase={i * 11} />; })}
         </g></svg>
-        <div style={{ position: 'absolute', left: 178, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', transform: `scale(${fin ? pulso(f, t, 0.2) : pulso(f, t, 0.3)})`, background: ROJO, borderRadius: 14, padding: '4px 18px', opacity: fin ? 1 : mal ? 1 : 0.55 }}>MENTIRA</div>
-        <div style={{ position: 'absolute', right: 172, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', background: VERDE, borderRadius: 14, padding: '4px 18px', transform: `scale(${fin ? pulso(f, t2, 0.2) : 1})`, opacity: fin ? 1 : 0.55 }}>PROMESA</div>
-        {fin && <Placa t="Ponle tú el nombre" y={1140} c={AMARILLO} tc={RC.navy} s={60} e={golpe(f, beats.tu ?? Math.round(dur * 0.85))} />}
+        <div style={{ position: 'absolute', left: 178, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', transform: `scale(${fin ? pulso(f, t, 0.2) : pulso(f, t, 0.3)})`, background: fin || mal ? ROJO : '#7E2A48', borderRadius: 14, padding: '4px 18px' }}>MENTIRA</div>
+        <div style={{ position: 'absolute', right: 172, top: 776, fontFamily: UI, fontWeight: 900, fontSize: 48, color: '#fff', background: fin ? VERDE : '#22604F', borderRadius: 14, padding: '4px 18px', transform: `scale(${fin ? pulso(f, t2, 0.2) : 1})` }}>PROMESA</div>
+        {fin && <Placa t="Ponle tú el nombre" y={1352} c={AMARILLO} tc={RC.navy} s={60} e={golpe(f, beats.tu ?? Math.round(dur * 0.85))} />}
       </CameraRig>
     </AbsoluteFill>
   );
