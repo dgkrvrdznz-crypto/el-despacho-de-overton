@@ -1,10 +1,8 @@
-[["hemiciclo","Hemicycle of the Palacio de las Cortes (Madrid)",14],
- ["congreso_fachada","Palacio de las Cortes (Madrid)",10],
- ["senado","Palacio del Senado (Madrid)",10],
- ["senado_hemiciclo","Plenary hall of the Senate of Spain",10],
- ["tc","Tribunal Constitucional (Spain)",8],
- ["tc_sede","Headquarters of the Constitutional Court of Spain",8],
- ["constitucion","Spanish Constitution of 1978",12],
- ["boe","Boletín Oficial del Estado",8],
- ["consejo","Council of Ministers of Spain",8],
- ["moncloa","Palacio de la Moncloa",8]]
+[["hemiciclo","search:hemiciclo Congreso de los Diputados pleno",14],
+ ["hemiciclo2","search:Congreso de los Diputados hemicycle Spain",10],
+ ["congreso_fachada","search:Palacio de las Cortes Madrid fachada leones",8],
+ ["senado","search:Palacio del Senado Madrid",8],
+ ["senado_hemiciclo","search:Senado de España hemiciclo salón de plenos",10],
+ ["tc","search:Tribunal Constitucional de España sede Madrid",8],
+ ["votacion","search:votación Congreso de los Diputados",8],
+ ["reloj","search:reloj Congreso de los Diputados",6]]

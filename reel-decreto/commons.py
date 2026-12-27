@@ -16,8 +16,11 @@ cats = json.load(open(sys.argv[1])); out = Path(sys.argv[2]); out.mkdir(parents=
 creditos = []
 for clave, cat, n in cats:
     d = out / clave; d.mkdir(exist_ok=True)
-    r = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 60,
-             "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920})
+    base = {"prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 1920, "action": "query"}
+    if cat.startswith("search:"):
+        r = get({**base, "generator": "search", "gsrsearch": cat[7:], "gsrnamespace": 6, "gsrlimit": 40})
+    else:
+        r = get({**base, "generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 60})
     pages = sorted((r.get("query", {}).get("pages", {}) or {}).values(), key=lambda p: -(p.get("imageinfo", [{}])[0].get("width", 0)))
     k = 0
     for p in pages:
