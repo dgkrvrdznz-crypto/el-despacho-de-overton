@@ -227,7 +227,8 @@
     "iconos": [
      "balanza",
      "doc"
-    ]
+    ],
+    "fondo": "TERCIOPELO_CONGRESO"
    }
   },
   {
@@ -258,7 +259,8 @@
      "",
      "",
      ""
-    ]
+    ],
+    "fondo": "MARMOL_TRIBUNAL"
    }
   },
   {
@@ -294,7 +296,8 @@
      "doc",
      "reloj",
      "lupa"
-    ]
+    ],
+    "fondo": "MESA_PUPITRE"
    }
   },
   {
@@ -327,7 +330,8 @@
     "iconos": [
      "ojo",
      "doc"
-    ]
+    ],
+    "fondo": "HEMICICLO_DESENFOCADO"
    }
   },
   {
@@ -358,7 +362,8 @@
      "",
      "",
      ""
-    ]
+    ],
+    "fondo": "MEDITERRANEO"
    }
   },
   {
@@ -397,7 +402,8 @@
     "iconos": [
      "balanza",
      "lupa"
-    ]
+    ],
+    "fondo": "NOCHE_PETROLEO"
    }
   },
   {
@@ -428,7 +434,8 @@
      "",
      "",
      ""
-    ]
+    ],
+    "fondo": "SOBRES_ARCHIVO"
    }
   },
   {
@@ -464,7 +471,8 @@
      "globo",
      "doc",
      "ojo"
-    ]
+    ],
+    "fondo": "MONCLOA_JARDIN"
    }
   },
   {
@@ -498,7 +506,8 @@
     "iconos": [
      "doc",
      "balanza"
-    ]
+    ],
+    "fondo": "NOCHE_CARBON_ORO"
    }
   },
   {
@@ -521,6 +530,10 @@
    "props": {
     "titulo": "Europa en riesgo existencial permanente",
     "sub": "Ensayo"
+   },
+   "ambiente": {
+    "tipo": "gris",
+    "fondo": "CLARO_ARENA"
    }
   },
   {
@@ -553,7 +566,8 @@
     "iconos": [
      "globo",
      "ojo"
-    ]
+    ],
+    "fondo": "NOCHE_BERENJENA"
    }
   },
   {
