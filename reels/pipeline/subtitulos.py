@@ -47,7 +47,7 @@ def main(cid):
     k = 0
     while k + 2 < len(subs):
         a, b, c = subs[k], subs[k + 1], subs[k + 2]
-        if re.fullmatch(r'\d+', a['w']) and norm(b['w']) == 'por' and re.fullmatch(r'(ciento|cien|100)[.,:;]?', c['w'].lower()):
+        if re.fullmatch(r'\d+', a['w']) and norm(b['w']) == 'por' and re.fullmatch(r'(ciento|cien|100)[.,:;…]?', c['w'].lower()):
             subs[k:k + 3] = [{'w': a['w'] + ' %' + c['w'][len(c['w'].rstrip('.,:;')):], 's': a['s'], 'e': c['e'], 'k': a['k'] or c['k']}]
         k += 1
     # 450000000 → «450 millones» (las cifras enormes se leen mal en dígitos)
