@@ -1,0 +1,541 @@
+{
+ "id": "33-fracaso-lisboa",
+ "formato": "explicador",
+ "tipo": "serie",
+ "estetica": "explicador",
+ "gancho_pantalla": "Europa ha fracasado: es un museo",
+ "ficha": {
+  "fuentes": [
+   "Conclusiones del Consejo Europeo de Lisboa, 23 y 24-03-2000",
+   "Conclusiones del Consejo Europeo de Barcelona, marzo de 2002",
+   "Comisión Europea, SEC(2010) 114",
+   "Informe Kok, noviembre de 2004 (CORDIS)",
+   "Eurostat, empleo 2025 (BTA)",
+   "Eurostat, I+D 2025 (The Brussels Times, 8-12-2026)"
+  ],
+  "afirmaciones": [
+   [
+    "Europa ha fracasado, es un museo y la entrada la pagas tú",
+    "Exageración propia",
+    "rotulada «Exageración» en pantalla y en el pie",
+    "no presentarla como cita"
+   ],
+   [
+    "La economía más competitiva del mundo en diez años",
+    "Conclusiones de la Presidencia, Lisboa, 23 y 24-03-2000, punto 5",
+    "confirmada (oficial)",
+    "la meta completa: «basada en el conocimiento más competitiva y dinámica»"
+   ],
+   [
+    "Inversión en ciencia cerca del 3 %",
+    "Consejo Europeo de Barcelona, marzo de 2002",
+    "confirmada",
+    "rotular «meta de 2002»"
+   ],
+   [
+    "En ocho años, ni una décima",
+    "SEC(2010) 114: 1,82 % (2000) a 1,9 % (2008); el anexo da 1,85 % para 2000",
+    "confirmada con las dos cifras",
+    "mostrar los datos"
+   ],
+   [
+    "Lisboa abarca todo y por tanto no abarca nada",
+    "Informe Kok, noviembre de 2004, traducción de CORDIS",
+    "confirmada (literal)",
+    "atribuir en pantalla"
+   ],
+   [
+    "18 millones de empleos",
+    "SEC(2010) 114: «18 million new jobs were created before the crisis hit»",
+    "confirmada (oficial); la Comisión admite que no siempre puede probar la relación causal",
+    "decir «se crearon», no «creó»"
+   ],
+   [
+    "Empleo en récord",
+    "Eurostat 2025: 76,1 % (20-64), máximo desde 2009 (BTA)",
+    "confirmada",
+    "rotular año y edad"
+   ],
+   [
+    "La ciencia va por el 2,2 %",
+    "Eurostat 2025 (The Brussels Times, 8-12-2026)",
+    "confirmada",
+    "rotular año"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Irónico y cómplice, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Europa ha *fracasado*. Es un museo… ‖{0.3} y la entrada la pagas *tú*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Exagero. Pero mira lo que *prometió*.",
+    "tono": "complicidad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Lisboa, dos mil. Ser la economía más competitiva… ‖{0.35} *del mundo*. En *diez años*.",
+    "tono": "expectacion",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "La inversión en ciencia debía rozar el tres por ciento.",
+    "tono": "neutro",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "En ocho años no subió… ‖{0.35} *ni una décima*.",
+    "tono": "incredulidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Su propio informe lo clavó: Lisboa abarca todo… y por tanto no abarca *nada*.",
+    "tono": "ironia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Ahora, la defensa. Antes de la crisis se crearon *dieciocho millones* de empleos.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y hoy, el empleo en la Unión está en *récord*.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero la ciencia va por el dos coma dos. Y aquel tres por ciento… sigue siendo *una promesa*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien diga que Europa está *acabada*.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Y a quien diga que va *de maravilla*.",
+    "tono": "ironia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "El museo… ‖{0.3} sigue *abierto*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Europa ha fracasado. Es un museo… y la entrada la pagas tú. Exagero. Pero mira lo que prometió. Lisboa, dos mil. Ser la economía más competitiva… del mundo. En diez años. La inversión en ciencia debía rozar el tres por ciento. En ocho años no subió… ni una décima. Su propio informe lo clavó: Lisboa abarca todo… y por tanto no abarca nada. Ahora, la defensa. Antes de la crisis se crearon dieciocho millones de empleos. Y hoy, el empleo en la Unión está en récord. Pero la ciencia va por el dos coma dos. Y aquel tres por ciento… sigue siendo una promesa. Mándaselo a quien diga que Europa está acabada. Y a quien diga que va de maravilla. El museo… sigue abierto."
+ },
+ "resaltar": [
+  "fracasado",
+  "museo",
+  "tú",
+  "prometió",
+  "del mundo",
+  "diez años",
+  "ni una décima",
+  "nada",
+  "dieciocho millones",
+  "récord",
+  "una promesa",
+  "acabada",
+  "de maravilla",
+  "abierto"
+ ],
+ "banda": {
+  "giro": "Ahora, la",
+  "golpes": [
+   "del mundo",
+   "ni una",
+   "récord"
+  ],
+  "bpm": 108,
+  "tono": "sol",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Europa ha",
+   "tipo": "ref_museo",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "museo": "museo y",
+    "entrada": "la entrada",
+    "tu": "pagas"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "tu",
+     "s": "maquina",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "Exagero Pero",
+   "tipo": "ref_cartela",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "mira": "mira lo",
+    "prom": "prometió"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "sello",
+     "v": 0.6
+    },
+    {
+     "en": "prom",
+     "s": "papel",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Lisboa dos",
+   "tipo": "ref_tranvia",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "ser": "Ser la",
+    "mundo": "del mundo",
+    "diez": "diez años"
+   },
+   "sonidos": [
+    {
+     "en": "ser",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "mundo",
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "diez",
+     "s": "sello",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "reloj",
+     "lupa"
+    ]
+   }
+  },
+  {
+   "en": "La inversión",
+   "tipo": "ref_probeta",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "tres": "tres por",
+    "anos": "ocho años",
+    "ni": "ni una"
+   },
+   "sonidos": [
+    {
+     "en": "tres",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "anos",
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "ni",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "doc"
+    ]
+   }
+  },
+  {
+   "en": "Su propio",
+   "tipo": "ref_cajas",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "informe": "lo clavó",
+    "todo": "abarca todo",
+    "nada": "nada Ahora"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "todo",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "nada",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Ahora la",
+   "tipo": "ref_empleos",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "antes": "Antes de",
+    "mill": "dieciocho"
+   },
+   "sonidos": [
+    {
+     "en": "mill",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "doc",
+     "lupa",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "Y hoy",
+   "tipo": "ref_salto",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "record": "récord"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "record",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "Pero la ciencia",
+   "tipo": "ref_vitrina",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "dos": "dos coma",
+    "tres": "aquel tres",
+    "prom": "una promesa"
+   },
+   "sonidos": [
+    {
+     "en": "dos",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "prom",
+     "s": "papel",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "Europa está",
+    "perfil": "Y a quien"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "How Europe Survives",
+    "sub": "Reseña"
+   }
+  },
+  {
+   "en": "El museo",
+   "tipo": "ref_museo",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "museo": "museo sigue",
+    "entrada": "sigue",
+    "tu": "abierto"
+   },
+   "sonidos": [
+    {
+     "en": "tu",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "ojo"
+    ]
+   },
+   "props": {
+    "final": true
+   }
+  },
+  {
+   "en": "abierto",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "«Europa ha fracasado. Es un museo y la entrada la pagas tú». Es una exageración nuestra, no una cita. Pero sale de una promesa real.\n\nEn marzo de 2000, los líderes de la Unión se reunieron en Lisboa y se pusieron una meta para 2010: «convertirse en la economía basada en el conocimiento más competitiva y dinámica del mundo».\n\nQué falló:\n\n· La ciencia. En 2002 fijaron que la inversión en investigación se acercara al 3 % del PIB en 2010. Pasó del 1,82 % en 2000 al 1,9 % en 2008.\n· El empleo. La meta era acercarse al 70 %. Llegó al 66 % en 2008 y bajó con la crisis.\n· El reparto de culpas. El informe del grupo de Wim Kok, de 2004: «Lisboa abarca todo y por tanto no abarca nada».\n\nQué dicen sus defensores:\n\n· La Comisión hizo balance en 2010: admitió que las metas principales no se cumplirían, pero concluyó que el efecto fue positivo. Se crearon 18 millones de empleos antes de la crisis.\n· En 2025 trabajaba el 76,1 % de las personas de 20 a 64 años, el máximo desde que hay datos comparables (2009).\n\nY hoy la inversión en investigación está en el 2,2 % del PIB. La meta del 3 % sigue en pie.\n\nNi acabada ni de maravilla. Mándaselo a quien lo tenga demasiado claro.\n\nFuentes: Consejo Europeo de Lisboa (2000) y de Barcelona (2002), Comisión Europea (SEC(2010) 114), CORDIS (informe Kok) y Eurostat, con datos de 2025 recogidos por BTA y The Brussels Times.\n\nÚltimo capítulo de la serie «Fracasos de la UE». Más en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Europa #Economía #Ciencia #Historia"
+}
