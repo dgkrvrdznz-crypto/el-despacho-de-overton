@@ -1,0 +1,19 @@
+# Descarga fotos con licencia libre de Wikimedia Commons para el Reel del decreto ley (solo lectura).
+# Sale como artefacto «medios-decreto»; no escribe en el repositorio ni publica nada.
+name: Medios del Reel del decreto ley
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reel-decreto/categorias.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  medios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u reel-decreto/commons.py reel-decreto/categorias.json medios
+      - uses: actions/upload-artifact@v4
+        with: { name: medios-decreto, path: medios/, retention-days: 7 }
