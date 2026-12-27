@@ -4,9 +4,10 @@
 // (deriva + paralaje) y entra escalonado, para que ningún fotograma quede quieto ni vacío alrededor.
 // Uso en caso.json, por escena: "ambiente": { "tipo": "mesa", "notas": ["1998", "¿borrar?"], "datos": ["C-131/12", "13·05·2014"] }
 import React from 'react';
+import { FondoEscena } from '../../biblioteca/FondoEscena';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing } from 'remotion';
 
-export type AmbienteSpec = { tipo: 'mesa' | 'gris' | 'marino'; notas?: string[]; datos?: string[]; iconos?: string[]; gente?: boolean };
+export type AmbienteSpec = { tipo: 'mesa' | 'gris' | 'marino'; /** fondo de la biblioteca (FONDOS) que sustituye al ambiente de siempre */ fondo?: string; notas?: string[]; datos?: string[]; iconos?: string[]; gente?: boolean };
 
 const UI = "'Inter', sans-serif";
 const MANO = "'Caveat', cursive";
@@ -204,6 +205,7 @@ export const AmbienteProvider: React.FC<{ s?: AmbienteSpec; dur: number; childre
 export const Detras: React.FC = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const { s, dur } = React.useContext(Ctx);
   if (!s) return null;
+  if (s.fondo) return <FondoEscena id={s.fondo} f={f} />;
   if (s.tipo === 'mesa') return <Mesa s={s} f={f} fps={fps} dur={dur} />;
   if (s.tipo === 'marino') return <><Marino s={s} f={f} fps={fps} dur={dur} />{s.gente && <Gente f={f} fps={fps} />}</>;
   return <Gris s={s} f={f} fps={fps} dur={dur} />;

@@ -60,6 +60,9 @@ Todas las piezas son deterministas: el mismo `f` da el mismo dibujo, así que va
 
 ## 4. Evitar la repetición
 
+- **Fondos (27-12-2026):** 87 fondos (39 + 48 nuevos en `fondos-tercera.tsx` y `fondos-cuarta.tsx`). Se usan por escena con `ambiente.fondo` o con `<FondoEscena id>`; la rotación entre Reels la vigila `pipeline/fondos.py` (EXPLICADOR.md §4.5).
+
+
 - Antes de elegir, mira la tabla «Repertorio» de reels/ESTANDAR.md: no repetir la misma pieza para el mismo tipo de idea de un vídeo a otro.
 - `buscar(texto, { excluir: [...ids ya usados] })` y apunta los ids usados en el Repertorio tras cada Reel.
 - Un mismo personaje puede salir varias veces en un vídeo, pero con variantes distintas (retrato → hablando → atril).

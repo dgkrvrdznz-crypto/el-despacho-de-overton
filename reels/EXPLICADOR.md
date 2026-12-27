@@ -108,6 +108,17 @@ Reglas de la serie:
 - **Control:** `node render.mjs <id> --centrado` (unos 10 s) mide dos momentos por escena; `PASO=30` recorre todo el vídeo. Falla si el conjunto se desvía más de 30 px del eje, si un texto queda a menos de 60 px del borde, si hay un hueco en el fondo o si una escena no se puede medir. Con `PASO` pueden salir avisos de un sello en pleno golpe de entrada: se miran y, si duran unos fotogramas, valen.
 - Las escenas de vídeos ya publicados (RefSchrems, RefReloj, RefFinal, RefConstitucion, RefChorizo) no se han revisado una a una: si se reutiliza una, tiene que pasar el control.
 
+### 4.5 Fondos rotativos (27-12-2026, Bitan: «que no se usen los tres de siempre»)
+
+Los tres fondos de siempre (azul noche con rejilla, mesa de madera con papeles y gris con puntos) dejan de ser la opción por defecto. Ahora hay 87 fondos en la biblioteca: 48 nuevos con sitios reales, sitios del día a día, neutros de todos los colores y mesas. Se eligen por escena según lo que cuenta y van rotando de un Reel a otro.
+
+- **Cómo:** en cada escena de caso.json, `"ambiente": { "tipo": "marino", "fondo": "CONGRESO_LEONES" }`. `<Detras />` pinta ese fondo, con movimiento y un velo suave bajo los subtítulos, en lugar del ambiente de siempre. Los subtítulos y la marca de agua cambian de tinta solos según el fondo sea claro u oscuro.
+- **Elegir:** `python3 pipeline/fondos.py sugerir <caso>` propone tres fondos por escena. Mira el texto de la locución de esa escena, si la escena está dibujada para fondo oscuro o claro y lo que salió en los Reels anteriores. Con `--escribir` pone el primero en caso.json. Es un punto de partida: se cambia a mano el que no encaje con lo que cuenta la escena. Catálogo con claves y «contrasta con» en `biblioteca/fondos-catalogo.json`.
+- **Reglas (casos 35-89, las comprueba `fondos.py control`):** fondo de la biblioteca en todas las escenas salvo el cierre y, como mucho, una con un fondo de siempre. Al menos 3 fondos distintos, nunca el mismo en dos escenas seguidas y ninguno de los 2 Reels anteriores. Fondo oscuro para escenas oscuras y claro para escenas claras.
+- **Control automático:** `node render.mjs <id>` y `--centrado` se paran si el control falla (`SIN_CONTROL_FONDOS=1` solo para pruebas). Al terminar un render completo, los fondos se apuntan en `biblioteca/fondos-usados.json` para que el Reel siguiente no los repita.
+- **Ojo con el cupo de voz:** cambiar caso.json lanza el workflow de voz. Los fondos se escriben antes del push de la voz o en el mismo commit.
+- **Escenas nuevas:** siguen pintando su fondo de siempre y llamando a `<Detras />` justo después. Así el fondo de la biblioteca lo tapa cuando el caso lo pide y la escena vale para los dos casos.
+
 ### Atajos del 25-12 (tarde, Reel 29)
 - `tarde` (segundos) en una escena la retrasa respecto a su ancla: sirve para que el cierre entre después del remate, y no encima.
 - Los subtítulos ya no convierten «cientos», «miles» o «decenas» en cifras (salía «100 de mujeres»).

@@ -1,0 +1,1483 @@
+{
+ "CIUDAD_NOCHE": {
+  "nombre": "Gran ciudad de noche",
+  "claves": [
+   "ciudad",
+   "noche",
+   "Madrid",
+   "poder",
+   "economía",
+   "ventanas"
+  ],
+  "emocion": "intriga, poder",
+  "funcion": "Negociaciones de madrugada, economía, noticias de última hora.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "PUERTA_ALCALA": {
+  "nombre": "Puerta monumental al amanecer",
+  "claves": [
+   "Madrid",
+   "España",
+   "monumento",
+   "amanecer",
+   "capital",
+   "política española"
+  ],
+  "emocion": "solemnidad, comienzo",
+  "funcion": "Situar una historia en Madrid; abrir noticias de política española.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "BANDERA_ESPANA": {
+  "nombre": "Tela roja y amarilla ondeando",
+  "claves": [
+   "España",
+   "bandera",
+   "nacional",
+   "política española",
+   "elecciones"
+  ],
+  "emocion": "institucional",
+  "funcion": "Temas nacionales. Sin escudo: es una evocación, no la bandera oficial.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "TELA_EUROPEA": {
+  "nombre": "Tela azul con círculo de estrellas",
+  "claves": [
+   "Unión Europea",
+   "Europa",
+   "bandera",
+   "estrellas",
+   "Bruselas"
+  ],
+  "emocion": "institucional, unión",
+  "funcion": "Normas y decisiones de la UE.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "LLUVIA_CRISTAL": {
+  "nombre": "Lluvia tras el cristal",
+  "claves": [
+   "lluvia",
+   "ventana",
+   "melancolía",
+   "crisis",
+   "espera"
+  ],
+  "emocion": "tristeza, espera",
+  "funcion": "Derrotas, dimisiones, consecuencias humanas.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NIEVE_CIUDAD": {
+  "nombre": "Plaza nevada",
+  "claves": [
+   "nieve",
+   "invierno",
+   "frío",
+   "Navidad",
+   "calma"
+  ],
+  "emocion": "calma, frío",
+  "funcion": "Noticias de invierno y pausas tranquilas.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "REDACCION": {
+  "nombre": "Redacción de periódico",
+  "claves": [
+   "prensa",
+   "redacción",
+   "periodismo",
+   "pantallas",
+   "actualidad"
+  ],
+  "emocion": "actividad",
+  "funcion": "Explicar qué dice la prensa o cómo se contó algo.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "SERVIDORES": {
+  "nombre": "Centro de datos",
+  "claves": [
+   "datos",
+   "inteligencia artificial",
+   "IA",
+   "ciberseguridad",
+   "algoritmo",
+   "servidores"
+  ],
+  "emocion": "tecnología, inquietud",
+  "funcion": "Ley de IA, protección de datos, ciberataques.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MERCADOS": {
+  "nombre": "Curvas de bolsa",
+  "claves": [
+   "bolsa",
+   "economía",
+   "mercados",
+   "inflación",
+   "deuda",
+   "dinero"
+  ],
+  "emocion": "tensión económica",
+  "funcion": "Ambiente económico. No representa datos reales: el dato va en un GRÁFICO.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "PAPELES_AIRE": {
+  "nombre": "Papeles volando",
+  "claves": [
+   "papeles",
+   "burocracia",
+   "caos",
+   "documentos",
+   "trámites"
+  ],
+  "emocion": "caos, agobio",
+  "funcion": "Exceso de normas, burocracia, un acuerdo que salta por los aires.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "ESTUDIO_NEON": {
+  "nombre": "Pared con luces de neón",
+  "claves": [
+   "pódcast",
+   "neón",
+   "humor",
+   "redes",
+   "joven"
+  ],
+  "emocion": "humor, cercanía",
+  "funcion": "Piezas de humor, entrevistas y formatos de redes.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "LLUVIA_VOTOS": {
+  "nombre": "Papeletas cayendo en la urna",
+  "claves": [
+   "elecciones",
+   "voto",
+   "papeletas",
+   "urna",
+   "democracia",
+   "política española"
+  ],
+  "emocion": "participación, expectación",
+  "funcion": "Jornadas electorales y resultados.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CASTILLA_MOLINOS": {
+  "nombre": "Campos de Castilla con molinos",
+  "claves": [
+   "España",
+   "campo",
+   "rural",
+   "agricultura",
+   "Castilla",
+   "España vaciada",
+   "política española"
+  ],
+  "emocion": "amplitud, tierra",
+  "funcion": "Mundo rural, PAC, autonomías, España interior.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MEDITERRANEO": {
+  "nombre": "Costa mediterránea",
+  "claves": [
+   "costa",
+   "mar",
+   "España",
+   "turismo",
+   "verano",
+   "migración"
+  ],
+  "emocion": "luz, apertura",
+  "funcion": "Turismo, costas, vivienda, rutas migratorias.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "PASILLO_PODER": {
+  "nombre": "Pasillo institucional",
+  "claves": [
+   "pasillo",
+   "poder",
+   "palacio",
+   "reunión",
+   "secreto",
+   "gobierno"
+  ],
+  "emocion": "expectación, poder",
+  "funcion": "Alguien va camino de una decisión; combina con la pose «camina».",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "ORBITA_TIERRA": {
+  "nombre": "La Tierra desde la órbita",
+  "claves": [
+   "espacio",
+   "Tierra",
+   "satélite",
+   "global",
+   "Derecho del espacio"
+  ],
+  "emocion": "escala, asombro",
+  "funcion": "Derecho del espacio, telecomunicaciones, temas planetarios.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "INDUSTRIA_HUMO": {
+  "nombre": "Fábricas con humo",
+  "claves": [
+   "industria",
+   "clima",
+   "CO₂",
+   "energía",
+   "contaminación",
+   "sanciones"
+  ],
+  "emocion": "gravedad",
+  "funcion": "Emisiones, aranceles, energía, industria.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "RAYOS_COMIC": {
+  "nombre": "Rayos de cómic",
+  "claves": [
+   "impacto",
+   "cómic",
+   "sorpresa",
+   "humor",
+   "giro",
+   "zasca"
+  ],
+  "emocion": "sorpresa, energía",
+  "funcion": "Golpes de humor y giros; detrás de un personaje con gesto de sorpresa o enfado.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "ONDAS_MARINO": {
+  "nombre": "Ondas abstractas en marino",
+  "claves": [
+   "abstracto",
+   "marino",
+   "elegante",
+   "explicación",
+   "neutro"
+  ],
+  "emocion": "calma, claridad",
+  "funcion": "Explicaciones largas sin un lugar concreto; no compite con el texto.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "RELOJES": {
+  "nombre": "Pared de relojes",
+  "claves": [
+   "tiempo",
+   "plazo",
+   "cuenta atrás",
+   "urgencia",
+   "espera"
+  ],
+  "emocion": "urgencia",
+  "funcion": "Plazos legales, cuentas atrás, negociaciones contrarreloj.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "VALLA_FRONTERA": {
+  "nombre": "Valla fronteriza",
+  "claves": [
+   "frontera",
+   "migración",
+   "asilo",
+   "control",
+   "seguridad"
+  ],
+  "emocion": "dureza, separación",
+  "funcion": "Migración, asilo, Schengen, controles.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "TERCIOPELO_CONGRESO": {
+  "nombre": "Terciopelo granate con molduras doradas",
+  "claves": [
+   "congreso",
+   "cortes",
+   "política española",
+   "hemiciclo",
+   "pleno",
+   "solemne",
+   "granate"
+  ],
+  "emocion": "solemnidad política",
+  "funcion": "Política española: plenos, votaciones, investiduras.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "PIZARRA_TIZA": {
+  "nombre": "Pizarra verde con trazos de tiza",
+  "claves": [
+   "pizarra",
+   "explicación",
+   "clase",
+   "cuentas",
+   "datos",
+   "cómo funciona"
+  ],
+  "emocion": "claridad, didáctica",
+  "funcion": "Explicar cómo funciona algo: reglas, cuentas, pasos.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CINTA_ALERTA": {
+  "nombre": "Cintas de aviso amarillas y negras",
+  "claves": [
+   "polémica",
+   "alerta",
+   "escándalo",
+   "peligro",
+   "prohibido",
+   "aviso",
+   "bulo"
+  ],
+  "emocion": "alarma, polémica",
+  "funcion": "Polémicas, bulos desmentidos, avisos y prohibiciones.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "PAPEL_MILIMETRADO": {
+  "nombre": "Papel milimetrado con gráfica al pie",
+  "claves": [
+   "economía",
+   "datos",
+   "gráfica",
+   "precios",
+   "cifras",
+   "presupuesto",
+   "inflación"
+  ],
+  "emocion": "precisión",
+  "funcion": "Economía y cifras: precios, salarios, presupuestos.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "SALA_PRENSA": {
+  "nombre": "Sala de prensa con photocall y focos",
+  "claves": [
+   "rueda de prensa",
+   "comparecencia",
+   "portavoz",
+   "declaraciones",
+   "anuncio",
+   "gobierno"
+  ],
+  "emocion": "expectación oficial",
+  "funcion": "Anuncios y declaraciones de un gobierno o una institución.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CIELO_TORMENTA": {
+  "nombre": "Cielo de tormenta con relámpago",
+  "claves": [
+   "crisis",
+   "tormenta",
+   "amenaza",
+   "conflicto",
+   "riesgo",
+   "caos"
+  ],
+  "emocion": "tensión, crisis",
+  "funcion": "Crisis, conflictos y amenazas: el momento grave del Reel.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "SOBRES_ARCHIVO": {
+  "nombre": "Archivo de carpetas y expedientes",
+  "claves": [
+   "expediente",
+   "burocracia",
+   "archivo",
+   "trámite",
+   "papeleo",
+   "investigación judicial",
+   "sumario"
+  ],
+  "emocion": "peso del papeleo",
+  "funcion": "Trámites, sumarios, expedientes y casos judiciales largos.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "AZULEJO_METRO": {
+  "nombre": "Azulejo blanco de metro con franja de color",
+  "claves": [
+   "vida cotidiana",
+   "ciudad",
+   "transporte",
+   "metro",
+   "gente",
+   "precios",
+   "vivienda"
+  ],
+  "emocion": "cercanía, día a día",
+  "funcion": "Lo que le pasa a la gente en su día a día: precios, transporte, vivienda.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "NOCHE_VERDE": {
+  "nombre": "Verde botella con puntos",
+  "claves": [
+   "neutro",
+   "registro",
+   "puntos",
+   "verde",
+   "botella",
+   "con",
+   "puntos"
+  ],
+  "emocion": "calma seria",
+  "funcion": "Fondo neutro de registro (puntos): vale para cualquier tema. Contrasta con: amarillo, blanco, rojo, dorado.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, rojo, dorado",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NOCHE_GRANATE": {
+  "nombre": "Granate con rejilla",
+  "claves": [
+   "neutro",
+   "registro",
+   "rejilla",
+   "granate",
+   "con",
+   "rejilla"
+  ],
+  "emocion": "tensión, política",
+  "funcion": "Fondo neutro de registro (rejilla): vale para cualquier tema. Contrasta con: amarillo, blanco, dorado, celeste.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, dorado, celeste",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NOCHE_BERENJENA": {
+  "nombre": "Berenjena con rayas finas",
+  "claves": [
+   "neutro",
+   "registro",
+   "rayas",
+   "berenjena",
+   "con",
+   "rayas",
+   "finas"
+  ],
+  "emocion": "misterio, intriga",
+  "funcion": "Fondo neutro de registro (rayas): vale para cualquier tema. Contrasta con: amarillo, verde claro, blanco.",
+  "registro": "marino",
+  "contrasta": "amarillo, verde claro, blanco",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NOCHE_CARBON_ORO": {
+  "nombre": "Carbón con puntos dorados",
+  "claves": [
+   "neutro",
+   "registro",
+   "puntos",
+   "carbón",
+   "con",
+   "puntos",
+   "dorados"
+  ],
+  "emocion": "gravedad, lujo, poder",
+  "funcion": "Fondo neutro de registro (puntos): vale para cualquier tema. Contrasta con: blanco, rojo, azul claro, dorado.",
+  "registro": "marino",
+  "contrasta": "blanco, rojo, azul claro, dorado",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NOCHE_PETROLEO": {
+  "nombre": "Azul petróleo con ondas",
+  "claves": [
+   "neutro",
+   "registro",
+   "ondas",
+   "azul",
+   "petróleo",
+   "con",
+   "ondas"
+  ],
+  "emocion": "mar, migración, comercio",
+  "funcion": "Fondo neutro de registro (ondas): vale para cualquier tema. Contrasta con: amarillo, naranja, blanco.",
+  "registro": "marino",
+  "contrasta": "amarillo, naranja, blanco",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NOCHE_COBALTO": {
+  "nombre": "Cobalto con retícula isométrica",
+  "claves": [
+   "neutro",
+   "registro",
+   "iso",
+   "cobalto",
+   "con",
+   "retícula",
+   "isométrica"
+  ],
+  "emocion": "energía, institución",
+  "funcion": "Fondo neutro de registro (iso): vale para cualquier tema. Contrasta con: amarillo, blanco, rojo.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CLARO_MENTA": {
+  "nombre": "Menta suave con puntos",
+  "claves": [
+   "neutro",
+   "registro",
+   "puntos",
+   "menta",
+   "suave",
+   "con",
+   "puntos"
+  ],
+  "emocion": "frescura, salud, clima",
+  "funcion": "Fondo neutro de registro (puntos): vale para cualquier tema. Contrasta con: marino, rojo, granate, morado.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, granate, morado",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CLARO_ROSA": {
+  "nombre": "Rosa empolvado con cuadrícula",
+  "claves": [
+   "neutro",
+   "registro",
+   "cuadros",
+   "rosa",
+   "empolvado",
+   "con",
+   "cuadrícula"
+  ],
+  "emocion": "cercanía, sociedad",
+  "funcion": "Fondo neutro de registro (cuadros): vale para cualquier tema. Contrasta con: marino, verde, negro.",
+  "registro": "gris",
+  "contrasta": "marino, verde, negro",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CLARO_LIMON": {
+  "nombre": "Amarillo pálido con rayas",
+  "claves": [
+   "neutro",
+   "registro",
+   "rayas",
+   "amarillo",
+   "pálido",
+   "con",
+   "rayas"
+  ],
+  "emocion": "energía, aviso suave, humor",
+  "funcion": "Fondo neutro de registro (rayas): vale para cualquier tema. Contrasta con: marino, rojo, verde, morado.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, verde, morado",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CLARO_CELESTE": {
+  "nombre": "Celeste con retícula isométrica",
+  "claves": [
+   "neutro",
+   "registro",
+   "iso",
+   "celeste",
+   "con",
+   "retícula",
+   "isométrica"
+  ],
+  "emocion": "tecnología, Europa, cielo",
+  "funcion": "Fondo neutro de registro (iso): vale para cualquier tema. Contrasta con: rojo, naranja, marino.",
+  "registro": "gris",
+  "contrasta": "rojo, naranja, marino",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CLARO_ARENA": {
+  "nombre": "Arena con ondas",
+  "claves": [
+   "neutro",
+   "registro",
+   "ondas",
+   "arena",
+   "con",
+   "ondas"
+  ],
+  "emocion": "calma, verano, turismo",
+  "funcion": "Fondo neutro de registro (ondas): vale para cualquier tema. Contrasta con: marino, verde, rojo.",
+  "registro": "gris",
+  "contrasta": "marino, verde, rojo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CLARO_LAVANDA": {
+  "nombre": "Lavanda con rejilla",
+  "claves": [
+   "neutro",
+   "registro",
+   "rejilla",
+   "lavanda",
+   "con",
+   "rejilla"
+  ],
+  "emocion": "reflexión, futuro",
+  "funcion": "Fondo neutro de registro (rejilla): vale para cualquier tema. Contrasta con: amarillo, verde, marino.",
+  "registro": "gris",
+  "contrasta": "amarillo, verde, marino",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_MARMOL": {
+  "nombre": "Mesa de mármol con papeles",
+  "claves": [
+   "mesa",
+   "mármol",
+   "documentos",
+   "oficial"
+  ],
+  "emocion": "oficialidad",
+  "funcion": "Registro mesa en clave institucional. Contrasta con: marino, rojo, verde.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, verde",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_OFICINA": {
+  "nombre": "Mesa de oficina gris con post-its",
+  "claves": [
+   "mesa",
+   "oficina",
+   "trabajo",
+   "empresa",
+   "documentos",
+   "cotidiano"
+  ],
+  "emocion": "día a día laboral",
+  "funcion": "Trabajo, empresas, nóminas. Contrasta con: marino, rojo, amarillo.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_COCINA": {
+  "nombre": "Mesa de cocina con mantel de cuadros",
+  "claves": [
+   "mesa",
+   "cocina",
+   "casa",
+   "familia",
+   "precios",
+   "compra",
+   "cotidiano"
+  ],
+  "emocion": "hogar, bolsillo",
+  "funcion": "Lo que pasa en casa: precios, facturas, la compra. Contrasta con: marino, verde, amarillo.",
+  "registro": "mesa",
+  "contrasta": "marino, verde, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_ESCRITORIO_OSCURO": {
+  "nombre": "Escritorio oscuro con lámpara",
+  "claves": [
+   "mesa",
+   "despacho",
+   "noche",
+   "investigación",
+   "documentos",
+   "secreto"
+  ],
+  "emocion": "intriga, trabajo de noche",
+  "funcion": "Investigaciones y documentos filtrados. Contrasta con: blanco, amarillo, rojo.",
+  "registro": "mesa",
+  "contrasta": "blanco, amarillo, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MADRID_SKYLINE": {
+  "nombre": "Madrid al atardecer: torres KIO y Cuatro Torres",
+  "claves": [
+   "madrid",
+   "españa",
+   "capital",
+   "gobierno",
+   "ciudad",
+   "economía",
+   "vivienda"
+  ],
+  "emocion": "actualidad española",
+  "funcion": "Noticias de España y de Madrid. Contrasta con: marino, blanco, amarillo.",
+  "registro": "marino",
+  "contrasta": "marino, blanco, amarillo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CONGRESO_LEONES": {
+  "nombre": "Fachada del Congreso con sus leones",
+  "claves": [
+   "congreso",
+   "diputados",
+   "carrera de san jerónimo",
+   "leones",
+   "pleno",
+   "ley",
+   "política española"
+  ],
+  "emocion": "institución, solemnidad",
+  "funcion": "Leyes y votaciones del Congreso. Contrasta con: marino, rojo, amarillo.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MONCLOA_JARDIN": {
+  "nombre": "Palacio de la Moncloa desde el jardín",
+  "claves": [
+   "moncloa",
+   "gobierno",
+   "presidente",
+   "consejo de ministros",
+   "ejecutivo"
+  ],
+  "emocion": "poder ejecutivo",
+  "funcion": "Decisiones del Gobierno. Contrasta con: marino, rojo, blanco.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, blanco",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "BRUSELAS_ATOMIUM": {
+  "nombre": "Bruselas: Atomium y Berlaymont",
+  "claves": [
+   "bruselas",
+   "comisión europea",
+   "unión europea",
+   "berlaymont",
+   "atomium",
+   "ue"
+  ],
+  "emocion": "Europa decide",
+  "funcion": "Decisiones de la Comisión y de la UE. Contrasta con: amarillo, blanco, rojo.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "ESTRASBURGO_CANAL": {
+  "nombre": "Estrasburgo: Parlamento Europeo junto al río",
+  "claves": [
+   "estrasburgo",
+   "parlamento europeo",
+   "eurodiputados",
+   "pleno europeo",
+   "votación"
+  ],
+  "emocion": "debate europeo",
+  "funcion": "Votaciones del Parlamento Europeo. Contrasta con: amarillo, marino, rojo.",
+  "registro": "gris",
+  "contrasta": "marino, amarillo, rojo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "LUXEMBURGO_KIRCHBERG": {
+  "nombre": "Luxemburgo: torres doradas del Tribunal de Justicia",
+  "claves": [
+   "luxemburgo",
+   "tribunal de justicia",
+   "tjue",
+   "sentencia",
+   "kirchberg",
+   "justicia europea"
+  ],
+  "emocion": "justicia europea",
+  "funcion": "Sentencias del TJUE. Contrasta con: marino, blanco, rojo.",
+  "registro": "marino",
+  "contrasta": "blanco, marino, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "ONU_NUEVA_YORK": {
+  "nombre": "Nueva York: sede de la ONU junto al río",
+  "claves": [
+   "onu",
+   "naciones unidas",
+   "nueva york",
+   "consejo de seguridad",
+   "asamblea general",
+   "derecho internacional"
+  ],
+  "emocion": "diplomacia mundial",
+  "funcion": "Resoluciones de la ONU y del Consejo de Seguridad. Contrasta con: amarillo, blanco, rojo.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "BCE_FRANKFURT": {
+  "nombre": "Frankfurt: torre del Banco Central Europeo",
+  "claves": [
+   "bce",
+   "banco central europeo",
+   "frankfurt",
+   "tipos de interés",
+   "euro",
+   "inflación",
+   "hipoteca"
+  ],
+  "emocion": "dinero, decisión técnica",
+  "funcion": "Tipos de interés, inflación y euro. Contrasta con: amarillo, blanco, verde.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, verde",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "BAR_BARRA": {
+  "nombre": "Barra de bar con azulejos",
+  "claves": [
+   "bar",
+   "barra",
+   "cotidiano",
+   "conversación",
+   "opinión",
+   "gente",
+   "precios",
+   "café"
+  ],
+  "emocion": "charla de barra, cercanía",
+  "funcion": "Lo que se comenta en la calle; precios de la vida diaria. Contrasta con: marino, rojo, amarillo.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "PORTAL_BUZONES": {
+  "nombre": "Portal de vecinos con buzones",
+  "claves": [
+   "portal",
+   "vecinos",
+   "vivienda",
+   "alquiler",
+   "comunidad",
+   "carta",
+   "notificación",
+   "hacienda"
+  ],
+  "emocion": "lo que llega a casa",
+  "funcion": "Vivienda, alquiler, cartas y notificaciones. Contrasta con: rojo, amarillo, marino.",
+  "registro": "gris",
+  "contrasta": "rojo, amarillo, marino",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "SUPERMERCADO": {
+  "nombre": "Pasillo de supermercado",
+  "claves": [
+   "supermercado",
+   "compra",
+   "precios",
+   "inflación",
+   "iva",
+   "alimentos",
+   "consumo",
+   "cesta"
+  ],
+  "emocion": "bolsillo, precios",
+  "funcion": "Precios, IVA de los alimentos, inflación. Contrasta con: marino, rojo, verde.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, verde",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "SALA_ESPERA_TURNOS": {
+  "nombre": "Sala de espera con pantalla de turnos",
+  "claves": [
+   "oficina",
+   "paro",
+   "sepe",
+   "seguridad social",
+   "trámite",
+   "cola",
+   "espera",
+   "administración",
+   "turno"
+  ],
+  "emocion": "espera, burocracia",
+  "funcion": "Trámites con la Administración: paro, pensiones, ayudas. Contrasta con: rojo, marino, amarillo.",
+  "registro": "gris",
+  "contrasta": "rojo, marino, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "SALON_TELE": {
+  "nombre": "Salón de casa con sofá y tele encendida",
+  "claves": [
+   "casa",
+   "salón",
+   "familia",
+   "televisión",
+   "noticias",
+   "factura de la luz",
+   "hogar",
+   "debate"
+  ],
+  "emocion": "en casa, viendo las noticias",
+  "funcion": "Cómo llega una noticia a casa: facturas, debates en la tele. Contrasta con: marino, amarillo, rojo.",
+  "registro": "mesa",
+  "contrasta": "marino, amarillo, rojo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "AULA_UNIVERSIDAD": {
+  "nombre": "Aula de universidad con gradas",
+  "claves": [
+   "universidad",
+   "educación",
+   "estudiantes",
+   "jóvenes",
+   "becas",
+   "clase",
+   "examen",
+   "oposiciones"
+  ],
+  "emocion": "aprender, juventud",
+  "funcion": "Educación, becas, jóvenes y oposiciones. Contrasta con: marino, rojo, amarillo.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "HOSPITAL_PASILLO": {
+  "nombre": "Pasillo de hospital",
+  "claves": [
+   "sanidad",
+   "hospital",
+   "salud",
+   "listas de espera",
+   "médicos",
+   "pandemia",
+   "urgencias"
+  ],
+  "emocion": "salud, preocupación",
+  "funcion": "Sanidad, listas de espera, salud pública. Contrasta con: rojo, marino, amarillo.",
+  "registro": "gris",
+  "contrasta": "rojo, marino, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CALLE_TERRAZA": {
+  "nombre": "Calle con terrazas y toldos",
+  "claves": [
+   "calle",
+   "ciudad",
+   "terraza",
+   "verano",
+   "turismo",
+   "hostelería",
+   "barrio",
+   "gente"
+  ],
+  "emocion": "vida de barrio",
+  "funcion": "Turismo, hostelería, vida en la calle. Contrasta con: marino, blanco, amarillo.",
+  "registro": "gris",
+  "contrasta": "marino, blanco, amarillo",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "NEUTRO_SEMITONO_TEJA": {
+  "nombre": "Teja con semitono de cómic",
+  "claves": [
+   "neutro",
+   "semitono",
+   "cómic",
+   "teja",
+   "naranja"
+  ],
+  "emocion": "energía, polémica",
+  "funcion": "Neutro cálido y llamativo para el gancho. Contrasta con: marino, blanco, amarillo.",
+  "registro": "marino",
+  "contrasta": "marino, blanco, amarillo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NEUTRO_TOPOGRAFICO": {
+  "nombre": "Medianoche con curvas de nivel",
+  "claves": [
+   "neutro",
+   "topográfico",
+   "mapa",
+   "terreno",
+   "medianoche"
+  ],
+  "emocion": "territorio, estrategia",
+  "funcion": "Neutro para temas de territorio, fronteras y geopolítica. Contrasta con: amarillo, blanco, rojo.",
+  "registro": "marino",
+  "contrasta": "amarillo, blanco, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "NEUTRO_CONFETI": {
+  "nombre": "Gris perla con confeti de formas",
+  "claves": [
+   "neutro",
+   "confeti",
+   "formas",
+   "gris",
+   "celebración",
+   "resultado"
+  ],
+  "emocion": "ligereza, resultado",
+  "funcion": "Neutro claro y alegre para resultados y remates. Contrasta con: marino, rojo, verde.",
+  "registro": "gris",
+  "contrasta": "marino, rojo, verde",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "NEUTRO_BLOQUES_MOSTAZA": {
+  "nombre": "Mostaza con bloques geométricos",
+  "claves": [
+   "neutro",
+   "geométrico",
+   "bloques",
+   "mostaza",
+   "amarillo oscuro"
+  ],
+  "emocion": "dinamismo",
+  "funcion": "Neutro cálido para economía y empresa. Contrasta con: marino, blanco, negro.",
+  "registro": "gris",
+  "contrasta": "marino, blanco, negro",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_CUERO_DESPACHO": {
+  "nombre": "Escritorio de cuero verde con filete dorado",
+  "claves": [
+   "mesa",
+   "despacho",
+   "ministro",
+   "firma",
+   "cuero",
+   "poder",
+   "decreto"
+  ],
+  "emocion": "poder, firma oficial",
+  "funcion": "Firmas de decretos, despachos de ministros. Contrasta con: blanco, rojo, dorado.",
+  "registro": "mesa",
+  "contrasta": "blanco, rojo, dorado",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MESA_CRISTAL_REUNION": {
+  "nombre": "Mesa de reuniones de cristal azulado",
+  "claves": [
+   "mesa",
+   "reunión",
+   "negociación",
+   "empresa",
+   "cumbre",
+   "cristal",
+   "acuerdo"
+  ],
+  "emocion": "negociación moderna",
+  "funcion": "Negociaciones, acuerdos, consejos de administración. Contrasta con: blanco, amarillo, rojo.",
+  "registro": "mesa",
+  "contrasta": "blanco, amarillo, rojo",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MESA_PUPITRE": {
+  "nombre": "Pupitre de madera clara con lápices",
+  "claves": [
+   "mesa",
+   "pupitre",
+   "escuela",
+   "educación",
+   "estudiar",
+   "niños",
+   "examen"
+  ],
+  "emocion": "aprendizaje",
+  "funcion": "Educación y explicaciones sencillas. Contrasta con: marino, rojo, verde.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, verde",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_TERRAZA_METAL": {
+  "nombre": "Mesa de terraza metálica con café",
+  "claves": [
+   "mesa",
+   "terraza",
+   "café",
+   "calle",
+   "verano",
+   "charla",
+   "cotidiano"
+  ],
+  "emocion": "charla tranquila",
+  "funcion": "Explicar con calma, de tú a tú. Contrasta con: marino, rojo, verde.",
+  "registro": "mesa",
+  "contrasta": "marino, rojo, verde",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MESA_MADERA": {
+  "nombre": "Mesa de madera clara con periódicos",
+  "claves": [
+   "mesa",
+   "madera",
+   "documentos",
+   "despacho"
+  ],
+  "emocion": "cercanía, trabajo",
+  "funcion": "Registro mesa: documentos y objetos del caso.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": true
+ },
+ "MESA_NOGAL": {
+  "nombre": "Mesa de nogal oscuro con cuero",
+  "claves": [
+   "mesa",
+   "nogal",
+   "despacho oficial",
+   "poder",
+   "negociación"
+  ],
+  "emocion": "poder, seriedad",
+  "funcion": "Mesa de despacho de alto nivel, ambiente grave.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MARMOL_TRIBUNAL": {
+  "nombre": "Mármol blanco de tribunal",
+  "claves": [
+   "mármol",
+   "tribunal",
+   "justicia",
+   "solemne",
+   "columna"
+  ],
+  "emocion": "solemnidad, pureza",
+  "funcion": "Sentencias y momentos solemnes.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "GRIS_CUADRICULA": {
+  "nombre": "Gris claro con cuadrícula de puntos",
+  "claves": [
+   "interfaz",
+   "gris",
+   "cuadrícula",
+   "datos",
+   "neutral"
+  ],
+  "emocion": "claridad, orden",
+  "funcion": "Registro gris: interfaces, datos y ciudad.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": true
+ },
+ "MARINO_REJILLA": {
+  "nombre": "Marino institucional con rejilla y destellos",
+  "claves": [
+   "marino",
+   "institución",
+   "regla",
+   "oficial",
+   "Unión Europea"
+  ],
+  "emocion": "autoridad",
+  "funcion": "Registro marino: quién decide y qué norma aplica.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": true
+ },
+ "CREMA_PAPEL": {
+  "nombre": "Crema de papel con textura",
+  "claves": [
+   "crema",
+   "papel",
+   "cierre",
+   "editorial",
+   "calma"
+  ],
+  "emocion": "calma, editorial",
+  "funcion": "Registro de cierre y citas.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CARBON_FOCO": {
+  "nombre": "Carbón con foco de luz",
+  "claves": [
+   "oscuro",
+   "foco",
+   "drama",
+   "secreto",
+   "tensión"
+  ],
+  "emocion": "drama, tensión",
+  "funcion": "Momentos graves o revelaciones.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "MAPA_MUNDO_PUNTOS": {
+  "nombre": "Mapa del mundo en puntos sobre marino",
+  "claves": [
+   "mundo",
+   "mapa",
+   "global",
+   "internacional",
+   "geopolítica"
+  ],
+  "emocion": "escala global",
+  "funcion": "Temas globales; marcar países encima con puntos de color.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CORTINA_ROJA": {
+  "nombre": "Cortina de terciopelo rojo",
+  "claves": [
+   "cortina",
+   "teatro",
+   "revelación",
+   "escenario",
+   "anuncio"
+  ],
+  "emocion": "expectación",
+  "funcion": "Revelar algo o abrir un capítulo.",
+  "registro": "cierre",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CIELO_ATARDECER": {
+  "nombre": "Cielo de atardecer con nubes",
+  "claves": [
+   "cielo",
+   "atardecer",
+   "viaje",
+   "esperanza",
+   "final"
+  ],
+  "emocion": "esperanza, viaje",
+  "funcion": "Viajes, finales esperanzadores.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "MAR_ABIERTO": {
+  "nombre": "Mar abierto",
+  "claves": [
+   "mar",
+   "océano",
+   "navegación",
+   "Derecho del mar",
+   "rutas marítimas"
+  ],
+  "emocion": "amplitud",
+  "funcion": "Derecho del mar, comercio marítimo, migración.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "DESIERTO": {
+  "nombre": "Desierto con dunas",
+  "claves": [
+   "desierto",
+   "Sahel",
+   "Oriente Medio",
+   "conflicto",
+   "petróleo"
+  ],
+  "emocion": "aridez, dureza",
+  "funcion": "Conflictos en zonas áridas, petróleo, Sahel.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "ARTICO": {
+  "nombre": "Ártico helado",
+  "claves": [
+   "Ártico",
+   "hielo",
+   "clima",
+   "deshielo",
+   "rutas polares"
+  ],
+  "emocion": "frío, fragilidad",
+  "funcion": "Ártico, cambio climático, rutas nuevas.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "CIUDAD_ISOMETRICA": {
+  "nombre": "Ciudad isométrica neutra",
+  "claves": [
+   "ciudad",
+   "isométrico",
+   "barrio",
+   "urbano",
+   "gris"
+  ],
+  "emocion": "contexto, vida cotidiana",
+  "funcion": "Base para colocar sedes de la biblioteca encima.",
+  "registro": "gris",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "BIBLIOTECA_JURIDICA": {
+  "nombre": "Biblioteca jurídica con estanterías",
+  "claves": [
+   "biblioteca",
+   "libros",
+   "doctrina",
+   "jurisprudencia",
+   "estudio"
+  ],
+  "emocion": "saber, tradición",
+  "funcion": "Teoría, juristas, historia del Derecho.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "HEMICICLO_DESENFOCADO": {
+  "nombre": "Hemiciclo desenfocado",
+  "claves": [
+   "parlamento",
+   "hemiciclo",
+   "votación",
+   "debate",
+   "escaños"
+  ],
+  "emocion": "debate, democracia",
+  "funcion": "Fondo para leyes y votaciones (poner texto o personajes encima).",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ },
+ "CORCHO_INVESTIGACION": {
+  "nombre": "Corcho de investigación con hilos",
+  "claves": [
+   "investigación",
+   "corcho",
+   "pistas",
+   "conexiones",
+   "caso"
+  ],
+  "emocion": "intriga",
+  "funcion": "Conectar hechos, personas y fechas.",
+  "registro": "mesa",
+  "contrasta": "",
+  "oscuro": false,
+  "de_siempre": false
+ },
+ "PLATO_NOTICIAS": {
+  "nombre": "Plató de noticias",
+  "claves": [
+   "noticias",
+   "actualidad",
+   "plató",
+   "televisión",
+   "última hora"
+  ],
+  "emocion": "actualidad, urgencia",
+  "funcion": "Noticias de última hora y resúmenes.",
+  "registro": "marino",
+  "contrasta": "",
+  "oscuro": true,
+  "de_siempre": false
+ }
+}

@@ -9,6 +9,14 @@ const palabras = JSON.parse(readFileSync(path.join(RAIZ, 'public', id, 'palabras
 const credF = path.join(RAIZ, 'public', id, 'medios', 'creditos.json');
 const creditos = existsSync(credF) ? JSON.parse(readFileSync(credF, 'utf8')) : {};
 const CENTRADO = process.argv.includes('--centrado');
+// Fondos rotativos (Bitan, 27-12-2026): el vídeo no se renderiza ni se da por centrado si vuelve a los tres fondos de
+// siempre o repite los de los Reels anteriores. Ver pipeline/fondos.py. Saltarlo solo para pruebas: SIN_CONTROL_FONDOS=1
+const { spawnSync } = await import('node:child_process');
+const FOTOS = process.argv.includes('--fotogramas');
+if (caso.formato === 'explicador' && !FOTOS && !process.env.TRAMO && process.env.SIN_CONTROL_FONDOS !== '1') {
+  const r = spawnSync('python3', [path.join(RAIZ, 'pipeline/fondos.py'), 'control', id], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('Render parado por el control de fondos.'); process.exit(1); }
+}
 const inputProps = { caso, palabras, creditos, ...(CENTRADO ? { medir: true } : {}) };
 const browserExecutable = process.env.CHROME_PATH || undefined;
 const serveUrl = await bundle({ entryPoint: path.join(RAIZ, 'src/index.ts'), publicDir: path.join(RAIZ, 'public') });
@@ -39,4 +47,5 @@ if (CENTRADO) {
   const tramo = process.env.TRAMO?.split('-').map(Number);
   await renderMedia({ ...(tramo ? { frameRange: tramo, muted: true } : {}), composition: comp, serveUrl, codec: 'h264', inputProps, outputLocation: path.join(RAIZ, 'salida', id + (tramo ? '-' + tramo.join('-') : '') + '.mp4'), browserExecutable, crf: 20, concurrency: Number(process.env.HILOS || 4), onProgress: ({ progress }) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); } });
   console.log('\nlisto', comp.durationInFrames / comp.fps, 's');
+  if (caso.formato === 'explicador' && !tramo) spawnSync('python3', [path.join(RAIZ, 'pipeline/fondos.py'), 'registrar', id], { stdio: 'inherit' });
 }

@@ -26,6 +26,7 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 - **El relleno cuenta algo del caso.** Si se puede cambiar por el de otro vídeo sin que se note, no vale.
 - **Movimiento continuo:** cámara siempre en marcha (`CameraRig`), un beat nuevo cada 1-2 s, deriva suave del entorno. Corte seco solo al cambiar de registro, cada 3-8 s.
 - **Registros alternados:** nunca dos escenas seguidas con el mismo fondo.
+- **Fondos rotativos (27-12-2026):** los cuatro registros siguen marcando si una escena es clara u oscura, pero el fondo concreto sale de los 87 de la biblioteca (`ambiente.fondo`), elegido por el tema de la escena y sin repetir los de los 2 Reels anteriores. Los tres de siempre, como mucho en una escena. Detalle y control: EXPLICADOR.md §4.5.
 - **Centrado (Bitan, 25-12-2026, obligatorio):** el eje de todo es x=540. Las escenas nuevas se dibujan en torno a 540, con lo importante entre x=140 y x=940 (márgenes iguales) y entre y=285 y y=1440. Queda anulado el límite antiguo de x=850: obligaba a dibujar en torno a 450 y todo salía 90 px a la izquierda. La cámara no gira ni se desplaza de lado; documentos, paneles y marcadores van rectos (sellos, etiquetas y sobres sí pueden ir inclinados). Antes de publicar: `node render.mjs <id> --centrado` sin fallos.
 
 ## 3. Lo que SÍ cambia: recursos nuevos para cada guion

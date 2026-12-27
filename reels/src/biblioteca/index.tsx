@@ -34,6 +34,8 @@ export { ESCENAS_ES } from './escenas-es';
 export { OBJETOS } from './objetos';
 export { CONCEPTOS } from './conceptos';
 export { FONDOS } from './fondos';
+export { FondoEscena } from './FondoEscena';
+export { FONDO_OSCURO, DE_SIEMPRE, esOscuro } from './fondos-meta';
 export { MAPAS, Mapa, enMapa, MapaEspana, regiones } from './mapas';
 export { GRAFICOS } from './graficos';
 export { ICONOS } from './iconos';
