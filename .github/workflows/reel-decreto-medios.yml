@@ -1,5 +1,5 @@
 # Descarga fotos con licencia libre de Wikimedia Commons para el Reel del decreto ley (solo lectura).
-# Sale como artefacto «medios-decreto»; no escribe en el repositorio ni publica nada.
+# Guarda las fotos con un commit en la misma rama de trabajo (reel-decreto/medios/); no publica nada.
 name: Medios del Reel del decreto ley
 on:
   push:
@@ -7,7 +7,7 @@ on:
     paths: ['reel-decreto/categorias.json']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   medios:
     runs-on: ubuntu-latest
@@ -15,5 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -u reel-decreto/commons.py reel-decreto/categorias.json medios
-      - uses: actions/upload-artifact@v4
-        with: { name: medios-decreto, path: medios/, retention-days: 7 }
+      - name: Guardar en la rama
+        run: |
+          rm -rf reel-decreto/medios && mv medios reel-decreto/medios
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reel-decreto/medios && git commit -m "Fotos de Commons para el Reel del decreto ley [skip ci]" && git push origin HEAD:${{ github.ref_name }}
