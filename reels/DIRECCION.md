@@ -84,3 +84,11 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
 - `interpreta.py` limita la pausa **total** que se oye: 0,5 s en las tres más largas y 0,3 s en el resto. Se marca menos y se deja que la voz respire.
 - Al auditar: medir los huecos de la voz y comprobar que la música sigue sonando en cada uno.
 
+## 8. Comienzo de todos los Reels (Bitan, 27-12-2026)
+
+«Quiero que sean así todos los comienzos de los vídeos, con ese tipo de declaraciones polémicas, también los de derecho internacional.» Se aplica a los dos Reels diarios a partir del 27-12 a las 19:00 (el de Grecia ya estaba aprobado).
+
+- El primer segundo es una **declaración muy polémica**. Se alternan dos tipos: una cita real (persona, cargo, medio y fecha en pantalla; literal en al menos dos fuentes) o una exageración nuestra que el propio vídeo desmonta y rotula como exageración.
+- **Nunca se inventa una cita.** Si se recorta, la frase completa va en pantalla o en el pie, y el recorte no cambia el sentido.
+- El titular y el gancho son **afirmaciones, no preguntas**. En política española llevan «En España» siempre que encaje.
+- Después se explican **las dos partes** con sus mejores argumentos. No se elige bando: la misma dureza para todos, y se alterna a quién le toca la crítica inicial.

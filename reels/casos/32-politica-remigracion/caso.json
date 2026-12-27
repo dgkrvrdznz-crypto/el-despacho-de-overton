@@ -1,0 +1,590 @@
+{
+ "id": "32-politica-remigracion",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "gancho_pantalla": "En España: «No sé a cuántos hay que echar»",
+ "ficha": {
+  "fuentes": [
+   "INE, Estadística Continua de Población, 1-10-2026",
+   "Ministerio de Inclusión, afiliación extranjera, 16-12-2026",
+   "Ley Orgánica 4/2000, arts. 53, 54 y 57",
+   "Programa electoral de Vox 2026",
+   "elDiario.es e Infobae, 17 y 18-12-2026",
+   "El Independiente, 15-12-2026",
+   "Europa Press, 16-12-2026",
+   "Correctiv, 9-09-2026"
+  ],
+  "afirmaciones": [
+   [
+    "«No sé a cuántos hay que echar»",
+    "Rocío de Meer, Antena 3, 17-12-2026; literal en elDiario.es, Infobae y El Plural",
+    "confirmada (tres medios)",
+    "frase completa en pantalla y pie"
+   ],
+   [
+    "10,43 millones, 3,44 ya españoles",
+    "INE, ECP 1-10-2026: 10.433.091 nacidos fuera, 3.437.792 con nacionalidad española",
+    "confirmada (oficial)",
+    "rotular «nacidos en el extranjero»"
+   ],
+   [
+    "El Gobierno lo llama limpieza étnica",
+    "Elma Saiz, 15-12-2026: se remite a Merz, «sinónimo de limpieza étnica» (El Independiente); Merz, Bundestag, 9-09-2026",
+    "confirmada",
+    "citar a Merz en pantalla"
+   ],
+   [
+    "El PP: para los publicistas",
+    "Alma Ezcurra, COPE, 16-12-2026 (Europa Press)",
+    "confirmada",
+    "atribuir"
+   ],
+   [
+    "Los cuatro grupos",
+    "De Meer, 17-12-2026; programa de Vox, medidas 9 a 14",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Expulsar por delito es legal; por cobrar ayudas, no",
+    "LO 4/2000, art. 57.2 y 53-54",
+    "confirmada",
+    "«si la pena supera un año» en pantalla"
+   ],
+   [
+    "Uno de cada cinco nació fuera",
+    "INE: 10,43 de 49,94 millones, 20,9 %",
+    "confirmada (oficial)",
+    "mantener"
+   ],
+   [
+    "Hostelería, uno de cada tres",
+    "Ministerio de Inclusión, noviembre de 2026: 33,4 % de afiliados",
+    "confirmada (oficial)",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme, serio, con ironía contenida, ritmo vivo.",
+  "frases": [
+   {
+    "t": "*No sé a cuántos hay que echar*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Una diputada de Vox. En España. Hace *diez días*.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y dio una cifra: más de diez millones. ‖{0.35} Casi tres y medio… ya son *españoles*.",
+    "tono": "incredulidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Lo llaman *remigración*. El Gobierno lo llama… *limpieza étnica*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y el PP, que lo negocia, deja la palabra… ‖{0.3} para los *publicistas*.",
+    "tono": "ironia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Ahora, su versión. Vox señala a quien entra ilegalmente, delinque, vive de ayudas o impone sus costumbres.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12,
+    "ritmo": 1.05
+   },
+   {
+    "t": "Echar a quien delinque… *ya es legal*. Por cobrar una ayuda, *no*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y avisa: uno de cada cinco vecinos… ya *nació fuera*.",
+    "tono": "expectacion",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero en la hostelería, uno de cada tres trabajadores es extranjero. Y *cotiza*.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien lo tenga claro.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Porque a cuántos hay que echar… ‖{0.35} no lo sabe *ni quien lo propone*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "No sé a cuántos hay que echar. Una diputada de Vox. En España. Hace diez días. Y dio una cifra: más de diez millones. Casi tres y medio… ya son españoles. Lo llaman remigración. El Gobierno lo llama… limpieza étnica. Y el PP, que lo negocia, deja la palabra… para los publicistas. Ahora, su versión. Vox señala a quien entra ilegalmente, delinque, vive de ayudas o impone sus costumbres. Echar a quien delinque… ya es legal. Por cobrar una ayuda, no. Y avisa: uno de cada cinco vecinos… ya nació fuera. Pero en la hostelería, uno de cada tres trabajadores es extranjero. Y cotiza. Mándaselo a quien lo tenga claro. Porque a cuántos hay que echar… no lo sabe ni quien lo propone."
+ },
+ "resaltar": [
+  "No sé a cuántos",
+  "diez días",
+  "españoles",
+  "remigración",
+  "limpieza étnica",
+  "publicistas",
+  "ya es legal",
+  "nació fuera",
+  "cotiza",
+  "ni quien lo propone"
+ ],
+ "banda": {
+  "giro": "Ahora, su",
+  "golpes": [
+   "limpieza",
+   "ya es legal",
+   "cotiza"
+  ],
+  "bpm": 104,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "No sé",
+   "tipo": "ref_contador",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cuantos": "cuántos",
+    "echar": "echar"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.45
+    },
+    {
+     "en": "echar",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Una diputada",
+   "tipo": "ref_tele",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "vox": "Vox",
+    "espana": "En España",
+    "dias": "diez días"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "dias",
+     "s": "papel",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y dio",
+   "tipo": "ref_multitud",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "cifra": "más de",
+    "ya": "Casi tres",
+    "esp": "españoles"
+   },
+   "sonidos": [
+    {
+     "en": "cifra",
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "ya",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "esp",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "doc",
+     "ojo",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Lo llaman",
+   "tipo": "ref_dospalabras",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "remi": "remigración",
+    "gob": "El Gobierno",
+    "limp": "limpieza"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "limp",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "balanza",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "Y el PP",
+   "tipo": "ref_valla_pub",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "palabra": "la palabra",
+    "pub": "publicistas"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "pub",
+     "s": "sello",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Ahora, su",
+   "tipo": "ref_lista_vox",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "uno": "ilegalmente",
+    "dos": "delinque vive",
+    "tres": "ayudas o",
+    "cuatro": "costumbres"
+   },
+   "sonidos": [
+    {
+     "en": "uno",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "dos",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "tres",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "cuatro",
+     "s": "corte",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "doc",
+     "lupa",
+     "reloj",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "Echar a",
+   "tipo": "ref_articulo57",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "legal": "ya es legal",
+    "ayuda": "ayuda no",
+    "no": "no Y avisa"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "legal",
+     "s": "sello",
+     "v": 0.6
+    },
+    {
+     "en": "no",
+     "s": "mazo",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "balanza",
+     "doc"
+    ]
+   }
+  },
+  {
+   "en": "Y avisa",
+   "tipo": "ref_portal",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "uno": "uno de cada cinco",
+    "fuera": "nació fuera"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "fuera",
+     "s": "piezas",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Pero en",
+   "tipo": "ref_barra",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "uno": "uno de cada tres",
+    "ext": "extranjero",
+    "cotiza": "cotiza"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "ext",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "cotiza",
+     "s": "maquina",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "reloj",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "quien",
+    "perfil": "claro"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Europa en riesgo existencial permanente",
+    "sub": "Ensayo"
+   }
+  },
+  {
+   "en": "Porque a",
+   "tipo": "ref_contador",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cuantos": "cuántos",
+    "echar": "ni quien"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "maquina",
+     "v": 0.4
+    },
+    {
+     "en": "echar",
+     "s": "triste",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "lupa",
+     "globo"
+    ]
+   },
+   "props": {
+    "final": true
+   }
+  },
+  {
+   "en": "lo propone",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "En España, «no sé a cuántos hay que echar». Lo dijo Rocío de Meer, diputada de Vox, el 17 de diciembre en Antena 3. La frase completa: «Yo no dije que había que echar a ocho millones, no sé a cuántos hay que echar porque no tenemos la información, pero hoy son 10,43 millones».\n\nEsa cifra es la de todas las personas que viven en España y nacieron fuera (INE, 1 de octubre). De ellas, 3,44 millones ya tienen la nacionalidad española.\n\nLa palabra es remigración y está en la negociación entre PP y Vox.\n\nA favor, según Vox:\n· Se dirige a quien entra de forma irregular, vive del delito o de las ayudas públicas, o impone sus costumbres. Su programa pide un plan de retorno para quien «no contribuya o viva de subsidios».\n· Uno de cada cinco vecinos nació fuera, y el cambio ha sido muy rápido.\n\nEn contra:\n· El Gobierno la llama «abominable» y cita al canciller alemán, el conservador Friedrich Merz, que la equiparó a una «limpieza étnica».\n· La ley ya permite expulsar por delitos castigados con más de un año de cárcel (art. 57.2 de la Ley de Extranjería). Cobrar una ayuda no es causa de expulsión.\n· 3,7 millones de extranjeros cotizan a la Seguridad Social: el 33,4 % de los afiliados de la hostelería.\n\nEl PP rechaza las deportaciones masivas, acepta expulsar a quien delinque y propone dejar la palabra «para los publicistas» (Alma Ezcurra, COPE, 16 de diciembre).\n\nAquí no elegimos bando. Elige tú, con los datos delante, y cuéntamelo en los comentarios.\n\nFuentes: INE, Ministerio de Inclusión, Ley Orgánica 4/2000, programa de Vox 2026, elDiario.es, Infobae, El Independiente, Europa Press y Correctiv.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#España #Política #Inmigración #Vox #PP"
+}
