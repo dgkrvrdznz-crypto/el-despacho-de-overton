@@ -1,0 +1,577 @@
+{
+ "id": "34-politica-sedicion",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "gancho_pantalla": "En España, la sedición sale gratis",
+ "ficha": {
+  "fuentes": [
+   "Consejo General del Poder Judicial, 14-10-2019",
+   "Ley Orgánica 14/2022",
+   "La Moncloa, 10-11-2022",
+   "Programa electoral del PP 2026",
+   "Maldita.es, 11 y 25-11-2022",
+   "Infobae (EFE), 25-12-2026",
+   "El Español, 26-12-2026",
+   "Hispanidad, 14-12-2026",
+   "Diari Més, 6-10-2026",
+   "Valencia Plaza, 15-12-2022"
+  ],
+  "afirmaciones": [
+   [
+    "La sedición sale gratis",
+    "Exageración propia: el delito no existe desde el 12-01-2023, pero los desórdenes públicos agravados sí",
+    "se desmonta en el propio vídeo",
+    "rotular «Exageración»"
+   ],
+   [
+    "Nueve condenados, hasta trece años",
+    "CGPJ, nota de prensa del 14-10-2019",
+    "confirmada (oficial)",
+    "en cuatro casos en concurso con malversación"
+   ],
+   [
+    "El delito desapareció tres años después",
+    "LO 14/2022, BOE 23-12-2022, en vigor el 12-01-2023",
+    "confirmada (oficial)",
+    "mantener"
+   ],
+   [
+    "Lo impulsó Sánchez y lo votó ERC",
+    "La Moncloa, entrevista en laSexta, 10-11-2022; Congreso, 15-12-2022, 184 votos (Valencia Plaza)",
+    "confirmada",
+    "mantener"
+   ],
+   [
+    "Puigdemont pide confrontación",
+    "EFE en Infobae, 25-12-2026: «espíritu combativo, de confrontación»",
+    "confirmada (literal)",
+    "cita completa en pantalla"
+   ],
+   [
+    "Hasta cinco años",
+    "Art. 557.2 CP (elderecho.com, Maldita)",
+    "confirmada",
+    "multitud organizada, orden público grave"
+   ],
+   [
+    "De 1822; Alemania hace medio siglo",
+    "Sánchez en La Moncloa, 10-11-2022; Maldita.es, 25-11-2022",
+    "confirmada",
+    "matiz de los expertos en el pie"
+   ],
+   [
+    "Problema político",
+    "Sánchez, 6-10-2026, Moncloa (Diari Més)",
+    "confirmada (literal)",
+    "mantener"
+   ],
+   [
+    "PP: recuperar la sedición; Vox: secesión",
+    "Programa del PP 2026, punto 17; Hispanidad, 14-12-2026",
+    "confirmada",
+    "mantener"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme, con ironía contenida, ritmo vivo.",
+  "frases": [
+   {
+    "t": "En España, la sedición… ‖{0.35} sale *gratis*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Por ese delito, el Supremo condenó a *nueve* personas. Hasta *trece años* de cárcel.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres años después, el delito… ‖{0.3} *desapareció*.",
+    "tono": "incredulidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Lo impulsó Sánchez. Y lo votó el partido de *un condenado*.",
+    "tono": "sarcasmo",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Ahora Puigdemont ha vuelto. Y pide… ‖{0.35} *confrontación*.",
+    "tono": "expectacion",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Eso dicen unos. Ahora, *los otros*.",
+    "tono": "complicidad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Gratis, *no*. Una multitud que altere gravemente el orden se juega hasta *cinco años*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Aquel delito venía de *mil ochocientos veintidós*. Alemania quitó el suyo hace medio siglo.",
+    "tono": "sorpresa",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y para Sánchez, era un problema político… que había que resolver *desde la política*.",
+    "tono": "neutro",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "El PP promete recuperar la sedición. Vox pide el delito de *secesión*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien todavía discuta por el *uno de octubre*.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Porque la sedición salió del Código… ‖{0.35} pero no de *la cena*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "En España, la sedición… sale gratis. Por ese delito, el Supremo condenó a nueve personas. Hasta trece años de cárcel. Tres años después, el delito… desapareció. Lo impulsó Sánchez. Y lo votó el partido de un condenado. Ahora Puigdemont ha vuelto. Y pide… confrontación. Eso dicen unos. Ahora, los otros. Gratis, no. Una multitud que altere gravemente el orden se juega hasta cinco años. Aquel delito venía de mil ochocientos veintidós. Alemania quitó el suyo hace medio siglo. Y para Sánchez, era un problema político… que había que resolver desde la política. El PP promete recuperar la sedición. Vox pide el delito de secesión. Mándaselo a quien todavía discuta por el uno de octubre. Porque la sedición salió del Código… pero no de la cena."
+ },
+ "resaltar": [
+  "gratis",
+  "nueve",
+  "trece años",
+  "desapareció",
+  "un condenado",
+  "confrontación",
+  "los otros",
+  "cinco años",
+  "mil ochocientos veintidós",
+  "desde la política",
+  "secesión",
+  "uno de octubre",
+  "la cena"
+ ],
+ "banda": {
+  "giro": "Eso dicen",
+  "golpes": [
+   "trece años",
+   "un condenado",
+   "cinco años"
+  ],
+  "bpm": 104,
+  "tono": "mi",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "En España",
+   "tipo": "ref_estante",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "sed": "la sedición",
+    "gratis": "gratis"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "gratis",
+     "s": "maquina",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "balanza",
+     "doc"
+    ]
+   }
+  },
+  {
+   "en": "Por ese",
+   "tipo": "ref_banquillo",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "nueve": "nueve",
+    "trece": "trece años"
+   },
+   "sonidos": [
+    {
+     "en": "nueve",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "trece",
+     "s": "mazo",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Tres años",
+   "tipo": "ref_borra544",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "delito": "el delito",
+    "fuera": "desapareció"
+   },
+   "sonidos": [
+    {
+     "en": "delito",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "fuera",
+     "s": "whoosh",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "doc",
+     "reloj",
+     "lupa"
+    ]
+   }
+  },
+  {
+   "en": "Lo impulsó",
+   "tipo": "ref_votos184",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "vota": "Y lo",
+    "cond": "un condenado"
+   },
+   "sonidos": [
+    {
+     "en": "vota",
+     "s": "corte",
+     "v": 0.4
+    },
+    {
+     "en": "cond",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "ojo",
+     "doc"
+    ]
+   }
+  },
+  {
+   "en": "Ahora Puigdemont",
+   "tipo": "ref_vuelta",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "pide": "Y pide",
+    "conf": "confrontación"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "conf",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Eso dicen",
+   "tipo": "ref_caja557",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "otros": "los otros",
+    "no": "no Una",
+    "cinco": "cinco años"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "no",
+     "s": "silbato",
+     "v": 0.35
+    },
+    {
+     "en": "cinco",
+     "s": "maquina",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "balanza",
+     "lupa"
+    ]
+   }
+  },
+  {
+   "en": "Aquel delito",
+   "tipo": "ref_legajo",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "mil": "mil ochocientos",
+    "ale": "Alemania"
+   },
+   "sonidos": [
+    {
+     "en": "mil",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "ale",
+     "s": "papel",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ]
+   }
+  },
+  {
+   "en": "Y para Sánchez",
+   "tipo": "ref_politica",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "prob": "problema",
+    "pol": "desde la"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "pol",
+     "s": "sello",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "doc",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "El PP",
+   "tipo": "ref_carteles",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "sed": "recuperar",
+    "vox": "Vox pide",
+    "sec": "secesión"
+   },
+   "sonidos": [
+    {
+     "en": "sed",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "sec",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "doc",
+     "balanza"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "todavía",
+    "perfil": "uno de"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "Europa en riesgo existencial permanente",
+    "sub": "Ensayo"
+   }
+  },
+  {
+   "en": "Porque la",
+   "tipo": "ref_cena",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cod": "del Código",
+    "cena": "la cena"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "cena",
+     "s": "piezas",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "iconos": [
+     "globo",
+     "ojo"
+    ]
+   }
+  },
+  {
+   "en": "cena",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "En España, la sedición sale gratis. Es una exageración, y aquí va lo que hay detrás.\n\nLa crítica:\n\n· En 2019, el Tribunal Supremo condenó a nueve líderes del procés por sedición, a entre 9 y 13 años de cárcel (en cuatro casos, también por malversación). Fueron indultados en 2021.\n· En diciembre de 2022, el Congreso suprimió el delito con 184 votos. Lo había anunciado Pedro Sánchez y votó a favor ERC, el partido que presidía Oriol Junqueras, uno de los condenados.\n· El 25 de diciembre, Carles Puigdemont, ya amnistiado, pidió recuperar el «espíritu combativo, de confrontación» de Macià. Fuentes del Supremo ven «preocupante» que «hoy la sedición sea impune» (El Español).\n\nLa defensa:\n\n· Los disturbios graves se castigan: de 3 a 5 años de cárcel e inhabilitación si los provoca una multitud organizada capaz de afectar gravemente al orden público (artículo 557 del Código Penal).\n· Según el Gobierno, el delito de sedición venía de 1822. Alemania derogó el suyo hace más de medio siglo, aunque los expertos no se ponen de acuerdo en si las penas europeas son comparables.\n· Sánchez, el 6 de octubre de 2026: «Era un problema político que había que resolver desde la política».\n\nQué puede pasar: el programa del PP promete recuperar la sedición y el referéndum ilegal como delitos. Vox propone el de secesión.\n\nAquí no elegimos bando. Elige tú, con los datos delante, y cuéntamelo en los comentarios.\n\nFuentes: Poder Judicial, Ley Orgánica 14/2022, La Moncloa, programa del PP 2026, Maldita.es, El Español, Infobae (EFE), Valencia Plaza, Diari Més e Hispanidad.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#España #Política #Cataluña #CódigoPenal #Derecho"
+}
