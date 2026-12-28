@@ -108,6 +108,7 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
   2. El cierre `ref_cierre` lleva «Solo publicamos datos objetivos, sin opinión» bajo el nombre del medio.
   3. El pie lleva siempre, antes de las fuentes: «Somos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.»
   4. El guion y el pie lo cumplen: ninguna frase da la opinión del medio.
+  5. El pie entero, con esa línea, no pasa de 2.200 caracteres: Instagram rechaza el vídeo si se pasa (ocurrió con el Reel 36).
 
 ## 9. Noticias de última hora (Bitan, 28-12-2026)
 
