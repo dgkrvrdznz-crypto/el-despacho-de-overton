@@ -199,15 +199,15 @@ export const RefPolitica: React.FC<EscenaProps> = ({ dur, beats }) => {
 
 // ── 9. Los dos carteles ─────────────────────────────────────────────────────────────────────────────
 export const RefCarteles: React.FC<EscenaProps> = ({ dur, beats }) => {
-  const f = useCurrentFrame(), tv = beats.vox ?? Math.round(dur * 0.5);
-  const lados = [{ fi: PERSONAS.feijoo, n: 'Alberto Núñez Feijóo', d: 'SEDICIÓN', s: 'programa del PP', t: beats.sed ?? Math.round(dur * 0.25), c: '#2D7FD3', x: 338 }, { fi: PERSONAS.abascal, n: 'Santiago Abascal', d: 'SECESIÓN', s: 'propuesta de Vox', t: beats.sec ?? Math.round(dur * 0.85), c: '#4F9A3A', x: 742 }];
+  const f = useCurrentFrame(), tv = beats.otro ?? Math.round(dur * 0.5);
+  const lados = [{ fi: PERSONAS.feijoo, n: 'Alberto Núñez Feijóo', a: 'Recuperar la', d: 'SEDICIÓN', z: 64, s: 'programa del PP', t: beats.sed ?? Math.round(dur * 0.25), c: '#2D7FD3', x: 338 }, { fi: PERSONAS.sanchez, n: 'Pedro Sánchez', a: '¿Arrepentido?', d: '«EN ABSOLUTO»', z: 48, s: 'indultos, 6-10-2026', t: beats.resp ?? Math.round(dur * 0.85), c: '#E0483E', x: 742 }];
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
       <CameraRig keys={[{ t: 0, scale: 1.05, y: 0 }, { t: tv, scale: 1.0, y: 0 }, { t: dur, scale: 1.03, y: 0 }]}>
         <svg width={1080} height={1920} style={LLENO}>
           {lados.map((l, i) => { const e = i ? tween(f, tv - 8, tv + 6, 0, 1, muelle) : 1, k = tween(f, l.t - 6, l.t + 6, 0, 1, muelle); return <g key={l.d} transform={`translate(${l.x} 0)`} opacity={0.35 + 0.65 * Math.min(1, e)}><rect x={-188} y={760} width={376} height={650} rx={26} fill="#22356F" stroke={l.c} strokeWidth={7} /><clipPath id={`ca${i}`}><rect x={-184} y={700} width={368} height={706} rx={24} /></clipPath><g clipPath={`url(#ca${i})`}><Fig fi={l.fi} pose="busto" gesto={f >= l.t - 12 ? 'habla' : 'serio'} x={0} y={1040} s={0.82} f={f / 2} fase={i * 12} /></g><rect x={-188} y={1310} width={376} height={100} fill={RC.navy} /><T y={1374} s={32}>{l.n}</T>
-            <g transform={`translate(0 ${650 + (1 - k) * 90}) scale(${k})`}><rect x={-10} y={60} width={20} height={90} fill="#8E6741" /><rect x={-188} y={-130} width={376} height={200} rx={18} fill={PAPEL} stroke={l.c} strokeWidth={10} /><T y={-62} s={29} c="#4A5670" w={800}>Delito de</T><T y={4} s={64} c={RC.navy}>{l.d}</T><T y={48} s={28} c={l.c} w={800}>{l.s}</T></g></g>; })}
+            <g transform={`translate(0 ${650 + (1 - k) * 90}) scale(${k})`}><rect x={-10} y={60} width={20} height={90} fill="#8E6741" /><rect x={-188} y={-130} width={376} height={200} rx={18} fill={PAPEL} stroke={l.c} strokeWidth={10} /><T y={-62} s={29} c="#4A5670" w={800}>{l.a}</T><T y={4} s={l.z} c={RC.navy}>{l.d}</T><T y={48} s={28} c={l.c} w={800}>{l.s}</T></g></g>; })}
         </svg>
       </CameraRig>
       <Recreacion />

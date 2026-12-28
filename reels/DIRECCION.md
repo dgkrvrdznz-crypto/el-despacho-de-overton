@@ -96,3 +96,10 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
 - **Si `gancho` está vacío, se usa `gancho_claude` literal** (Bitan lo ve en la tarjeta: «Si no escribes nada, usaré: …»). Para cambiarlo, se cambia antes en ese campo. Esto manda sobre lo de improvisar uno y guardarlo en `notas_claude` que dicen las tareas diarias. Al preparar el resumen de un Reel se escribe también su `gancho_claude`, con los datos comprobados antes de grabar.
 - **Ajuste del 27-12, 13:56 (manda sobre lo anterior y sobre el texto de las tareas diarias):** la frase de Bitan se puede retocar un poco si está mal escrita o no encaja con el guion («es como una especie de modelo a seguir»), sin cambiar la idea. La versión retocada va en `gancho_final`; `gancho` no se toca. Los ganchos de Claude imitan los suyos: 5-10 palabras, afirmación rotunda, lenguaje de la calle, sin cifras ni nombres de normas, a menudo una exageración que el vídeo matiza («Europa nos ha mentido a todos», «Las empresas saben todo de ti»).
 - **Ni de izquierdas ni de derechas** (27-12): muy polémico, «pero nunca en favor de un partido». Antes de publicar, repasar los últimos cinco Reels españoles: la crítica inicial tiene que estar repartida.
+- **Las dos posturas pesan lo mismo** (Bitan, 28-12-2026, 10:10: «En vez de bajar el tono yo creo que simplemente habría que mostrar las dos posturas no solo una y sin defender a una más que la otra»). El tono polémico y los ganchos siguen igual. **Control obligatorio de equilibrio** en todo Reel con dos posturas, con los tiempos reales de `palabras.json`:
+  1. Segundos de cada lado, sin contar el gancho ni la petición: el menor tiene al menos el 80 % del mayor.
+  2. El mismo número de argumentos, a su mejor nivel, con dato o cita y fuente en cada lado.
+  3. La misma energía: el sarcasmo y la ironía no van solo contra uno, y la defensa no se rebate en la frase siguiente.
+  4. Las promesas y las últimas palabras van repartidas; el cierre no se inclina.
+  5. El pie también: el mismo número de puntos para cada lado.
+  Si falla uno, se corrige antes de publicar. El resultado se anota en la fila del registro.

@@ -20,7 +20,7 @@ Cada regla lleva su tipo:
 
 Los Reels diarios se publican sin pedir el sí para cada uno. Bitan los ve cuando ya están en Instagram. **Sustituye** a toda norma anterior de estos documentos que exija su sí en tarjeta para esos vídeos.
 
-- **Control:** rúbrica ≥85/100 con sus mínimos y sin bloqueos, entretenimiento ≥8, visual ≥8 (ESTILO.md §5) y todos los datos comprobados en la fuente. La nota se pone con defectos concretos y no se infla para que pase.
+- **Control:** rúbrica ≥85/100 con sus mínimos y sin bloqueos, equilibrio entre las dos posturas (DIRECCION.md §8, cinco puntos), entretenimiento ≥8, visual ≥8 (ESTILO.md §5) y todos los datos comprobados en la fuente. La nota se pone con defectos concretos y no se infla para que pase.
 - **Si lo supera:** se publica hacia las 12:00 (Madrid). Luego se manda a Bitan el enlace con las notas.
 - **Si no lo supera, o queda duda sobre un dato:** no se publica. Se rehace y, si sigue sin llegar, decide Bitan con una tarjeta.
 - **Siguen necesitando su sí:** encargos, pruebas, promocionales y vídeos de personajes. Las PR las fusiona siempre Bitan.

@@ -71,6 +71,12 @@
     "Programa del PP 2026, punto 17; Hispanidad, 14-12-2026",
     "confirmada",
     "mantener"
+   ],
+   [
+    "Sánchez no se arrepiente de los indultos, en absoluto",
+    "Sánchez, 6-10-2026 (Diari Més)",
+    "confirmada (literal «en absoluto»)",
+    "equilibrio de posturas, 28-12"
    ]
   ]
  },
@@ -143,7 +149,7 @@
     "vel": 1.12
    },
    {
-    "t": "El PP promete recuperar la sedición. Vox pide el delito de *secesión*.",
+    "t": "El PP promete recuperar la sedición. Y Sánchez no se arrepiente de los indultos… ‖{0.3} *en absoluto*.",
     "tono": "contundencia",
     "silencio": 0.3,
     "pausa": 0.3,
@@ -164,7 +170,7 @@
     "vel": 1.12
    }
   ],
-  "texto": "En España, la sedición… sale gratis. Por ese delito, el Supremo condenó a nueve personas. Hasta trece años de cárcel. Tres años después, el delito… desapareció. Lo impulsó Sánchez. Y lo votó el partido de un condenado. Ahora Puigdemont ha vuelto. Y pide… confrontación. Eso dicen unos. Ahora, los otros. Gratis, no. Una multitud que altere gravemente el orden se juega hasta cinco años. Aquel delito venía de mil ochocientos veintidós. Alemania quitó el suyo hace medio siglo. Y para Sánchez, era un problema político… que había que resolver desde la política. El PP promete recuperar la sedición. Vox pide el delito de secesión. Mándaselo a quien todavía discuta por el uno de octubre. Porque la sedición salió del Código… pero no de la cena."
+  "texto": "En España, la sedición… sale gratis. Por ese delito, el Supremo condenó a nueve personas. Hasta trece años de cárcel. Tres años después, el delito… desapareció. Lo impulsó Sánchez. Y lo votó el partido de un condenado. Ahora Puigdemont ha vuelto. Y pide… confrontación. Eso dicen unos. Ahora, los otros. Gratis, no. Una multitud que altere gravemente el orden se juega hasta cinco años. Aquel delito venía de mil ochocientos veintidós. Alemania quitó el suyo hace medio siglo. Y para Sánchez, era un problema político… que había que resolver desde la política. El PP promete recuperar la sedición. Y Sánchez no se arrepiente de los indultos… en absoluto. Mándaselo a quien todavía discuta por el uno de octubre. Porque la sedición salió del Código… pero no de la cena."
  },
  "resaltar": [
   "gratis",
@@ -177,7 +183,7 @@
   "cinco años",
   "mil ochocientos veintidós",
   "desde la política",
-  "secesión",
+  "en absoluto",
   "uno de octubre",
   "la cena"
  ],
@@ -483,8 +489,8 @@
    "trans": "corte",
    "beats": {
     "sed": "recuperar",
-    "vox": "Vox pide",
-    "sec": "secesión"
+    "otro": "Y Sánchez",
+    "resp": "en absoluto"
    },
    "sonidos": [
     {
@@ -493,7 +499,7 @@
      "v": 0.45
     },
     {
-     "en": "sec",
+     "en": "resp",
      "s": "golpe",
      "v": 0.45
     }
@@ -587,5 +593,5 @@
    "tarde": 1.2
   }
  ],
- "pie": "En España, la sedición sale gratis. Es una exageración, y aquí va lo que hay detrás.\n\nLa crítica:\n\n· En 2019, el Tribunal Supremo condenó a nueve líderes del procés por sedición, a entre 9 y 13 años de cárcel (en cuatro casos, también por malversación). Fueron indultados en 2021.\n· En diciembre de 2022, el Congreso suprimió el delito con 184 votos. Lo había anunciado Pedro Sánchez y votó a favor ERC, el partido que presidía Oriol Junqueras, uno de los condenados.\n· El 25 de diciembre, Carles Puigdemont, ya amnistiado, pidió recuperar el «espíritu combativo, de confrontación» de Macià. Fuentes del Supremo ven «preocupante» que «hoy la sedición sea impune» (El Español).\n\nLa defensa:\n\n· Los disturbios graves se castigan: de 3 a 5 años de cárcel e inhabilitación si los provoca una multitud organizada capaz de afectar gravemente al orden público (artículo 557 del Código Penal).\n· Según el Gobierno, el delito de sedición venía de 1822. Alemania derogó el suyo hace más de medio siglo, aunque los expertos no se ponen de acuerdo en si las penas europeas son comparables.\n· Sánchez, el 6 de octubre de 2026: «Era un problema político que había que resolver desde la política».\n\nQué puede pasar: el programa del PP promete recuperar la sedición y el referéndum ilegal como delitos. Vox propone el de secesión.\n\nAquí no elegimos bando. Elige tú, con los datos delante, y cuéntamelo en los comentarios.\n\nFuentes: Poder Judicial, Ley Orgánica 14/2022, La Moncloa, programa del PP 2026, Maldita.es, El Español, Infobae (EFE), Valencia Plaza, Diari Més e Hispanidad.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#España #Política #Cataluña #CódigoPenal #Derecho"
+ "pie": "En España, la sedición sale gratis. Es una exageración, y aquí va lo que hay detrás.\n\nLa crítica:\n\n· En 2019, el Tribunal Supremo condenó a nueve líderes del procés por sedición, a entre 9 y 13 años de cárcel (en cuatro casos, también por malversación). Fueron indultados en 2021.\n· En diciembre de 2022, el Congreso suprimió el delito con 184 votos. Lo había anunciado Pedro Sánchez y votó a favor ERC, el partido que presidía Oriol Junqueras, uno de los condenados.\n· El 25 de diciembre, Carles Puigdemont, ya amnistiado, pidió recuperar el «espíritu combativo, de confrontación» de Macià. Fuentes del Supremo ven «preocupante» que «hoy la sedición sea impune» (El Español).\n\nLa defensa:\n\n· Los disturbios graves se castigan: de 3 a 5 años de cárcel e inhabilitación si los provoca una multitud organizada capaz de afectar gravemente al orden público (artículo 557 del Código Penal).\n· Según el Gobierno, el delito de sedición venía de 1822. Alemania derogó el suyo hace más de medio siglo, aunque los expertos no se ponen de acuerdo en si las penas europeas son comparables.\n· Sánchez, el 6 de octubre de 2026: «Era un problema político que había que resolver desde la política». De los indultos y la amnistía no se arrepiente «en absoluto».\n\nQué puede pasar: el programa del PP promete recuperar la sedición y el referéndum ilegal como delitos. Vox propone el de secesión.\n\nAquí no elegimos bando. Elige tú, con los datos delante, y cuéntamelo en los comentarios.\n\nFuentes: Poder Judicial, Ley Orgánica 14/2022, La Moncloa, programa del PP 2026, Maldita.es, El Español, Infobae (EFE), Valencia Plaza, Diari Més e Hispanidad.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#España #Política #Cataluña #CódigoPenal #Derecho"
 }
