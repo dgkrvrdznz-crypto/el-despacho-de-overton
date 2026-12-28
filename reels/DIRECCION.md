@@ -108,3 +108,15 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
   2. El cierre `ref_cierre` lleva «Solo publicamos datos objetivos, sin opinión» bajo el nombre del medio.
   3. El pie lleva siempre, antes de las fuentes: «Somos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.»
   4. El guion y el pie lo cumplen: ninguna frase da la opinión del medio.
+
+## 9. Noticias de última hora (Bitan, 28-12-2026)
+
+«Es esto a lo que tienes que estar atento […] si para la próxima vez sucede algo así, sigue esta estructura de guión, dando datos objetivos, con un gancho al principio que no dé mucha información, que sea como lo que no te cuentan de…» Modelo: el Reel de Cuba (`casos/36-noticia-cuba`). Vale para las noticias gordas internacionales y de España.
+
+1. **Gancho corto que no destripa la noticia:** «Lo que está pasando en Cuba y nadie te cuenta». Dice el lugar o el asunto, nunca el desenlace. Sin víctimas en el gancho.
+2. **Contexto:** cómo se vive allí o cómo era la situación antes, con dos o tres datos cotidianos y su fuente.
+3. **Los hechos:** qué ha pasado, cuándo y quién lo confirma. Lo que no se sabe todavía se dice.
+4. **Qué dice el derecho:** la norma concreta. «Incumple» solo como hecho si lo recoge una resolución o una sentencia; si no, va con el nombre de quien lo afirma.
+5. **Las posturas,** con el mismo peso (§8), y el cierre de medio neutral.
+
+Solo datos objetivos: cada valoración («dictadura», «agresión», «legítima defensa») lleva el nombre de quien la hace. Las cifras que cambian llevan fecha y hora, y se vuelven a comprobar justo antes de publicar.
