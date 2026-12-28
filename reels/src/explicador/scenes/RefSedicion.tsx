@@ -169,7 +169,7 @@ export const RefLegajo: React.FC<EscenaProps> = ({ dur, beats }) => {
           <circle cx={826} cy={940} r={48} fill="#A81F37" /><circle cx={826} cy={940} r={32} fill="none" stroke="#D6566B" strokeWidth={5} />
           <g transform={`translate(${810 + Math.sin(f / 6) * 10} ${690 + Math.cos(f / 6) * 6}) rotate(24)`}><path d="M0 120 Q-34 0 0 -170 Q44 -20 0 120Z" fill="#F4F6FB" stroke="#9CA8C0" strokeWidth={4} /><path d="M0 150 V-150" stroke="#9CA8C0" strokeWidth={5} /></g>
         </g>
-          <g transform={`translate(540 ${1240 + (1 - k) * 500})`}><rect x={-390} y={-170} width={780} height={330} rx={22} fill="#fff" /><g transform="translate(-240 -10)"><rect x={-110} y={-84} width={220} height={56} fill="#1B1B1B" /><rect x={-110} y={-28} width={220} height={56} fill="#C8102E" /><rect x={-110} y={28} width={220} height={56} fill="#F2C200" /></g><T x={130} y={-62} s={52} c={RC.navy}>Alemania</T><T x={130} y={4} s={40} c="#4A5670" w={700}>derogó el suyo hace</T><T x={130} y={86} s={70} c={VERDE}>+50 años</T></g>
+          <g transform={`translate(540 ${1240 + (1 - k) * 120})`} opacity={Math.max(0, Math.min(1, k * 2))}><rect x={-390} y={-170} width={780} height={330} rx={22} fill="#fff" /><g transform="translate(-240 -10)"><rect x={-110} y={-84} width={220} height={56} fill="#1B1B1B" /><rect x={-110} y={-28} width={220} height={56} fill="#C8102E" /><rect x={-110} y={28} width={220} height={56} fill="#F2C200" /></g><T x={130} y={-62} s={52} c={RC.navy}>Alemania</T><T x={130} y={4} s={40} c="#4A5670" w={700}>derogó el suyo hace</T><T x={130} y={86} s={70} c={VERDE}>+50 años</T></g>
         </svg>
         <Fuente t="Sánchez en La Moncloa y Maldita.es, 2022" c="#4A3A1E" y={1436} />
       </CameraRig>
@@ -200,7 +200,7 @@ export const RefPolitica: React.FC<EscenaProps> = ({ dur, beats }) => {
 // ── 9. Los dos carteles ─────────────────────────────────────────────────────────────────────────────
 export const RefCarteles: React.FC<EscenaProps> = ({ dur, beats }) => {
   const f = useCurrentFrame(), tv = beats.otro ?? Math.round(dur * 0.5);
-  const lados = [{ fi: PERSONAS.feijoo, n: 'Alberto Núñez Feijóo', a: 'Recuperar la', d: 'SEDICIÓN', z: 64, s: 'programa del PP', t: beats.sed ?? Math.round(dur * 0.25), c: '#2D7FD3', x: 338 }, { fi: PERSONAS.sanchez, n: 'Pedro Sánchez', a: '¿Arrepentido?', d: '«EN ABSOLUTO»', z: 48, s: 'indultos, 6-10-2026', t: beats.resp ?? Math.round(dur * 0.85), c: '#E0483E', x: 742 }];
+  const lados = [{ fi: PERSONAS.feijoo, n: 'Alberto Núñez Feijóo', a: 'Recuperar la', d: 'SEDICIÓN', z: 64, s: 'programa del PP', t: beats.sed ?? Math.round(dur * 0.25), c: '#2D7FD3', x: 338 }, { fi: PERSONAS.sanchez, n: 'Pedro Sánchez', a: '¿Arrepentido?', d: '«EN ABSOLUTO»', z: 41, s: 'indultos, 6-10-2026', t: beats.resp ?? Math.round(dur * 0.85), c: '#E0483E', x: 742 }];
   return (
     <AbsoluteFill style={{ background: NAVY }}>
       <Detras />
