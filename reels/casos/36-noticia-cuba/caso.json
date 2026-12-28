@@ -1,0 +1,583 @@
+{
+ "id": "36-noticia-cuba",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "gancho_pantalla": "Lo que está pasando en Cuba y nadie te cuenta",
+ "ficha": {
+  "fuentes": [
+   "ABC News (Australia), directo 28-12-2026",
+   "Al Jazeera, 28-12-2026",
+   "Infobae, 28-12-2026",
+   "elDiario.es, 28-12-2026",
+   "Noticias ONU, 15-12-2026",
+   "Constitución de Cuba (2019), arts. 1 y 5",
+   "Carta de la ONU, arts. 2.4 y 51",
+   "Freedom House, Freedom in the World 2026"
+  ],
+  "afirmaciones": [
+   [
+    "Lo que está pasando en Cuba y nadie te cuenta",
+    "Gancho de Bitan",
+    "literal",
+    "afirmación, no pregunta"
+   ],
+   [
+    "EE. UU. bombardeó el puerto de La Habana el lunes de madrugada",
+    "ABC News, Al Jazeera (2:00 en La Habana), Infobae, elDiario.es",
+    "confirmada",
+    "inocentadas descartadas: cuatro medios y declaraciones de ambos gobiernos"
+   ],
+   [
+    "Trump: allí se fabricaban drones de ataque; 32 bombas",
+    "Truth Social y Fox News, vía ABC News",
+    "atribuida",
+    "no verificado de forma independiente"
+   ],
+   [
+    "Cuba lo niega y cuenta un herido",
+    "Díaz-Canel, vía ABC News e Infobae",
+    "atribuida",
+    ""
+   ],
+   [
+    "Sueldo medio estatal ≈ 8 dólares",
+    "Al Jazeera: 7.354 pesos en agosto, cambio oficial flotante de 932/$ (24-12)",
+    "confirmada",
+    "al cambio flotante; el acceso a divisas a ese cambio es limitado"
+   ],
+   [
+    "Faltan tres de cada cuatro medicinas esenciales",
+    "Noticias ONU, 15-12-2026: 76 %",
+    "confirmada",
+    ""
+   ],
+   [
+    "Cuba culpa al bloqueo; EE. UU., a la corrupción",
+    "Cuba: declaraciones oficiales; EE. UU.: su representante en la Asamblea General, 28-10-2026 (GA/12801)",
+    "atribuida",
+    "orden ejecutiva 14380, 29-1-2026"
+   ],
+   [
+    "Un solo partido legal; Freedom House 9/100",
+    "Constitución art. 5; Freedom in the World 2026",
+    "confirmada",
+    "«No libre»"
+   ],
+   [
+    "Su Constitución dice que es democrática",
+    "Constitución de 2019, art. 1",
+    "confirmada (literal)",
+    ""
+   ],
+   [
+    "Cuba, miembro de la ONU; la Carta prohíbe usar la fuerza contra otro Estado",
+    "Carta de la ONU art. 2.4; Cuba, miembro fundador (1945)",
+    "confirmada",
+    "el art. 51 (legítima defensa) va en el pie"
+   ],
+   [
+    "Francia, China y México: viola el derecho internacional",
+    "ABC News (Macron, Exteriores chino, Sheinbaum: «La fuerza no puede sustituir al derecho»)",
+    "atribuida",
+    "México lo dice con otras palabras: se cita así en el pie"
+   ],
+   [
+    "Washington habla de un peligro claro",
+    "Casa Blanca, vía ABC News",
+    "atribuida (literal)",
+    "«clear and present danger»"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme y sobria, de informativo, sin ironía ni opinión, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Lo que está pasando en Cuba… ‖{0.3} y *nadie* te cuenta.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "La isla ya vivía al límite. Sueldo medio estatal: unos *ocho dólares* al mes.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Faltan tres de cada cuatro *medicinas*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y este lunes, Estados Unidos ha bombardeado el puerto de *La Habana*.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Trump dice que allí se fabricaban *drones de ataque*.",
+    "tono": "contundencia",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Cuba lo niega… ‖ y cuenta *un herido*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "El régimen: un solo partido legal. Freedom House le da *nueve sobre cien*.",
+    "tono": "gravedad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Su Constitución dice que es *democrática*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero Cuba es miembro de la ONU… ‖{0.4} y la Carta prohíbe usar la fuerza contra *otro Estado*.",
+    "tono": "expectacion",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Francia, China y México: viola el derecho internacional. Washington habla de un *peligro claro*.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Cuba culpa de la crisis al bloqueo. ‖ Washington, a la *corrupción* del régimen.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien no sabe *lo que ha pasado*.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Ya sabes lo que pasa en *Cuba*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Lo que está pasando en Cuba… y nadie te cuenta. La isla ya vivía al límite. Sueldo medio estatal: unos ocho dólares al mes. Faltan tres de cada cuatro medicinas. Y este lunes, Estados Unidos ha bombardeado el puerto de La Habana. Trump dice que allí se fabricaban drones de ataque. Cuba lo niega… y cuenta un herido. El régimen: un solo partido legal. Freedom House le da nueve sobre cien. Su Constitución dice que es democrática. Pero Cuba es miembro de la ONU… y la Carta prohíbe usar la fuerza contra otro Estado. Francia, China y México: viola el derecho internacional. Washington habla de un peligro claro. Cuba culpa de la crisis al bloqueo. Washington, a la corrupción del régimen. Mándaselo a quien no sabe lo que ha pasado. Ya sabes lo que pasa en Cuba."
+ },
+ "resaltar": [
+  "nadie",
+  "La Habana",
+  "drones de ataque",
+  "un herido",
+  "ocho dólares",
+  "medicinas",
+  "corrupción",
+  "nueve sobre cien",
+  "democrática",
+  "otro Estado",
+  "peligro claro",
+  "lo que ha pasado",
+  "Cuba"
+ ],
+ "banda": {
+  "giro": "Pero Cuba",
+  "golpes": [
+   "La Habana",
+   "nueve sobre",
+   "otro Estado"
+  ],
+  "bpm": 100,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.16,
+ "escenas": [
+  {
+   "en": "Lo que",
+   "tipo": "ref_cubamapa",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cuba": "en Cuba",
+    "nadie": "nadie"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "nadie",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NEUTRO_TOPOGRAFICO"
+   }
+  },
+  {
+   "en": "La isla",
+   "tipo": "ref_sueldo",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "limite": "al límite",
+    "ocho": "ocho dólares"
+   },
+   "sonidos": [
+    {
+     "en": "limite",
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "ocho",
+     "s": "maquina",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     ""
+    ],
+    "fondo": "MESA_COCINA"
+   }
+  },
+  {
+   "en": "Faltan tres",
+   "tipo": "ref_farmacia",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "tres": "tres de",
+    "med": "medicinas"
+   },
+   "sonidos": [
+    {
+     "en": "tres",
+     "s": "piezas",
+     "v": 0.45
+    },
+    {
+     "en": "med",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "HOSPITAL_PASILLO"
+   }
+  },
+  {
+   "en": "Y este",
+   "tipo": "ref_puerto",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "bomb": "bombardeado",
+    "hab": "La Habana"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "bomb",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "CIELO_TORMENTA"
+   }
+  },
+  {
+   "en": "Trump dice",
+   "tipo": "ref_versiones",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "drones": "drones de",
+    "niega": "lo niega",
+    "herido": "un herido"
+   },
+   "sonidos": [
+    {
+     "en": "drones",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "niega",
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "herido",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "SALA_PRENSA"
+   }
+  },
+  {
+   "en": "El régimen",
+   "tipo": "ref_partido",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "uno": "solo partido",
+    "nueve": "nueve sobre",
+    "demo": "democrática"
+   },
+   "sonidos": [
+    {
+     "en": "uno",
+     "s": "sello",
+     "v": 0.5
+    },
+    {
+     "en": "nueve",
+     "s": "maquina",
+     "v": 0.45
+    },
+    {
+     "en": "demo",
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CLARO_ROSA"
+   }
+  },
+  {
+   "en": "Pero Cuba",
+   "tipo": "ref_carta",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "onu": "de la ONU",
+    "fuerza": "la fuerza",
+    "estado": "otro Estado"
+   },
+   "sonidos": [
+    {
+     "en": "onu",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "estado",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "ONU_NUEVA_YORK"
+   }
+  },
+  {
+   "en": "Francia",
+   "tipo": "ref_derecho",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "viola": "viola",
+    "peligro": "peligro claro"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "viola",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "peligro",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "MAPA_MUNDO_PUNTOS"
+   }
+  },
+  {
+   "en": "Cuba culpa",
+   "tipo": "ref_culpas",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "bloqueo": "bloqueo",
+    "corr": "corrupción"
+   },
+   "sonidos": [
+    {
+     "en": "bloqueo",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "corr",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NOCHE_GRANATE"
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "perfil": "lo que"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "props": {
+    "titulo": "Lo que pasa en Cuba, con datos",
+    "sub": "Noticia"
+   },
+   "ambiente": {
+    "tipo": "gris",
+    "fondo": "CLARO_LIMON"
+   }
+  },
+  {
+   "en": "Ya sabes",
+   "tipo": "ref_cubafinal",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cuba": "Cuba"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "cuba",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NOCHE_COBALTO"
+   }
+  },
+  {
+   "en": "Cuba",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "Lo que está pasando en Cuba y nadie te cuenta, solo con datos.\n\nEl ataque:\n· En la madrugada del lunes 28 de diciembre (hacia las 2:00 en La Habana), Estados Unidos bombardeó una instalación militar y un astillero del puerto de La Habana con cazas F-35.\n· Versión de EE. UU.: Donald Trump dice que allí se fabricaban y probaban drones de ataque, y que se lanzaron 32 bombas guiadas. La Casa Blanca habla de un «peligro claro y presente».\n· Versión de Cuba: Miguel Díaz-Canel lo llama un ataque «limitado» e injustificado, dice que Cuba no tiene armas ofensivas y cuenta un herido.\n\nCómo se vive en la isla:\n· Sueldo medio estatal en agosto: 7.354 pesos, unos 8 dólares al cambio oficial flotante (Al Jazeera, con datos oficiales).\n· Faltan el 76 % de las medicinas esenciales y casi un millón de personas recibe ayuda alimentaria (ONU, 15-12-2026). Ha habido varios apagones de toda la isla este año.\n· Cuba culpa al bloqueo de EE. UU. (en enero, Washington anunció aranceles a los países que le vendan petróleo). EE. UU. culpa a la corrupción del Gobierno cubano.\n\nEl régimen y la ONU:\n· La Constitución cubana reconoce un solo partido, el Comunista, como «fuerza política dirigente superior» (art. 5), y define a Cuba como un «Estado socialista de derecho… democrático» (art. 1). Freedom House le da 9 sobre 100 y la califica de «no libre».\n· Cuba es miembro de la ONU desde 1945. El artículo 2.4 de la Carta prohíbe el uso de la fuerza contra cualquier Estado; el artículo 51 admite la legítima defensa ante un ataque armado.\n· Francia, China y México dicen que el ataque viola el derecho internacional. EE. UU. lo presenta como una respuesta a una amenaza para su seguridad.\n\nSaca tus conclusiones con los datos delante y cuéntamelo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: ABC News (Australia), Al Jazeera, Infobae, elDiario.es, ONU, Constitución de la República de Cuba, Carta de las Naciones Unidas y Freedom House.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#Cuba #EstadosUnidos #LaHabana #ONU #DerechoInternacional"
+}
