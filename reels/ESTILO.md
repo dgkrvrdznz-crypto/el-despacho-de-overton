@@ -16,7 +16,7 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 | Subtítulos | arriba (y≈330), acumulan: lo dicho en tono suave, la palabra que suena en negrita, claves en caja verde |
 | Volumen | edificios isométricos (`components/Iso.tsx`), papeles con sombra larga, chinchetas, sellos |
 | Marca de agua | símbolo + web con placa, abajo, centrada |
-| Cierre | tarjeta del análisis → buscador → perfil (`ref_enlace`) y logo → búsqueda en Instagram (`ref_cierre`), los dos con el muro de análisis |
+| Cierre | norma de la casa mientras se pide compartir (`ref_enlace`) y logo + «Solo publicamos datos objetivos, sin opinión» + buscador (`ref_cierre`), los dos con el muro de análisis (Bitan, 28-12) |
 | Voz y música | Gemini concierge-4 «dinámica», interpretada por tonos (**DIRECCION.md**, se lee antes de cada guion), con Fenrir de reserva; música propia de `banda.py` que baja y sube con el tono |
 
 ## 2. Composición y densidad

@@ -462,9 +462,9 @@
    },
    "sonidos": [
     {
-     "en": "google",
-     "s": "maquina",
-     "v": 0.35
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
     }
    ],
    "props": {
@@ -521,5 +521,5 @@
    "tarde": 1.2
   }
  ],
- "pie": "Europa sabe que la IA va a acabar con nosotros. Saberlo, no lo sabe nadie: es una exageración, y aquí va lo que hay detrás.\n\n· En septiembre de 2023, Ursula von der Leyen citó en el Parlamento Europeo a cientos de expertos: «Mitigar el riesgo de extinción derivado de la IA debería ser una prioridad mundial».\n· El Reglamento de IA habla de modelos que «hagan copias de sí mismos o se \"autorrepliquen\"» (considerando 110).\n\nLos que defienden atarla:\n\n· Está prohibido puntuar a la gente por su comportamiento social, con multas de hasta 35 millones de euros o el 7 % de la facturación mundial, lo que sea mayor.\n· Si hablas con una máquina, te tienen que avisar, salvo que sea evidente (desde el 2 de agosto de 2026).\n\nLos que dicen que nos frena:\n\n· Modelos de IA destacados de 2025: Estados Unidos, 59; China, 35; Europa, 2, contando al Reino Unido (Stanford, AI Index 2026).\n· La propia UE ha retrasado las reglas de alto riesgo: del 2 de agosto de 2026 al 2 de diciembre de 2027, y a agosto de 2028 si van dentro de productos.\n\nY en España: el proyecto de ley que fijaba qué autoridades vigilan y multan caducó al disolverse las Cortes, en octubre. La norma europea se sigue aplicando.\n\n¿Atarla más o soltarla? Te leo en los comentarios.\n\nFuentes: Reglamento (UE) 2024/1689, Reglamento (UE) 2026/1744, Comisión Europea, Stanford HAI y Economist & Jurist.\n\nLas personas que aparecen son ilustraciones. El análisis completo está en eldespachodeoverton.es (enlace en el perfil).\n\n#InteligenciaArtificial #UniónEuropea #España #LeyDeIA #Derecho"
+ "pie": "Europa sabe que la IA va a acabar con nosotros. Saberlo, no lo sabe nadie: es una exageración, y aquí va lo que hay detrás.\n\n· En septiembre de 2023, Ursula von der Leyen citó en el Parlamento Europeo a cientos de expertos: «Mitigar el riesgo de extinción derivado de la IA debería ser una prioridad mundial».\n· El Reglamento de IA habla de modelos que «hagan copias de sí mismos o se \"autorrepliquen\"» (considerando 110).\n\nLos que defienden atarla:\n\n· Está prohibido puntuar a la gente por su comportamiento social, con multas de hasta 35 millones de euros o el 7 % de la facturación mundial, lo que sea mayor.\n· Si hablas con una máquina, te tienen que avisar, salvo que sea evidente (desde el 2 de agosto de 2026).\n\nLos que dicen que nos frena:\n\n· Modelos de IA destacados de 2025: Estados Unidos, 59; China, 35; Europa, 2, contando al Reino Unido (Stanford, AI Index 2026).\n· La propia UE ha retrasado las reglas de alto riesgo: del 2 de agosto de 2026 al 2 de diciembre de 2027, y a agosto de 2028 si van dentro de productos.\n\nY en España: el proyecto de ley que fijaba qué autoridades vigilan y multan caducó al disolverse las Cortes, en octubre. La norma europea se sigue aplicando.\n\n¿Atarla más o soltarla? Te leo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Reglamento (UE) 2024/1689, Reglamento (UE) 2026/1744, Comisión Europea, Stanford HAI y Economist & Jurist.\n\nLas personas que aparecen son ilustraciones. El análisis completo está en eldespachodeoverton.es (enlace en el perfil).\n\n#InteligenciaArtificial #UniónEuropea #España #LeyDeIA #Derecho"
 }

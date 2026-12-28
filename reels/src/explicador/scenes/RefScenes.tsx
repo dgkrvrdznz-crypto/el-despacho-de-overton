@@ -242,70 +242,69 @@ export const RefFiltros: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   );
 };
 
-// ── G. Cadena: tarjeta → buscador → perfil ──────────────────────────────────────────────────────────
-export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, p, fps }) => {
+// ── G. «Mándaselo a…»: la pantalla de compartir lleva la norma de la casa ─────────────────────────
+// Norma de Bitan (28-12-2026): en todos los vídeos, mientras se pide compartirlo, se lee que el medio
+// es neutral y que se debate con respeto. Está completa desde el primer medio segundo para que dé tiempo a leerla.
+const NORMA: { t: string; si: boolean }[] = [
+  { t: 'Sin afiliación a partidos', si: true },
+  { t: 'Debate con respeto', si: true },
+  { t: 'Faltas de respeto', si: false },
+];
+export const RefEnlace: React.FC<EscenaProps> = ({ dur, beats, fps }) => {
   const f = useCurrentFrame();
-  const tG = beats.google ?? 20, tP = beats.perfil ?? Math.round(dur * 0.6);
-  const q = 'El Despacho de Overton'; const n = Math.floor(interpolate(f, [tG, tG + q.length * 1.4], [0, q.length], clamp));
-  const l1 = tween(f, tG - 14, tG), l2 = tween(f, tP - 10, tP + 6);
-  const borde = `5px solid ${RC.navy}`;
+  const tP = beats.perfil ?? Math.round(dur * 0.6);
+  const amar = tween(f, 8, 20);
   return (
     <AbsoluteFill style={{ background: RC.claro }}>
       <Muro op={0.55} />
       <AbsoluteFill style={{ background: 'linear-gradient(#E9EDF2 0 21%, rgba(233,237,242,.25) 27% 100%)' }} />
-      {Array.from({ length: 0 }).map((_, i) => <div key={i} style={{ position: 'absolute', left: rnd(i) * 1000, top: 1250 + rnd(i + 3) * 500, transform: `rotate(${(rnd(i + 5) - 0.5) * 60}deg) scale(${0.5 + rnd(i + 2) * 0.3})`, opacity: 0.85 }}><Hoja w={120} lineas={4} /></div>)}
-      <CameraRig centro={500} keys={[{ t: 0, scale: 1.15, y: 120 }, { t: tP, scale: 1.0, y: 0 }, { t: dur, scale: 1.0, y: -80 }]}>
-        <div style={{ position: 'absolute', left: 110, right: 190, top: 540, background: '#fff', border: borde, borderRadius: 22, padding: '24px 30px', fontFamily: UI, boxShadow: '0 10px 24px rgba(20,30,60,.12)' }}>
-          <div style={{ fontWeight: 800, fontSize: 36, color: RC.tinta, lineHeight: 1.15 }}>{p.titulo || 'La directiva de salarios mínimos'}</div>
-          <div style={{ fontSize: 24, color: RC.gris, marginTop: 6 }}>{p.sub || 'Análisis · Directiva (UE) 2022/2041'}</div>
-          <div style={{ display: 'inline-block', marginTop: 12, border: `4px solid ${RC.navy}`, borderRadius: 999, padding: '2px 14px', fontWeight: 700, fontSize: 22, color: RC.verde }}>● Con sus fuentes</div>
+      <CameraRig centro={540} keys={[{ t: 0, scale: 1.05, y: 0 }, { t: 12, scale: 1, y: 0 }, { t: dur, scale: 1.02, y: 0 }]}>
+        <div style={{ position: 'absolute', left: 120, width: 840, top: 540, boxSizing: 'border-box', background: '#fff', border: `6px solid ${RC.navy}`, borderRadius: 34, padding: '34px 44px 38px', fontFamily: UI, boxShadow: '0 18px 40px rgba(20,30,60,.2)' }}>
+          <div style={{ textAlign: 'center', fontWeight: 900, fontSize: 84, letterSpacing: '-.03em', color: RC.navy, whiteSpace: 'nowrap', lineHeight: 1.15 }}>
+            Medio <span style={{ position: 'relative' }}><span style={{ position: 'absolute', left: -8, bottom: 6, height: '44%', width: `calc(${amar * 100}% + 16px)`, background: RC.amarillo, borderRadius: 6 }} /><span style={{ position: 'relative' }}>neutral</span></span>
+          </div>
+          {NORMA.map(({ t, si }, i) => {
+            const e = tween(f, 2 + i * 4, 9 + i * 4);
+            return (
+              <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 26, height: 104, marginTop: 20, padding: '0 28px', borderRadius: 24, background: si ? '#E8F4EC' : '#FBE7EA', opacity: e, transform: `translateY(${(1 - e) * 24}px)` }}>
+                <svg width={64} height={64} viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="12" fill={si ? RC.verde : '#D6304A'} /><path d={si ? 'M6.5 12.5l3.8 3.8 7.4-8' : 'M7.5 7.5l9 9M16.5 7.5l-9 9'} stroke="#fff" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <div style={{ fontWeight: 800, fontSize: 50, letterSpacing: '-.01em', color: si ? RC.navy : '#B3203A', whiteSpace: 'nowrap', textDecoration: si ? 'none' : 'line-through', textDecorationThickness: 6 }}>{t}</div>
+              </div>
+            );
+          })}
         </div>
-        <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
-          <path d="M150 760 L150 860 Q150 890 180 890 L230 890" stroke={RC.navy} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={400} strokeDashoffset={400 * (1 - l1)} />
-          <path d="M170 1010 L170 1090 Q170 1120 200 1120" stroke={RC.navy} strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray={300} strokeDashoffset={300 * (1 - l2)} />
-        </svg>
-        <div style={{ position: 'absolute', left: 110, right: 190, top: 900, height: 110, border: borde, borderRadius: 999, background: '#fff', display: 'flex', alignItems: 'center', gap: 18, padding: '0 26px', opacity: tween(f, tG - 6, tG), fontFamily: UI }}>
-          <div style={{ width: 62, height: 62, borderRadius: 14, background: RC.navy, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Marco tam={50} tinta="#fff" azul="#9DB4FF" /></div>
-          <div style={{ fontWeight: 700, fontSize: 36, color: RC.tinta, flex: 1, whiteSpace: 'nowrap', overflow: 'hidden' }}>{q.slice(0, n)}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>|</span></div>
-          <svg width={44} height={44} viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" stroke={RC.navy} strokeWidth="2.6" fill="none" /><path d="M15 15l6 6" stroke={RC.navy} strokeWidth="2.8" strokeLinecap="round" /></svg>
-        </div>
-        <div style={{ position: 'absolute', left: 110, top: 1070, display: 'flex', alignItems: 'center', gap: 18, background: '#fff', borderRadius: 60, padding: '10px 36px 10px 10px', boxShadow: '0 10px 24px rgba(20,30,60,.18)', opacity: l2, fontFamily: UI }}>
-          <div style={{ width: 92, height: 92, borderRadius: 46, border: borde, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${entra(f, fps, tP, 'leve')})` }}><Marco tam={60} tinta={RC.navy} azul="#3B63D6" /></div>
-          <div><div style={{ fontWeight: 800, fontSize: 32, color: RC.tinta }}>@eldespachodeoverton</div><div style={{ fontSize: 24, color: RC.gris, textDecoration: 'underline' }}>eldespachodeoverton.es</div></div>
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 1240, display: 'flex', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 22, height: 116, padding: '0 46px 0 38px', borderRadius: 60, background: RC.navy, color: '#fff', fontFamily: UI, fontWeight: 800, fontSize: 46, boxShadow: '0 12px 26px rgba(20,30,60,.3)', transform: `scale(${1 + 0.07 * (1 - tween(f, tP, tP + 10)) * tween(f, tP - 5, tP)})` }}>
+            <svg width={58} height={58} viewBox="0 0 24 24" style={{ transform: `translate(${4 * Math.sin(f / 6)}px, ${-3 * Math.sin(f / 6)}px)` }}><path d="M2.5 11L21.5 3 14.5 21.5 11 13.5Z" fill="#fff" /><path d="M11 13.5L21.5 3" stroke={RC.navy} strokeWidth="1.6" /></svg>
+            Compártelo
+          </div>
         </div>
       </CameraRig>
     </AbsoluteFill>
   );
 };
 
-// ── H. Cierre: el logo se construye, frase con la web en amarillo y pantalla de búsqueda ────────────
-export const RefCierre: React.FC<EscenaProps> = ({ dur, fps }) => {
+// ── H. Cierre: el logo se construye, la frase de la casa y el buscador, todo en una sola pantalla ────
+export const RefCierre: React.FC<EscenaProps> = () => {
   const f = useCurrentFrame();
-  const t2 = Math.max(Math.round(dur - 2.1 * fps), Math.round(dur * 0.55));
-  const barras = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => tween(f, 4 + k * 2, 10 + k * 2));
-  const txt = tween(f, 18, 28), sub = tween(f, 26, 36), amar = tween(f, 38, 54);
-  const fin = tween(f, t2, t2 + 6);
-  const q = '@eldespachodeoverton'; const n = Math.floor(interpolate(f, [t2 + 8, t2 + 8 + q.length * 1.3], [0, q.length], clamp));
+  const barras = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => tween(f, 1 + k, 5 + k));
+  const txt = tween(f, 5, 12), sub = tween(f, 6, 13), amar = tween(f, 14, 26), bus = tween(f, 14, 22);
+  const q = '@eldespachodeoverton'; const n = Math.floor(interpolate(f, [18, 18 + q.length], [0, q.length], clamp));
   return (
     <AbsoluteFill style={{ background: '#F4F1EA' }}>
       <Muro />
-      <AbsoluteFill style={{ background: 'linear-gradient(rgba(244,241,234,.35) 0, #F4F1EA 13%, #F4F1EA 25%, rgba(244,241,234,.3) 31%, #F4F1EA 38%, #F4F1EA 60%, rgba(244,241,234,.2) 67%)' }} />
-      <div style={{ position: 'absolute', top: 760, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24 }}>
+      <AbsoluteFill style={{ background: 'linear-gradient(rgba(244,241,234,.35) 0, #F4F1EA 13%, #F4F1EA 25%, rgba(244,241,234,.3) 30%, #F4F1EA 35%, #F4F1EA 68%, rgba(244,241,234,.2) 74%)' }} />
+      <div style={{ position: 'absolute', top: 710, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24 }}>
         <div style={{ clipPath: `inset(0 ${100 - Math.max(...barras.map((b, k) => (b > 0 ? (k + 1) * 12.5 : 0)))}% 0 0)` }}><Marco tam={130} tinta={RC.tinta} azul="#2F5BD3" /></div>
         <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 76, color: RC.tinta, opacity: txt, transform: `translateX(${(1 - txt) * -30}px)`, whiteSpace: 'nowrap' }}>El Despacho <i>de Overton</i></div>
       </div>
-      <div style={{ position: 'absolute', top: 960, left: 120, right: 120, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 40, color: RC.tinta, lineHeight: 1.35, opacity: sub }}>
-        Más análisis en nuestro perfil<br />o en <span style={{ position: 'relative', whiteSpace: 'nowrap' }}><span style={{ position: 'absolute', left: -6, bottom: 4, height: '48%', width: `calc(${amar * 100}% + 12px)`, background: RC.amarillo, borderRadius: 4 }} /><span style={{ position: 'relative' }}>eldespachodeoverton.es</span></span>
+      <div style={{ position: 'absolute', top: 905, left: 90, right: 90, textAlign: 'center', fontFamily: UI, fontWeight: 800, fontSize: 56, letterSpacing: '-.02em', color: RC.navy, lineHeight: 1.35, opacity: sub }}>
+        Solo publicamos<br /><span style={{ position: 'relative', whiteSpace: 'nowrap' }}><span style={{ position: 'absolute', left: -8, bottom: 6, height: '46%', width: `calc(${amar * 100}% + 16px)`, background: RC.amarillo, borderRadius: 6 }} /><span style={{ position: 'relative' }}>datos objetivos</span></span>, sin opinión
       </div>
-      <AbsoluteFill style={{ background: '#101218', opacity: fin }}>
-        <Muro oscuro />
-        <AbsoluteFill style={{ background: 'linear-gradient(rgba(16,18,24,.45) 0, rgba(16,18,24,.45) 33%, #101218 38%, #101218 53%, rgba(16,18,24,.45) 58%)' }} />
-        <div style={{ position: 'absolute', top: 760, width: 1080, textAlign: 'center', fontFamily: UI, fontWeight: 800, fontSize: 64, color: '#fff' }}>Instagram</div>
-        <div style={{ position: 'absolute', left: 170, right: 170, top: 880, height: 96, borderRadius: 48, background: '#fff', display: 'flex', alignItems: 'center', gap: 18, padding: '0 30px', boxShadow: '-6px 0 0 #E1306C, 6px 0 0 #F5A524' }}>
-          <svg width={38} height={38} viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" stroke="#333" strokeWidth="2.4" fill="none" /><path d="M15 15l6 6" stroke="#333" strokeWidth="2.6" strokeLinecap="round" /></svg>
-          <div style={{ fontFamily: UI, fontWeight: 600, fontSize: 36, color: '#111' }}>{q.slice(0, n)}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>|</span></div>
-        </div>
-      </AbsoluteFill>
+      <div style={{ position: 'absolute', left: 170, right: 170, top: 1120, height: 100, borderRadius: 50, background: '#fff', border: `5px solid ${RC.navy}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 18, padding: '0 30px', opacity: bus }}>
+        <svg width={40} height={40} viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" stroke={RC.navy} strokeWidth="2.6" fill="none" /><path d="M15 15l6 6" stroke={RC.navy} strokeWidth="2.8" strokeLinecap="round" /></svg>
+        <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 38, color: RC.tinta }}>{q.slice(0, n)}<span style={{ opacity: f % 30 < 15 ? 1 : 0 }}>|</span></div>
+      </div>
     </AbsoluteFill>
   );
 };

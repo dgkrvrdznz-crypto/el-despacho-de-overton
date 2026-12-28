@@ -53,8 +53,8 @@ Análisis plano a plano en project-files `videos/referencias/reel-prueba-2026-12
 | `ref_movil` | móvil que gira entre papeles en órbita y los absorbe; pantalla con capturas reales de nuestra web (`public/<id>/web/*.png`, hechas con Playwright) | `juntamos` |
 | `ref_mesa` | mesa de madera desde arriba, hoja «Temas», tijeras que recortan y levantan cada tema | `t1`, `t2`, `t3` |
 | `ref_filtros` | panel «Noticias de la UE» con chips de fuente que se seleccionan y tarjetas con «Fuente original ↗» | `tribunal`, `parlamento`, `prensa`, `enlace` |
-| `ref_enlace` | tarjeta con borde grueso → línea → buscador que teclea → perfil | `google`, `perfil` |
-| `ref_cierre` | el símbolo se construye + «El Despacho de Overton» + frase con la web en amarillo → pantalla oscura de búsqueda «@eldespachodeoverton» | — |
+| `ref_enlace` | petición de compartir con la norma de la casa: «Medio neutral», tres líneas y botón «Compártelo» (28-12, DIRECCION.md §8) | `perfil` (opcional: pulso del botón) |
+| `ref_cierre` | el símbolo se construye + «El Despacho de Overton» + «Solo publicamos datos objetivos, sin opinión» + buscador «@eldespachodeoverton», en una sola pantalla | — |
 
 Reglas de la variante:
 - Cortes secos solo al cambiar de registro (cada 6-10 s). Dentro de cada bloque, cámara en movimiento continuo y algo que entra o sale cada 1-2 s.
