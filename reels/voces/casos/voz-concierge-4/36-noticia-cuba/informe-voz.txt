@@ -1,3 +1,2 @@
-Duración: 38.5 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
-Palabras: 146 · diferencias detectadas: 1
-  guion «Freedom House» → se oye «Friedenhaus»
+Duración: 39.0 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 146 · diferencias detectadas: 0
