@@ -21,3 +21,9 @@
 
 ## Hipótesis A/B (marketing-skills:ab-testing; no toca el estilo)
 Como la noticia es del día, creemos que publicarla en las primeras 12 horas tras el ataque dará más visualizaciones en 24 h que la media de los Reels con fecha (control: los Reels de noticia del 24 al 27-12). Se compara con la medición de dos semanas de los Reels ligados a noticia.
+
+## Resultado (28-12, 15:10 Madrid)
+- Voz Gemini concierge-4, 3 audios (1.º base; 2.º para equilibrar; 3.º por «Freedom House» mal pronunciado). Vídeo 42,3 s, -14,5 LUFS, yuv420p. Copia: project-files videos/reel-36-cuba.mp4.
+- Equilibrio medido con palabras.json: versión de Washington 11,3 s (5 datos) · versión de La Habana 10,2 s (5 datos) · 90 %. Últimas palabras de las posturas: Cuba («al bloqueo»).
+- Centrado y fondos: todo bien. Música presente en todos los huecos (mínimo -37,6 dB). expresion.py: un aviso (la «sorpresa» de Francia y China mide casi neutra; se deja, es un dato).
+- Rúbrica: 87/100. No se publica sin el sí de Bitan (encargo suyo); no crear reels/publicar/36-noticia-cuba.json hasta entonces.

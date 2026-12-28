@@ -28,5 +28,21 @@
    "SUPERMERCADO",
    "SALA_ESPERA_TURNOS"
   ]
+ },
+ {
+  "caso": "36-noticia-cuba",
+  "fondos": [
+   "NEUTRO_TOPOGRAFICO",
+   "MESA_COCINA",
+   "HOSPITAL_PASILLO",
+   "CIELO_TORMENTA",
+   "SALA_PRENSA",
+   "CLARO_ROSA",
+   "ONU_NUEVA_YORK",
+   "MAPA_MUNDO_PUNTOS",
+   "NOCHE_GRANATE",
+   "CLARO_LIMON",
+   "NOCHE_COBALTO"
+  ]
  }
 ]
