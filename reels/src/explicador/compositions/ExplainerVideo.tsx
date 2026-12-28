@@ -31,6 +31,7 @@ import { RefRuleta, RefGol, RefEstanteria, RefEnsayo, RefNormas, RefMatraz, RefB
 import { RefContador, RefTele, RefMultitud, RefDosPalabras, RefVallaPub, RefListaVox, RefArticulo57, RefPortal, RefUrnasVox, RefBarra } from '../scenes/RefRemigracion';
 import { RefDetector, RefCartela, RefTranvia, RefProbeta, RefCajas, RefEmpleos, RefSalto, RefVitrina } from '../scenes/RefLisboa';
 import { RefEstante, RefBanquillo, RefBorra544, RefVotos184, RefVuelta, RefCaja557, RefLegajo, RefPolitica, RefCarteles, RefCena } from '../scenes/RefSedicion';
+import { RefGigante, RefExtincion, RefCopias, RefProhibido, RefAviso, RefModelos, RefAplazada, RefNevera, RefVentanilla } from '../scenes/RefLeyIA';
 import { RefCajero, RefCola, RefLimbo, RefDentro, RefRescates, RefParo, RefUrnaGriega, RefOchoDias, RefSesentaAnos } from '../scenes/RefGrecia';
 import { Respuesta, estado, type DatosVoz } from '../animations/Interpretacion';
 import { SubtitulosAcumula } from '../subtitles/SubtitulosAcumula';
@@ -56,6 +57,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_ruleta: RefRuleta, ref_gol: RefGol, ref_estanteria: RefEstanteria, ref_ensayo: RefEnsayo, ref_normas: RefNormas, ref_matraz: RefMatraz, ref_bloqueadas: RefBloqueadas, ref_licencia: RefLicencia, ref_pregunta: RefPregunta,
   ref_contador: RefContador, ref_tele: RefTele, ref_multitud: RefMultitud, ref_dospalabras: RefDosPalabras, ref_valla_pub: RefVallaPub, ref_lista_vox: RefListaVox, ref_articulo57: RefArticulo57, ref_portal: RefPortal, ref_urnas_vox: RefUrnasVox, ref_barra: RefBarra,
   ref_detector: RefDetector, ref_cartela: RefCartela, ref_tranvia: RefTranvia, ref_probeta: RefProbeta, ref_cajas: RefCajas, ref_empleos: RefEmpleos, ref_salto: RefSalto, ref_vitrina: RefVitrina,
+  ref_gigante: RefGigante, ref_extincion: RefExtincion, ref_copias: RefCopias, ref_prohibido: RefProhibido, ref_aviso: RefAviso, ref_modelos: RefModelos, ref_aplazada: RefAplazada, ref_nevera: RefNevera, ref_ventanilla: RefVentanilla,
   ref_estante: RefEstante, ref_banquillo: RefBanquillo, ref_borra544: RefBorra544, ref_votos184: RefVotos184, ref_vuelta: RefVuelta, ref_caja557: RefCaja557, ref_legajo: RefLegajo, ref_politica: RefPolitica, ref_carteles: RefCarteles, ref_cena: RefCena,
   ref_cajero: RefCajero, ref_cola: RefCola, ref_limbo: RefLimbo, ref_dentro: RefDentro, ref_rescates: RefRescates, ref_paro: RefParo, ref_urnagriega: RefUrnaGriega, ref_ochodias: RefOchoDias, ref_sesentaanos: RefSesentaAnos,
   ref_dedos: RefDedos, ref_votacion: RefVotacion, ref_rebote: RefRebote, ref_ceros: RefCeros, ref_multa: RefMultaCero, ref_sillas: RefSillas, ref_supremo: RefSupremo, ref_milpuntos: RefMilpuntos, ref_botones: RefBotones,

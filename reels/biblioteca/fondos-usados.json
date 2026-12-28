@@ -14,5 +14,19 @@
    "CLARO_ARENA",
    "NOCHE_BERENJENA"
   ]
+ },
+ {
+  "caso": "35-analisis-ley-ia",
+  "fondos": [
+   "CIUDAD_NOCHE",
+   "TELA_EUROPEA",
+   "CLARO_LAVANDA",
+   "CIUDAD_ISOMETRICA",
+   "CLARO_MENTA",
+   "SERVIDORES",
+   "CIELO_ATARDECER",
+   "SUPERMERCADO",
+   "SALA_ESPERA_TURNOS"
+  ]
  }
 ]
