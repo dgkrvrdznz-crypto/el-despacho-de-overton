@@ -16,10 +16,12 @@ Cada regla lleva su tipo:
 
 ## PUBLICACIÓN AUTOMÁTICA (Bitan, 22-12-2026, 16:06, tarjeta «Automático si supera el control»)
 
-Los Reels diarios y sus carruseles se publican sin pedir el sí para cada uno. Bitan los ve cuando ya están en Instagram. **Sustituye** a toda norma anterior de estos documentos que exija su sí en tarjeta para esos vídeos.
+**Carruseles PARADOS desde el 28-12-2026** (Bitan, tarjeta «Pararlos»: solo llegaban a 15-17 cuentas). No se hacen, aunque lo diga otra parte de estos documentos.
+
+Los Reels diarios se publican sin pedir el sí para cada uno. Bitan los ve cuando ya están en Instagram. **Sustituye** a toda norma anterior de estos documentos que exija su sí en tarjeta para esos vídeos.
 
 - **Control:** rúbrica ≥85/100 con sus mínimos y sin bloqueos, entretenimiento ≥8, visual ≥8 (ESTILO.md §5) y todos los datos comprobados en la fuente. La nota se pone con defectos concretos y no se infla para que pase.
-- **Si lo supera:** se publica hacia las 12:00 (Madrid), y el carrusel al día siguiente a las 13:00. Luego se manda a Bitan el enlace con las notas.
+- **Si lo supera:** se publica hacia las 12:00 (Madrid). Luego se manda a Bitan el enlace con las notas.
 - **Si no lo supera, o queda duda sobre un dato:** no se publica. Se rehace y, si sigue sin llegar, decide Bitan con una tarjeta.
 - **Siguen necesitando su sí:** encargos, pruebas, promocionales y vídeos de personajes. Las PR las fusiona siempre Bitan.
 - Antes de publicar se mira si Bitan ha escrito algo que lo pare. Si dice «para», vuelve el sí por vídeo.
