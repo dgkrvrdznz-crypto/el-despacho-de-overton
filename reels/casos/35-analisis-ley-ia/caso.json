@@ -1,0 +1,525 @@
+{
+ "id": "35-analisis-ley-ia",
+ "formato": "explicador",
+ "tipo": "analisis",
+ "estetica": "explicador",
+ "gancho_pantalla": "Europa sabe que la IA va a acabar con nosotros",
+ "ficha": {
+  "fuentes": [
+   "Reglamento (UE) 2024/1689",
+   "Reglamento (UE) 2026/1744",
+   "Discurso del estado de la Unión 2023",
+   "Stanford HAI, AI Index 2026",
+   "Economist & Jurist, 17-11-2026",
+   "Análisis 12 de la web"
+  ],
+  "afirmaciones": [
+   [
+    "Europa sabe que la IA va a acabar con nosotros",
+    "Gancho de Bitan, exageración",
+    "se matiza en la frase siguiente",
+    "«Saberlo, no lo sabe nadie»"
+   ],
+   [
+    "Von der Leyen leyó «extinción» en el Parlamento",
+    "Discurso del estado de la Unión, 13-9-2023 (texto en español de la Comisión); ANSA, 15-9-2023",
+    "confirmada (literal)",
+    "ella cita a cientos de expertos: se dice en pantalla y en el pie"
+   ],
+   [
+    "La ley teme copias de sí misma",
+    "Reglamento (UE) 2024/1689, considerando 110",
+    "confirmada (literal)",
+    "lo cita como riesgo sistémico posible"
+   ],
+   [
+    "Prohibido puntuarte como ciudadano; hasta 35 millones",
+    "Arts. 5.1.c y 99.3 del Reglamento (UE) 2024/1689",
+    "confirmada",
+    "o el 7 % de la facturación mundial"
+   ],
+   [
+    "Avisar si hablas con una máquina",
+    "Art. 50.1, desde el 2-8-2026",
+    "confirmada",
+    "salvo que sea evidente"
+   ],
+   [
+    "EE. UU. 59, China 35, Europa 2",
+    "Stanford HAI, AI Index 2026, capítulo 1",
+    "confirmada",
+    "Europa incluye al Reino Unido (1) y Francia (1)"
+   ],
+   [
+    "Lo más duro se retrasa a finales de 2027",
+    "Reglamento (UE) 2026/1744, DO de 24-7-2026",
+    "confirmada",
+    "alto riesgo del anexo III: 2-12-2027; anexo I: 2-8-2028"
+   ],
+   [
+    "La ley española caducó en octubre",
+    "Economist & Jurist, 17-11-2026; disolución de las Cortes, 5-10-2026",
+    "confirmada",
+    "proyecto 121/96; el Reglamento europeo se sigue aplicando"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme, con ironía contenida, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Europa sabe que la IA… ‖{0.3} va a *acabar con nosotros*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Saberlo, no lo sabe *nadie*. Pero Von der Leyen lo leyó en el Parlamento: riesgo… ‖{0.35} de *extinción*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y la ley europea ya teme una IA que haga *copias de sí misma*.",
+    "tono": "incredulidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Por eso, dicen unos, hay que atarla. Prohibido *puntuarte* como ciudadano. Multas de hasta *treinta y cinco millones*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y si hablas con una máquina, *te tienen que avisar*.",
+    "tono": "complicidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Otros dicen que nos atamos *solos*. Modelos punteros del año pasado: Estados Unidos, *cincuenta y nueve*. Europa… ‖{0.35} *dos*.",
+    "tono": "sarcasmo",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y hasta Bruselas frena: lo más duro, retrasado a *finales de dos mil veintisiete*.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "En España, la ley que decía quién multa… ‖{0.3} *caducó* en octubre.",
+    "tono": "ironia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien le cuenta *toda su vida* a ChatGPT.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Porque si la IA acaba con nosotros… ‖{0.35} que sea *con los papeles en regla*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Europa sabe que la IA… va a acabar con nosotros. Saberlo, no lo sabe nadie. Pero Von der Leyen lo leyó en el Parlamento: riesgo… de extinción. Y la ley europea ya teme una IA que haga copias de sí misma. Por eso, dicen unos, hay que atarla. Prohibido puntuarte como ciudadano. Multas de hasta treinta y cinco millones. Y si hablas con una máquina, te tienen que avisar. Otros dicen que nos atamos solos. Modelos punteros del año pasado: Estados Unidos, cincuenta y nueve. Europa… dos. Y hasta Bruselas frena: lo más duro, retrasado a finales de dos mil veintisiete. En España, la ley que decía quién multa… caducó en octubre. Mándaselo a quien le cuenta toda su vida a ChatGPT. Porque si la IA acaba con nosotros… que sea con los papeles en regla."
+ },
+ "resaltar": [
+  "acabar con nosotros",
+  "nadie",
+  "extinción",
+  "copias de sí misma",
+  "puntuarte",
+  "treinta y cinco millones",
+  "te tienen que avisar",
+  "solos",
+  "cincuenta y nueve",
+  "dos",
+  "dos mil veintisiete",
+  "caducó",
+  "toda su vida",
+  "papeles en regla"
+ ],
+ "banda": {
+  "giro": "Otros dicen",
+  "golpes": [
+   "extinción",
+   "treinta y cinco",
+   "caducó"
+  ],
+  "bpm": 108,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [
+  {
+   "en": "Europa sabe",
+   "tipo": "ref_gigante",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "ia": "la IA",
+    "acaba": "acabar con"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "acaba",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "CIUDAD_NOCHE"
+   }
+  },
+  {
+   "en": "Saberlo, no",
+   "tipo": "ref_extincion",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "nadie": "nadie",
+    "lee": "lo leyó",
+    "ext": "extinción"
+   },
+   "sonidos": [
+    {
+     "en": "lee",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "ext",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "TELA_EUROPEA"
+   }
+  },
+  {
+   "en": "Y la ley",
+   "tipo": "ref_copias",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "teme": "teme una",
+    "copias": "copias de"
+   },
+   "sonidos": [
+    {
+     "en": "teme",
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "copias",
+     "s": "piezas",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "CLARO_LAVANDA",
+    "iconos": [
+     "doc",
+     "lupa"
+    ]
+   }
+  },
+  {
+   "en": "Por eso",
+   "tipo": "ref_prohibido",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "atar": "atarla",
+    "punt": "puntuarte",
+    "multa": "Multas de",
+    "mill": "treinta y"
+   },
+   "sonidos": [
+    {
+     "en": "punt",
+     "s": "sello",
+     "v": 0.55
+    },
+    {
+     "en": "mill",
+     "s": "maquina",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "CIUDAD_ISOMETRICA"
+   }
+  },
+  {
+   "en": "Y si",
+   "tipo": "ref_aviso",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "maq": "una máquina",
+    "av": "te tienen"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "av",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "CLARO_MENTA",
+    "iconos": [
+     "ojo",
+     "globo"
+    ]
+   }
+  },
+  {
+   "en": "Otros dicen",
+   "tipo": "ref_modelos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "solos": "solos",
+    "usa": "cincuenta y",
+    "eur": "Europa",
+    "dos": "dos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "usa",
+     "s": "piezas",
+     "v": 0.5
+    },
+    {
+     "en": "dos",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "SERVIDORES",
+    "iconos": [
+     "balanza",
+     "lupa"
+    ]
+   }
+  },
+  {
+   "en": "Y hasta",
+   "tipo": "ref_aplazada",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "fren": "Bruselas frena",
+    "fin": "finales de"
+   },
+   "sonidos": [
+    {
+     "en": "fren",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "fin",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "CIELO_ATARDECER"
+   }
+  },
+  {
+   "en": "En España",
+   "tipo": "ref_nevera",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "ley": "la ley",
+    "cad": "caducó"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "corte",
+     "v": 0.35
+    },
+    {
+     "en": "cad",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "AZULEJO_METRO",
+    "iconos": [
+     "doc",
+     "reloj"
+    ]
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "google": "le cuenta",
+    "perfil": "a ChatGPT"
+   },
+   "sonidos": [
+    {
+     "en": "google",
+     "s": "maquina",
+     "v": 0.35
+    }
+   ],
+   "props": {
+    "titulo": "La Ley de IA",
+    "sub": "Análisis"
+   }
+  },
+  {
+   "en": "Porque si",
+   "tipo": "ref_ventanilla",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {
+    "acaba": "acaba con",
+    "reg": "los papeles"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "reg",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "mesa",
+    "notas": [
+     "",
+     "",
+     ""
+    ],
+    "fondo": "SALA_ESPERA_TURNOS"
+   }
+  },
+  {
+   "en": "regla",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "Europa sabe que la IA va a acabar con nosotros. Saberlo, no lo sabe nadie: es una exageración, y aquí va lo que hay detrás.\n\n· En septiembre de 2023, Ursula von der Leyen citó en el Parlamento Europeo a cientos de expertos: «Mitigar el riesgo de extinción derivado de la IA debería ser una prioridad mundial».\n· El Reglamento de IA habla de modelos que «hagan copias de sí mismos o se \"autorrepliquen\"» (considerando 110).\n\nLos que defienden atarla:\n\n· Está prohibido puntuar a la gente por su comportamiento social, con multas de hasta 35 millones de euros o el 7 % de la facturación mundial, lo que sea mayor.\n· Si hablas con una máquina, te tienen que avisar, salvo que sea evidente (desde el 2 de agosto de 2026).\n\nLos que dicen que nos frena:\n\n· Modelos de IA destacados de 2025: Estados Unidos, 59; China, 35; Europa, 2, contando al Reino Unido (Stanford, AI Index 2026).\n· La propia UE ha retrasado las reglas de alto riesgo: del 2 de agosto de 2026 al 2 de diciembre de 2027, y a agosto de 2028 si van dentro de productos.\n\nY en España: el proyecto de ley que fijaba qué autoridades vigilan y multan caducó al disolverse las Cortes, en octubre. La norma europea se sigue aplicando.\n\n¿Atarla más o soltarla? Te leo en los comentarios.\n\nFuentes: Reglamento (UE) 2024/1689, Reglamento (UE) 2026/1744, Comisión Europea, Stanford HAI y Economist & Jurist.\n\nLas personas que aparecen son ilustraciones. El análisis completo está en eldespachodeoverton.es (enlace en el perfil).\n\n#InteligenciaArtificial #UniónEuropea #España #LeyDeIA #Derecho"
+}
