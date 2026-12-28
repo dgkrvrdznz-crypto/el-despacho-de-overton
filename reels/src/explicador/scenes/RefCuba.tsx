@@ -35,7 +35,7 @@ const CARIBE: [number, number, number, number] = [-86.5, 19.4, -73.6, 27.6];
 const proyCaribe = () => geoMercator().fitExtent([[140, 560], [940, 1330]], { type: 'MultiPoint', coordinates: [[CARIBE[0], CARIBE[1]], [CARIBE[2], CARIBE[1]], [CARIBE[2], CARIBE[3]], [CARIBE[0], CARIBE[3]]] } as never);
 let cacheCaribe: { d: string; n: string }[] | null = null;
 const formasCaribe = () => {
-  if (!cacheCaribe) { const pth = geoPath(proyCaribe()); cacheCaribe = paises('50').features.filter((ft) => ['Cuba', 'United States of America', 'Bahamas', 'Mexico', 'Haiti', 'Jamaica', 'Dominican Rep.', 'Cayman Is.', 'Turks and Caicos Is.'].includes(ft.properties.name)).map((ft) => ({ d: pth(ft) ?? '', n: ft.properties.name })); }
+  if (!cacheCaribe) { const pth = geoPath(proyCaribe().clipExtent([[140, 560], [940, 1330]])); cacheCaribe = paises('50').features.filter((ft) => ['Cuba', 'United States of America', 'Bahamas', 'Mexico', 'Haiti', 'Jamaica', 'Dominican Rep.', 'Cayman Is.', 'Turks and Caicos Is.'].includes(ft.properties.name)).map((ft) => ({ d: pth(ft) ?? '', n: ft.properties.name })); }
   return cacheCaribe;
 };
 const MapaCaribe: React.FC<{ cuba: string; resto: string; borde?: string; clip?: boolean }> = ({ cuba, resto, borde = 'rgba(255,255,255,.35)', clip = true }) => (
@@ -58,8 +58,8 @@ export const RefCubaMapa: React.FC<EscenaProps> = ({ dur, beats }) => {
           <path d={`M${hx} ${hy} L${hx + (kx - hx) * lin} ${hy + (ky - hy) * lin}`} stroke="#fff" strokeWidth={5} strokeDasharray="12 10" />
           {[0, 1, 2].map((i) => { const k = ((f + i * 20) % 60) / 60; return <circle key={i} cx={hx} cy={hy} r={10 + k * 70} fill="none" stroke={ROJO} strokeWidth={5} opacity={(1 - k) * (f >= tc ? 1 : 0.4)} />; })}
           <circle cx={hx} cy={hy} r={14} fill={ROJO} stroke="#fff" strokeWidth={4} />
-          <T x={hx - 24} y={hy + 64} s={36} a="end">La Habana</T>
-          <T x={kx + 22} y={ky - 18} s={32} a="start" c="#DCE8FF" w={700}>Cayo Hueso (EE. UU.)</T>
+          <text x={hx - 24} y={hy + 64} textAnchor="end" fontFamily={UI} fontWeight={900} fontSize={36} fill="#fff" stroke={RC.navy} strokeWidth={10} paintOrder="stroke" strokeLinejoin="round">La Habana</text>
+          <T x={kx} y={ky - 26} s={32} c="#DCE8FF" w={700}>Cayo Hueso (EE. UU.)</T>
           {lin > 0.9 && <g transform={`translate(${(hx + kx) / 2 + 40} ${(hy + ky) / 2 + 6})`}><rect x={-6} y={-38} width={170} height={56} rx={12} fill={RC.navy} stroke="#fff" strokeWidth={3} /><T x={79} y={2} s={36} f={MONO}>150 km</T></g>}
           <T x={260} y={650} s={34} a="start" c="#BFD0F5" w={800}>FLORIDA</T>
         </g></svg>
@@ -110,7 +110,7 @@ export const RefVersiones: React.FC<EscenaProps> = ({ dur, beats }) => {
   const f = useCurrentFrame(), td = beats.drones ?? Math.round(dur * 0.3), tn = beats.niega ?? Math.round(dur * 0.55), t = beats.herido ?? Math.round(dur * 0.8);
   const ent = (t0: number) => tween(f, t0 - 10, t0 + 4, 0, 1, muelle);
   const lado = (i: number) => { const x = i ? 742 : 338, e = i ? ent(tn) : ent(2), fi = i ? DIAZCANEL : PERSONAS.trump, col = i ? '#0F3A8A' : '#7A1F2B';
-    return <g key={i} transform={`translate(${x} 0)`} opacity={Math.min(1, e)}><rect x={-188} y={560} width={376} height={600} rx={26} fill={col} stroke="#fff" strokeWidth={5} /><clipPath id={`cv${i}`}><rect x={-185} y={563} width={370} height={594} rx={24} /></clipPath>
+    return <g key={i} transform={`translate(${x} 0)`} opacity={i ? 0.35 + 0.65 * Math.min(1, e) : Math.min(1, e)}><rect x={-188} y={560} width={376} height={600} rx={26} fill={col} stroke="#fff" strokeWidth={5} /><clipPath id={`cv${i}`}><rect x={-185} y={563} width={370} height={594} rx={24} /></clipPath>
       <g clipPath={`url(#cv${i})`}><Fig fi={fi} pose="busto" gesto={(i ? f >= tn : f < tn) ? 'habla' : 'serio'} x={0} y={880 + (1 - Math.min(1, e)) * 50} s={0.8} f={f / 2} fase={i * 13} /></g>
       <rect x={-188} y={1060} width={376} height={100} fill="rgba(0,0,0,.45)" /><T y={1104} s={34}>{i ? 'Miguel Díaz-Canel' : 'Donald Trump'}</T><T y={1142} s={26} c="#DCE8FF" w={700}>{i ? 'presidente de Cuba' : 'presidente de EE. UU.'}</T>
       <rect x={-150} y={588} width={300} height={50} rx={25} fill="rgba(255,255,255,.92)" /><T y={624} s={26} c={col}>{i ? 'VERSIÓN DE CUBA' : 'VERSIÓN DE EE. UU.'}</T></g>; };
@@ -137,7 +137,7 @@ export const RefSueldo: React.FC<EscenaProps> = ({ dur, beats }) => {
       <Detras />
       <CameraRig keys={[{ t: 0, scale: 1.05, y: 0 }, { t: tl, scale: 1.0, y: 0 }, { t: t + 4, scale: 1.05, y: 0 }, { t: dur, scale: 1.01, y: 0 }]}>
         <svg width={1080} height={1920} style={{ ...LLENO, filter: 'drop-shadow(8px 14px 10px rgba(60,40,10,.3))' }}><g transform={`translate(${sh.x} ${sh.y})`}>
-          <g transform="translate(250 640)"><path d="M-40 0 Q-40 -60 0 -70 Q40 -60 40 0 Q40 40 0 52 Q-40 40 -40 0Z" fill="#E9EDF2" opacity={0.5} /><path d="M-14 52 H14 V78 H-14Z" fill="#9AA3B5" /><T y={130} s={28} c="#5B4F38" w={800}>{f >= tl ? 'Apagones diarios' : ''}</T></g>
+          <g transform="translate(290 640)"><path d="M-40 0 Q-40 -60 0 -70 Q40 -60 40 0 Q40 40 0 52 Q-40 40 -40 0Z" fill="#E9EDF2" opacity={0.5} /><path d="M-14 52 H14 V78 H-14Z" fill="#9AA3B5" /><T y={130} s={28} c="#5B4F38" w={800}>{f >= tl ? 'Apagones diarios' : ''}</T></g>
           <g transform="translate(830 660)"><rect x={-22} y={-10} width={44} height={110} rx={6} fill="#FFF8E6" /><path d={`M0 -10 Q-16 -40 0 ${-70 * vela} Q16 -40 0 -10Z`} fill={NARANJA} /><circle cy={-30} r={60} fill={AMARILLO} opacity={0.18 * vela} /></g>
           {Array.from({ length: 6 }).map((_, i) => { const x = 540 + (i - 2.5) * 70 * (1 - k * 0.8), y = 980 + Math.sin(i) * 20 - k * 40, r = -12 + i * 5; return <g key={i} transform={`translate(${x} ${y}) rotate(${r})`} opacity={1 - k}><rect x={-150} y={-70} width={300} height={140} rx={10} fill="#C7B5D9" stroke="#8C77A8" strokeWidth={4} /><circle r={44} fill="#B39BCF" /><T y={14} s={44} c="#4A3A66" f={MONO}>1000</T><T x={-110} y={-36} s={22} c="#4A3A66" a="start">PESOS</T></g>; })}
           {k > 0 && <g transform={`translate(540 960) scale(${0.6 + 0.4 * k})`} opacity={k}><rect x={-200} y={-90} width={400} height={180} rx={12} fill="#A9D3A0" stroke="#4E7F46" strokeWidth={5} /><circle r={56} fill="#7FB574" /><T y={22} s={80} c="#1F4A1A" f={MONO}>$8</T></g>}
@@ -174,8 +174,8 @@ export const RefFarmacia: React.FC<EscenaProps> = ({ dur, beats }) => {
 
 // ── 6. Las dos culpas: el bloqueo o el Gobierno ─────────────────────────────────────────────────────
 export const RefCulpas: React.FC<EscenaProps> = ({ dur, beats }) => {
-  const f = useCurrentFrame(), tb = beats.bloqueo ?? Math.round(dur * 0.3), t = beats.corr ?? Math.round(dur * 0.75), osc = Math.sin(f / 14) * 4;
-  const tarjeta = (i: number) => { const e = golpe(f, i ? t : tb), x = i ? 742 : 338; return e <= 0 ? null : <div key={i} style={{ position: 'absolute', left: x, top: 1000, width: 370, transform: `translate(-50%,0) scale(${Math.min(e, 1.2)})`, background: PAPEL, borderRadius: 20, overflow: 'hidden', boxShadow: '0 18px 34px rgba(0,0,0,.4)', fontFamily: UI, textAlign: 'center', color: RC.navy }}>
+  const f = useCurrentFrame(), tb = beats.bloqueo ?? Math.round(dur * 0.75), t = beats.corr ?? Math.round(dur * 0.3), osc = Math.sin(f / 14) * 4;
+  const tarjeta = (i: number) => { const e = golpe(f, i ? t : tb), x = i ? 338 : 742; return e <= 0 ? null : <div key={i} style={{ position: 'absolute', left: x, top: 1000, width: 370, transform: `translate(-50%,0) scale(${Math.min(e, 1.2)})`, background: PAPEL, borderRadius: 20, overflow: 'hidden', boxShadow: '0 18px 34px rgba(0,0,0,.4)', fontFamily: UI, textAlign: 'center', color: RC.navy }}>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, background: i ? '#0E1F4D' : '#7A1F2B', color: '#fff', fontWeight: 900, fontSize: 30, padding: '12px 0' }}><svg width={66} height={44} viewBox="0 0 300 200"><Bandera pais={i ? 'us' : 'cu'} w={300} f={f} /></svg>{i ? 'EE. UU. culpa a…' : 'Cuba culpa a…'}</div>
     <div style={{ fontWeight: 900, fontSize: 50, lineHeight: 1.05, padding: '16px 14px 6px' }}>{i ? 'la corrupción del régimen' : 'el bloqueo de EE. UU.'}</div>
     <div style={{ fontWeight: 700, fontSize: 25, color: '#4A5670', padding: '0 14px 16px' }}>{i ? 'Su embajador en la ONU, 28-10' : 'Aranceles a quien le venda petróleo, 29-1'}</div></div>; };
@@ -187,10 +187,10 @@ export const RefCulpas: React.FC<EscenaProps> = ({ dur, beats }) => {
           <g transform={`translate(540 600)`}><rect x={-10} y={0} width={20} height={300} fill="#C8A85A" /><path d="M-120 330 H120 L80 300 H-80Z" fill="#C8A85A" />
             <g transform={`rotate(${osc})`}><rect x={-300} y={-8} width={600} height={16} rx={8} fill="#E8C877" /><circle r={22} fill="#C8A85A" />
               {[-1, 1].map((s) => <g key={s} transform={`translate(${s * 280} 0) rotate(${-osc})`}><path d="M0 0 L-70 150 M0 0 L70 150" stroke="#E8C877" strokeWidth={4} /><path d="M-90 150 Q0 210 90 150Z" fill="#E8C877" />
-                {s < 0 && f >= tb && <g transform="translate(0 120)"><rect x={-30} y={-50} width={60} height={70} rx={8} fill="#2B2B2B" /><path d="M-30 -30 H30 M-30 0 H30" stroke="#555" strokeWidth={5} /><path d="M-44 -64 L44 30" stroke={ROJO} strokeWidth={10} strokeLinecap="round" /></g>}
-                {s > 0 && f >= t && <g transform="translate(0 116)"><rect x={-46} y={-40} width={92} height={60} rx={8} fill="#5A6B88" /><T y={2} s={34}>$</T></g>}
+                {s > 0 && f >= tb && <g transform="translate(0 120)"><rect x={-30} y={-50} width={60} height={70} rx={8} fill="#2B2B2B" /><path d="M-30 -30 H30 M-30 0 H30" stroke="#555" strokeWidth={5} /><path d="M-44 -64 L44 30" stroke={ROJO} strokeWidth={10} strokeLinecap="round" /></g>}
+                {s < 0 && f >= t && <g transform="translate(0 116)"><rect x={-46} y={-40} width={92} height={60} rx={8} fill="#5A6B88" /><T y={2} s={34}>$</T></g>}
               </g>)}</g></g>
-          <T x={540} y={1490} s={34} c="#DCE8FF" w={700}>La ONU: «el año más difícil» de su historia reciente</T>
+          <T x={540} y={1400} s={34} c="#DCE8FF" w={700}>La ONU: «el año más difícil» de su historia reciente</T>
         </svg>
         {[0, 1].map(tarjeta)}
       </CameraRig>
@@ -222,7 +222,7 @@ export const RefPartido: React.FC<EscenaProps> = ({ dur, beats }) => {
         </g></svg>
         <Centro y={1050}><div style={{ textAlign: 'center', fontFamily: UI, fontWeight: 900, color: RC.navy }}><div style={{ fontSize: 112, lineHeight: 1, letterSpacing: '-.04em', color: ROJO, transform: `scale(${pulso(f, t, 0.3)})` }}>{Math.round(ag * 100)}/100</div><div style={{ fontSize: 34, color: '#5B4F38' }}>en libertades · «No libre»</div></div></Centro>
         <Placa t="Su Constitución: «Estado… democrático»" y={1386} c={RC.navy} s={38} e={golpe(f, td) ? Math.min(golpe(f, td), 1.2) : 0} />
-        <Fuente t="Constitución de Cuba, arts. 1 y 5 · Freedom House 2026" y={1462} />
+        <Fuente t="Constitución de Cuba, arts. 1 y 5 · Freedom House 2026" y={968} />
       </CameraRig>
     </AbsoluteFill>
   );
@@ -253,8 +253,8 @@ const PROY_MUNDO = () => geoEqualEarth().fitExtent([[120, 600], [960, 1160]], { 
 let cacheMundo: { d: string; n: string }[] | null = null;
 const formasMundo = () => { if (!cacheMundo) { const p = geoPath(PROY_MUNDO()); cacheMundo = paises('110').features.filter((ft) => ft.properties.name !== 'Antarctica').map((ft) => ({ d: p(ft) ?? '', n: ft.properties.name })); } return cacheMundo; };
 export const RefDerecho: React.FC<EscenaProps> = ({ dur, beats }) => {
-  const f = useCurrentFrame(), tv = beats.viola ?? Math.round(dur * 0.35), t = beats.peligro ?? Math.round(dur * 0.8), proy = PROY_MUNDO();
-  const criticos: [string, string, number, number][] = [['France', 'Francia', 2.3, 46.6], ['China', 'China', 104, 35], ['Mexico', 'México', -102, 23.6]];
+  const f = useCurrentFrame(), tv = beats.viola ?? Math.round(dur * 0.25), t = beats.peligro ?? Math.round(dur * 0.55), tr = beats.rubio ?? Math.round(dur * 0.8), proy = PROY_MUNDO();
+  const criticos: [string, string, number, number][] = [['France', 'Francia', 2.3, 46.6], ['China', 'China', 104, 35]];
   const color = (n: string) => { const i = criticos.findIndex((c) => c[0] === n); if (i >= 0 && f >= 6 + i * 8) return ROJO; if (n === 'United States of America' && f >= t - 6) return '#3B63D6'; if (n === 'Cuba') return AMARILLO; return '#34437A'; };
   return (
     <AbsoluteFill style={{ background: NAVY }}>
@@ -265,8 +265,9 @@ export const RefDerecho: React.FC<EscenaProps> = ({ dur, beats }) => {
           {formasMundo().map((p) => <path key={p.n} d={p.d} fill={color(p.n)} stroke="rgba(255,255,255,.18)" strokeWidth={1} />)}
           {criticos.map(([, nom, lon, lat], i) => { const [x, y] = proy([lon, lat]) as [number, number], e = tween(f, 6 + i * 8, 14 + i * 8, 0, 1, muelle); return <g key={nom} transform={`translate(${x} ${y - 30}) scale(${e})`}><rect x={-80} y={-34} width={160} height={46} rx={23} fill="#fff" /><T y={0} s={28} c={ROJO}>{nom}</T></g>; })}
         </svg>
-        <Placa t="«Viola el derecho internacional»" y={1210} c={ROJO} s={44} e={golpe(f, tv) ? Math.min(golpe(f, tv), 1.2) : 0} />
-        <Placa t="Casa Blanca: «peligro claro y presente»" y={1310} c="#3B63D6" s={40} e={golpe(f, t) ? Math.min(golpe(f, t), 1.2) : 0} />
+        <Placa t="«Viola el derecho internacional»" y={1200} c={ROJO} s={44} e={golpe(f, tv) ? Math.min(golpe(f, tv), 1.2) : 0} />
+        <Placa t="Casa Blanca: «peligro claro y presente»" y={1288} c="#3B63D6" s={38} e={golpe(f, t) ? Math.min(golpe(f, t), 1.2) : 0} />
+        <Placa t="Rubio: «el pueblo cubano merece libertad»" y={1374} c="#3B63D6" s={38} e={golpe(f, tr) ? Math.min(golpe(f, tr), 1.2) : 0} />
       </CameraRig>
     </AbsoluteFill>
   );
@@ -284,7 +285,7 @@ export const RefCubaFinal: React.FC<EscenaProps> = ({ dur, beats }) => {
           <rect x={140} y={560} width={800} height={770} rx={26} fill="#0C1B4A" stroke="rgba(255,255,255,.25)" strokeWidth={3} />
           <MapaCaribe cuba={AMARILLO} resto="#3A4A7A" />
         </svg>
-        {datos.map((d, i) => { const e = tween(f, 2 + i * 7, 10 + i * 7, 0, 1, muelle), x = [330, 760, 300, 770, 540][i], y = [700, 760, 1040, 1120, 1240][i]; return <div key={d} style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${e})`, background: i === 0 ? ROJO : PAPEL, color: i === 0 ? '#fff' : RC.navy, fontFamily: UI, fontWeight: 900, fontSize: 36, borderRadius: 999, padding: '8px 22px', whiteSpace: 'nowrap', boxShadow: '0 12px 24px rgba(0,0,0,.35)' }}>{d}</div>; })}
+        {datos.map((d, i) => { const e = tween(f, 2 + i * 7, 10 + i * 7, 0, 1, muelle), x = [340, 740, 340, 740, 540][i], y = [700, 760, 1040, 1120, 1240][i]; return <div key={d} style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${e})`, background: i === 0 ? ROJO : PAPEL, color: i === 0 ? '#fff' : RC.navy, fontFamily: UI, fontWeight: 900, fontSize: 36, borderRadius: 999, padding: '8px 22px', whiteSpace: 'nowrap', boxShadow: '0 12px 24px rgba(0,0,0,.35)' }}>{d}</div>; })}
         <Placa t="Cuba" y={1380} c={AMARILLO} tc={RC.navy} s={64} e={golpe(f, t) ? Math.min(golpe(f, t), 1.2) : 0} />
       </CameraRig>
     </AbsoluteFill>

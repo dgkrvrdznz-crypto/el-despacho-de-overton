@@ -77,16 +77,22 @@
     "el art. 51 (legítima defensa) va en el pie"
    ],
    [
-    "Francia, China y México: viola el derecho internacional",
-    "ABC News (Macron, Exteriores chino, Sheinbaum: «La fuerza no puede sustituir al derecho»)",
+    "Francia y China: viola el derecho internacional",
+    "ABC News (Macron; Exteriores chino)",
     "atribuida",
-    "México lo dice con otras palabras: se cita así en el pie"
+    "México (Sheinbaum: «La fuerza no puede sustituir al derecho») va en el pie con sus palabras"
    ],
    [
-    "Washington habla de un peligro claro",
+    "La Casa Blanca habla de un peligro claro",
     "Casa Blanca, vía ABC News",
     "atribuida (literal)",
     "«clear and present danger»"
+   ],
+   [
+    "Rubio: el pueblo cubano merece libertad",
+    "ABC News; elDiario.es",
+    "atribuida (literal recortada)",
+    "frase completa en el pie: «libertad, prosperidad y paz»"
    ]
   ]
  },
@@ -159,14 +165,21 @@
     "vel": 1.12
    },
    {
-    "t": "Francia, China y México: viola el derecho internacional. Washington habla de un *peligro claro*.",
+    "t": "Francia y China: viola el derecho internacional. La Casa Blanca habla de un *peligro claro*.",
     "tono": "sorpresa",
     "silencio": 0.35,
     "pausa": 0.35,
     "vel": 1.12
    },
    {
-    "t": "Cuba culpa de la crisis al bloqueo. ‖ Washington, a la *corrupción* del régimen.",
+    "t": "Y Marco Rubio: el pueblo cubano merece *libertad*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Washington culpa de la crisis a la corrupción del régimen. ‖ Cuba, al *bloqueo*.",
     "tono": "contundencia",
     "silencio": 0.35,
     "pausa": 0.35,
@@ -187,7 +200,7 @@
     "vel": 1.12
    }
   ],
-  "texto": "Lo que está pasando en Cuba… y nadie te cuenta. La isla ya vivía al límite. Sueldo medio estatal: unos ocho dólares al mes. Faltan tres de cada cuatro medicinas. Y este lunes, Estados Unidos ha bombardeado el puerto de La Habana. Trump dice que allí se fabricaban drones de ataque. Cuba lo niega… y cuenta un herido. El régimen: un solo partido legal. Freedom House le da nueve sobre cien. Su Constitución dice que es democrática. Pero Cuba es miembro de la ONU… y la Carta prohíbe usar la fuerza contra otro Estado. Francia, China y México: viola el derecho internacional. Washington habla de un peligro claro. Cuba culpa de la crisis al bloqueo. Washington, a la corrupción del régimen. Mándaselo a quien no sabe lo que ha pasado. Ya sabes lo que pasa en Cuba."
+  "texto": "Lo que está pasando en Cuba… y nadie te cuenta. La isla ya vivía al límite. Sueldo medio estatal: unos ocho dólares al mes. Faltan tres de cada cuatro medicinas. Y este lunes, Estados Unidos ha bombardeado el puerto de La Habana. Trump dice que allí se fabricaban drones de ataque. Cuba lo niega… y cuenta un herido. El régimen: un solo partido legal. Freedom House le da nueve sobre cien. Su Constitución dice que es democrática. Pero Cuba es miembro de la ONU… y la Carta prohíbe usar la fuerza contra otro Estado. Francia y China: viola el derecho internacional. La Casa Blanca habla de un peligro claro. Y Marco Rubio: el pueblo cubano merece libertad. Washington culpa de la crisis a la corrupción del régimen. Cuba, al bloqueo. Mándaselo a quien no sabe lo que ha pasado. Ya sabes lo que pasa en Cuba."
  },
  "resaltar": [
   "nadie",
@@ -196,13 +209,14 @@
   "un herido",
   "ocho dólares",
   "medicinas",
-  "corrupción",
   "nueve sobre cien",
   "democrática",
   "otro Estado",
   "peligro claro",
   "lo que ha pasado",
-  "Cuba"
+  "Cuba",
+  "libertad",
+  "bloqueo"
  ],
  "banda": {
   "giro": "Pero Cuba",
@@ -385,7 +399,7 @@
    "beats": {
     "uno": "solo partido",
     "nueve": "nueve sobre",
-    "demo": "democrática"
+    "demo": "Su Constitución"
    },
    "sonidos": [
     {
@@ -451,7 +465,8 @@
    "trans": "corte",
    "beats": {
     "viola": "viola",
-    "peligro": "peligro claro"
+    "peligro": "peligro claro",
+    "rubio": "Marco Rubio"
    },
    "sonidos": [
     {
@@ -468,6 +483,11 @@
      "en": "peligro",
      "s": "golpe",
      "v": 0.45
+    },
+    {
+     "en": "rubio",
+     "s": "papel",
+     "v": 0.4
     }
    ],
    "ambiente": {
@@ -479,7 +499,7 @@
    }
   },
   {
-   "en": "Cuba culpa",
+   "en": "Washington culpa",
    "tipo": "ref_culpas",
    "preset": "institutional_map",
    "fondo": "navy",
@@ -579,5 +599,5 @@
    "tarde": 1.2
   }
  ],
- "pie": "Lo que está pasando en Cuba y nadie te cuenta, solo con datos.\n\nEl ataque:\n· En la madrugada del lunes 28 de diciembre (hacia las 2:00 en La Habana), Estados Unidos bombardeó una instalación militar y un astillero del puerto de La Habana con cazas F-35.\n· Versión de EE. UU.: Donald Trump dice que allí se fabricaban y probaban drones de ataque, y que se lanzaron 32 bombas guiadas. La Casa Blanca habla de un «peligro claro y presente».\n· Versión de Cuba: Miguel Díaz-Canel lo llama un ataque «limitado» e injustificado, dice que Cuba no tiene armas ofensivas y cuenta un herido.\n\nCómo se vive en la isla:\n· Sueldo medio estatal en agosto: 7.354 pesos, unos 8 dólares al cambio oficial flotante (Al Jazeera, con datos oficiales).\n· Faltan el 76 % de las medicinas esenciales y casi un millón de personas recibe ayuda alimentaria (ONU, 15-12-2026). Ha habido varios apagones de toda la isla este año.\n· Cuba culpa al bloqueo de EE. UU. (en enero, Washington anunció aranceles a los países que le vendan petróleo). EE. UU. culpa a la corrupción del Gobierno cubano.\n\nEl régimen y la ONU:\n· La Constitución cubana reconoce un solo partido, el Comunista, como «fuerza política dirigente superior» (art. 5), y define a Cuba como un «Estado socialista de derecho… democrático» (art. 1). Freedom House le da 9 sobre 100 y la califica de «no libre».\n· Cuba es miembro de la ONU desde 1945. El artículo 2.4 de la Carta prohíbe el uso de la fuerza contra cualquier Estado; el artículo 51 admite la legítima defensa ante un ataque armado.\n· Francia, China y México dicen que el ataque viola el derecho internacional. EE. UU. lo presenta como una respuesta a una amenaza para su seguridad.\n\nSaca tus conclusiones con los datos delante y cuéntamelo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: ABC News (Australia), Al Jazeera, Infobae, elDiario.es, ONU, Constitución de la República de Cuba, Carta de las Naciones Unidas y Freedom House.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#Cuba #EstadosUnidos #LaHabana #ONU #DerechoInternacional"
+ "pie": "Lo que está pasando en Cuba y nadie te cuenta, solo con datos.\n\nEl ataque:\n· En la madrugada del lunes 28 de diciembre (hacia las 2:00 en La Habana), Estados Unidos bombardeó una instalación militar y un astillero del puerto de La Habana con cazas F-35.\n· Versión de EE. UU.: Donald Trump dice que allí se fabricaban y probaban drones de ataque, y que se lanzaron 32 bombas guiadas. La Casa Blanca habla de un «peligro claro y presente».\n· Versión de Cuba: Miguel Díaz-Canel lo llama un ataque «limitado» e injustificado, dice que Cuba no tiene armas ofensivas y cuenta un herido.\n\nCómo se vive en la isla:\n· Sueldo medio estatal en agosto: 7.354 pesos, unos 8 dólares al cambio oficial flotante (Al Jazeera, con datos oficiales).\n· Faltan el 76 % de las medicinas esenciales y casi un millón de personas recibe ayuda alimentaria (ONU, 15-12-2026). Ha habido varios apagones de toda la isla este año.\n· EE. UU. culpa de la crisis a la corrupción del Gobierno cubano. Cuba culpa al bloqueo (en enero, Washington anunció aranceles a los países que le vendan petróleo).\n\nEl régimen y la ONU:\n· La Constitución cubana reconoce un solo partido, el Comunista, como «fuerza política dirigente superior» (art. 5), y define a Cuba como un «Estado socialista de derecho… democrático» (art. 1). Freedom House le da 9 sobre 100 y la califica de «no libre».\n· Cuba es miembro de la ONU desde 1945. El artículo 2.4 de la Carta prohíbe el uso de la fuerza contra cualquier Estado; el artículo 51 admite la legítima defensa ante un ataque armado.\n· Francia y China dicen que el ataque viola el derecho internacional; Claudia Sheinbaum (México): «La fuerza no puede sustituir al derecho». EE. UU. lo presenta como una respuesta a un «peligro claro y presente», y Marco Rubio dice que «el pueblo cubano merece libertad, prosperidad y paz».\n\nSaca tus conclusiones con los datos delante y cuéntamelo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: ABC News (Australia), Al Jazeera, Infobae, elDiario.es, ONU, Constitución de la República de Cuba, Carta de las Naciones Unidas y Freedom House.\n\nLas personas que aparecen son ilustraciones. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#Cuba #EstadosUnidos #LaHabana #ONU #DerechoInternacional"
 }
