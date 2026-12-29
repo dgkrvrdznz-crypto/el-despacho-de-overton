@@ -391,7 +391,7 @@
     "notas": [
      ""
     ],
-    "fondo": "CARBON_FOCO"
+    "fondo": "PLATO_NOTICIAS"
    }
   },
   {
@@ -450,7 +450,7 @@
   },
   {
    "en": "Moscú dice",
-   "tipo": "ref_dospalabras",
+   "tipo": "ref_dosversiones37",
    "preset": "institutional_map",
    "fondo": "navy",
    "trans": "corte",

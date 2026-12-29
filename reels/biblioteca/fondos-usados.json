@@ -44,5 +44,21 @@
    "CLARO_LIMON",
    "NOCHE_COBALTO"
   ]
+ },
+ {
+  "caso": "37-noticia-finlandia",
+  "fondos": [
+   "NOCHE_VERDE",
+   "NIEVE_CIUDAD",
+   "VALLA_FRONTERA",
+   "ARTICO",
+   "CLARO_CELESTE",
+   "PLATO_NOTICIAS",
+   "ORBITA_TIERRA",
+   "LLUVIA_CRISTAL",
+   "ESTUDIO_NEON",
+   "SALON_TELE",
+   "ONDAS_MARINO"
+  ]
  }
 ]
