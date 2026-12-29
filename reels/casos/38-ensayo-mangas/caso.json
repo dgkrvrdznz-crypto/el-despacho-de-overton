@@ -1,0 +1,494 @@
+{
+ "id": "38-ensayo-mangas",
+ "formato": "explicador",
+ "tipo": "analisis",
+ "estetica": "explicador",
+ "gancho_pantalla": "Europa está al borde de la desaparición",
+ "ficha": {
+  "fuentes": [
+   "Araceli Mangas Martín, «Europa en riesgo existencial permanente», Tecnos, 30.ª ed., 2026",
+   "Comisión Europea, declaración de 27-7-2025",
+   "Comisión Europea, Libro Blanco y ReArm Europe, 19-3-2025",
+   "Eurobarómetro del Parlamento Europeo, otoño 2026 (9-12-2026)"
+  ],
+  "afirmaciones": [
+   [
+    "Europa está al borde de la desaparición",
+    "Gancho de Bitan",
+    "exageración",
+    "se matiza en la frase 2-3 y en el pie"
+   ],
+   [
+    "Lo avisa una española que defiende la Unión",
+    "Mangas, Tecnos 2026, apdos. 9 a 12: pide defender el mercado interior, los valores y la autonomía estratégica",
+    "confirmada",
+    ""
+   ],
+   [
+    "Riesgo existencial permanente",
+    "Mangas, Tecnos 2026, título",
+    "literal",
+    ""
+   ],
+   [
+    "La Unión no puede defender a sus ciudadanos",
+    "Mangas, Tecnos 2026, apdo. 6",
+    "literal",
+    "«todavía la UE no puede defender a sus ciudadanos ni a sus Estados»"
+   ],
+   [
+    "El pacto le parece humillante",
+    "Mangas, Tecnos 2026, apdo. 8",
+    "literal",
+    "«la inesperada y humillante decisión»"
+   ],
+   [
+    "Demasiadas plumas",
+    "Mangas, Tecnos 2026, apdo. 11",
+    "literal",
+    ""
+   ],
+   [
+    "Plan de unos 800.000 millones",
+    "Comisión Europea, 19-3-2025",
+    "confirmada",
+    "movilizar, no gastar"
+   ],
+   [
+    "El pacto da estabilidad",
+    "Von der Leyen, 27-7-2025",
+    "literal",
+    "«Proporciona estabilidad y previsibilidad»"
+   ],
+   [
+    "Siete de cada diez",
+    "Eurobarómetro PE otoño 2026: 72 %",
+    "confirmada",
+    ""
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Rotunda y cercana, con intriga al principio; misma energía para las dos partes.",
+  "frases": [
+   {
+    "t": "Europa está al borde de la *desaparición*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Suena a antieuropeo… ‖ pero lo avisa una española que *defiende* la Unión.",
+    "tono": "sorpresa",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "La catedrática Araceli Mangas lo llama riesgo existencial *permanente*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Uno: dice que la Unión *no puede* defender a sus ciudadanos.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos: el pacto de aranceles con Trump le parece… ‖ *humillante*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres: en las crisis se ha dejado demasiadas *plumas*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Bruselas responde. Uno: hay un plan de defensa de *ochocientos mil millones*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos: ese pacto… ‖ da *estabilidad*, dice Von der Leyen.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres: siete de cada diez europeos ven la Unión como un *lugar seguro*.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien da Europa *por hecha*.",
+    "tono": "complicidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Al borde… ‖{0.35} o aguantando. *Decides tú*.",
+    "tono": "expectacion",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Europa está al borde de la desaparición. Suena a antieuropeo… pero lo avisa una española que defiende la Unión. La catedrática Araceli Mangas lo llama riesgo existencial permanente. Uno: dice que la Unión no puede defender a sus ciudadanos. Dos: el pacto de aranceles con Trump le parece… humillante. Tres: en las crisis se ha dejado demasiadas plumas. Bruselas responde. Uno: hay un plan de defensa de ochocientos mil millones. Dos: ese pacto… da estabilidad, dice Von der Leyen. Tres: siete de cada diez europeos ven la Unión como un lugar seguro. Mándaselo a quien da Europa por hecha. Al borde… o aguantando. Decides tú."
+ },
+ "resaltar": [
+  "desaparición",
+  "defiende",
+  "permanente",
+  "no puede",
+  "humillante",
+  "plumas",
+  "ochocientos mil millones",
+  "estabilidad",
+  "lugar seguro",
+  "por hecha",
+  "Decides tú"
+ ],
+ "banda": {
+  "giro": "Bruselas responde",
+  "golpes": [
+   "humillante",
+   "ochocientos",
+   "Decides"
+  ],
+  "bpm": 104,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.17,
+ "escenas": [
+  {
+   "en": "Europa está",
+   "tipo": "ref_borde",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "desap": "desaparición"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "desap",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "MAR_ABIERTO"
+   }
+  },
+  {
+   "en": "Suena a",
+   "tipo": "ref_avisolibro",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "def": "defiende",
+    "quien": "Araceli Mangas",
+    "perm": "permanente"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "def",
+     "s": "sello",
+     "v": 0.45
+    },
+    {
+     "en": "perm",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "BIBLIOTECA_JURIDICA"
+   }
+  },
+  {
+   "en": "Uno dice",
+   "tipo": "ref_escudoroto",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "no": "no puede"
+   },
+   "sonidos": [
+    {
+     "en": "no",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NOCHE_PETROLEO"
+   }
+  },
+  {
+   "en": "Dos el",
+   "tipo": "ref_pactotrump",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "trump": "Trump",
+    "hum": "humillante"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "hum",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CLARO_MENTA"
+   }
+  },
+  {
+   "en": "Tres en",
+   "tipo": "ref_plumas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "plumas": "plumas"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "plumas",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CLARO_LAVANDA"
+   }
+  },
+  {
+   "en": "Bruselas responde",
+   "tipo": "ref_escudoplan",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "plan": "plan de",
+    "ocho": "ochocientos"
+   },
+   "sonidos": [
+    {
+     "en": "plan",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "ocho",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "BRUSELAS_ATOMIUM"
+   }
+  },
+  {
+   "en": "Dos ese",
+   "tipo": "ref_estable",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "est": "estabilidad"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "est",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "TELA_EUROPEA"
+   }
+  },
+  {
+   "en": "Tres siete",
+   "tipo": "ref_faro",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "siete": "siete de",
+    "seg": "lugar seguro"
+   },
+   "sonidos": [
+    {
+     "en": "siete",
+     "s": "piezas",
+     "v": 0.35
+    },
+    {
+     "en": "seg",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "MEDITERRANEO"
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "perfil": "por hecha"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "PORTAL_BUZONES"
+   }
+  },
+  {
+   "en": "Al borde",
+   "tipo": "ref_bordefinal",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "aguan": "aguantando",
+    "tu": "Decides tú"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "tu",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CIELO_ATARDECER"
+   }
+  },
+  {
+   "en": "tú",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "Europa está al borde de la desaparición. La frase es una exageración nuestra; el aviso, no.\n\nLa catedrática Araceli Mangas, defensora de la integración europea, ha titulado su último estudio «Europa en riesgo existencial permanente» (Tecnos, 2026). No dice que la Unión vaya a caer mañana: dice que vive en crisis permanente.\n\nLo que critica Mangas:\n· La UE «no puede defender a sus ciudadanos ni a sus Estados».\n· El acuerdo arancelario de 2025 con EE. UU. fue una decisión «inesperada y humillante».\n· En las últimas crisis, la UE «se ha dejado demasiadas \"plumas\"».\n\nLo que responde Bruselas:\n· El plan ReArm Europe prevé movilizar unos 800.000 millones de euros en defensa.\n· Von der Leyen: el acuerdo «proporciona estabilidad y previsibilidad para los ciudadanos y las empresas».\n· El 72 % de los europeos ve la UE como un lugar estable en un mundo convulso (Eurobarómetro del Parlamento Europeo, otoño de 2026).\n\n¿Al borde o aguantando? Te leo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Araceli Mangas Martín, estudio introductorio al Tratado de la UE, 30.ª ed.; Comisión Europea, 27-7-2025 y 19-3-2025; Eurobarómetro, 9-12-2026. Personas en ilustración. Análisis completo en eldespachodeoverton.es (enlace en el perfil).\n\n#UniónEuropea #Europa #DerechoUE #AraceliMangas #Bruselas"
+}
