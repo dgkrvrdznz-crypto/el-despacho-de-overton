@@ -1,7 +1,7 @@
 // Reel 41 (29-12-2026): un solo mapa realista, banderas que se pintan y cámara que viaja entre lugares. Todo anclado a la voz.
 import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
-import { Persona, PERSONAS } from '../biblioteca';
+import { Activo, Persona, PERSONAS } from '../biblioteca';
 import { Marco } from '../Reel';
 import datos from './mapa.json';
 import voz from './palabras.json';
@@ -28,29 +28,29 @@ const MW = 6400, MH = 9728, FX = 540, FY = 800;
 
 // ── Tiempos ──
 const T = {
-  dosmil: en('En dos mil diecisiete'), belgica: en('Bélgica'), marcha: en('se marcha'), destituye: en('destituye'),
-  ale: en('Alemania'), libre1: en('libre'), ita: en('Italia'), libre2: en('libre', 1),
+  dosmil: en('En dos mil diecisiete'), belgica: en('Bruselas'), marcha: en('Y él'), destituye: en('destituye'),
+  ale: en('Alemania'), det1: en('lo detiene'), libre1: en('libre'), eli: en('Lo eligen'), euro: en('eurodiputado'), ita: en('Italia'), det2: en('lo detiene', 1), libre2: en('Libre', 1),
   v24: en('En dos mil veinticuatro'), pisa: en('pisa'), horas: en('unas horas'), ir: en('Y se vuelve'),
-  cambia: en('Lo que cambia'), ley: en('esta ley'), amn: en('la amnistía'), nov: en('En noviembre'), sup: en('Supremo'), sj: en('Sin juicio'),
-  unos: en('Para unos'), imp: en('impunidad'), siete: en('siete votos'), acu: en('y el acuerdo'),
-  otros: en('Para otros'), pag: en('página'), cons: en('Constitucional'), lux: en('Luxemburgo'), choque: en('no ve'),
+  cambia: en('Lo que cambia'), cong: en('Congreso'), amn: en('la amnistía'), nov: en('En noviembre'), sup: en('Supremo'), causa: en('causa'), sj: en('Sin juicio'),
+  unos: en('Para unos'), san: en('Sánchez'), siete: en('siete votos'), acu: en('acuerdo'),
+  otros: en('Para otros'), cons: en('Constitucional'), casi: en('casi entera'), lux: en('Luxemburgo'), choque: en('no ve'),
   tu: en('Y tú'), uno: en('Del uno'), seis: en('seis'), num: en('Escribe'),
 };
 
 // ── Cámara: [sale, llega, x, y, zoom, bajada]. Se aleja a mitad de viaje y vuelve a bajar ──
 type V = [number, number, number, number, number, number];
-const ES: XY = [2140, 5560];
 const VIAJES: V[] = [
-  [-1, 0, P.bcn[0] - 120, P.bcn[1] + 40, 0.86, 0],
-  [T.dosmil + 1.6, T.belgica - 0.1, P.bru[0], P.bru[1] + 10, 1.25, 0.5],
-  [T.ale - 0.45, T.ale + 0.75, 4380, 2330, 0.52, 0.12],
-  [T.ita - 0.45, T.ita + 0.85, 4560, 5060, 0.44, 0.18],
-  [T.v24 - 0.3, T.pisa + 0.1, P.bcn[0] - 60, P.bcn[1] + 20, 1.0, 0.25],
-  [T.ir - 0.1, T.ir + 0.9, 3150, 4116, 0.3, 0],
-  [T.cambia - 0.3, T.ley, P.mad[0] + 60, P.mad[1] - 60, 0.62, 0.1],
-  [T.nov - 0.3, T.sup, P.mad[0] + 40, P.mad[1] + 30, 0.85, 0],
-  [T.unos - 0.35, T.unos + 0.7, ES[0], ES[1] - 330, 0.41, 0],
-  [T.cons + 0.8, T.lux + 0.45, 3599, 3000, 1.5, 0.45],
+  [-1, 0, P.bcn[0] - 40, P.bcn[1] - 60, 0.8, 0],
+  [T.marcha - 0.1, T.belgica - 0.15, P.bru[0], P.bru[1], 1.2, 0.5],
+  [T.ale - 0.4, T.ale + 0.45, 4450, 2560, 0.5, 0.1],
+  [T.eli - 0.3, T.eli + 0.55, P.est[0], P.est[1] + 100, 0.3, 0],
+  [T.ita - 0.35, T.ita + 0.5, 4700, 5000, 0.42, 0],
+  [T.v24 - 0.3, T.pisa, P.bcn[0] - 60, P.bcn[1] + 20, 0.95, 0.25],
+  [T.ir - 0.05, T.ir + 0.85, 3150, 4116, 0.3, 0],
+  [T.cambia - 0.25, T.cong - 0.35, P.mad[0], P.mad[1], 0.62, 0.05],
+  [T.nov - 0.2, T.sup - 0.1, P.mad[0] + 60, P.mad[1] + 60, 0.9, 0.2],
+  [T.unos - 0.3, T.unos + 0.6, P.mad[0] + 150, P.mad[1] - 60, 0.44, 0],
+  [T.casi + 0.4, T.lux + 0.2, 3700, 3380, 0.47, 0.1],
   [T.tu - 0.4, T.tu + 0.9, 3300, 4300, 0.3, 0],
 ];
 const camara = (s: number): [number, number, number] => {
@@ -94,7 +94,7 @@ const Ficha: React.FC<{ p: XY; k: number; r?: number; tipo: string; rot?: string
       <clipPath id={id}><circle r={r} /></clipPath>
       <circle r={r + 7} fill="#fff" /><g clipPath={`url(#${id})`}>
         {fl ? fl[1].map(([c, n], i) => { const a = (ac / tot) * 2 * r - r; ac += n; const h = (n / tot) * 2 * r + 1; return fl[0] ? <rect key={i} x={a} y={-r} width={h} height={2 * r} fill={c} /> : <rect key={i} y={a} x={-r} width={2 * r} height={h} fill={c} />; }) : null}
-        {tipo === 'cara' && <><rect x={-r} y={-r} width={2 * r} height={2 * r} fill="#C9B88F" /><g transform={`translate(0 ${r * 0.12}) scale(${r / 104})`}><Persona fi={PERSONAS.puigdemont} pose="parado" gesto="sonrisa" f={f * 2} /></g></>}
+        {tipo === 'cara' && <><rect x={-r} y={-r} width={2 * r} height={2 * r} fill="#C9B88F" /><g transform={`translate(0 ${r * 0.12}) scale(${r / 104})`}><Persona fi={PERSONAS.puigdemont} pose={'parado' as any} gesto="sonrisa" f={f * 2} /></g></>}
         {tipo === 'ue' && <><rect x={-r} y={-r} width={2 * r} height={2 * r} fill="#003399" /><Estrellas r={r * 0.66} e={r / 62} /></>}
         {tipo === 'juez' && <><rect x={-r} y={-r} width={2 * r} height={2 * r} fill={NAVY} /><g stroke={AMA} strokeWidth={r * 0.07} fill="none" strokeLinecap="round" strokeLinejoin="round" transform={`scale(${r / 60})`}><path d="M0 -36 V30 M-22 34 H22 M-32 -24 H32 M-32 -24 L-46 6 H-18 Z M32 -24 L18 6 H46 Z" strokeWidth={4.5} /></g></>}
       </g>
@@ -108,36 +108,67 @@ const ancho = (t: string, s: number) => t.length * s * 0.5 + s * 1.1;
 const Rotulo: React.FC<{ x?: number; y: number; t: string; k: number; c?: string; tc?: string; s?: number }> = ({ x = 0, y, t, k, c = TINTA, tc = BL, s = 36 }) => { const w = ancho(t, s) + t.length * 1.5; return k <= 0 ? null : <g transform={`translate(${x} ${y})`} opacity={Math.min(1, k)}><rect x={-w / 2} y={-s * 0.75} width={w * Math.min(1, k)} height={s * 1.45} fill={c} /><text textAnchor="middle" y={s * 0.35} fontFamily={COND} fontWeight={700} fontSize={s} letterSpacing={1.5} fill={tc}>{t}</text></g>; };
 
 /** Titular de dos líneas, condensado, con sombra: arriba. */
-const Titular: React.FC<{ a: string; b?: string; ca?: string; cb?: string; k: number; y?: number; s?: number }> = ({ a, b, ca = AMA, cb = BL, k, y = 372, s = 92 }) => k <= 0 ? null : <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: COND, fontWeight: 800, fontSize: s, lineHeight: 0.98, letterSpacing: 0.5, textTransform: 'uppercase', opacity: Math.min(1, k), transform: `translateY(${(1 - Math.min(1, k)) * 26}px)`, textShadow: '0 4px 22px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.8)' }}><div style={{ color: ca }}>{a}</div>{b && <div style={{ color: cb }}>{b}</div>}</div>;
+const Titular: React.FC<{ a: string; b?: string; ca?: string; cb?: string; k: number; y?: number; s?: number; sb?: number }> = ({ a, b, ca = AMA, cb = BL, k, y = 344, s = 104, sb }) => k <= 0 ? null : <div style={{ position: 'absolute', left: 0, right: 0, top: y, textAlign: 'center', fontFamily: COND, fontWeight: 800, fontSize: s, lineHeight: 0.98, letterSpacing: 0.5, textTransform: 'uppercase', opacity: Math.min(1, k), transform: `translateY(${(1 - Math.min(1, k)) * 26}px)`, textShadow: '0 4px 22px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.8)' }}><div style={{ color: ca }}>{a}</div>{b && <div style={{ color: cb, fontSize: sb, marginTop: sb ? 10 : 0, lineHeight: 1 }}>{b}</div>}</div>;
 
 // ── Subtítulos: dos líneas, lo que falta en gris ──
 const NUM: [RegExp, string][] = [[/dos mil diecisiete/i, '2017'], [/dos mil veinticuatro/i, '2024']];
 type Tr = { ps: Pal[]; s: number; e: number };
 const TROZOS: Tr[] = (() => {
   const ps: Pal[] = []; for (let i = 0; i < PAL.length; i++) { const tres = PAL.slice(i, i + 3); const m = NUM.find(([r]) => tres.length === 3 && r.test(tres.map((p) => p.w).join(' '))); if (m) { ps.push({ w: tres.map((p) => p.w).join(' ').replace(m[0], m[1]), s: tres[0].s, e: tres[2].e }); i += 2; } else ps.push(PAL[i]); }
-  const out: Tr[] = []; let c: Pal[] = []; const cierra = () => { if (c.length) out.push({ ps: c, s: c[0].s, e: c[c.length - 1].e }); c = []; };
-  ps.forEach((p, i) => { c.push(p); const l = c.map((x) => x.w).join(' ').length, sig = ps[i + 1]; if (/[.?!…]$/.test(p.w) || (/[,:]$/.test(p.w) && l > 16) || (l > 32) || (sig && l + sig.w.length > 38)) cierra(); }); cierra(); return out;
+  // Frases enteras; si no caben en dos líneas se parten cerca del centro, mejor en coma y nunca tras una palabra de enlace.
+  const largo = (c: Pal[]) => c.map((x) => x.w).join(' ').length, ENLACE = /^(es|una|un|la|el|del|de|lo|los|y|no|con|su|en|a|al|se|que|para|casi)$/;
+  const parte = (c: Pal[]): Pal[][] => { if (largo(c) <= 46) return [c]; const L = largo(c); let best = 1, nota = 1e9;
+    for (let k = 1; k < c.length; k++) { const n = Math.abs(largo(c.slice(0, k)) - L / 2) - (/[,:]$/.test(c[k - 1].w) ? 9 : 0) + (ENLACE.test(nrm(c[k - 1].w)) ? 20 : 0); if (n < nota) { nota = n; best = k; } }
+    return [...parte(c.slice(0, best)), ...parte(c.slice(best))]; };
+  const frases: Pal[][] = [[]]; ps.forEach((p) => { frases[frases.length - 1].push(p); if (/[.?!]$/.test(p.w)) frases.push([]); });
+  return frases.filter((c) => c.length).flatMap(parte).map((c) => ({ ps: c, s: c[0].s, e: c[c.length - 1].e }));
 })();
-const CLAVE = new Set(['belgica', 'libre', 'horas', 'ley', 'amnistia', 'juicio', 'votos', 'siete', 'luxemburgo', 'impensable', 'numero', 'vuelta']);
+const CLAVE = new Set(['bruselas', 'eurodiputado', 'congreso', 'supremo', 'constitucional', 'libre', 'horas', 'ley', 'amnistia', 'juicio', 'votos', 'siete', 'luxemburgo', 'impensable', 'numero', 'vuelta']);
 const Subs: React.FC<{ s: number }> = ({ s }) => { const i = TROZOS.findIndex((t, j) => s >= t.s - 0.12 && s < (TROZOS[j + 1] ? Math.min(TROZOS[j + 1].s - 0.12, t.e + 0.7) : t.e + 0.8)); if (i < 0) return null; const t = TROZOS[i];
   return <div style={{ position: 'absolute', left: 130, right: 130, top: 1218, textAlign: 'center', fontFamily: UI, fontWeight: 800, fontSize: 54, lineHeight: 1.18, letterSpacing: -0.9, textShadow: '0 3px 14px rgba(0,0,0,.85)', textWrap: 'balance' as any }}>{t.ps.map((p, j) => { const ya = s >= p.s - 0.05, cv = CLAVE.has(nrm(p.w)); return <span key={j} style={{ color: ya ? (cv ? AMA : BL) : 'rgba(255,255,255,.42)' }}>{p.w}{j < t.ps.length - 1 ? ' ' : ''}</span>; })}</div>; };
 
 const Sfx: React.FC<{ en: number; s: string; v: number }> = ({ en: t, s, v }) => <Sequence from={Math.max(0, Math.round(t * FPS_P))} durationInFrames={60}><Audio src={staticFile(`sonidos/${s}.wav`)} volume={v} /></Sequence>;
 
-const Posturas: React.FC<{ s: number }> = ({ s }) => {
-  const out = tw(s, T.tu - 0.45, T.tu, 0, 1);
-  const C = (x: number, t0: number, cab: string, tit: string, li: [number, string, string][]) => { const k = tw(s, t0 - 0.1, t0 + 0.4, 0, 1, suave); if (k <= 0) return null;
-    return <div key={cab} style={{ position: 'absolute', left: x, top: 322, width: 392, height: 392, background: 'rgba(11,24,56,.95)', borderTop: `8px solid ${AMA}`, boxShadow: '0 22px 50px rgba(0,0,0,.5)', opacity: k * (1 - out), transform: `translateY(${(1 - k) * -40 - out * 60}px)`, padding: '20px 26px', boxSizing: 'border-box', color: BL, fontFamily: COND }}>
-      <div style={{ fontSize: 30, letterSpacing: 2, fontWeight: 700, color: '#B9C4DE' }}>{cab}</div><div style={{ fontSize: 62, lineHeight: 1, fontWeight: 800, color: AMA, marginTop: 4, whiteSpace: 'nowrap' }}>{tit}</div>
-      {li.map(([t1, a, b]) => { const q = tw(s, t1, t1 + 0.35, 0, 1, suave); return <div key={a} style={{ marginTop: 18, opacity: q, transform: `translateX(${(1 - q) * -20}px)`, borderLeft: '5px solid #5C75B8', paddingLeft: 14 }}><div style={{ fontSize: 38, fontWeight: 800, lineHeight: 1.02 }}>{a}</div><div style={{ fontSize: 29, fontWeight: 700, color: '#C9D2E6', lineHeight: 1.1 }}>{b}</div></div>; })}
-    </div>; };
-  return <>{C(136, T.unos, 'PARA UNOS', 'IMPUNIDAD', [[T.siete, '7 VOTOS DE JUNTS', 'Investidura, nov. 2023'], [T.acu + 0.3, 'EN EL ACUERDO', 'PSOE-Junts, 9 nov. 2023']])}
-    {C(552, T.otros, 'PARA OTROS', 'PASAR PÁGINA', [[T.cons, 'CONSTITUCIONAL', 'Avalada, salvo dos puntos'], [T.lux + 0.2, 'TRIBUNAL DE LA UE', '«No se opone», jul. 2026']])}</>;
+/** Protagonista: nace en su punto del mapa, crece hasta llenar la pantalla y vuelve a él. */
+type G = { a: number; b: number; p: XY; id: string; vb: [number, number]; w: number; top: number; ini?: number; corte?: boolean; dx?: number };
+const GRANDES: G[] = [
+  { a: -1, b: T.dosmil - 0.05, p: P.bcn, id: 'PERSONAJE_PUIGDEMONT_SALUDANDO_01', vb: [600, 800], w: 850, top: 350, corte: true },
+  { a: T.dosmil + 0.05, b: T.marcha - 0.1, p: P.bcn, id: 'INSTITUCION_PALAU_GENERALITAT_01', vb: [900, 900], w: 960, top: 270 },
+  { a: T.belgica - 0.2, b: T.ale - 0.35, p: P.bru, id: 'INSTITUCION_COMISION_BERLAYMONT_01', vb: [900, 900], w: 960, top: 270 },
+  { a: T.det1 - 0.1, b: T.eli - 0.25, p: P.sh, id: 'FIGURA_POLICIA_BUSTO_01', vb: [600, 800], w: 660, top: 480, corte: true },
+  { a: T.euro - 0.3, b: T.ita - 0.3, p: P.est, id: 'INSTITUCION_PARLAMENTO_EUROPEO_01', vb: [900, 900], w: 960, top: 290 },
+  { a: T.pisa + 0.05, b: T.ir, p: P.bcn, id: 'PERSONAJE_PUIGDEMONT_DISCURSO_ATRIL_01', vb: [600, 960], w: 740, top: 350, corte: true },
+  { a: T.cong - 0.45, b: T.nov - 0.2, p: P.mad, id: 'INSTITUCION_CONGRESO_DIPUTADOS_01', vb: [900, 900], w: 960, top: 270 },
+  { a: T.sup - 0.35, b: T.unos - 0.25, p: P.mad, id: 'INSTITUCION_TRIBUNAL_SUPREMO_01', vb: [900, 900], w: 960, top: 270 },
+  { a: T.san - 0.3, b: T.otros - 0.25, p: P.mad, id: 'PERSONAJE_SANCHEZ_HABLANDO_01', vb: [600, 800], w: 800, top: 330, corte: true },
+  { a: T.cons - 0.3, b: T.lux - 0.4, p: P.mad, id: 'INSTITUCION_TRIBUNAL_CONSTITUCIONAL_01', vb: [900, 900], w: 960, top: 270 },
+  { a: T.lux + 0.0, b: T.tu - 0.2, p: P.lux, id: 'INSTITUCION_TJUE_01', vb: [900, 900], w: 920, top: 345 },
+];
+const kG = (s: number, g: G) => Math.max(0, tw(s, g.a, g.a + 0.5, 0, 1, sale) * (1 - tw(s, g.b, g.b + 0.32)));
+const Grande: React.FC<{ s: number; f: number; g: G; X: (p: XY) => XY }> = ({ s, f, g, X }) => {
+  const k = kG(s, g); if (k <= 0.01) return null; const h = (g.w * g.vb[1]) / g.vb[0], alto = g.corte ? 1205 - g.top : h, o = X(g.p), cy = g.top + alto / 2, q = Math.min(1, k);
+  const m = g.corte ? 260 : 0; // margen para que ningún brazo se corte
+  const deriva = 1 + 0.018 * Math.max(0, s - g.a);
+  return <div style={{ position: 'absolute', left: 540 - g.w / 2 - m + (o[0] - 540) * (1 - q), top: g.top + (o[1] - cy) * (1 - q), width: g.w + 2 * m, height: alto, overflow: g.corte ? 'hidden' : 'visible', opacity: Math.min(1, k * 3), transform: `scale(${(0.05 + 0.95 * k) * deriva})`, transformOrigin: g.corte ? '50% 100%' : '50% 60%', filter: 'drop-shadow(0 26px 34px rgba(0,0,0,.55))', WebkitMaskImage: g.corte ? 'linear-gradient(#000 88%, transparent)' : undefined }}>
+    <svg viewBox={`0 0 ${g.vb[0]} ${g.vb[1]}`} width={g.w} height={h} style={{ display: 'block', overflow: 'visible', marginLeft: m }}><Activo id={g.id} f={Math.max(0, Math.round((s - g.a) * 30)) + 6} /></svg></div>;
 };
+const Objeto: React.FC<{ s: number; a: number; b: number; id: string; w: number; x: number; y: number; rot?: number; f?: number }> = ({ s, a, b, id, w, x, y, rot = 0, f = 60 }) => { const k = tw(s, a, a + 0.35, 0, 1, sale) * (1 - tw(s, b, b + 0.25)); return k <= 0.01 ? null : <svg viewBox="0 0 600 600" width={w} height={w} style={{ position: 'absolute', left: x - w / 2, top: y - w / 2, transform: `scale(${k}) rotate(${rot}deg)`, overflow: 'visible', filter: 'drop-shadow(0 16px 20px rgba(0,0,0,.5))' }}><Activo id={id} f={f} /></svg>; };
+/** Sello que golpea: rojo o verde. */
+const Sello: React.FC<{ s: number; a: number; b: number; t: string; c: string; y?: number; z?: number }> = ({ s, a, b, t, c, y = 1080, z = 92 }) => { const k = tw(s, a, a + 0.16, 0, 1, Easing.in(Easing.quad)), o = k * (1 - tw(s, b, b + 0.2)); return o <= 0 ? null : <div style={{ position: 'absolute', left: 0, right: 0, top: y - z * 0.7, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${1.7 - 0.7 * k}) rotate(-5deg)` }}><span style={{ fontFamily: COND, fontWeight: 800, fontSize: z, lineHeight: 1, letterSpacing: 2, color: BL, background: c, border: '7px solid #fff', padding: '8px 34px 14px', boxShadow: '0 16px 40px rgba(0,0,0,.5)', whiteSpace: 'nowrap' }}>{t}</span></div>; };
+const Acuerdo: React.FC<{ s: number }> = ({ s }) => { const k = tw(s, T.acu - 0.15, T.acu + 0.3, 0, 1, sale) * (1 - tw(s, T.otros - 0.3, T.otros)); return k <= 0 ? null : <div style={{ position: 'absolute', left: 270, top: 905, width: 540, height: 300, background: '#FBF8F0', transform: `scale(${k}) rotate(-2deg)`, boxShadow: '0 26px 60px rgba(0,0,0,.6)', padding: '24px 42px', boxSizing: 'border-box', color: '#1c1c1c', fontFamily: SERIF }}><div style={{ fontSize: 30, borderBottom: '3px solid #1c1c1c', paddingBottom: 10 }}>9 de noviembre de 2023</div><div style={{ fontSize: 66, lineHeight: 1.02, marginTop: 22 }}>Acuerdo PSOE&#8209;Junts</div><div style={{ fontSize: 48, marginTop: 20 }}><span style={{ background: AMA, padding: '2px 12px' }}>Ley de amnistía</span></div><div style={{ position: 'absolute', left: 42, bottom: 10, fontFamily: UI, fontSize: 19, color: '#857F70' }}>Recreación</div></div>; };
+/** Cabecera de cada parada: quién manda en ese momento. */
+const CAB: [number, number, string, string][] = [
+  [T.dosmil + 0.1, T.marcha, 'Generalitat', 'Artículo 155'], [T.belgica - 0.05, T.ale - 0.3, 'Bruselas', 'Sede de la Unión Europea'],
+  [T.ale + 0.1, T.eli - 0.25, 'Alemania', '25 de marzo de 2018'], [T.eli + 0.15, T.ita - 0.3, 'Parlamento Europeo', 'Elecciones de 2019'], [T.ita + 0.1, T.v24 - 0.25, 'Italia', '23 de septiembre de 2021'],
+  [T.pisa, T.ir - 0.05, 'Barcelona', '8 de agosto de 2024'], [T.cong - 0.3, T.amn - 0.3, 'Congreso', '177 votos a favor, 172 en contra'],
+  [T.sup - 0.2, T.unos - 0.3, 'Tribunal Supremo', '23 de noviembre de 2026'],
+  [T.unos - 0.05, T.san - 0.25, 'Impunidad', 'Lo que dicen unos'], [T.san - 0.15, T.otros - 0.25, 'Siete votos', 'Investidura de noviembre de 2023'],
+  [T.otros - 0.05, T.cons - 0.25, 'Pasar página', 'Lo que dicen otros'], [T.cons - 0.15, T.lux - 0.4, 'Constitucional', '26 de junio de 2025'], [T.lux - 0.05, T.tu - 0.3, 'Tribunal de Justicia UE', '16 de julio de 2026'],
+];
 
 const Ley: React.FC<{ s: number }> = ({ s }) => {
-  const k = tw(s, T.ley - 0.35, T.ley + 0.35), v = tw(s, T.nov - 0.35, T.nov + 0.45); if (k <= 0 || v >= 1) return null; const c = tw(s, T.amn + 0.15, T.amn + 0.75);
-  return <div style={{ position: 'absolute', left: 170, top: 318, width: 740, height: 800, background: '#FBF8F0', boxShadow: '0 30px 80px rgba(0,0,0,.6)', opacity: k * (1 - tw(s, T.nov + 0.2, T.nov + 0.45)), transform: `translate(${v * -10}px, ${(1 - k) * 60 + v * 120}px) scale(${(0.94 + 0.06 * k + 0.03 * tw(s, T.ley, T.nov)) * (1 - 0.86 * v)})`, padding: '52px 58px', boxSizing: 'border-box', color: '#1c1c1c' }}>
+  const k = tw(s, T.amn - 0.3, T.amn + 0.25), v = tw(s, T.nov - 0.35, T.nov + 0.45); if (k <= 0 || v >= 1) return null; const c = tw(s, T.amn + 0.3, T.amn + 0.8);
+  return <div style={{ position: 'absolute', left: 170, top: 318, width: 740, height: 800, background: '#FBF8F0', boxShadow: '0 30px 80px rgba(0,0,0,.6)', opacity: k * (1 - tw(s, T.nov + 0.2, T.nov + 0.45)), transform: `translate(${v * -10}px, ${(1 - k) * 160 + v * 120}px) scale(${(0.3 + 0.7 * k + 0.03 * tw(s, T.amn, T.nov)) * (1 - 0.86 * v)})`, padding: '52px 58px', boxSizing: 'border-box', color: '#1c1c1c' }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: SERIF, fontSize: 30, borderBottom: '3px solid #1c1c1c', paddingBottom: 14 }}><span>BOLETÍN OFICIAL DEL ESTADO</span><span>11 jun. 2024</span></div>
     <div style={{ fontFamily: SERIF, fontSize: 60, lineHeight: 1.12, marginTop: 36, position: 'relative' }}>Ley Orgánica 1/2024, de 10 de junio, <span style={{ position: 'relative', whiteSpace: 'nowrap' }}>de amnistía<svg viewBox="0 0 300 90" preserveAspectRatio="none" style={{ position: 'absolute', left: -18, top: -10, width: 'calc(100% + 36px)', height: 92, overflow: 'visible' }}><path d="M40 20 C120 -8 290 0 292 44 C292 88 60 96 14 62 C-14 36 60 4 180 8" fill="none" stroke={ROJO} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${c} 2`} /></svg></span> para la normalización institucional, política y social en Cataluña.</div>
     {[1, 0.94, 0.98, 0.9, 0.55].map((w, i) => <div key={i} style={{ height: 11, width: `${w * 100}%`, background: '#D9D3C4', marginTop: i ? 17 : 40 }} />)}
@@ -161,22 +192,27 @@ const Ventana: React.FC<{ s: number }> = ({ s }) => {
   </AbsoluteFill>;
 };
 
+const Marca: React.FC<{ s: number; ano: string; kA: number }> = ({ s, ano, kA }) => <>
+    <div style={{ position: 'absolute', right: 140, top: 236, borderLeft: `7px solid ${AMA}`, paddingLeft: 16, fontFamily: COND, fontWeight: 800, fontSize: 84, lineHeight: 0.86, color: BL, opacity: 1 - tw(s, T.tu - 0.3, T.tu), textShadow: '0 3px 14px rgba(0,0,0,.6)', overflow: 'hidden', height: 74 }}><div style={{ transform: `translateY(${(1 - kA) * 50}px)`, opacity: 0.25 + 0.75 * kA }}>{ano}</div></div>
+    <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, T.tu - 0.3, T.tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
+</>;
+
 export const Puigdemont: React.FC = () => {
   const f = useCurrentFrame(), s = f / FPS_P; const [cx, cy, z] = camara(s);
   const X = (p: XY): XY => [FX + (p[0] - cx) * z, FY + (p[1] - cy) * z];
-  const D: XY = [P.sh[0], P.sh[1] + 40], AL = P.alg;
-  const ESP = s < 1.3 ? tw(s, 0, 1.3, 0.13, 0.5, Easing.inOut(Easing.quad)) : tw(s, 1.3, 2.4, 0.5, 1), espOp = 1 - 0.55 * tw(s, T.belgica - 0.4, T.belgica + 0.4) + 0.55 * tw(s, T.v24, T.pisa);
+  const AL = P.alg;
+  const ESP = s < 1.3 ? tw(s, 0, 1.3, 0.13, 0.5, Easing.inOut(Easing.quad)) : tw(s, 1.3, 2.4, 0.5, 1), espOp = 1 - 0.6 * tw(s, T.belgica - 0.4, T.belgica + 0.2) + 0.6 * tw(s, T.v24, T.pisa);
   const ruta = (a: XY, b: XY, c: number): string => { const A = X(a), B = X(b), mx = (A[0] + B[0]) / 2 + (B[1] - A[1]) * c, my = (A[1] + B[1]) / 2 - (B[0] - A[0]) * c; return `M${A} Q${mx} ${my} ${B}`; };
   const R: [XY, XY, number, number, number, number][] = [
-    [P.bcn, P.bru, 0.14, T.dosmil + 1.7, T.belgica, T.v24 - 0.1], [P.bru, D, 0.16, T.ale - 0.35, T.ale + 0.6, T.v24 - 0.1], [P.bru, AL, -0.14, T.ita - 0.35, T.ita + 0.75, T.v24 - 0.1],
-    [P.bru, P.bcn, 0.14, T.v24 - 0.2, T.pisa, T.cambia], [P.bcn, P.bru, 0.14, T.ir, T.ir + 0.9, T.cambia],
+    [P.bcn, P.bru, 0.14, T.marcha, T.belgica - 0.1, T.v24 - 0.1], [P.bru, P.sh, 0.16, T.ale - 0.35, T.ale + 0.35, T.v24 - 0.1], [P.sh, P.est, 0.1, T.eli - 0.25, T.eli + 0.45, T.v24 - 0.1], [P.est, AL, -0.12, T.ita - 0.3, T.ita + 0.45, T.v24 - 0.1],
+    [P.bru, P.bcn, 0.14, T.v24 - 0.2, T.pisa, T.cambia - 0.1], [P.bcn, P.bru, 0.14, T.ir, T.ir + 0.8, T.cambia - 0.1], [P.mad, P.lux, -0.12, T.casi + 0.45, T.lux + 0.15, T.tu],
   ];
-  const ano = s < T.dosmil - 0.1 ? '2026' : s < T.ale - 0.1 ? '2017' : s < T.ita - 0.1 ? '2018' : s < T.v24 - 0.1 ? '2021' : s < T.nov - 0.1 ? '2024' : s < T.unos - 0.1 ? '2026' : s < T.otros - 0.1 ? '2023' : s < T.lux - 0.2 ? '2025' : '2026';
-  const cambio = [T.dosmil, T.ale, T.ita, T.v24, T.nov, T.unos, T.otros, T.lux - 0.1].map((t) => t - 0.1).filter((t) => t <= s).pop() ?? -1, kA = tw(s, cambio, cambio + 0.3, 0, 1, suave);
-  const oscuro = tw(s, T.ley - 0.4, T.ley + 0.2) * (1 - tw(s, T.nov - 0.2, T.nov + 0.5));
-  const pasos: [number, XY][] = [[T.dosmil + 1.7, P.bcn], [T.belgica, P.bru], [T.v24 - 0.2, P.bru], [T.pisa, P.bcn], [T.ir, P.bcn], [T.ir + 0.9, P.bru]];
-  const act = pasos.filter(([t]) => t <= s).length; const caraP: XY = act === 0 ? P.bcn : act >= pasos.length ? P.bru : act % 2 ? (() => { const [a, A] = pasos[act - 1], [b, B] = pasos[act], e = tw(s, a, b); return [A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e] as XY; })() : pasos[act - 1][1];
-  const caraOp = 1 - tw(s, T.ale - 0.5, T.ale - 0.15) + tw(s, T.v24 - 0.5, T.v24 - 0.2) - tw(s, T.cambia - 0.2, T.cambia + 0.2);
+  const ANOS: [number, string][] = [[-9, '2026'], [T.dosmil, '2017'], [T.ale, '2018'], [T.eli, '2019'], [T.ita, '2021'], [T.v24, '2024'], [T.nov, '2026'], [T.unos, '2023'], [T.otros, '2025'], [T.lux - 0.1, '2026']];
+  const aA = ANOS.filter(([q]) => q - 0.1 <= s).pop()!, ano = aA[1], kA = tw(s, aA[0] - 0.1, aA[0] + 0.2, 0, 1, suave);
+  const foco = Math.max(...GRANDES.map((g) => Math.min(1, kG(s, g))), tw(s, T.amn - 0.3, T.amn) * (1 - tw(s, T.nov - 0.2, T.nov + 0.3)));
+  const viaje: [number, number, XY, XY][] = [[T.marcha, T.belgica - 0.1, P.bcn, P.bru], [T.v24 - 0.2, T.pisa, P.bru, P.bcn], [T.ir, T.ir + 0.8, P.bcn, P.bru]];
+  const vj = viaje.find(([a, b]) => s >= a - 0.25 && s <= b + 0.55), caraP: XY = vj ? (() => { const e = tw(s, vj[0], vj[1]); return [vj[2][0] + (vj[3][0] - vj[2][0]) * e, vj[2][1] + (vj[3][1] - vj[2][1]) * e] as XY; })() : P.bcn;
+  const caraOp = vj ? tw(s, vj[0] - 0.15, vj[0] + 0.05) * (1 - tw(s, vj[1] + (vj[0] === T.ir ? 0.3 : 0), vj[1] + (vj[0] === T.ir ? 0.5 : 0.2))) : 0;
   return <AbsoluteFill style={{ background: '#CDBE9F', overflow: 'hidden' }}>
     <style>{[500, 700, 800].map((w) => `@font-face{font-family:Inter;font-weight:${w};src:url(${staticFile(`fuentes/inter-latin-${w}-normal.woff2`)})}`).join('') + [700, 800].map((w) => `@font-face{font-family:'Barlow Condensed';font-weight:${w};src:url(${staticFile(`fuentes/barlow-condensed-latin-${w}-normal.woff2`)})}`).join('') + `@font-face{font-family:'Instrument Serif';src:url(${staticFile('fuentes/instrument-serif-latin-400-normal.woff2')})}`}</style>
     {/* Mundo */}
@@ -184,10 +220,12 @@ export const Puigdemont: React.FC = () => {
       <Img src={staticFile('mapa/base.jpg')} style={{ position: 'absolute', width: MW, height: MH }} />
       <svg width={MW} height={MH} style={{ position: 'absolute' }}><path d={datos.bordes} fill="none" stroke="#D8CDB4" strokeOpacity={0.42} strokeWidth={1.8 / z} strokeLinejoin="round" /></svg>
       <Bandera id="ESP" de={P.bcn} k={ESP} op={espOp} z={z} />
-      <Bandera id="BEL" de={P.bru} k={tw(s, T.belgica - 0.35, T.belgica + 0.6)} op={1 - 0.45 * tw(s, T.ale, T.ale + 0.5) - 0.55 * tw(s, T.cambia - 0.3, T.cambia + 0.2)} z={z} />
-      <Bandera id="DEU" de={D} k={tw(s, T.ale - 0.1, T.ale + 1.1)} op={1 - 0.55 * tw(s, T.ita, T.ita + 0.5) - 0.45 * tw(s, T.v24, T.pisa)} z={z} />
-      <Bandera id="ITA" de={AL} k={tw(s, T.ita - 0.05, T.ita + 1.2)} op={1 - tw(s, T.v24, T.pisa)} z={z} />
-      <Bandera id="LUX" de={P.lux} k={tw(s, T.lux - 0.1, T.lux + 0.6)} z={z} />
+      <Bandera id="BEL" de={P.bru} k={tw(s, T.belgica - 0.5, T.belgica + 0.3)} op={1 - tw(s, T.eli, T.eli + 0.5)} z={z} />
+      <Bandera id="DEU" de={P.sh} k={tw(s, T.ale - 0.15, T.ale + 0.7)} op={1 - tw(s, T.eli, T.eli + 0.5)} z={z} />
+      <Bandera id="UE" de={P.est} k={tw(s, T.eli - 0.1, T.euro + 0.4)} op={1 - tw(s, T.ita, T.ita + 0.4)} z={z} />
+      <Bandera id="ITA" de={AL} k={tw(s, T.ita - 0.05, T.ita + 0.8)} op={1 - tw(s, T.v24, T.pisa)} z={z} />
+      <Bandera id="UE" de={P.lux} k={tw(s, T.lux - 0.1, T.choque + 0.6)} op={1 - tw(s, T.tu - 0.1, T.tu + 0.6)} z={z} />
+      <Bandera id="LUX" de={P.lux} k={tw(s, T.lux - 0.4, T.lux + 0.1)} z={z} />
     </div>
     {/* Velos: viñeta y banda de lectura */}
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 42%, transparent 55%, rgba(10,10,14,.5) 100%)' }} />
@@ -196,28 +234,32 @@ export const Puigdemont: React.FC = () => {
     <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
       <defs><filter id="desenf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" /></filter></defs>
       {R.map(([a, b, c, t0, t1, tf], i) => { const k = tw(s, t0, t1), o = 1 - tw(s, tf, tf + 0.35); if (k <= 0 || o <= 0) return null; const d = ruta(a, b, c); return <g key={i} opacity={o}><path d={d} fill="none" stroke="#000" strokeOpacity={0.35} strokeWidth={13} pathLength={1} strokeDasharray={`${k} 2`} /><path d={d} fill="none" stroke={AMA} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={`${k} 2`} /></g>; })}
-      <Ficha p={X(D)} tipo="DEU" k={tw(s, T.ale + 0.35, T.ale + 0.75, 0, 1, sale)} op={1 - tw(s, T.v24 - 0.3, T.v24)} rot="ALEMANIA · 25 MAR 2018" sub={s < T.libre1 - 0.05 ? 'DETENIDO' : 'LIBRE'} subC={s < T.libre1 - 0.05 ? ROJO : VERDE} f={f} />
-      <Ficha p={X(AL)} tipo="ITA" k={tw(s, T.ita + 0.45, T.ita + 0.85, 0, 1, sale)} op={1 - tw(s, T.v24 - 0.3, T.v24)} rot="CERDEÑA · 23 SEP 2021" sub={s < T.libre2 - 0.05 ? 'DETENIDO' : 'LIBRE'} subC={s < T.libre2 - 0.05 ? ROJO : VERDE} f={f} />
-      <Ficha p={X(caraP)} tipo="cara" r={104} k={1} op={Math.max(0, Math.min(1, caraOp))} rot={act < 1 ? 'CARLES PUIGDEMONT' : act < 2 ? undefined : act < 3 ? 'BÉLGICA · OCT 2017' : act === 4 ? 'BARCELONA · 8 AGO 2024' : undefined} f={f} />
-      <Ficha p={X(P.mad)} tipo="juez" r={84} k={tw(s, T.sup - 0.35, T.sup + 0.1, 0, 1, sale)} op={1 - tw(s, T.unos - 0.4, T.unos)} rot="TRIBUNAL SUPREMO · 23 NOV 2026" sub="CAUSA ARCHIVADA" subC={VERDE} f={f} />
-      <Ficha p={X([P.mad[0], P.mad[1] - 60])} tipo="ESP" r={56} k={tw(s, T.unos + 0.3, T.unos + 0.7, 0, 1, sale)} op={1 - tw(s, T.cons - 0.35, T.cons - 0.1)} f={f} />
-      <Ficha p={X([P.mad[0], P.mad[1] - 60])} tipo="juez" r={66} k={tw(s, T.cons - 0.2, T.cons + 0.15, 0, 1, sale)} op={1 - tw(s, T.cons + 1.1, T.cons + 1.5)} rot="CONSTITUCIONAL · 26 JUN 2025" f={f} />
-      {Array.from({ length: 7 }).map((_, i) => { const q = tw(s, T.siete + i * 0.07, T.siete + 0.35 + i * 0.07, 0, 1, sale), o = 1 - tw(s, T.otros - 0.3, T.otros); return q > 0 && o > 0 ? <g key={i} transform={`translate(${540 + (i - 3) * 78} 1040) scale(${q})`} opacity={o}><rect x={-30} y={-38} width={60} height={76} rx={5} fill="#FBF8F0" /><path d="M-14 0 L-3 12 L16 -12" fill="none" stroke={NAVY} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" /></g> : null; })}
-      <Ficha p={[X(P.lux)[0] - 345, X(P.lux)[1] - 110]} tipo="ue" r={74} k={tw(s, T.lux, T.lux + 0.45, 0, 1, sale)} op={1 - tw(s, T.tu - 0.3, T.tu)} rot="TJUE · 16 JUL 2026" f={f} />
+      {[P.bcn, P.bru, P.sh, P.est, AL, P.mad, P.lux].map((p, i) => { const q = X(p), on = [s < T.cambia, s > T.belgica - 0.3 && s < T.cambia, s > T.ale && s < T.v24, s > T.eli && s < T.v24, s > T.ita && s < T.v24, s > T.cambia && s < T.tu, s > T.lux - 0.3 && s < T.tu][i]; return on ? <g key={i} transform={`translate(${q[0]} ${q[1]})`}><circle r={16 + 22 * ((s * 1.1) % 1)} fill="none" stroke={AMA} strokeWidth={4} opacity={1 - ((s * 1.1) % 1)} /><circle r={11} fill={AMA} stroke={TINTA} strokeWidth={5} /></g> : null; })}
+      <Ficha p={X(caraP)} tipo="cara" r={92} k={1} op={caraOp} f={f} />
     </svg>
-    {/* Fecha fija */}
-    <div style={{ position: 'absolute', right: 140, top: 236, borderLeft: `7px solid ${AMA}`, paddingLeft: 16, fontFamily: COND, fontWeight: 800, fontSize: 84, lineHeight: 0.86, color: BL, opacity: 1 - tw(s, T.tu - 0.3, T.tu), textShadow: '0 3px 14px rgba(0,0,0,.6)', overflow: 'hidden', height: 74 }}><div style={{ transform: `translateY(${(1 - kA) * 50}px)`, opacity: 0.25 + 0.75 * kA }}>{ano}</div></div>
-    <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, T.tu - 0.3, T.tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
-    <Titular a="Se fue en 2017." b="Vuelve sin juicio." k={1 - tw(s, T.dosmil + 0.2, T.dosmil + 0.5)} />
-    <Titular a="Destituido" b="Artículo 155" k={tw(s, T.destituye - 0.1, T.destituye + 0.2, 0, 1, suave) * (1 - tw(s, T.marcha + 0.2, T.marcha + 0.5))} />
-    <Titular a="Unas horas" b="Y se vuelve a ir" y={372 + 230 * tw(s, T.ir - 0.1, T.ir + 0.9)} k={tw(s, T.horas, T.horas + 0.2, 0, 1, suave) * (1 - tw(s, T.cambia - 0.3, T.cambia))} />
-    <Titular a="Sin juicio" k={tw(s, T.sj, T.sj + 0.15, 0, 1, suave) * (1 - tw(s, T.unos - 0.35, T.unos - 0.1))} s={128} />
-    <AbsoluteFill style={{ background: `rgba(8,10,16,${0.45 * oscuro})` }} />
-    <Ley s={s} /><Posturas s={s} /><Ventana s={s} />
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 46% at 50% 44%, rgba(9,14,30,.36), rgba(9,14,30,.64))', opacity: foco }} />
+    <Marca s={s} ano={ano} kA={kA} />
+    {GRANDES.map((g) => <Grande key={g.id} s={s} f={f} g={g} X={X} />)}
+    <Titular a="Se fue en 2017." b="Vuelve sin juicio." k={1 - tw(s, T.dosmil - 0.1, T.dosmil + 0.1)} />
+    {CAB.map(([a, b, x, y]) => <Titular key={a} a={x} b={y} s={x.length > 15 ? 96 : 118} sb={52} k={tw(s, a, a + 0.25, 0, 1, suave) * (1 - tw(s, b, b + 0.2))} />)}
+    <Sello s={s} a={T.destituye} b={T.marcha - 0.15} t="DESTITUIDO" c={ROJO} />
+    <Objeto s={s} a={T.det1 + 0.15} b={T.libre1 - 0.05} id="OBJETO_ESPOSAS_01" w={620} x={540} y={1020} />
+    <Sello s={s} a={T.libre1} b={T.eli - 0.3} t="LIBRE" c={VERDE} />
+    <Sello s={s} a={T.euro + 0.1} b={T.ita - 0.35} t="EURODIPUTADO" c="#1C47B8" />
+    <Objeto s={s} a={T.det2 - 0.1} b={T.libre2 - 0.05} id="OBJETO_ESPOSAS_01" w={900} x={540} y={860} rot={-6} />
+    <Sello s={s} a={T.libre2} b={T.v24 - 0.3} t="LIBRE OTRA VEZ" c={VERDE} y={860} z={112} />
+    <Sello s={s} a={T.horas} b={T.ir - 0.1} t="UNAS HORAS" c={ROJO} />
+    <Objeto s={s} a={T.causa - 0.35} b={T.unos - 0.3} id="OBJETO_MAZO_JUDICIAL_01" w={330} x={835} y={655} />
+    <Sello s={s} a={T.sj} b={T.unos - 0.3} t="SIN JUICIO" c={ROJO} />
+    {Array.from({ length: 7 }).map((_, i) => { const q = tw(s, T.siete + i * 0.06, T.siete + 0.3 + i * 0.06, 0, 1, sale) * (1 - tw(s, T.acu - 0.15, T.acu + 0.1)); return q > 0 ? <div key={i} style={{ position: 'absolute', left: 540 + (i - 3) * 112 - 50, top: 1010 - Math.abs(i - 3) * -9, width: 100, height: 130, background: '#FBF8F0', borderRadius: 6, transform: `scale(${q}) rotate(${(i - 3) * 4}deg)`, boxShadow: '0 12px 26px rgba(0,0,0,.5)', textAlign: 'center', fontFamily: COND, fontWeight: 800, color: NAVY }}><div style={{ fontSize: 28, marginTop: 10 }}>JUNTS</div><div style={{ fontSize: 62, lineHeight: 1 }}>{i + 1}</div></div> : null; })}
+    <Acuerdo s={s} />
+    <Sello s={s} a={T.casi - 0.2} b={T.lux - 0.4} t="AVALADA CASI ENTERA" c="#1C47B8" z={78} />
+    <Sello s={s} a={T.choque} b={T.tu - 0.3} t="«NO SE OPONE»" c="#1C47B8" />
+    <Ley s={s} /><Ventana s={s} />
     {s < T.num + 0.1 || s < FIN + 0.2 ? <Subs s={s} /> : null}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, T.tu - 0.3, T.tu) }}>eldespachodeoverton.es · Recreación ilustrada</div>
     <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
-    {[T.dosmil + 1.7, T.ale - 0.4, T.ita - 0.4, T.v24 - 0.3, T.ir, T.cambia - 0.2, T.cons + 0.55].map((t) => <Sfx key={t} en={t} s="whoosh" v={0.32} />)}
-    {[T.belgica - 0.1, T.sup, T.lux].map((t) => <Sfx key={t} en={t} s="golpe" v={0.4} />)}{[T.libre1, T.libre2, T.sj, T.num].map((t) => <Sfx key={t} en={t} s="sello" v={0.45} />)}<Sfx en={T.ley - 0.2} s="papel" v={0.5} />
+    {VIAJES.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={0.3} />)}
+    {GRANDES.slice(1).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}{[T.destituye, T.libre1, T.euro + 0.1, T.libre2, T.horas, T.sj, T.casi - 0.2, T.choque].map((q) => <Sfx key={q} en={q} s="sello" v={0.42} />)}{[T.amn - 0.2, T.siete, T.acu].map((q) => <Sfx key={q} en={q} s="papel" v={0.45} />)}
   </AbsoluteFill>;
 };
