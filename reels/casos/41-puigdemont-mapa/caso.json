@@ -1,0 +1,121 @@
+{
+ "id": "41-puigdemont-mapa",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "mapa",
+ "gancho_pantalla": "Se fue en 2017. Vuelve sin juicio.",
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme, sobrio, documental, con ironía contenida.",
+  "frases": [
+   {
+    "t": "Puigdemont está muy… ‖{0.35} *de vuelta*.",
+    "tono": "ironia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "En dos mil diecisiete, el Estado lo destituye. Y él se marcha a *Bruselas*.",
+    "tono": "neutro",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Alemania lo detiene. Queda *libre*.",
+    "tono": "contundencia",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Lo eligen *eurodiputado*.",
+    "tono": "sorpresa",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Italia lo detiene. *Libre* otra vez.",
+    "tono": "incredulidad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "En dos mil veinticuatro pisa Barcelona… ‖{0.3} *unas horas*. Y se vuelve a ir.",
+    "tono": "sorpresa",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Lo que cambia todo es una ley del *Congreso*: la amnistía. En noviembre, el *Supremo* cierra su causa. *Sin juicio*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Para unos, es impunidad. Sánchez necesitaba los *siete votos* de Junts, y el acuerdo incluía la amnistía.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Para otros, es pasar página. El Constitucional la avaló casi entera, y *Luxemburgo* no ve choque con Europa.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones la amnistía? Del uno, *impensable*, al seis, *ley*.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "de vuelta",
+  "Bruselas",
+  "eurodiputado",
+  "libre",
+  "unas horas",
+  "Congreso",
+  "Supremo",
+  "Sin juicio",
+  "siete votos",
+  "Luxemburgo",
+  "impensable",
+  "número"
+ ],
+ "banda": {
+  "giro": "Lo que cambia",
+  "golpes": [
+   "unas horas",
+   "Sin juicio",
+   "siete votos"
+  ],
+  "bpm": 92,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": []
+}

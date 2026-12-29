@@ -1,0 +1,4 @@
+Duración: 35.5 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 116 · diferencias detectadas: 2
+  guion «eligen» → se oye «elige en»
+  guion «avaló casi entera,» → se oye «(nada)»
