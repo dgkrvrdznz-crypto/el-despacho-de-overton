@@ -2,35 +2,84 @@
 
 «Me encanta. A partir de ahora los Reels que tenga sentido poner un mapa deben ser así.»
 
-**Referencia:** `reel-puigdemont-mapa-v2.mp4` (project-files `videos/nueva-etapa/`), caso `casos/41-puigdemont-mapa`, código `src/muestra/Puigdemont.tsx`.
+**Referencia:** `reel-puigdemont-mapa-v2.mp4` (project-files `videos/nueva-etapa/`), datos en `src/mapa/casos/41-puigdemont-mapa.tsx`.
 
-**Cuándo:** la historia se mueve entre lugares o el lugar explica el caso (viajes, fronteras, varios países, un caso que pasa de un tribunal a otro). Si el mapa solo adornaría, se usa el formato de ESTILO.md. En estos Reels, MAPA.md manda sobre ESTILO.md en cámara, registros, subtítulos y cierre.
+**Cuándo:** la historia se mueve entre lugares o el lugar explica el caso (viajes, fronteras, varios países, un asunto que pasa de un tribunal a otro). Si el mapa solo adornaría, se usa el formato de ESTILO.md. En los Reels con mapa, este documento manda sobre ESTILO.md en cámara, registros, subtítulos y cierre.
 
 ## La regla de oro
 El mapa **guía**; lo importante **crece**. En cada parada la cámara viaja, la bandera se pinta y, desde ese punto, nace un protagonista de nuestra biblioteca (sede, personaje, objeto o documento) que llega a unos dos tercios de la pantalla. El mapa se oscurece detrás. Al irse, vuelve a su punto. Bitan pidió expresamente no dar demasiada importancia al mapa y no perder nuestros dibujos.
 
-## Piezas (en `Puigdemont.tsx`)
-| Pieza | Qué hace |
+## Archivos
+| Archivo | Qué es |
 |---|---|
-| `T` + `en('texto', n)` | segundo exacto en que se dice una frase; todo se ancla ahí |
-| `VIAJES` | cámara: `[sale, llega, x, y, zoom, bajada]`; se aleja a mitad de viaje. Sin cortes secos |
-| `Bandera` | se pinta sobre el país desde un punto |
-| `GRANDES` / `Grande` | protagonistas: `a`, `b` (entra, sale), `p` (punto), `id` de la biblioteca, `vb`, `w`, `top`; `corte: true` para personas |
-| `CAB` / `Titular` | nombre de la institución y fecha o dato debajo |
-| `Sello`, `Objeto`, `Ley`, `Acuerdo` | palabra que golpea, objeto, documento con círculo rojo |
-| `Subs` | frases enteras, lo que falta en gris, claves en amarillo |
-| `Ventana` | cierre: ventana de Overton, «Comenta tu número» y «Medio neutral» |
+| `src/mapa/ReelMapa.tsx` | motor común: cámara, banderas, rutas, protagonistas, rótulos, sellos, documento, subtítulos, cierre y sonidos. No se copia ni se toca por un vídeo |
+| `src/mapa/casos/<id>.tsx` | solo los datos de un vídeo (`export const caso: CasoMapa`). El tipo `CasoMapa` explica cada campo |
+| `src/mapa/casos/<id>.palabras.json` | tiempos de la voz de ese caso |
+| `src/mapa/mapa.json` | contornos de países y puntos con nombre |
+| `mapa.mjs` | prepara la carpeta pública, saca fotogramas y genera el vídeo final |
+| `src/mapa/mapa-fuente/pais.py` | añade banderas y puntos |
+
+`mapa.mjs` monta sola la carpeta pública en `/tmp/mapa-pub/<id>`:
+- `mapa/` (base y banderas) desde project-files `videos/nueva-etapa/fuente-mapa/`
+- `fuentes/` (Inter, Barlow Condensed, Instrument Serif) y `sonidos/` desde `videos/nueva-etapa/publico/`
+- `v/voz.wav` y `v/musica.wav` desde `public/<id>/`
+
+Las sedes, personajes y objetos no son archivos: son dibujos de `src/biblioteca`, que se piden por su `id`. Hace falta una rama que tenga la biblioteca.
 
 ## Cómo se hace uno nuevo
-1. Guion que **nombre** las instituciones, para que haya motivo para enseñarlas. Voz por el flujo normal.
-2. Copiar `src/muestra/Puigdemont.tsx` con otro nombre, apuntar `index.tsx` a él y cambiar `T`, `VIAJES`, `GRANDES`, `CAB` y las banderas. `palabras.json` es el del caso.
-3. Carpeta pública `/tmp/pub`: `mapa/` = project-files `videos/nueva-etapa/fuente-mapa/{base.jpg,*.webp}`; `fuentes/` y `sonidos/` = project-files `videos/nueva-etapa/publico/`; `v/voz.wav` y `v/musica.wav` = los del caso. Las rutas `/tmp/repo`, `/tmp/pub` y `/tmp/fl` están escritas en `muestra.mjs`.
-4. Fotogramas: `CHROME_PATH=/opt/pw-browsers/chromium node muestra.mjs 0.2,3,7`. Vídeo: `node muestra.mjs v` (unos 8 minutos, en segundo plano). Después, conversión habitual a yuv420p + faststart.
+1. Guion que **nombre** las instituciones y los lugares, para que haya motivo para enseñarlos. Voz por el flujo normal.
+2. Copiar la voz a `public/<id>/` y pasar `interpreta.py`, `banda.py` y `subtitulos.py`, como siempre. Copiar `public/<id>/palabras.json` a `src/mapa/casos/<id>.palabras.json`.
+3. Copiar `casos/41-puigdemont-mapa.tsx` a `casos/<id>.tsx` y cambiar los datos. No hay que registrarlo en ningún sitio.
+4. Fotogramas: `node mapa.mjs <id> 0.2,3,7.5` (salen en `/tmp/mapa-sal/<id>/`; doce tardan entre uno y dos minutos). Mirar al menos uno por parada y uno a mitad de cada viaje.
+5. Vídeo: `node mapa.mjs <id> v`, en segundo plano. **38 segundos de vídeo tardaron unos 9 minutos** con 4 procesadores, y luego un minuto de conversión. Sale ya en yuv420p, faststart y -15 LUFS.
 
-**Otros países u otras zonas:** el mapa base mide 6400x9728 px (Web Mercator, zoom 8) y cubre Europa occidental. Hay banderas de ESP, BEL, DEU, ITA, LUX y UE. Las demás se generan con `src/muestra/mapa-fuente/paises.py` y `ue.py`; otra zona exige repetir `tiles.py`, `relieve.py` y `sobrio.py` (datos: AWS Terrain Tiles y Natural Earth). Los puntos nuevos van en `mapa.json` > `pts`.
+## Sincronizar con la voz
+`en('frase')` busca la frase en `palabras.json` y da el segundo en que empieza; `en('frase', 1)` es la segunda vez que se dice. Si la frase no está, el programa falla con su nombre. Con eso se llena `T`, y todo lo demás son márgenes sobre `T`. Los que funcionan:
+| Qué | Cuándo |
+|---|---|
+| Cámara | sale 0,3 s antes de la frase y llega entre 0,5 y 0,8 s después (`bajada` 0,25 a 0,5 solo en viajes largos) |
+| Bandera | se pinta desde que la cámara llega, en unos 0,8 s |
+| Protagonista | entra 0,3 s antes de su nombre (tarda 0,5 s en crecer) y sale 0,3 s antes de la parada siguiente (tarda 0,32 s) |
+| Cabecera | entra con el protagonista y sale antes de que entre la siguiente |
+| Sello | justo en la palabra que golpea |
+
+Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como el TJUE). Personas de cuerpo o busto `vb [600,800]`, `w` 800 a 850, `top` 330 a 350, `corte: true`; en atril `vb [600,960]`, `w` 740. El protagonista termina en y=1205, donde empiezan los subtítulos.
+
+## Países y puntos
+Ya hechas: ESP, BEL, DEU, ITA, LUX, FRA, NLD, PRT, GBR, IRL, CHE, AUT, POL y UE (pinta los 27 a la vez, con las estrellas).
+```
+pip install numpy pillow scipy fiona shapely rasterio cairosvg
+cd src/mapa/mapa-fuente
+python3 pais.py DNK CZE                  # bandera nueva: código ISO de 3 letras, un segundo cada una
+python3 pais.py --punto haya 4.30 52.07  # punto nuevo: nombre, longitud, latitud
+```
+Las banderas quedan en project-files, para todos los hilos; los contornos y puntos quedan en `mapa.json`, que hay que subir a la rama.
+
+**Hasta dónde llega el mapa:** de 14° O a 21° E y de 28° N a 60° N (Lisboa, Londres, Berlín, Roma, Varsovia sí; Atenas, Kiev, Helsinki o Estados Unidos no). `pais.py` avisa si algo cae fuera.
+
+**Ampliar la zona** no está automatizado. Hay que rehacer la base en una carpeta nueva y cambiar a mano los límites en cada paso:
+1. `tiles.py`: baja las teselas de altura (`x0,x1` salen de la longitud; `y0,y1`, de la latitud). Necesita una carpeta `t/`.
+2. `relieve.py`: une las teselas y calcula las sombras. Necesita en `r1/` el mapa `NE1_HR_LC_SR_W_DR` de Natural Earth (324 MB).
+3. `sobrio.py`: pinta la base oscura y el mar. Necesita en `shp/` `ne_10m_admin_0_countries`.
+4. `paises.py` y `ue.py`: contornos, banderas y `mapa.json`.
+5. `MW` y `MH` en `ReelMapa.tsx` y `x0, y0, W, H` en `pais.py`.
+
+Los datos salen de `naturalearth.s3.amazonaws.com` y `s3.amazonaws.com/elevation-tiles-prod`, los dos permitidos (naciscdn.org no lo está). Para un caso mundial conviene más una base nueva a menor zoom que ampliar esta.
+
+## Errores corregidos entre la v1 y la v2
+| Fallo | Regla |
+|---|---|
+| En la v1 el mapa era el protagonista y las instituciones, fichas pequeñas | Una parada, un protagonista a dos tercios de pantalla |
+| Puigdemont cortado por la barbilla y el brazo cortado por el lateral | Ver cabeza y hombros enteros; el motor deja margen a los lados con `corte: true` |
+| El mazo tapaba la sede y no se veía sobre su color | Los objetos van en un hueco del mapa, no encima del edificio |
+| El papel del acuerdo tapaba la cara de Sánchez | Los papeles van por debajo de y=900 si hay una cara |
+| «Impunidad» y «Pasar página» seguían puestos sobre los tribunales | Al salir una institución, la cabecera dice su nombre y su fecha; la opinión se rotula solo en su frase |
+| Subtítulos con una palabra suelta («causa.») | El motor muestra frases enteras y parte las largas por el centro |
+| El detector de palabras no oyó «avaló casi entera» y se inventó sus tiempos | Leer `informe-voz.txt`: si dice «(nada)» o faltan palabras, transcribir ese tramo aparte y corregir los segundos a mano |
+| Un `git pull` hecho antes de que acabara la voz traía la voz vieja | Comprobar que el número de palabras del informe coincide con el guion |
+| Bandera de Luxemburgo tapada por la ficha | En países pequeños, encuadrar la bandera de la UE alrededor y no poner nada encima |
 
 ## Antes de entregar
-- Lo clave entre x=140 y x=940; ningún brazo ni sede cortados; subtítulo sin tapar.
-- Las dos posturas duran lo mismo y cada institución sale con su nombre y fecha.
-- Contar palabras de `palabras.json`: si `informe-voz.txt` dice «(nada)», los tiempos de ese tramo son inventados y hay que corregirlos con el audio.
+- Lo clave entre x=140 y x=940; nada cortado; subtítulo sin tapar.
+- Las dos posturas duran lo mismo (en el 41, 5,4 s cada una).
 - Siguen vigentes DIRECCION.md §8 (neutralidad), la nota mínima de 85 y «Recreación ilustrada».
