@@ -3,6 +3,7 @@ export type Preset = 'institutional_map' | 'postal_dossier' | 'geo_metrics';
 export type Fondo = 'navy' | 'carbon' | 'cream' | 'slate' | 'grid';
 export type TipoEscena = 'hook_map' | 'breakdown' | 'tactile' | 'comparison' | 'product_ui' | 'outro'
   | 'ref_mapa' | 'ref_ciudad' | 'ref_explosion' | 'ref_movil' | 'ref_mesa' | 'ref_filtros' | 'ref_enlace' | 'ref_cierre'
+  | 'ref_saladeespera' | 'ref_reypropone' | 'ref_trespuertas' | 'ref_pactofecha' | 'ref_nosabemos' | 'ref_maletabruselas' | 'ref_votosfijos' | 'ref_sillones' | 'ref_sinprisa' | 'ref_articulo99' | 'ref_salafinal'
   | 'ref_borde' | 'ref_avisolibro' | 'ref_escudoroto' | 'ref_pactotrump' | 'ref_plumas' | 'ref_escudoplan' | 'ref_estable' | 'ref_faro' | 'ref_bordefinal'
   | 'ref_finmapa' | 'ref_refugio' | 'ref_barrera' | 'ref_misilreloj' | 'ref_cazas' | 'ref_llamada' | 'ref_sucielo' | 'ref_articulo5' | 'ref_dosversiones37' | 'ref_fronteraue'
   | 'ref_cubamapa' | 'ref_puerto' | 'ref_versiones' | 'ref_sueldo' | 'ref_farmacia' | 'ref_culpas' | 'ref_partido' | 'ref_carta' | 'ref_derecho' | 'ref_cubafinal'

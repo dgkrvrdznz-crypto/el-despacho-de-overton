@@ -75,5 +75,22 @@
    "PORTAL_BUZONES",
    "CIELO_ATARDECER"
   ]
+ },
+ {
+  "caso": "39-politica-vox-espera",
+  "fondos": [
+   "SALA_ESPERA_TURNOS",
+   "TERCIOPELO_CONGRESO",
+   "PASILLO_PODER",
+   "CLARO_ARENA",
+   "NOCHE_GRANATE",
+   "MADRID_SKYLINE",
+   "HEMICICLO_DESENFOCADO",
+   "MONCLOA_JARDIN",
+   "RELOJES",
+   "CONGRESO_LEONES",
+   "NEUTRO_BLOQUES_MOSTAZA",
+   "LLUVIA_VOTOS"
+  ]
  }
 ]

@@ -158,8 +158,8 @@
    {
     "t": "Y la Constitución *no pone fecha*.",
     "tono": "gravedad",
-    "silencio": 0.35,
-    "pausa": 0.35,
+    "silencio": 0.7,
+    "pausa": 0.7,
     "vel": 1.12
    },
    {
@@ -540,7 +540,7 @@
     ],
     "fondo": "NEUTRO_BLOQUES_MOSTAZA"
    },
-   "tarde": -0.4
+   "tarde": 0
   },
   {
    "en": "Hacerse de",
