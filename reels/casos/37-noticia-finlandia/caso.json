@@ -1,0 +1,554 @@
+{
+ "id": "37-noticia-finlandia",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "explicador",
+ "gancho_pantalla": "Lo que está pasando en Finlandia y nadie te cuenta",
+ "ficha": {
+  "fuentes": [
+   "Presidencia de Finlandia, comunicado 28-12-2026",
+   "AFP, 28-12-2026",
+   "EFE (Swissinfo), 28-12-2026",
+   "Infobae, 29-12-2026",
+   "Helsinki Times, 25-12-2026",
+   "Euronews, 25-12-2026",
+   "Ministerio del Interior de Finlandia",
+   "Convenio de Chicago, art. 1",
+   "Tratado del Atlántico Norte, art. 5"
+  ],
+  "afirmaciones": [
+   [
+    "Lo que está pasando en Finlandia y nadie te cuenta",
+    "Modelo de gancho de Bitan (28-12)",
+    "fórmula",
+    "exagera: la prensa sí lo cuenta"
+   ],
+   [
+    "Refugio para casi nueve de cada diez",
+    "Min. Interior: 4,8 de 5,5 millones = 87 %",
+    "confirmada",
+    ""
+   ],
+   [
+    "Frontera cerrada desde 2023",
+    "Min. Interior: 15-12-2023; Verkkouutiset 11-11-2026: sigue cerrada",
+    "confirmada",
+    ""
+   ],
+   [
+    "Misil ruso con explosivos, 35 minutos, 23-12",
+    "Presidencia; Stubb; Guardia de Fronteras; Helsinki Times; EFE",
+    "confirmada",
+    "Putin lo admite"
+   ],
+   [
+    "Dos cazas, derribo en un bosque, cero heridos",
+    "Helsinki Times; Infobae",
+    "confirmada",
+    ""
+   ],
+   [
+    "Putin: fallo técnico, sin intención, hará todo para que no se repita",
+    "Presidencia de Finlandia; AFP; Infobae",
+    "atribuida",
+    ""
+   ],
+   [
+    "Finlandia no ve ataque deliberado y pide informe completo",
+    "Stubb (Times of Israel/AFP); comunicado",
+    "atribuida",
+    ""
+   ],
+   [
+    "Cada país manda en su cielo",
+    "Convenio de Chicago, art. 1",
+    "confirmada",
+    "salvo sobrevuelos autorizados"
+   ],
+   [
+    "El artículo 5 exige un ataque armado",
+    "Tratado del Atlántico Norte, art. 5",
+    "confirmada",
+    ""
+   ],
+   [
+    "Bruselas habló de provocación",
+    "Von der Leyen y Kallas, 25-12 (Euronews)",
+    "atribuida",
+    "antes de la llamada de Putin"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme y sobria, de informativo, sin ironía ni opinión, ritmo vivo.",
+  "frases": [
+   {
+    "t": "Lo que está pasando en Finlandia… ‖{0.3} y *nadie* te cuenta.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Allí hay refugio antiaéreo para casi *nueve de cada diez*.",
+    "tono": "sorpresa",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y la frontera con Rusia lleva cerrada desde *dos mil veintitrés*.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "El veintitrés de diciembre, un misil ruso con explosivos entró en su cielo… ‖ *treinta y cinco minutos*.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos cazas lo siguieron… ‖ y lo derribaron sobre un *bosque*. Cero heridos.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Putin lo ha admitido: fallo técnico, *sin intención*. Y promete hacer todo para que no se repita.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Finlandia tampoco ve un ataque deliberado… ‖ pero exige un *informe completo*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "El derecho: cada país manda en *su cielo*.",
+    "tono": "expectacion",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y el artículo cinco de la OTAN exige un *ataque armado*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Moscú dice que fue *sin querer*. ‖ Bruselas habló de *provocación*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien cree que esto queda *muy lejos*.",
+    "tono": "complicidad",
+    "silencio": 0.25,
+    "pausa": 0.25,
+    "vel": 1.12
+   },
+   {
+    "t": "Porque esa frontera… ‖{0.35} también es la de la *Unión Europea*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Lo que está pasando en Finlandia… y nadie te cuenta. Allí hay refugio antiaéreo para casi nueve de cada diez. Y la frontera con Rusia lleva cerrada desde dos mil veintitrés. El veintitrés de diciembre, un misil ruso con explosivos entró en su cielo… treinta y cinco minutos. Dos cazas lo siguieron… y lo derribaron sobre un bosque. Cero heridos. Putin lo ha admitido: fallo técnico, sin intención. Y promete hacer todo para que no se repita. Finlandia tampoco ve un ataque deliberado… pero exige un informe completo. El derecho: cada país manda en su cielo. Y el artículo cinco de la OTAN exige un ataque armado. Moscú dice que fue sin querer. Bruselas habló de provocación. Mándaselo a quien cree que esto queda muy lejos. Porque esa frontera… también es la de la Unión Europea."
+ },
+ "resaltar": [
+  "nadie",
+  "nueve de cada diez",
+  "treinta y cinco minutos",
+  "bosque",
+  "sin intención",
+  "informe completo",
+  "su cielo",
+  "ataque armado",
+  "sin querer",
+  "provocación",
+  "muy lejos",
+  "Unión Europea"
+ ],
+ "banda": {
+  "giro": "El derecho",
+  "golpes": [
+   "treinta y",
+   "informe completo",
+   "provocación"
+  ],
+  "bpm": 100,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.17,
+ "escenas": [
+  {
+   "en": "Lo que",
+   "tipo": "ref_finmapa",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "fin": "en Finlandia",
+    "nadie": "nadie"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "nadie",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NOCHE_VERDE"
+   }
+  },
+  {
+   "en": "Allí hay",
+   "tipo": "ref_refugio",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "ref": "refugio antiaéreo",
+    "nueve": "nueve de"
+   },
+   "sonidos": [
+    {
+     "en": "ref",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "nueve",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "NIEVE_CIUDAD"
+   }
+  },
+  {
+   "en": "Y la frontera",
+   "tipo": "ref_barrera",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "cerr": "cerrada desde"
+   },
+   "sonidos": [
+    {
+     "en": "cerr",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "VALLA_FRONTERA"
+   }
+  },
+  {
+   "en": "El",
+   "tipo": "ref_misilreloj",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "misil": "misil ruso",
+    "expl": "explosivos",
+    "cielo": "su cielo"
+   },
+   "sonidos": [
+    {
+     "en": "misil",
+     "s": "whoosh",
+     "v": 0.4
+    },
+    {
+     "en": "cielo",
+     "s": "maquina",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "ARTICO"
+   }
+  },
+  {
+   "en": "Dos cazas",
+   "tipo": "ref_cazas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "derr": "lo derribaron",
+    "bosque": "bosque",
+    "cero": "heridos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "derr",
+     "s": "golpe",
+     "v": 0.6
+    },
+    {
+     "en": "cero",
+     "s": "sello",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CLARO_CELESTE"
+   }
+  },
+  {
+   "en": "Putin lo",
+   "tipo": "ref_llamada",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "fallo": "fallo técnico",
+    "sin": "sin intención",
+    "fin": "Finlandia tampoco",
+    "informe": "informe completo"
+   },
+   "sonidos": [
+    {
+     "en": "fallo",
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "sin",
+     "s": "sello",
+     "v": 0.4
+    },
+    {
+     "en": "fin",
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "informe",
+     "s": "sello",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "CARBON_FOCO"
+   }
+  },
+  {
+   "en": "El derecho",
+   "tipo": "ref_sucielo",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "cielo": "su cielo"
+   },
+   "sonidos": [
+    {
+     "en": "cielo",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "ORBITA_TIERRA"
+   }
+  },
+  {
+   "en": "Y el artículo",
+   "tipo": "ref_articulo5",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "otan": "la OTAN",
+    "ataque": "ataque armado"
+   },
+   "sonidos": [
+    {
+     "en": "otan",
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "ataque",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "LLUVIA_CRISTAL"
+   }
+  },
+  {
+   "en": "Moscú dice",
+   "tipo": "ref_dospalabras",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "querer": "sin querer",
+    "bru": "Bruselas",
+    "prov": "provocación"
+   },
+   "sonidos": [
+    {
+     "en": "querer",
+     "s": "golpe",
+     "v": 0.45
+    },
+    {
+     "en": "prov",
+     "s": "golpe",
+     "v": 0.45
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "ESTUDIO_NEON"
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "perfil": "muy lejos"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "SALON_TELE"
+   }
+  },
+  {
+   "en": "Porque esa",
+   "tipo": "ref_fronteraue",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "tamb": "también es",
+    "ue": "Unión Europea"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "ue",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "ONDAS_MARINO"
+   }
+  },
+  {
+   "en": "Europea",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "Lo que está pasando en Finlandia y nadie te cuenta, solo con datos.\n\nCómo se vive allí:\n· 50.500 refugios antiaéreos para 4,8 millones de personas, en un país de 5,5 millones (Ministerio del Interior de Finlandia).\n· La frontera terrestre con Rusia, 1.340 km, está cerrada desde el 15-12-2023, hasta nuevo aviso.\n\nQué ha pasado:\n· 23-12-2026, 11:18: un misil de crucero ruso Kh-101, con explosivos según el presidente Stubb, entra en el espacio aéreo finlandés. Unos 35 minutos después, un caza F/A-18 lo derriba sobre un bosque de Pyhäjärvi. No hubo heridos.\n· 28-12: Putin llama a Stubb y admite que era ruso.\n\nQué dice cada parte:\n· Rusia: «un fallo técnico que desvió el misil de su trayectoria prevista», sin intención, y promete una investigación.\n· Finlandia: no ve razones para pensar en un acto deliberado, pero hace responsable a Rusia y pide un informe completo.\n· UE: antes de la llamada, Von der Leyen habló de «provocaciones» y Kallas, de provocaciones temerarias. Rutte (OTAN): «otro incidente peligroso».\n\nQué dice el derecho:\n· Cada Estado tiene soberanía «plena y exclusiva» sobre su espacio aéreo (Convenio de Chicago, art. 1).\n· La defensa colectiva de la OTAN parte de un «ataque armado» contra un aliado (art. 5).\n\nSaca tus conclusiones y cuéntamelo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Presidencia de Finlandia, AFP, EFE, Infobae, Helsinki Times y Euronews. Datos a 29-12-2026. Personas en ilustración. Más en eldespachodeoverton.es (enlace en el perfil).\n\n#Finlandia #Rusia #OTAN #UniónEuropea #DerechoInternacional"
+}
