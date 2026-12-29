@@ -53,6 +53,6 @@ for a3,(o,fr) in F.items():
     info[a3]=dict(x=bx0,y=by0,w=w,h=hh,d=path(g.simplify(.8)))
 P=lambda lo,la:[round(float(v),1) for v in f(lo,la)]
 pts=dict(bcn=P(2.17,41.39),bru=P(4.35,50.85),sh=P(9.4,54.45),alg=P(8.32,40.56),lux=P(6.13,49.61),mad=P(-3.7,40.42))
-json.dump(dict(bordes=B,paises=info,pts=pts),open('/tmp/repo/reels/src/muestra/mapa.json','w'))
+json.dump(dict(bordes=B,paises=info,pts=pts),open('/tmp/repo/reels/src/mapa/mapa.json','w'))
 print(len(B),pts,{k:(v['x'],v['y'],v['w'],v['h'],len(v['d'])) for k,v in info.items()})
 Image.open('mapa.jpg').save('/tmp/pub/mapa/base.jpg',quality=88)
