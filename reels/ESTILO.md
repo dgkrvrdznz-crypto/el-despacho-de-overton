@@ -20,7 +20,7 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 | Voz y música | Gemini concierge-4 «dinámica», interpretada por tonos (**DIRECCION.md**, se lee antes de cada guion), con Fenrir de reserva; música propia de `banda.py` que baja y sube con el tono |
 
 ## 1 bis. Reels con mapa (norma de Bitan, 29-12-2026)
-«Me encanta a partir de ahora los reels que tenga sentido poner un mapa deben ser así.» Referencia: `videos/nueva-etapa/reel-puigdemont-mapa-v2.mp4` (project-files); código en `src/muestra/Puigdemont.tsx` y `casos/41-puigdemont-mapa`.
+«Me encanta a partir de ahora los reels que tenga sentido poner un mapa deben ser así.» Referencia: `videos/nueva-etapa/reel-puigdemont-mapa-v2.mp4` (project-files); receta en **MAPA.md** (leerla antes); código en `src/muestra/Puigdemont.tsx` y `casos/41-puigdemont-mapa`.
 - **Cuándo:** si la historia pasa por varios lugares o países (viajes, conflictos, fronteras, la UE frente a un Estado). Si no hay lugares que recorrer, se sigue con el estilo de siempre: no se mete un mapa de adorno.
 - **El mapa guía, no protagoniza.** Un solo mapa realista y sobrio; la cámara viaja entre puntos sin cortes, y se aleja a mitad de camino.
 - **Lo importante crece desde su punto del mapa** hasta llenar la pantalla, con el mapa oscurecido detrás: personas, sedes (Generalitat, Congreso, Supremo, Bruselas, Parlamento Europeo, TJUE), la ley con el círculo rojo. Con los dibujos de nuestra biblioteca, sin perder los elementos gráficos.
