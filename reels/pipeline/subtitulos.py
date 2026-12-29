@@ -56,7 +56,8 @@ def main(cid):
         if md: x['w'] = f'{md.group(1)} millones{md.group(2)}'
         m = re.fullmatch(r'(\d{7,})([.,:;]?)', x['w'])
         if m and int(m.group(1)) % 1_000_000 == 0:
-            x['w'] = f"{int(m.group(1)) // 1_000_000} millones{m.group(2)}"
+            n = int(m.group(1)) // 1_000_000
+            x['w'] = (f'{n:,}'.replace(',', '.') if n >= 10_000 else str(n)) + f' millones{m.group(2)}'  # «800.000 millones»
         m = re.fullmatch(r'(\d{5,6})([.,:;]?)', x['w'])  # 160000 → «160.000» (con cuatro cifras, sin punto)
         if m: x['w'] = f"{int(m.group(1)):,}".replace(',', '.') + m.group(2)
     d['subs'] = subs

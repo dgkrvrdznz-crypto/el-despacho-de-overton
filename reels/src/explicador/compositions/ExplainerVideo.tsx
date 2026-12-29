@@ -30,6 +30,7 @@ import { RefTaximetro, RefCunado, RefLucecita, RefGrabadas, RefAlegato, RefPlano
 import { RefRuleta, RefGol, RefEstanteria, RefEnsayo, RefNormas, RefMatraz, RefBloqueadas, RefLicencia, RefPregunta } from '../scenes/RefApuestas';
 import { RefContador, RefTele, RefMultitud, RefDosPalabras, RefVallaPub, RefListaVox, RefArticulo57, RefPortal, RefUrnasVox, RefBarra } from '../scenes/RefRemigracion';
 import { RefDetector, RefCartela, RefTranvia, RefProbeta, RefCajas, RefEmpleos, RefSalto, RefVitrina } from '../scenes/RefLisboa';
+import { RefBorde, RefAvisoLibro, RefEscudoRoto, RefPactoTrump, RefPlumas, RefEscudoPlan, RefEstable, RefFaro, RefBordeFinal } from '../scenes/RefMangas';
 import { RefFinMapa, RefRefugio, RefBarrera, RefMisilReloj, RefCazas, RefLlamada, RefSuCielo, RefArticulo5, RefDosVersiones37, RefFronteraUE } from '../scenes/RefFinlandia';
 import { RefCubaMapa, RefPuerto, RefVersiones, RefSueldo, RefFarmacia, RefCulpas, RefPartido, RefCarta, RefDerecho, RefCubaFinal } from '../scenes/RefCuba';
 import { RefEstante, RefBanquillo, RefBorra544, RefVotos184, RefVuelta, RefCaja557, RefLegajo, RefPolitica, RefCarteles, RefCena } from '../scenes/RefSedicion';
@@ -61,6 +62,7 @@ const ESCENAS: Record<EscenaSpec['tipo'], React.FC<EscenaProps>> = {
   ref_detector: RefDetector, ref_cartela: RefCartela, ref_tranvia: RefTranvia, ref_probeta: RefProbeta, ref_cajas: RefCajas, ref_empleos: RefEmpleos, ref_salto: RefSalto, ref_vitrina: RefVitrina,
   ref_gigante: RefGigante, ref_extincion: RefExtincion, ref_copias: RefCopias, ref_prohibido: RefProhibido, ref_aviso: RefAviso, ref_modelos: RefModelos, ref_aplazada: RefAplazada, ref_nevera: RefNevera, ref_ventanilla: RefVentanilla,
   ref_estante: RefEstante, ref_banquillo: RefBanquillo, ref_borra544: RefBorra544, ref_votos184: RefVotos184, ref_vuelta: RefVuelta, ref_caja557: RefCaja557, ref_legajo: RefLegajo, ref_politica: RefPolitica, ref_carteles: RefCarteles, ref_cena: RefCena,
+  ref_borde: RefBorde, ref_avisolibro: RefAvisoLibro, ref_escudoroto: RefEscudoRoto, ref_pactotrump: RefPactoTrump, ref_plumas: RefPlumas, ref_escudoplan: RefEscudoPlan, ref_estable: RefEstable, ref_faro: RefFaro, ref_bordefinal: RefBordeFinal,
   ref_finmapa: RefFinMapa, ref_refugio: RefRefugio, ref_barrera: RefBarrera, ref_misilreloj: RefMisilReloj, ref_cazas: RefCazas, ref_llamada: RefLlamada, ref_sucielo: RefSuCielo, ref_articulo5: RefArticulo5, ref_dosversiones37: RefDosVersiones37, ref_fronteraue: RefFronteraUE,
   ref_cubamapa: RefCubaMapa, ref_puerto: RefPuerto, ref_versiones: RefVersiones, ref_sueldo: RefSueldo, ref_farmacia: RefFarmacia, ref_culpas: RefCulpas, ref_partido: RefPartido, ref_carta: RefCarta, ref_derecho: RefDerecho, ref_cubafinal: RefCubaFinal,
   ref_cajero: RefCajero, ref_cola: RefCola, ref_limbo: RefLimbo, ref_dentro: RefDentro, ref_rescates: RefRescates, ref_paro: RefParo, ref_urnagriega: RefUrnaGriega, ref_ochodias: RefOchoDias, ref_sesentaanos: RefSesentaAnos,

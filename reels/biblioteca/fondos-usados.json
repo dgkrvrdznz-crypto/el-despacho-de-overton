@@ -60,5 +60,20 @@
    "SALON_TELE",
    "ONDAS_MARINO"
   ]
+ },
+ {
+  "caso": "38-ensayo-mangas",
+  "fondos": [
+   "MAR_ABIERTO",
+   "BIBLIOTECA_JURIDICA",
+   "NOCHE_PETROLEO",
+   "CLARO_MENTA",
+   "CLARO_LAVANDA",
+   "BRUSELAS_ATOMIUM",
+   "TELA_EUROPEA",
+   "MEDITERRANEO",
+   "PORTAL_BUZONES",
+   "CIELO_ATARDECER"
+  ]
  }
 ]
