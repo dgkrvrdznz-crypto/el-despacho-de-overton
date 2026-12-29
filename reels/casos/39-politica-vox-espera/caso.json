@@ -1,0 +1,593 @@
+{
+ "id": "39-politica-vox-espera",
+ "formato": "explicador",
+ "tipo": "politica",
+ "estetica": "explicador",
+ "gancho_pantalla": "Vox tiene a España esperando",
+ "ficha": {
+  "fuentes": [
+   "Constitución Española, art. 99",
+   "EFE, 29-12-2026 (vía Infobae)",
+   "Europa Press, 26 y 29-12-2026 (vía Infobae)",
+   "El Diario de Madrid, 27-12-2026",
+   "Infobae, 29-12-2026"
+  ],
+  "afirmaciones": [
+   [
+    "Vox tiene a España esperando",
+    "gancho_claude del gestor",
+    "exageración",
+    "la defensa de Vox la matiza"
+   ],
+   [
+    "El Rey ya ha propuesto a Feijóo",
+    "EFE 29-12: Álvarez de Toledo citada a las 13:00",
+    "PENDIENTE",
+    "confirmar antes de publicar"
+   ],
+   [
+    "186 votos",
+    "La Voz del Sur; El Constitucional: PP, Vox y UPN",
+    "confirmada",
+    "mayoría absoluta 176"
+   ],
+   [
+    "33 por ciento",
+    "Abascal, 29-12, EFE",
+    "literal",
+    "un tercio para cada opción: entrar, apoyo ley a ley o apoyo a presupuestos"
+   ],
+   [
+    "El PP empieza a incomodarse",
+    "Infobae, 29-12",
+    "atribuida",
+    ""
+   ],
+   [
+    "Esperaba el pacto el día 23",
+    "Europa Press, 26-12: plazo fijado por Feijóo, no cumplido",
+    "confirmada",
+    ""
+   ],
+   [
+    "No sabemos qué van a hacer",
+    "fuentes del PP, El Diario de Madrid, 27-12",
+    "literal",
+    "anónima, dicho así"
+   ],
+   [
+    "Bruselas el 21 como presidente",
+    "El Diario de Madrid 27-12; Telecinco 23-12",
+    "confirmada",
+    "Consejo Europeo 21-22 enero"
+   ],
+   [
+    "52 votos garantizados pase lo que pase",
+    "Abascal 29-12: «en cualquier circunstancia»",
+    "confirmada",
+    ""
+   ],
+   [
+    "No por sillones, por un cambio profundo",
+    "Abascal 29-12",
+    "literal",
+    ""
+   ],
+   [
+    "Mejor hacer las cosas bien que a toda prisa",
+    "Abascal 29-12",
+    "literal",
+    ""
+   ],
+   [
+    "La Constitución no pone fecha para el debate",
+    "art. 99 CE",
+    "confirmada",
+    "dos meses desde la primera votación"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Rotunda y cercana, con intriga al principio; misma energía para las dos partes.",
+  "frases": [
+   {
+    "t": "Vox tiene a España *esperando*.",
+    "tono": "contundencia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "El Rey ya propone a Feijóo. ‖ Y tiene los votos: *ciento ochenta y seis*.",
+    "tono": "sorpresa",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero nadie sabe si Vox entrará al Gobierno. Abascal lo deja… ‖ en un *treinta y tres por ciento*.",
+    "tono": "ironia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "El PP se *incomoda*. Uno: esperaba el pacto el veintitrés. Y *no llegó*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos, sus fuentes: ‖ *no sabemos* qué van a hacer.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres: Feijóo quiere ir a Bruselas el veintiuno… ya *presidente*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Vox *responde*. Uno: sus cincuenta y dos votos están garantizados, *pase lo que pase*.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Dos: no entra por *sillones*, sino por un cambio profundo.",
+    "tono": "contundencia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Tres: mejor hacerlo bien… ‖ que a *toda prisa*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Y la Constitución *no pone fecha*.",
+    "tono": "gravedad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Mándaselo a quien siga *esperando*.",
+    "tono": "complicidad",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Hacerse de rogar… ‖{0.35} o hacerlo bien. *Decides tú*.",
+    "tono": "expectacion",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "texto": "Vox tiene a España esperando. El Rey ya propone a Feijóo. Y tiene los votos: ciento ochenta y seis. Pero nadie sabe si Vox entrará al Gobierno. Abascal lo deja… en un treinta y tres por ciento. El PP se incomoda. Uno: esperaba el pacto el veintitrés. Y no llegó. Dos, sus fuentes: no sabemos qué van a hacer. Tres: Feijóo quiere ir a Bruselas el veintiuno… ya presidente. Vox responde. Uno: sus cincuenta y dos votos están garantizados, pase lo que pase. Dos: no entra por sillones, sino por un cambio profundo. Tres: mejor hacerlo bien… que a toda prisa. Y la Constitución no pone fecha. Mándaselo a quien siga esperando. Hacerse de rogar… o hacerlo bien. Decides tú."
+ },
+ "resaltar": [
+  "esperando",
+  "ciento ochenta y seis",
+  "treinta y tres por ciento",
+  "incomoda",
+  "no llegó",
+  "no sabemos",
+  "presidente",
+  "responde",
+  "pase lo que pase",
+  "sillones",
+  "toda prisa",
+  "no pone fecha",
+  "Decides tú"
+ ],
+ "banda": {
+  "giro": "Vox responde",
+  "golpes": [
+   "ciento ochenta",
+   "sillones",
+   "Decides"
+  ],
+  "bpm": 106,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.17,
+ "escenas": [
+  {
+   "en": "Vox tiene",
+   "tipo": "ref_saladeespera",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "esp": "esperando"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.35
+    },
+    {
+     "en": "esp",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "SALA_ESPERA_TURNOS"
+   }
+  },
+  {
+   "en": "El Rey",
+   "tipo": "ref_reypropone",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "votos": "los votos",
+    "n": "ciento ochenta"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "votos",
+     "s": "piezas",
+     "v": 0.35
+    },
+    {
+     "en": "n",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "TERCIOPELO_CONGRESO"
+   }
+  },
+  {
+   "en": "Pero nadie",
+   "tipo": "ref_trespuertas",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "abascal": "Abascal",
+    "n": "treinta y tres"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "n",
+     "s": "golpe",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "PASILLO_PODER"
+   }
+  },
+  {
+   "en": "El PP",
+   "tipo": "ref_pactofecha",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "dia": "veintitrés",
+    "no": "no llegó"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "sello",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CLARO_ARENA"
+   }
+  },
+  {
+   "en": "Dos sus",
+   "tipo": "ref_nosabemos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "no": "no sabemos"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "no",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "NOCHE_GRANATE"
+   }
+  },
+  {
+   "en": "Tres Feijóo",
+   "tipo": "ref_maletabruselas",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "dia": "veintiuno",
+    "pres": "presidente"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "pres",
+     "s": "sello",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "MADRID_SKYLINE"
+   }
+  },
+  {
+   "en": "Vox responde",
+   "tipo": "ref_votosfijos",
+   "preset": "institutional_map",
+   "fondo": "navy",
+   "trans": "corte",
+   "beats": {
+    "n": "cincuenta y",
+    "pase": "pase lo"
+   },
+   "sonidos": [
+    {
+     "en": "n",
+     "s": "piezas",
+     "v": 0.4
+    },
+    {
+     "en": "pase",
+     "s": "sello",
+     "v": 0.55
+    }
+   ],
+   "ambiente": {
+    "tipo": "marino",
+    "notas": [
+     ""
+    ],
+    "fondo": "HEMICICLO_DESENFOCADO"
+   }
+  },
+  {
+   "en": "Dos no",
+   "tipo": "ref_sillones",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "sill": "sillones",
+    "cambio": "cambio profundo"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.35
+    },
+    {
+     "en": "sill",
+     "s": "golpe",
+     "v": 0.5
+    },
+    {
+     "en": "cambio",
+     "s": "sello",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "MONCLOA_JARDIN"
+   }
+  },
+  {
+   "en": "Tres mejor",
+   "tipo": "ref_sinprisa",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "bien": "hacerlo bien",
+    "prisa": "toda prisa"
+   },
+   "sonidos": [
+    {
+     "en": "bien",
+     "s": "maquina",
+     "v": 0.35
+    },
+    {
+     "en": "prisa",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "RELOJES"
+   }
+  },
+  {
+   "en": "Y la",
+   "tipo": "ref_articulo99",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "no": "no pone"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "papel",
+     "v": 0.4
+    },
+    {
+     "en": "no",
+     "s": "golpe",
+     "v": 0.6
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "CONGRESO_LEONES"
+   }
+  },
+  {
+   "en": "Mándaselo a",
+   "tipo": "ref_enlace",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "perfil": "siga"
+   },
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "papel",
+     "v": 0.4
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "NEUTRO_BLOQUES_MOSTAZA"
+   },
+   "tarde": -0.4
+  },
+  {
+   "en": "Hacerse de",
+   "tipo": "ref_salafinal",
+   "preset": "geo_metrics",
+   "fondo": "slate",
+   "trans": "corte",
+   "beats": {
+    "bien": "hacerlo bien",
+    "tu": "Decides tú"
+   },
+   "sonidos": [
+    {
+     "en": 0,
+     "s": "whoosh",
+     "v": 0.3
+    },
+    {
+     "en": "tu",
+     "s": "golpe",
+     "v": 0.5
+    }
+   ],
+   "ambiente": {
+    "tipo": "gris",
+    "notas": [
+     ""
+    ],
+    "fondo": "LLUVIA_VOTOS"
+   }
+  },
+  {
+   "en": "tú",
+   "tipo": "ref_cierre",
+   "preset": "postal_dossier",
+   "fondo": "cream",
+   "trans": "corte",
+   "beats": {},
+   "sonidos": [
+    {
+     "en": 0.1,
+     "s": "acorde",
+     "v": 0.35
+    }
+   ],
+   "tarde": 1.2
+  }
+ ],
+ "pie": "Vox tiene a España esperando. O está haciendo las cosas despacio y bien, según a quién escuches.\n\nEl Rey ha propuesto a Alberto Núñez Feijóo como candidato a la Presidencia. Con PP, UPN y Vox suma 186 votos, diez más de la mayoría absoluta. Lo que no se sabe es si Vox entrará en el Gobierno.\n\nLo que incomoda en el PP:\n· Esperaba tener el pacto el 23 de diciembre y no llegó.\n· «No sabemos qué van a hacer», admiten fuentes del partido.\n· Feijóo quiere ir al Consejo Europeo del 21 y 22 de enero ya como presidente.\n\nLo que responde Vox:\n· Sus 52 diputados votarán a favor «en cualquier circunstancia».\n· No entrará por «tres, cinco o diez sillones ministeriales», sino por «un cambio profundo y tranquilo».\n· «Es mejor hacer las cosas bien que hacerlas a toda prisa» (Abascal).\n\nLo que dice la ley: el artículo 99 de la Constitución no fija plazo entre la propuesta del Rey y el debate. Sí hay un reloj, y empieza con la primera votación: si en dos meses nadie sale elegido, hay elecciones.\n\n¿Hacerse de rogar o hacerlo bien? Te leo en los comentarios.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Constitución, art. 99; EFE y Europa Press, 26 y 29-12-2026; El Diario de Madrid, 27-12-2026; Infobae, 29-12-2026. Personas en ilustración.\n\n#España #Investidura #Vox #PP #Feijóo"
+}
