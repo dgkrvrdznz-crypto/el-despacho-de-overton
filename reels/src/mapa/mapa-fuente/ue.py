@@ -16,5 +16,5 @@ for i in range(12):
     d.polygon([(x+(120*e if k%2==0 else 46*e)*math.sin(k*math.pi/5),y-(120*e if k%2==0 else 46*e)*math.cos(k*math.pi/5)) for k in range(10)],fill=(255,204,0))
 c=np.asarray(im).astype(np.float32)*np.clip(1.08+(S-1)*.95,.5,1.4)[...,None]
 Image.fromarray(np.dstack([np.clip(c,0,255),ms*255]).astype(np.uint8)).save('/tmp/pub/mapa/UE.webp',quality=86)
-p='/tmp/repo/reels/src/muestra/mapa.json';J=json.load(open(p));J['paises']['UE']=dict(x=0,y=0,w=W,h=6800,d='')
+p='/tmp/repo/reels/src/mapa/mapa.json';J=json.load(open(p));J['paises']['UE']=dict(x=0,y=0,w=W,h=6800,d='')
 f2=f(7.75,48.58);J['pts']['est']=[float(f2[0]),float(f2[1])];json.dump(J,open(p,'w'));print(f2)

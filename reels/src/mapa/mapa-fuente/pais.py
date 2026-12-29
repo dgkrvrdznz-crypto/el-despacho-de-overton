@@ -9,7 +9,7 @@ warnings.filterwarnings('ignore')
 AQUI = os.path.dirname(os.path.abspath(__file__)); J = AQUI + '/../mapa.json'
 PF = os.environ.get('MAPA_FUENTE', '/mnt/project-files/videos/nueva-etapa') + '/fuente-mapa/'
 import numpy as np
-x0, y0, n, H, W = 118, 75, 65536, 9728, 6400   # Web Mercator z8: de 14° O a 21° E y de 28° a 60° N
+x0, y0, n, H, W = 118, 75, 65536, 9728, 6400   # Web Mercator z8: de 14° O a 21° E y de 20° a 59° N
 f = lambda X, Y, z=None: ((np.asarray(X) + 180) / 360 * n - x0 * 256, (1 - np.arcsinh(np.tan(np.radians(np.clip(Y, -85, 85)))) / math.pi) / 2 * n - y0 * 256)
 d = json.load(open(J)); a = sys.argv[1:]
 if not a: sys.exit(__doc__)

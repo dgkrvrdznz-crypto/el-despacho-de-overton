@@ -55,13 +55,13 @@ python3 pais.py --punto haya 4.30 52.07  # punto nuevo: nombre, longitud, latitu
 ```
 Las banderas quedan en project-files, para todos los hilos; los contornos y puntos quedan en `mapa.json`, que hay que subir a la rama.
 
-**Hasta dónde llega el mapa:** de 14° O a 21° E y de 28° N a 60° N (Lisboa, Londres, Berlín, Roma, Varsovia sí; Atenas, Kiev, Helsinki o Estados Unidos no). `pais.py` avisa si algo cae fuera.
+**Hasta dónde llega el mapa:** de 14° O a 21° E y de 20° N a 59° N (Lisboa, Londres, Berlín, Roma, Varsovia sí; Atenas, Kiev, Helsinki o Estados Unidos no). `pais.py` avisa si algo cae fuera.
 
 **Ampliar la zona** no está automatizado. Hay que rehacer la base en una carpeta nueva y cambiar a mano los límites en cada paso:
 1. `tiles.py`: baja las teselas de altura (`x0,x1` salen de la longitud; `y0,y1`, de la latitud). Necesita una carpeta `t/`.
 2. `relieve.py`: une las teselas y calcula las sombras. Necesita en `r1/` el mapa `NE1_HR_LC_SR_W_DR` de Natural Earth (324 MB).
 3. `sobrio.py`: pinta la base oscura y el mar. Necesita en `shp/` `ne_10m_admin_0_countries`.
-4. `paises.py` y `ue.py`: contornos, banderas y `mapa.json`.
+4. `paises.py` y `ue.py`: contornos, banderas y `mapa.json` (`paises.py` lo escribe de cero con seis países: después hay que repetir `pais.py` con los demás y sus puntos; la ruta del repositorio está escrita en los dos).
 5. `MW` y `MH` en `ReelMapa.tsx` y `x0, y0, W, H` en `pais.py`.
 
 Los datos salen de `naturalearth.s3.amazonaws.com` y `s3.amazonaws.com/elevation-tiles-prod`, los dos permitidos (naciscdn.org no lo está). Para un caso mundial conviene más una base nueva a menor zoom que ampliar esta.
