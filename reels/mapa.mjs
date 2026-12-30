@@ -7,6 +7,8 @@ if (!id || !que) { console.error('Uso: node mapa.mjs <id> <segundos separados po
 fs.mkdirSync(`${pub}/v`, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
 // carpeta pública: mapa y banderas, letras y sonidos de project-files; voz y música del caso
 for (const [de, a] of [['fuente-mapa', 'mapa'], ['publico/fuentes', 'fuentes'], ['publico/sonidos', 'sonidos']]) { const d = `${PF}/${de}/`, h = `${pub}/${a}`; fs.mkdirSync(h, { recursive: true }); for (const x of fs.readdirSync(d)) if (/\.(webp|jpg|woff2|wav)$/.test(x)) { const o = d + x, y = `${h}/${x}`, q = fs.statSync(o); if (!fs.existsSync(y) || fs.statSync(y).size !== q.size || fs.statSync(y).mtimeMs < q.mtimeMs) fs.copyFileSync(o, y); } }
+// fotos reales del caso (siempre con licencia comprobada): project-files videos/nueva-etapa/fotos/<id>/
+if (fs.existsSync(`${PF}/fotos/${id}/`)) { fs.mkdirSync(`${pub}/fotos`, { recursive: true }); for (const x of fs.readdirSync(`${PF}/fotos/${id}/`)) if (/\.(jpe?g|png|webp)$/.test(x)) fs.copyFileSync(`${PF}/fotos/${id}/${x}`, `${pub}/fotos/${x}`); }
 for (const x of ['voz.wav', 'musica.wav']) { const o = `${R}/public/${id}/${x}`; if (!fs.existsSync(o)) { console.error(`Falta public/${id}/${x}: copia la voz del caso y pasa interpreta.py y banda.py`); process.exit(1); } fs.copyFileSync(o, `${pub}/v/${x}`); }
 const nav = { browserExecutable: process.env.CHROME_PATH || '/opt/pw-browsers/chromium', chromeMode: 'chrome-for-testing' };
 const serveUrl = await bundle({ entryPoint: `${R}/src/mapa/index.tsx`, publicDir: pub });

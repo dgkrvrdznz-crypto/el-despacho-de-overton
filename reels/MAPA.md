@@ -45,6 +45,20 @@ Las sedes, personajes y objetos no son archivos: son dibujos de `src/biblioteca`
 
 Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como el TJUE). Personas de cuerpo o busto `vb [600,800]`, `w` 800 a 850, `top` 330 a 350, `corte: true`; en atril `vb [600,960]`, `w` 740. El protagonista termina en y=1205, donde empiezan los subtítulos.
 
+## Piezas de la v3 (30-12-2026, `casos/41-puigdemont-mapa-v3.tsx` es el modelo)
+- `Avanza`: personaje que camina hacia la cámara desde un lado. Ya se ve en el fotograma 0; el mapa viaja detrás.
+- `golpes`: segundos en los que la pantalla se sacude (sellos importantes, máximo cuatro).
+- `contador`: número que sube en cada parada, bajo los subtítulos. Solo cifras reales: años cumplidos en la fecha de esa parada. `fin` lo esconde.
+- `Foto`: foto real con lugar, fecha, autor y licencia impresos. Se guarda en project-files `videos/nueva-etapa/fotos/<id>/`. Con fotos, `aviso: 'Dibujos: recreación'` y créditos también en el pie.
+- `Choque`: dos posturas a pantalla partida, una cita real por lado, mismo tamaño y mismo tiempo. Las dos citas se leen desde el principio.
+- Intriga: decir en el segundo 3 qué lo cambió todo («siete votos») y explicarlo a mitad.
+
+### Fotos: de dónde salen
+- Solo licencia comprobada (CC0, CC BY, CC BY-SA o fuente oficial). Las de prensa que mande Bitan sin autor no se usan sin permiso.
+- Commons limita esta IP: poner las categorías en `casos/<id>/medios.json` (`"categorias"`, `"fuentes": ["commons_web"]`) y subirlo sin `[skip ci]`; a los 4 minutos están en `reels/medios/<id>/` de la rama, con `creditos.json`.
+- Congreso: `ffmpeg -ss <s> -i <mp4 de static.congreso.es> -frames:v 1` saca un fotograma sin bajar el vídeo. Citar fuente y fecha.
+- Comprobar que la fecha y el lugar de la foto son los de la parada; si no, la fecha real va en la foto.
+
 ## Países y puntos
 Ya hechas: ESP, BEL, DEU, ITA, LUX, FRA, NLD, PRT, GBR, IRL, CHE, AUT, POL y UE (pinta los 27 a la vez, con las estrellas).
 ```

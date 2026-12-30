@@ -96,6 +96,27 @@ export const Objeto: React.FC<{ s: number; a: number; b: number; id: string; w: 
 export const Sello: React.FC<{ s: number; a: number; b: number; t: string; c: string; y?: number; z?: number }> = ({ s, a, b, t, c, y = 1080, z = 92 }) => { const k = tw(s, a, a + 0.16, 0, 1, Easing.in(Easing.quad)), o = k * (1 - tw(s, b, b + 0.2)); return o <= 0 ? null : <div style={{ position: 'absolute', left: 0, right: 0, top: y - z * 0.7, display: 'flex', justifyContent: 'center', opacity: o, transform: `scale(${1.7 - 0.7 * k}) rotate(-5deg)` }}><span style={{ fontFamily: COND, fontWeight: 800, fontSize: z, lineHeight: 1, letterSpacing: 2, color: BL, background: c, border: '7px solid #fff', padding: '8px 34px 14px', boxShadow: '0 16px 40px rgba(0,0,0,.5)', whiteSpace: 'nowrap' }}>{t}</span></div>; };
 /** Tarjeta de papel pequeña (acuerdo, carta, factura). */
 export const Tarjeta: React.FC<{ s: number; a: number; b: number; fecha: string; titulo: string; marca: string }> = ({ s, a, b, fecha, titulo, marca }) => { const k = tw(s, a, a + 0.45, 0, 1, sale) * (1 - tw(s, b, b + 0.3)); return k <= 0 ? null : <div style={{ position: 'absolute', left: 270, top: 905, width: 540, height: 300, background: '#FBF8F0', transform: `scale(${k}) rotate(-2deg)`, boxShadow: '0 26px 60px rgba(0,0,0,.6)', padding: '24px 42px', boxSizing: 'border-box', color: '#1c1c1c', fontFamily: SERIF }}><div style={{ fontSize: 30, borderBottom: '3px solid #1c1c1c', paddingBottom: 10 }}>{fecha}</div><div style={{ fontSize: 66, lineHeight: 1.02, marginTop: 22 }}>{titulo}</div><div style={{ fontSize: 48, marginTop: 20 }}><span style={{ background: AMA, padding: '2px 12px' }}>{marca}</span></div><div style={{ position: 'absolute', left: 42, bottom: 10, fontFamily: UI, fontSize: 19, color: '#857F70' }}>Recreación</div></div>; };
+/** Foto real impresa, con borde blanco, lugar y fecha a la izquierda y autor y licencia a la derecha. Nace en `de` (en pantalla), crece y respira. */
+export const Foto: React.FC<{ s: number; a: number; b: number; src: string; x?: number; y: number; w: number; h: number; pie: string; autor: string; pos?: string; rot?: number; de?: XY }> = ({ s, a, b, src, x = 540, y, w, h, pie, autor, pos = '50% 40%', rot = -1.5, de = [540, 800] }) => {
+  const k = tw(s, a, a + 0.42, 0, 1, sale) * (1 - tw(s, b, b + 0.28)); if (k <= 0.01) return null; const q = Math.min(1, k), z = 1.03 + 0.05 * Math.max(0, s - a);
+  return <div style={{ position: 'absolute', left: x - w / 2 + (de[0] - x) * (1 - q), top: y + (de[1] - y - h / 2) * (1 - q), width: w, background: '#FBF8F0', padding: 12, boxSizing: 'border-box', transform: `scale(${0.05 + 0.95 * k}) rotate(${rot}deg)`, opacity: Math.min(1, k * 3), boxShadow: '0 26px 60px rgba(0,0,0,.6)' }}>
+    <div style={{ height: h, overflow: 'hidden', background: '#222' }}><Img src={staticFile(`fotos/${src}`)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${z})`, transformOrigin: pos }} /></div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '9px 6px 0', color: '#1c1c1c', whiteSpace: 'nowrap' }}><span style={{ fontFamily: COND, fontWeight: 800, fontSize: 36 }}>{pie}</span><span style={{ fontFamily: UI, fontWeight: 500, fontSize: 19, color: '#5d584c' }}>{autor}</span></div>
+  </div>;
+};
+/** Choque: dos posturas a pantalla partida, con el mismo tamaño y el mismo tiempo. Habla una (en color), la otra espera (en gris). */
+export type Bando = { src: string; pos: string; nombre: string; partido: string; cita: string; a: number };
+export const Choque: React.FC<{ s: number; a: number; b: number; uno: Bando; otro: Bando; fuente: string }> = ({ s, a, b, uno, otro, fuente }) => { const o = 1 - tw(s, b, b + 0.3); if (s < a || o <= 0) return null;
+  return <>{[uno, otro].map((p, i) => { const k = tw(s, a, a + 0.38, 0, 1, suave), on = i ? tw(s, p.a - 0.12, p.a + 0.12) : 1 - tw(s, otro.a - 0.12, otro.a + 0.12);
+    return <div key={i} style={{ position: 'absolute', left: 135 + (i ? 1 : -1) * (1 - k) * 1000, top: 330 + i * 424, width: 810, height: 404, display: 'flex', background: NAVY, opacity: o, overflow: 'hidden', outline: `${3 + 6 * on}px solid ${on > 0.5 ? AMA : 'rgba(255,255,255,.4)'}`, boxShadow: '0 24px 54px rgba(0,0,0,.6)' }}>
+      <div style={{ width: 330, height: '100%', overflow: 'hidden', filter: `grayscale(${1 - on}) brightness(${0.62 + 0.38 * on})` }}><Img src={staticFile(`fotos/${p.src}`)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos, transform: `scale(${1.02 + 0.02 * Math.max(0, s - a)})` }} /></div>
+      <div style={{ flex: 1, padding: '24px 26px 18px 30px', boxSizing: 'border-box', color: BL, display: 'flex', flexDirection: 'column' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 54, lineHeight: 1, color: on > 0.5 ? AMA : BL }}>{p.nombre} <span style={{ color: BL, fontWeight: 700, fontSize: 38 }}>{p.partido}</span></div>
+        <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 41, lineHeight: 1.18, letterSpacing: -0.6, marginTop: 18, flex: 1, opacity: 0.72 + 0.28 * on }}>{p.cita}</div><div style={{ fontFamily: UI, fontWeight: 500, fontSize: 21, color: '#C9D2E6' }}>{fuente}</div></div>
+    </div>; })}</>;
+};
+/** Personaje que avanza hacia la cámara desde un lado (arranque con movimiento). Ya se ve en el primer fotograma. */
+export const Avanza: React.FC<{ s: number; hasta: number; b: number; id: string; w: number; top: number; x0: number; e0?: number }> = ({ s, hasta, b, id, w, top, x0, e0 = 0.62 }) => { const o = 1 - tw(s, b, b + 0.25); if (o <= 0) return null; const k = tw(s, -0.35, hasta, 0, 1, Easing.out(Easing.quad)), e = e0 + (1 - e0) * k + 0.012 * Math.max(0, s - hasta), m = 260;
+  return <div style={{ position: 'absolute', left: 540 - w / 2 - m + (x0 - 540) * (1 - k), top, width: w + 2 * m, height: 1205 - top, overflow: 'hidden', opacity: o, WebkitMaskImage: 'linear-gradient(#000 88%, transparent)', filter: 'drop-shadow(0 26px 34px rgba(0,0,0,.55))' }}><svg viewBox="0 0 600 800" width={w} height={(w * 8) / 6} style={{ display: 'block', overflow: 'visible', marginLeft: m, transform: `scale(${e})`, transformOrigin: '50% 12%' }}><Activo id={id} f={Math.round(s * 34) + 6} /></svg></div>; };
 /** Documento grande con un círculo rojo dibujado sobre lo importante. a = entra, b = se va, rojo = cuándo se rodea. */
 export const Documento: React.FC<{ s: number; a: number; b: number; rojo: number; cabecera: string; fecha: string; antes: string; marcado: string; despues: string; pie: string }> = ({ s, a, b, rojo, cabecera, fecha, antes, marcado, despues, pie }) => {
   const k = tw(s, a, a + 0.55), v = tw(s, b, b + 0.8); if (k <= 0 || v >= 1) return null; const c = tw(s, rojo, rojo + 0.5);
@@ -130,6 +151,11 @@ const Marca: React.FC<{ s: number; ano: string; kA: number; tu: number }> = ({ s
     <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, tu - 0.3, tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
 </>;
 
+const Contador: React.FC<{ s: number; c: NonNullable<CasoMapa['contador']>; tu: number }> = ({ s, c, tu }) => {
+  const v = c.valores.filter(([q]) => q <= s).pop(); if (!v) return null; const k = tw(s, v[0], v[0] + 0.28, 0, 1, sale), o = tw(s, c.valores[0][0], c.valores[0][0] + 0.3) * (1 - tw(s, tu - 0.3, tu));
+  return <div style={{ position: 'absolute', left: 0, right: 0, top: 1360, display: 'flex', justifyContent: 'center', opacity: o }}><div style={{ display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(9,14,30,.86)', border: `3px solid ${AMA}`, borderRadius: 14, padding: '4px 26px 8px', fontFamily: COND, fontWeight: 800, color: BL, fontSize: 38, textTransform: 'uppercase' }}><span style={{ color: AMA, fontSize: 68, lineHeight: 1, minWidth: 40, textAlign: 'center', transform: `scale(${1.5 - 0.5 * k})` }}>{v[1]}</span>{v[1] === 1 ? c.uno : c.rotulo}</div></div>;
+};
+
 /** Todo lo que cambia de un vídeo a otro. */
 export type CasoMapa = {
   palabras: Pal[];
@@ -146,6 +172,12 @@ export type CasoMapa = {
   puntos: [XY, number, number][];
   /** Año de la esquina: [desde, '2017'] */
   anos: [number, string][];
+  /** Contador bajo los subtítulos: rótulo y [desde, número]. */
+  contador?: { rotulo: string; uno: string; valores: [number, number][]; fin?: number };
+  /** Aviso bajo el vídeo si no es «Recreación ilustrada» (por ejemplo, cuando hay fotos reales). */
+  aviso?: string;
+  /** Segundos en los que un golpe sacude la pantalla. */
+  golpes?: number[];
   /** Cara que viaja: [sale, llega, desde, hasta, segundos que se queda al llegar] */
   cara?: { quien: keyof typeof PERSONAS; tramos: [number, number, XY, XY, number?][] };
   grandes: G[];
@@ -171,7 +203,8 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
   const aA = c.anos.filter(([q]) => q - 0.1 <= s).pop() ?? c.anos[0], kA = tw(s, aA[0] - 0.1, aA[0] + 0.2, 0, 1, suave);
   const foco = Math.max(0, ...c.grandes.map((g) => Math.min(1, kG(s, g))), ...(c.focos ?? []).map(([a, a2, b, b2]) => tw(s, a, a2) * (1 - tw(s, b, b2))));
   const vj = c.cara?.tramos.find(([a, b]) => s >= a - 0.25 && s <= b + 0.55), e = vj ? tw(s, vj[0], vj[1]) : 0;
-  return <AbsoluteFill style={{ background: '#CDBE9F', overflow: 'hidden' }}>
+  const gp = c.golpes?.find((g) => s >= g + 0.14 && s < g + 0.5), am = gp === undefined ? 0 : 15 * Math.exp(-(s - gp - 0.14) * 11), sac = `translate(${am * Math.sin(s * 95)}px, ${am * Math.cos(s * 78)}px) scale(${1 + am * 0.0022})`;
+  return <AbsoluteFill style={{ background: '#CDBE9F', overflow: 'hidden', transform: am > 0.2 ? sac : undefined }}>
     <style>{[500, 700, 800].map((w) => `@font-face{font-family:Inter;font-weight:${w};src:url(${staticFile(`fuentes/inter-latin-${w}-normal.woff2`)})}`).join('') + [700, 800].map((w) => `@font-face{font-family:'Barlow Condensed';font-weight:${w};src:url(${staticFile(`fuentes/barlow-condensed-latin-${w}-normal.woff2`)})}`).join('') + `@font-face{font-family:'Instrument Serif';src:url(${staticFile('fuentes/instrument-serif-latin-400-normal.woff2')})}`}</style>
     {/* Mundo */}
     <div style={{ position: 'absolute', left: 0, top: 0, width: MW, height: MH, transformOrigin: '0 0', transform: `translate(${FX - cx * z}px,${FY - cy * z}px) scale(${z})` }}>
@@ -195,9 +228,10 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     <Titular a={c.gancho.a} b={c.gancho.b} k={1 - tw(s, c.gancho.fin - 0.1, c.gancho.fin + 0.1)} />
     {c.cabeceras.map(([a, b, x, y]) => <Titular key={a} a={x} b={y} s={x.length > 15 ? 96 : 118} sb={52} k={tw(s, a, a + 0.25, 0, 1, suave) * (1 - tw(s, b, b + 0.2))} />)}
     {c.piezas(s)}
+    {c.contador && <Contador s={s} c={c.contador} tu={c.contador.fin ?? tu} />}
     <Ventana s={s} c={c.cierre} />
     {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · Recreación ilustrada</div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
     <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
     {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={0.3} />)}
     {c.grandes.filter((g) => g.a > 0).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}

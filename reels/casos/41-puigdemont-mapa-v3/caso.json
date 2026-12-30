@@ -61,23 +61,25 @@
    {
     "t": "El *Constitucional* la avala casi entera. *Luxemburgo* no ve choque con Europa. Y el *Supremo* cierra la causa. *Sin juicio*.",
     "tono": "gravedad",
-    "silencio": 0.35,
+    "silencio": 0.5,
     "pausa": 0.35,
     "vel": 1.12
    },
    {
     "t": "Para unos, es *impunidad*.",
     "tono": "contundencia",
-    "silencio": 0.3,
+    "silencio": 0.5,
     "pausa": 0.3,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 0.9
    },
    {
     "t": "Para otros, es *pasar página*.",
     "tono": "contundencia",
-    "silencio": 0.3,
+    "silencio": 0.5,
     "pausa": 0.3,
-    "vel": 1.12
+    "vel": 1.12,
+    "ritmo": 0.9
    },
    {
     "t": "Y tú, ¿dónde pones la amnistía? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
@@ -120,5 +122,5 @@
  },
  "musica_vol": 0.18,
  "escenas": [],
- "pie": "Puigdemont está muy de vuelta. Y vuelve sin haber pasado por un juicio.\n\nNueve años en seis paradas:\n· 2017: el Estado lo destituye con el artículo 155 y se marcha a Bruselas.\n· 2018: Alemania lo detiene. Queda libre.\n· 2019: lo eligen eurodiputado.\n· 2021: Italia lo detiene. Queda libre otra vez.\n· 2024: aparece unas horas en Barcelona y se vuelve a ir. Ese mismo año, el Congreso aprueba la ley de amnistía por 177 votos a 172.\n· 2026: el Supremo le aplica la amnistía y archiva la causa el 23 de noviembre. El 12 de diciembre regresa.\n\nPara unos, es impunidad: Pedro Sánchez necesitaba los siete votos de Junts para ser presidente, y el acuerdo incluía la amnistía. Feijóo la resumió así en 2023: «no mejora la convivencia, la destruye».\n\nPara otros, es pasar página. Sánchez la defendió «por un futuro de reconciliación y de concordia». El Constitucional avaló casi toda la ley en 2025, salvo dos preceptos, y el Tribunal de Justicia de la UE dijo en julio de 2026, con matices, que el Derecho de la Unión no se opone a ella.\n\nAhora tú: del 1 (impensable) al 6 (ley), ¿dónde pones la amnistía? Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Ley Orgánica 1/2024 (BOE, 11-6-2024); TJUE, comunicado 112/26, 16-7-2026; Tribunal Constitucional, 26-6-2025; debate de investidura, 15-11-2023; elDiario.es e Infobae, 23-11-2026; Euronews, 12-12-2026. Personas en ilustración.\n\n#España #Puigdemont #Amnistía #Junts #Derecho"
+ "pie": "Puigdemont está muy de vuelta. Y vuelve sin haber pasado por un juicio.\n\nNueve años en seis paradas:\n· 2017: el Estado lo destituye con el artículo 155 y se marcha a Bruselas.\n· 2018: Alemania lo detiene. Queda libre.\n· 2019: lo eligen eurodiputado.\n· 2021: Italia lo detiene. Queda libre otra vez.\n· 2024: aparece unas horas en Barcelona y se vuelve a ir. Ese mismo año, el Congreso aprueba la ley de amnistía por 177 votos a 172.\n· 2026: el Supremo le aplica la amnistía y archiva la causa el 23 de noviembre. El 12 de diciembre regresa.\n\nPara unos, es impunidad: Pedro Sánchez necesitaba los siete votos de Junts para ser presidente, y el acuerdo incluía la amnistía. Feijóo la resumió así en 2023: «no mejora la convivencia, la destruye».\n\nPara otros, es pasar página. Sánchez la defendió «por un futuro de reconciliación y de concordia». El Constitucional avaló casi toda la ley en 2025, salvo dos preceptos, y el Tribunal de Justicia de la UE dijo en julio de 2026, con matices, que el Derecho de la Unión no se opone a ella.\n\nAhora tú: del 1 (impensable) al 6 (ley), ¿dónde pones la amnistía? Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Ley Orgánica 1/2024 (BOE, 11-6-2024); TJUE, comunicado 112/26, 16-7-2026; Tribunal Constitucional, 26-6-2025; debate de investidura, 15-11-2023; elDiario.es e Infobae, 23-11-2026; Euronews, 12-12-2026. Fotos (Wikimedia Commons): Aniol y Beusson (CC0), Lukas Uhde y Medol (CC BY-SA 4.0), recortadas. Congreso: imágenes del Congreso de los Diputados, 15 y 16-11-2023. Dibujos: recreación.\n\n#España #Puigdemont #Amnistía #Junts #Derecho"
 }
