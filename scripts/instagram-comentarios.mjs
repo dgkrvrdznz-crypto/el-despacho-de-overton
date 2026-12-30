@@ -32,11 +32,22 @@ if (modo === 'leer') {
   const lista = await llamar('GET', `${IG_USER_ID}/media`, { fields: 'id,caption,permalink,timestamp,comments_count', limit: '40' });
   const pendientes = [];
   let leidos = 0;
+  // Votos del cierre «Del 1 al 6»: un voto por persona (vale el último), solo si el comentario es claramente un número del 1 al 6.
+  const votos = [];
+  const voto = (x) => { const n = (x || '').replace(/[1-6]️?⃣/gu, (e) => ` ${e[0]} `).match(/\d+([.,]\d+)?/g) || []; return n.length === 1 && /^[1-6]$/.test(n[0]) && (x || '').trim().length <= 120 ? +n[0] : 0; };
   for (const m of lista.data || []) {
     if (!m.comments_count) continue;
     const c = await llamar('GET', `${m.id}/comments`, {
       fields: 'id,text,username,timestamp,replies.limit(50){id,text,username,timestamp}', limit: '50',
     });
+    const urna = new Map();
+    let pag = c;
+    for (let k = 0; k < 20; k++) {
+      for (const x of pag.data || []) { const v = x.username !== yo && voto(x.text); if (v && (!urna.has(x.username) || urna.get(x.username).f < x.timestamp)) urna.set(x.username, { v, f: x.timestamp }); }
+      const sig = pag.paging?.next && pag.paging?.cursors?.after; if (!sig) break;
+      pag = await llamar('GET', `${m.id}/comments`, { fields: 'id,text,username,timestamp', limit: '50', after: sig });
+    }
+    if (/Del 1 al 6|del 1.{0,30}al 6/i.test(m.caption || '') && urna.size) votos.push({ enlace: m.permalink, fecha: m.timestamp, pie: (m.caption || '').split('\n')[0].slice(0, 90), total: urna.size, votos: [1, 2, 3, 4, 5, 6].map((n) => [...urna.values()].filter((q) => q.v === n).length) });
     for (const top of c.data || []) {
       leidos++;
       const hilo = [{ id: top.id, usuario: top.username, texto: top.text, fecha: top.timestamp },
@@ -53,9 +64,10 @@ if (modo === 'leer') {
       });
     }
   }
-  const salida = { generado: new Date().toISOString(), cuenta: yo, comentarios_leidos: leidos, pendientes };
+  const salida = { generado: new Date().toISOString(), cuenta: yo, comentarios_leidos: leidos, votos, pendientes };
   fs.writeFileSync('comentarios-pendientes.json', JSON.stringify(salida, null, 2));
   console.log(`@${yo}: ${leidos} hilos leídos, ${pendientes.length} con algo por contestar`);
+  for (const v of votos) console.log(`VOTOS ${v.total} · del 1 al 6: ${v.votos.join(' ')} · ${v.pie} · ${v.enlace}`);
   for (const p of pendientes) {
     const ult = p.hilo[p.hilo.length - 1];
     console.log(`- ${p.responder_a} · @${ult.usuario}: ${ult.texto.slice(0, 100)}`);
