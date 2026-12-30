@@ -19,9 +19,10 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
 | Cierre | norma de la casa mientras se pide compartir (`ref_enlace`) y logo + «Solo publicamos datos objetivos, sin opinión» + buscador (`ref_cierre`), los dos con el muro de análisis (Bitan, 28-12) |
 | Voz y música | Gemini concierge-4 «dinámica», interpretada por tonos (**DIRECCION.md**, se lee antes de cada guion), con Fenrir de reserva; música propia de `banda.py` que baja y sube con el tono |
 
-## 1 bis. Reels con mapa (norma de Bitan, 29-12-2026)
-«Me encanta a partir de ahora los reels que tenga sentido poner un mapa deben ser así.» Referencia: `videos/nueva-etapa/reel-puigdemont-mapa-v2.mp4` (project-files); receta en **MAPA.md** (leerla antes); motor en `src/mapa` y `mapa.mjs`, con `src/mapa/casos/41…` como modelo.
-- **Cuándo:** si la historia pasa por varios lugares o países (viajes, conflictos, fronteras, la UE frente a un Estado). Si no hay lugares que recorrer, se sigue con el estilo de siempre: no se mete un mapa de adorno.
+## 1 bis. Formato con mapa: TODOS los Reels nuevos (norma de Bitan, 30-12-2026)
+«Increíble quiero que a partir de ahora usemos este formato para todos los vídeos que se hagan. Si es solo en España usaremos solo el mapa de España con las banderas de las comunidades o lo que veamos.» Sustituye a la norma del 29-12 (solo cuando hubiera lugares) y al estilo Google Spain v2 como formato base. Referencia: `videos/nueva-etapa/reel-puigdemont-mapa-v3.mp4` (project-files); receta en **MAPA.md** (leerla antes); motor en `src/mapa` y `mapa.mjs`.
+- **Desde cuándo:** los Reels sin hacer a 30-12, empezando por «How Europe Survives» y la prioridad nacional (31-12). Los ya aprobados salen como están. Los detalles que Bitan concrete después mandan sobre esta lista.
+- **Solo España:** mapa de España con las comunidades. **UE o mundo:** el mapa que toque.
 - **El mapa guía, no protagoniza.** Un solo mapa realista y sobrio; la cámara viaja entre puntos sin cortes, y se aleja a mitad de camino.
 - **Lo importante crece desde su punto del mapa** hasta llenar la pantalla, con el mapa oscurecido detrás: personas, sedes (Generalitat, Congreso, Supremo, Bruselas, Parlamento Europeo, TJUE), la ley con el círculo rojo. Con los dibujos de nuestra biblioteca, sin perder los elementos gráficos.
 - **Las banderas se pintan** sobre su territorio cuando se nombra el país o la Unión.
