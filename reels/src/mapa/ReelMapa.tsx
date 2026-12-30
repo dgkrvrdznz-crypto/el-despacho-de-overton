@@ -182,12 +182,12 @@ const Taco: React.FC<{ hojas: number[]; k: number }> = ({ hojas, k }) => { const
 const Libreta: React.FC<{ s: number; a: number; b: number; de: number; y: number }> = ({ s, a, b, de, y }) => <div style={{ display: 'flex', gap: 7, textShadow: 'none' }}>{[3, 2, 1, 0].map((p, i) => { const d = Math.floor(de / 10 ** p) % 10, h = Math.floor(y / 10 ** p) % 10, sube = y >= de, pasos = d === h ? 0 : Math.min(3, sube ? (h - d + 10) % 10 : (d - h + 10) % 10);
   // como mucho tres hojas por cifra: se ven pasar y no marea; las unidades arrancan antes
   const hojas = [d, ...Array.from({ length: pasos }, (_, j) => ((sube ? h - (pasos - 1 - j) : h + (pasos - 1 - j)) + 10) % 10)], t0 = a + (3 - i) * 0.06; return <Taco key={p} hojas={hojas} k={pasos ? tw(s, t0, Math.max(t0 + 0.3, b), 0, 1, Easing.inOut(Easing.quad)) : 0} />; })}</div>;
-const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic));
+const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i] ?? [0, 1, 0, 0, ''], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic));
   return <>
-    <div style={{ position: 'absolute', right: 140, top: 194, display: 'flex', alignItems: 'center', gap: 26, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
+    {anos.length > 0 && <div style={{ position: 'absolute', right: 140, top: 194, display: 'flex', alignItems: 'center', gap: 26, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
       {rot && <span style={{ fontSize: 40, color: AMA, textTransform: 'uppercase', opacity: k, transform: `translateX(${(1 - k) * 18}px)` }}>{rot}</span>}
       <Libreta s={s} a={a} b={b} de={de} y={y} />
-    </div>
+    </div>}
     <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, tu - 0.3, tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
   </>; };
 
@@ -213,7 +213,7 @@ export type CasoMapa = {
   /** [punto, aparece, desaparece] */
   puntos: [XY, number, number][];
   /** Contador de años de la esquina: [desde, '2017'] o con rótulo delante, [desde, 'julio 2026'] o [desde, 'años 60 1960']. Corre solo de un año a otro. */
-  anos: [number, string][];
+  anos?: [number, string][]; // solo si la historia salta de un año a otro (Bitan, 30-12-2026): sin él no hay libreta
   /** Contador bajo los subtítulos: rótulo y [desde, número]. */
   contador?: { rotulo: string; uno: string; valores: [number, number][]; fin?: number };
   /** Aviso bajo el vídeo si no es «Recreación ilustrada» (por ejemplo, cuando hay fotos reales). */
@@ -259,7 +259,7 @@ const Escena: React.FC<{ c: CasoMapa; modo?: 'mudo' | 'portada' }> = ({ c, modo 
   const tu = c.cierre.entra, FIN = c.palabras[c.palabras.length - 1].e;
   const X = (p: XY): XY => [FX + (p[0] - cx) * z, FY + (p[1] - cy) * z];
   const ruta = (a: XY, b: XY, c: number): string => { const A = X(a), B = X(b), mx = (A[0] + B[0]) / 2 + (B[1] - A[1]) * c, my = (A[1] + B[1]) / 2 - (B[0] - A[0]) * c; return `M${A} Q${mx} ${my} ${B}`; };
-  const anos = React.useMemo(() => leeAnos(c.anos), [c]);
+  const anos = React.useMemo(() => leeAnos(c.anos ?? []), [c]);
   const foco = Math.max(0, ...c.grandes.map((g) => Math.min(1, kG(s, g))), ...(c.focos ?? []).map(([a, a2, b, b2]) => tw(s, a, a2) * (1 - tw(s, b, b2))));
   const vj = c.cara?.tramos.find(([a, b]) => s >= a - 0.25 && s <= b + 0.55), e = vj ? tw(s, vj[0], vj[1]) : 0;
   const gp = c.golpes?.find((g) => s >= g + 0.14 && s < g + 0.5), am = gp === undefined ? 0 : 15 * Math.exp(-(s - gp - 0.14) * 11), sac = `translate(${am * Math.sin(s * 95)}px, ${am * Math.cos(s * 78)}px) scale(${1 + am * 0.0022})`;

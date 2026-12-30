@@ -19,6 +19,10 @@ import numpy as np
 # Aire antes de la primera palabra (30-12-2026, Bitan: «la voz se atraganta un poco»): la voz empezaba en el instante 0 y el
 # móvil se come la primera décima al abrir el vídeo («Puigdemont» se oía «Pins de Montes»). La imagen y la música sí empiezan en 0.
 ENTRADA = 0.3
+# Velocidad general (30-12-2026, Bitan: «los vídeos van demasiado rápidos […] deberíamos ralentizarlos un pelín»). La voz base ya viene
+# acelerada x1,2: con 0,92 queda en x1,1. El objetivo es 185-200 palabras por minuto, contando las respiraciones; antes, 214-228.
+# "general" en voz (caso.json) lo cambia en un vídeo concreto.
+GENERAL = 0.92
 RAIZ = Path(__file__).resolve().parent.parent
 TONOS = {
     'neutro': '',
@@ -87,12 +91,13 @@ def respira(cortes, n, fuertes=3):
     return {k: 0.5 if k in top else 0.3 for k in cortes}
 
 
-FIN_FRASE, DENTRO = 0.17, 0.07  # silencio máximo, en segundos, tras . ? ! y dentro de una frase
+FIN_IDEA, FIN_FRASE, DENTRO = 0.42, 0.26, 0.09  # silencio, en segundos: entre ideas (cambio de frase del guion), tras . ? ! y dentro de una frase
 
 
-def sin_pausas(y, ps, sr):
+def sin_pausas(y, ps, sr, ideas=()):
     """Bitan, 30-12-2026: «tienes que quitar los 3 puntos, las pausas esas que hace, que son rarísimas». Recorta TODOS los silencios
-    entre palabras, también los que trae la voz, y mueve los tiempos (ps se modifica). Devuelve el audio y los silencios que quedan."""
+    entre palabras, también los que trae la voz, y mueve los tiempos (ps se modifica). Entre ideas deja una respiración corta y siempre
+    igual, para que dé tiempo a entender (30-12-2026, tarde); si la voz trae menos, la añade. Devuelve el audio y los silencios."""
     m = np.abs(y).mean(1); v = int(0.01 * sr); mv = np.convolve(m, np.ones(v) / v, 'same'); umbral = 0.055 * np.percentile(m, 95)
     f = int(0.006 * sr); cortes = []
     for k in range(1, len(ps)):
@@ -104,28 +109,31 @@ def sin_pausas(y, ps, sr):
         # los finales de palabra suaves («página», «Generalitat») suenan por debajo del umbral: no se cortan (30-12-2026)
         viejo = h1 - h0; flojo = 0.3 * umbral; cola = np.flatnonzero(mv[h0:min(h1, h0 + int(0.12 * sr))] >= flojo); h0 += int(cola[-1]) if len(cola) else 0
         ini = np.flatnonzero(mv[max(h0, h1 - int(0.05 * sr)):h1] >= flojo); h1 = max(h0, h1 - int(0.05 * sr)) + int(ini[0]) if len(ini) else h1
-        tope = FIN_FRASE if ps[k - 1]['w'].rstrip('»"”')[-1:] in '.?!…' else DENTRO
+        tope = FIN_IDEA if k in ideas else FIN_FRASE if ps[k - 1]['w'].rstrip('»"”')[-1:] in '.?!…' else DENTRO
         tope = max(0.03, tope - (viejo - (h1 - h0)) / sr)  # lo que se respeta de la palabra cuenta como pausa: el ritmo no cambia
-        if (h1 - h0) / sr > tope + 0.02: r = int(tope * sr); cortes.append((h0 + int(r * 0.6), h1 - (r - int(r * 0.6))))
+        if (h1 - h0) / sr > tope + 0.02: r = int(tope * sr); cortes.append((h0 + int(r * 0.6), h1 - (r - int(r * 0.6)), 0))
+        elif tope > DENTRO and (h1 - h0) / sr < tope - 0.02: c = (h0 + h1) // 2; cortes.append((c, c, int(tope * sr) - (h1 - h0)))
     out, ult = [], 0
-    for a, b in cortes:
+    for a, b, mas in cortes:
         s = y[ult:a].copy(); g = np.linspace(0, 1, f)[:, None]
         if ult and len(s) > 2 * f: s[:f] *= g
         if len(s) > 2 * f: s[-f:] *= g[::-1]
         out.append(s); ult = b
+        if mas: out.append(np.zeros((mas, y.shape[1]), y.dtype))
     s = y[ult:].copy()
     if ult: s[:f] *= np.linspace(0, 1, f)[:, None]
     out.append(s)
     def mueve(t):
-        x = t * sr; return round((x - sum(min(x, b) - a for a, b in cortes if x > a)) / sr, 3)
+        x = t * sr; return round((x - sum(min(x, b) - a - mas for a, b, mas in cortes if x > a)) / sr, 3)
     for p in ps: p['s'], p['e'] = mueve(p['s']), mueve(p['e'])
     return np.concatenate(out), []
 
 
-def monta(frases, wav, datos, salida, exactas=False):
+def monta(frases, wav, datos, salida, exactas=False, general=GENERAL):
     """Aplica silencios y ritmo al audio y mueve los tiempos. Devuelve el diccionario de palabras.json."""
     tonos, enf, cortes, ritmos, n = plan(frases); ps = [dict(p) for p in datos['palabras']]
     tope = {} if exactas else respira(cortes, n)
+    ritmos = [(max(0.82, r * general), i, f) for r, i, f in ritmos]
     if n != len(ps): sys.exit(f'El guion tiene {n} palabras y la voz {len(ps)}: la voz es de otra versión del guion.')
     with wave.open(str(wav)) as w:
         par = w.getparams(); x = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, par.nchannels)
@@ -173,7 +181,7 @@ def monta(frases, wav, datos, salida, exactas=False):
         if pausa > 0.02:
             h = int(pausa * sr); out.append(np.zeros((h, par.nchannels), np.float32)); sil.append({'s': round(t, 3), 'e': round(t + h / sr, 3)}); t += h / sr
     y = np.concatenate(out)
-    if not exactas: y, sil = sin_pausas(y, ps, sr); t = len(y) / sr
+    if not exactas: y, sil = sin_pausas(y, ps, sr, {i for _, i, _ in ritmos if i}); t = len(y) / sr
     y = y.clip(-32768, 32767).astype('<i2')
     with wave.open(str(salida), 'wb') as w: w.setparams(par); w.writeframes(y.tobytes())
     return {**{k: v for k, v in datos.items() if k != 'subs'}, 'duracion': round(len(y) / sr, 3), 'palabras': ps,
@@ -186,6 +194,7 @@ if __name__ == '__main__':
     caso = json.loads((RAIZ / 'casos' / cid / 'caso.json').read_text()); ori = RAIZ / 'voces/casos/voz-concierge-4' / cid
     if (ori / 'voz-base.wav').exists():
         for f in ('voz-base.wav', 'palabras-base.json', 'informe-voz.txt'): shutil.copy(ori / f, pub / f)
-    d = monta(caso['voz']['frases'], pub / 'voz-base.wav', json.loads((pub / 'palabras-base.json').read_text()), pub / 'voz.wav', caso['voz'].get('pausas') == 'exactas')
+    d = monta(caso['voz']['frases'], pub / 'voz-base.wav', json.loads((pub / 'palabras-base.json').read_text()), pub / 'voz.wav', caso['voz'].get('pausas') == 'exactas', float(caso['voz'].get('general') or GENERAL))
     (pub / 'palabras.json').write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    pp = d['palabras']; print(f"{len(pp) / (pp[-1]['e'] - pp[0]['s']) * 60:.0f} palabras por minuto (objetivo 185-200)")
     print(f"{d['duracion']} s · silencios {len(d['silencios'])} · énfasis {len(d['enfasis'])} · tonos: {' → '.join(x['tono'] for x in d['tonos'])}\nAhora: banda.py, subtitulos.py y expresion.py")

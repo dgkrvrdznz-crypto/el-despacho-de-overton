@@ -48,7 +48,6 @@ export const caso: CasoMapa = {
   ],
   rutas: [[E.valencia, E.madrid, 0.16, T.gob - 0.25, T.tc - 0.1, T.gen - 0.3], [E.madrid, E.valencia, 0.16, T.gen - 0.35, T.gen + 0.4, T.vale]],
   puntos: [[E.valencia, T.val, T.tu], [E.madrid, T.gob, T.tu]],
-  anos: [[-9, '2026'], [T.val, 'julio 2026'], [T.diez - 0.1, 'desde 2016'], [T.ojo, 'julio 2026'], [T.gob, 'nov. 2026'], [T.sus - 0.1, 'dic. 2026'], [T.gob2, 'nov. 2026'], [T.tope, 'desde 2021'], [T.tri, 'hasta mayo 2027']],
   contador: { rotulo: 'años de padrón, según la ley', uno: 'año', fin: T.sus - 0.1, valores: [[T.diez, 10]] },
   aviso: 'Dibujos: recreación',
   golpes: [T.no, T.exacto, T.sus, T.cinco],
