@@ -71,7 +71,7 @@ var D = {
 "de la UE":"from the EU",
 "Lo que se mueve en Bruselas, Luxemburgo y Estrasburgo, en titulares. Cada uno lleva a su fuente original.":"What is moving in Brussels, Luxembourg and Strasbourg, in headlines. Each one links to its original source.",
 "Cargando titulares…":"Loading headlines…",
-"Mostramos solo el titular, el medio, la fecha y el enlace; el texto completo está en la web de cada fuente. Las notas oficiales proceden del Tribunal de Justicia y del Parlamento Europeo. La lista se actualiza automáticamente cada tres días.":"We show only the headline, the outlet, the date and the link; the full text is on each source's website. Official releases come from the Court of Justice and the European Parliament. The list updates automatically every three days.",
+"Mostramos solo el titular, el medio, la fecha y el enlace; el texto completo está en la web de cada fuente. Las notas oficiales proceden del Tribunal de Justicia, del Parlamento Europeo y del Consejo de la UE. La lista se actualiza automáticamente cada tres días.":"We show only the headline, the outlet, the date and the link; the full text is on each source's website. Official releases come from the Court of Justice, the European Parliament and the Council of the EU. The list updates automatically every three days.",
 "Comunidad":"Community",
 "Buscar artículos…":"Search articles…",
 "Modo oscuro/claro":"Dark/light mode",
