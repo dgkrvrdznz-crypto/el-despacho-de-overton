@@ -47,3 +47,5 @@ Mediana de la semana: 1.355 visitas (la anterior, 311). La subida coincide con e
 - **Funciona:** España, un nombre propio y una polémica. Remigración (Rocío de Meer) 1.679 en medio día y 23,8 s de visionado medio; el Rey 1.607; el chorizo y Trump 1.691; final de la UE 1.563; Constitución de 2005 1.442.
 - **No funciona:** empresas o productos extranjeros sin ángulo español (medicamento contra el cáncer, 160 visitas y 8,4 s; multa a Meta, 198) y lo abstracto (Schrems II, 136).
 - **Qué se cambia:** el nombre propio y el ángulo español salen en los primeros 3 segundos; el cierre invita a mandarlo a una persona concreta (los envíos no pasan de 3).
+
+- **30-12-2026, cambios a petición de Bitan en los Reels 40, 41 y 42:** 0,3 s de aire antes de la primera palabra, contador de años que corre y etiqueta de IA en Instagram. Afectan a todos desde ahora: al comparar con los anteriores, tenerlo en cuenta (la etiqueta y el contador entran a la vez, así que no se puede atribuir un cambio a uno solo).
