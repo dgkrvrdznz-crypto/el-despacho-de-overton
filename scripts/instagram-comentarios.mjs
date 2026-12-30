@@ -51,7 +51,7 @@ if (modo === 'leer') {
       const sinRespuesta = hilo.slice(ultimaNuestra + 1).filter((x) => x.usuario !== yo && !ignorar.has(x.id));
       if (!sinRespuesta.length) continue;
       pendientes.push({
-        publicacion: { id: m.id, enlace: m.permalink, pie: (m.caption || '').split('\n')[0].slice(0, 160) },
+        publicacion: { id: m.id, enlace: m.permalink, pie: (m.caption || '').split('\n')[0].slice(0, 160), pie_completo: m.caption || '' },
         responder_a: top.id, // hilo de primer nivel donde se publica; en «comentario» va el último de sin_respuesta
         hilo, sin_respuesta: sinRespuesta.map((x) => x.id),
       });
@@ -60,11 +60,17 @@ if (modo === 'leer') {
   const salida = { generado: new Date().toISOString(), cuenta: yo, comentarios_leidos: leidos, pendientes };
   fs.writeFileSync('comentarios-pendientes.json', JSON.stringify(salida, null, 2));
   console.log(`@${yo}: ${leidos} hilos leídos, ${pendientes.length} con algo por contestar`);
+  // El artefacto a veces cae en un servidor que Claude no puede abrir: el log lleva todo lo necesario.
+  const vistas = new Set();
   for (const p of pendientes) {
+    if (!vistas.has(p.publicacion.id)) {
+      vistas.add(p.publicacion.id);
+      console.log(`# ${p.publicacion.enlace} · ${JSON.stringify(p.publicacion.pie_completo)}`);
+    }
     const ult = p.hilo[p.hilo.length - 1];
     // El id que se pone en «comentario» al responder es el último sin respuesta, no el del primer nivel.
-    console.log(`- ${p.sin_respuesta[p.sin_respuesta.length - 1]} · @${ult.usuario}: ${ult.texto.slice(0, 100)}`);
-    console.log(`  hilo: ${p.hilo.map((x) => `@${x.usuario} ${x.fecha}: ${x.texto.slice(0, 160)}`).join(' | ')}`);
+    console.log(`- ${p.sin_respuesta[p.sin_respuesta.length - 1]} · @${ult.usuario} · ${p.publicacion.enlace}`);
+    console.log(`  hilo: ${JSON.stringify(p.hilo.map((x) => `@${x.usuario} ${x.fecha}: ${x.texto}`))}`);
   }
 } else if (modo === 'responder') {
   if (!archivo) { console.error('Falta el archivo de respuestas'); process.exit(1); }
