@@ -1,0 +1,95 @@
+{
+ "pedidos": [
+  {
+   "clave": "llorca",
+   "tipo": "imagen",
+   "categorias": [
+    "Juanfran Pérez Llorca"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 5,
+   "min_ancho": 700
+  },
+  {
+   "clave": "saiz",
+   "tipo": "imagen",
+   "categorias": [
+    "Elma Saiz",
+    "Elma Saiz in 2026",
+    "Elma Saiz in 2025"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 5,
+   "min_ancho": 700
+  },
+  {
+   "clave": "tc",
+   "tipo": "imagen",
+   "categorias": [
+    "Tribunal Constitucional de España building",
+    "Headquarters of the Constitutional Court of Spain",
+    "Constitutional Court of Spain"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 5,
+   "min_ancho": 700
+  },
+  {
+   "clave": "corts",
+   "tipo": "imagen",
+   "categorias": [
+    "Corts Valencianes",
+    "Palau dels Borja (Valencia)"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 5,
+   "min_ancho": 700
+  },
+  {
+   "clave": "viv",
+   "tipo": "imagen",
+   "categorias": [
+    "Public housing in Spain",
+    "Residential buildings in Valencia",
+    "Apartment buildings in Valencia"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 5,
+   "min_ancho": 700
+  },
+  {
+   "clave": "brunner",
+   "tipo": "imagen",
+   "categorias": [
+    "Magnus Brunner"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 4,
+   "min_ancho": 700
+  },
+  {
+   "clave": "palau",
+   "tipo": "imagen",
+   "categorias": [
+    "Palau de la Generalitat Valenciana"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 4,
+   "min_ancho": 700
+  }
+ ]
+}
