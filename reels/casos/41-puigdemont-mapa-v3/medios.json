@@ -1,0 +1,52 @@
+{
+ "pedidos": [
+  {
+   "clave": "alguer",
+   "tipo": "imagen",
+   "buscar": [
+    "Arrest of Carles Puigdemont in Sardinia"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 2,
+   "min_ancho": 700
+  },
+  {
+   "clave": "p2018",
+   "tipo": "imagen",
+   "buscar": [
+    "Carles Puigdemont in 2018"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 12,
+   "min_ancho": 700
+  },
+  {
+   "clave": "p2019",
+   "tipo": "imagen",
+   "buscar": [
+    "Carles Puigdemont in 2019"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 12,
+   "min_ancho": 700
+  },
+  {
+   "clave": "p2020",
+   "tipo": "imagen",
+   "buscar": [
+    "Carles Puigdemont in 2020"
+   ],
+   "fuentes": [
+    "commons_web"
+   ],
+   "n": 12,
+   "min_ancho": 700
+  }
+ ]
+}
