@@ -16,10 +16,8 @@ jobs:
       - name: Buscar o descargar
         working-directory: reels
         run: |
-          C=$(git diff --name-only HEAD~1 HEAD)
-          if echo "$C" | grep -q busqueda.json; then python3 -u sonido/buscar.py; fi
-          if echo "$C" | grep -q fuentes.json; then python3 -u sonido/fuentes.py; fi
-          if echo "$C" | grep -q descarga.json; then python3 -u sonido/bajar.py; fi
+          # cada paso se salta lo que ya está hecho
+          python3 -u sonido/buscar.py; [ -f sonido/fuentes-musica.json ] || python3 -u sonido/fuentes.py; [ -f sonido/descarga.json ] && python3 -u sonido/bajar.py || true
       - name: Guardar en la rama de trabajo
         env: { RAMA: '${{ github.ref_name }}' }
         run: |
