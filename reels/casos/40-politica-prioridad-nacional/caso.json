@@ -59,7 +59,7 @@
         "vel": 1.12
       },
       {
-        "t": "Suena rotundo. Y no es… ‖{0.3} *exacto*.",
+        "t": "Suena rotundo. Y no es *exacto*.",
         "tono": "ironia",
         "silencio": 0.35,
         "pausa": 0.35,

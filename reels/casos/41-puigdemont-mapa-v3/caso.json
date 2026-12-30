@@ -10,7 +10,7 @@
   "instrucciones": "Firme, sobrio, documental, con ironía contenida.",
   "frases": [
    {
-    "t": "Puigdemont está muy… ‖{0.35} *de vuelta*.",
+    "t": "Puigdemont está muy *de vuelta*.",
     "tono": "ironia",
     "silencio": 0.3,
     "pausa": 0.3,
@@ -31,7 +31,7 @@
     "vel": 1.12
    },
    {
-    "t": "Alemania lo detiene. Queda *libre*. ‖{0.5} Lo eligen *eurodiputado*.",
+    "t": "Alemania lo detiene. Queda *libre*. Lo eligen *eurodiputado*.",
     "tono": "contundencia",
     "silencio": 0.4,
     "pausa": 0.25,
@@ -47,7 +47,7 @@
     "ritmo": 0.9
    },
    {
-    "t": "En dos mil veinticuatro pisa Barcelona… ‖{0.3} *unas horas*. Y se vuelve a ir.",
+    "t": "En dos mil veinticuatro pisa Barcelona *unas horas*. Y se vuelve a ir.",
     "tono": "sorpresa",
     "silencio": 0.35,
     "pausa": 0.35,

@@ -62,7 +62,7 @@
         "vel": 1.12
       },
       {
-        "t": "La dan por muerta… ‖{0.3} desde los años *sesenta*.",
+        "t": "La dan por muerta desde los años *sesenta*.",
         "tono": "ironia",
         "silencio": 0.3,
         "pausa": 0.3,
@@ -84,7 +84,7 @@
         "vel": 1.12
       },
       {
-        "t": "Pero avisan. Europa hace lo justo, justo a tiempo. Y eso… ‖{0.35} ya *no basta*.",
+        "t": "Pero avisan. Europa hace lo justo, justo a tiempo. Y eso ya *no basta*.",
         "tono": "gravedad",
         "silencio": 0.45,
         "pausa": 0.4,
