@@ -1,6 +1,6 @@
 """Lista audios cortos de dominio público, CC0 o CC BY de dos colecciones de Wikimedia Commons (Gravity Sound y Work With Sounds) y unas pocas búsquedas."""
 import json, re, time, urllib.parse, urllib.request
-Q=[('"Gravity Sound"',500),('WWS "Work With Sounds"',500),('intitle:stamp',50),('intitle:paper',80),('intitle:typewriter',50),('intitle:camera',60),('intitle:crowd',60),('intitle:heartbeat',30),('intitle:whistle',50),('intitle:door',80),('intitle:clock',80)]
+Q=[('intitle:Gravity intitle:Sound',500),('intitle:WWS',500),('intitle:whoosh',60),('intitle:Directory.Audio',200),('intitle:tearing',30),('intitle:cough OR intitle:gasp',30),('intitle:trombone',40)]
 def pide(p):
     for i in range(4):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request('https://commons.wikimedia.org/w/api.php',urllib.parse.urlencode({**p,'format':'json','maxlag':5}).encode(),headers={'User-Agent':'EduReelsMediaSearch/1.0 (short educational videos with attribution)'}),timeout=40).read())
