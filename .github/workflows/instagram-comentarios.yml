@@ -38,6 +38,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           set -euo pipefail
+          # Una fusión (p. ej. main en otra rama claude/…) trae archivos de respuestas ya publicados: no se responde.
+          if [ "$(git rev-list --parents -n 1 HEAD | wc -w)" -gt 2 ]; then echo "Commit de fusión: no se publica nada"; exit 0; fi
           ARCHIVOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'redes/respuestas/*.json' || true)
           for A in $ARCHIVOS; do node scripts/instagram-comentarios.mjs responder "$A"; done
       - name: Leer comentarios pendientes
