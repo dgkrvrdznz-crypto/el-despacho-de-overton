@@ -187,9 +187,9 @@ def baja(c, destino, tipo):
     elif tipo == 'video':  # H.264 de 1080 px de alto como máximo, sin audio, 20 s como mucho
         destino = destino.with_suffix('.mp4')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-t', '20', '-an', '-vf', "scale=-2:'min(1080,ih)',fps=30", '-c:v', 'libx264', '-crf', '22', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(destino)], check=True)
-    else:  # audio: WAV 48 kHz
-        destino = destino.with_suffix('.wav')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-ar', '48000', '-ac', '2', str(destino)], check=True)
+    else:  # audio: MP3 de 192 kb/s, los primeros 100 s (sobra para un Reel y no llena el repositorio)
+        destino = destino.with_suffix('.mp3')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-vn', '-t', '100', '-ar', '48000', '-ac', '2', '-b:a', '192k', str(destino)], check=True)
     tmp.unlink()
     return destino
 

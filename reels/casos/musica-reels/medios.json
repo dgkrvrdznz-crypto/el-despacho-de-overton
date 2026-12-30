@@ -1,0 +1,116 @@
+{
+ "pedidos": [
+  {
+   "clave": "cipher",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Cipher"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "volatil",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Volatile Reaction"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "invest",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Investigations"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "hitman",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Hitman"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "crypto",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Crypto"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "tech",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Tech Live"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "vibes",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Backed Vibes"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "spy",
+   "tipo": "audio",
+   "buscar": [
+    "Kevin MacLeod Spy Glass"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 1
+  },
+  {
+   "clave": "jam-tension",
+   "tipo": "audio",
+   "buscar": [
+    "documentary tension instrumental",
+    "cinematic investigation instrumental"
+   ],
+   "fuentes": [
+    "openverse"
+   ],
+   "n": 4
+  },
+  {
+   "clave": "jam-beat",
+   "tipo": "audio",
+   "buscar": [
+    "hip hop beat instrumental",
+    "electronic news background instrumental"
+   ],
+   "fuentes": [
+    "openverse"
+   ],
+   "n": 4
+  }
+ ]
+}
