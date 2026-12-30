@@ -46,12 +46,16 @@ jobs:
             YA=$(ya_esta); [ -n "$YA" ] && { echo "Ya estaba publicado, no se repite: $YA"; echo "Publicado: $ID"; continue; }
             VID="reels/publicar/$ID.mp4"; TAM=$(stat -c %s "$VID")
             echo "== $ID · $TAM bytes"
+            # Portada propia: reels/publicar/<id>.jpg, si está (pedida por Bitan el 30-12-2026). Si Instagram no la acepta, el Reel sale sin ella.
+            PORTADA=(); [ -f "reels/publicar/$ID.jpg" ] && PORTADA=(--data-urlencode "cover_url=https://raw.githubusercontent.com/$REPO/$SHA/reels/publicar/$ID.jpg")
             # is_ai_generated: etiqueta de contenido hecho con IA (pedida por Bitan el 30-12-2026; Instagram la exige si la voz parece real)
             # Subida directa (reanudable) a Instagram: no depende de que una URL pública sirva bien el vídeo
-            R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
+            crea() { curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
                   --data-urlencode "media_type=REELS" --data-urlencode "upload_type=resumable" \
                   --data-urlencode "caption=$PIE" --data-urlencode "share_to_feed=true" --data-urlencode "is_ai_generated=true" \
-                  --data-urlencode "access_token=$IG_TOKEN")
+                  "$@" --data-urlencode "access_token=$IG_TOKEN"; }
+            R=$(crea "${PORTADA[@]}")
+            if [ ${#PORTADA[@]} -gt 0 ] && [ -z "$(echo "$R" | jq -r '.id // empty')" ]; then echo "Sin portada, Instagram la rechazó: $R"; PORTADA=(); R=$(crea); fi
             C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error al crear el contenedor: $R"; exit 1; }
             U=$(curl -s -X POST "https://rupload.facebook.com/ig-api-upload/$V/$C" \
                   -H "Authorization: OAuth $IG_TOKEN" -H "offset: 0" -H "file_size: $TAM" -H "Content-Type: application/octet-stream" --data-binary "@$VID")
@@ -62,7 +66,7 @@ jobs:
               R=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media" \
                     --data-urlencode "media_type=REELS" --data-urlencode "video_url=$URL" \
                     --data-urlencode "caption=$PIE" --data-urlencode "share_to_feed=true" --data-urlencode "is_ai_generated=true" \
-                    --data-urlencode "access_token=$IG_TOKEN")
+                    "${PORTADA[@]}" --data-urlencode "access_token=$IG_TOKEN")
               C=$(echo "$R" | jq -r '.id // empty'); [ -z "$C" ] && { echo "Error al crear el contenedor (plan B): $R"; exit 1; }
             fi
             echo "Contenedor $C creado; esperando a que Instagram procese el vídeo…"
