@@ -1,5 +1,7 @@
 # Estilo visual definitivo de los Reels (Bitan, 22-12-2026)
 
+**AVISO (30-12-2026): para los Reels nuevos manda primero §1 bis (formato con mapa) y MAPA.md. Lo de Google Spain v2 queda para los ya hechos y para lo que §1 bis no cambie (centrado, fuentes en pantalla, neutralidad, controles).**
+
 **Referencia permanente:** Reel de Google Spain, versión 2. Vídeo `publicar/21-google-spain-referencia.mp4`, hoja de fotogramas `referencia/google-spain-v2.jpg`, caso `casos/21-google-spain-referencia/caso.json` y escenas `src/explicador/scenes/RefGoogle.tsx`.
 
 Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener. La prioridad es conservar esta identidad visual y esta densidad gráfica en todos los vídeos siguientes». Y: «No quiero volver al estilo anterior».
