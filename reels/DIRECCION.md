@@ -122,4 +122,6 @@ Se suma a la rúbrica de ESTANDAR.md (85/100): un «no» en 1, 3, 5 o 7 bloquea 
 4. **Qué dice el derecho:** la norma concreta. «Incumple» solo como hecho si lo recoge una resolución o una sentencia; si no, va con el nombre de quien lo afirma.
 5. **Las posturas,** con el mismo peso (§8), y el cierre de medio neutral.
 
+**Nombres primero y sin esperar** (Bitan, 30-12-2026 20:23: «sube el video nada más lo tengas y prioriza nombres y personajes importantes»): entre noticias parecidas va antes la que tenga un personaje o una institución conocidos, y se le ve en los primeros 5 segundos. Se publica en cuanto supera el control, a cualquier hora.
+
 Solo datos objetivos: cada valoración («dictadura», «agresión», «legítima defensa») lleva el nombre de quien la hace. Las cifras que cambian llevan fecha y hora, y se vuelven a comprobar justo antes de publicar.
