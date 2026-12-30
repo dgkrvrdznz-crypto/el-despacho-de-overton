@@ -24,6 +24,9 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: node scripts/instagram-datos.mjs
+      - name: Copia de los datos en el registro
+        # El artefacto se descarga desde servidores que cambian; el registro siempre se puede leer.
+        run: echo '=== DATOS ===' && jq -c . datos-instagram.json
       - uses: actions/upload-artifact@v4
         with:
           name: datos-instagram
