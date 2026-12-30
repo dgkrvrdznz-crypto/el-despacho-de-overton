@@ -1,6 +1,6 @@
 name: Sondeo de fuentes de sonido
 on:
-  push: { branches: ['claude/**'], paths: ['reels/sonido/sondeo.py'] }
+  push: { branches: ['claude/**'], paths: ['reels/sonido/commons.py'] }
 permissions: { contents: read }
 jobs:
   sondeo:
@@ -9,4 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: reels/sonido }
-      - run: python3 -u reels/sonido/sondeo.py
+      - run: python3 -u reels/sonido/commons.py
