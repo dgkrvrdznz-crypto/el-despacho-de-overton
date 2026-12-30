@@ -64,7 +64,7 @@ export const caso: CasoMapa = {
   ],
   rutas: [],
   puntos: [[P.paris, T.fra, T.euro - 0.2], [P.haya, T.fra + 0.2, T.euro - 0.2], [P.londres, T.uk, T.dos - 0.2], [P.bru, T.avi, T.ent - 0.2]],
-  anos: [[-9, '2026'], [T.desde - 0.2, 'AÑOS 60'], [T.fra, '2005'], [T.euro, '2010'], [T.uk, '2020'], [T.dos, '2026']],
+  anos: [[-9, '2026'], [T.desde - 0.2, 'AÑOS 60 1960'], [T.fra, '2005'], [T.euro, '2010'], [T.uk, '2020'], [T.dos, '2026']],
   contador: { rotulo: 'crisis, y sigue', uno: 'crisis, y sigue', fin: T.maq - 0.2, valores: [[T.s1, 1], [T.s2, 2], [T.s3, 3]] },
   aviso: 'Dibujos: recreación',
   golpes: [T.esto, T.muerta, T.golpes, T.basta],

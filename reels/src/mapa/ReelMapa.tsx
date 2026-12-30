@@ -154,10 +154,20 @@ const Ventana: React.FC<{ s: number; c: Cierre }> = ({ s, c }) => {
   </AbsoluteFill>;
 };
 
-const Marca: React.FC<{ s: number; ano: string; kA: number; tu: number }> = ({ s, ano, kA, tu }) => <>
-    <div style={{ position: 'absolute', right: 140, top: 236, borderLeft: `7px solid ${AMA}`, paddingLeft: 16, fontFamily: COND, fontWeight: 800, fontSize: 84, lineHeight: 0.86, color: BL, opacity: 1 - tw(s, tu - 0.3, tu), textShadow: '0 3px 14px rgba(0,0,0,.6)', overflow: 'hidden', height: 74 }}><div style={{ transform: `translateY(${(1 - kA) * 50}px)`, opacity: 0.25 + 0.75 * kA }}>{ano}</div></div>
+/** Años de la esquina ya leídos: [segundo en que empieza a correr, segundo en que llega, año de antes, año, rótulo]. */
+type Ano = [number, number, number, number, string];
+const leeAnos = (a: [number, string][]): Ano[] => { let antes = 0; return a.map(([q, t], i) => { const y = +(t.match(/\d{4}/)?.[0] ?? antes), de = i ? antes : y - 6, d = Math.min(0.95, 0.4 + 0.035 * Math.abs(y - de)), t0 = i ? q - 0.12 : 0.05; antes = y; return [t0, t0 + d, de, y, t.replace(/\d{4}/, '').trim()] as Ano; }); };
+/** Contador de años (Bitan, 30-12-2026): los números corren hasta el año del que se habla, como un cuentakilómetros. */
+const Rueda: React.FC<{ v: number; tam: number }> = ({ v, tam }) => <div style={{ display: 'flex' }}>{[3, 2, 1, 0].map((p) => { const e = 10 ** p, n = Math.floor(v / e), r = v / e - n, k = p ? Math.max(0, (r * e - (e - 1))) : r, L = Math.round(tam * 0.88);
+  return <div key={p} style={{ width: tam * 0.475, height: L, overflow: 'hidden' }}><div style={{ transform: `translateY(${-k * L}px)` }}>{[n, n + 1].map((x) => <div key={x} style={{ height: L, lineHeight: `${L}px`, textAlign: 'center' }}>{((x % 10) + 10) % 10}</div>)}</div></div>; })}</div>;
+const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic)), v = de + (y - de) * k, corre = tw(s, a, a + 0.1) * (1 - tw(s, b, b + 0.22));
+  return <>
+    <div style={{ position: 'absolute', right: 140, top: 230, display: 'flex', alignItems: 'center', gap: 34, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
+      {rot && <span style={{ fontSize: 40, color: AMA, textTransform: 'uppercase', opacity: k, transform: `translateX(${(1 - k) * 18}px)` }}>{rot}</span>}
+      <div style={{ borderLeft: `8px solid ${AMA}`, paddingLeft: 14, fontSize: 96, color: corre > 0.5 ? AMA : BL, transform: `scale(${1 + 0.13 * corre})`, transformOrigin: '100% 50%' }}><Rueda v={v} tam={96} /></div>
+    </div>
     <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, tu - 0.3, tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
-</>;
+  </>; };
 
 const Contador: React.FC<{ s: number; c: NonNullable<CasoMapa['contador']>; tu: number }> = ({ s, c, tu }) => {
   const v = c.valores.filter(([q]) => q <= s).pop(); if (!v) return null; const k = tw(s, v[0], v[0] + 0.28, 0, 1, sale), o = tw(s, c.valores[0][0], c.valores[0][0] + 0.3) * (1 - tw(s, tu - 0.3, tu));
@@ -180,7 +190,7 @@ export type CasoMapa = {
   rutas: [XY, XY, number, number, number, number][];
   /** [punto, aparece, desaparece] */
   puntos: [XY, number, number][];
-  /** Año de la esquina: [desde, '2017'] */
+  /** Contador de años de la esquina: [desde, '2017'] o con rótulo delante, [desde, 'julio 2026'] o [desde, 'años 60 1960']. Corre solo de un año a otro. */
   anos: [number, string][];
   /** Contador bajo los subtítulos: rótulo y [desde, número]. */
   contador?: { rotulo: string; uno: string; valores: [number, number][]; fin?: number };
@@ -210,7 +220,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
   const tu = c.cierre.entra, FIN = c.palabras[c.palabras.length - 1].e;
   const X = (p: XY): XY => [FX + (p[0] - cx) * z, FY + (p[1] - cy) * z];
   const ruta = (a: XY, b: XY, c: number): string => { const A = X(a), B = X(b), mx = (A[0] + B[0]) / 2 + (B[1] - A[1]) * c, my = (A[1] + B[1]) / 2 - (B[0] - A[0]) * c; return `M${A} Q${mx} ${my} ${B}`; };
-  const aA = c.anos.filter(([q]) => q - 0.1 <= s).pop() ?? c.anos[0], kA = tw(s, aA[0] - 0.1, aA[0] + 0.2, 0, 1, suave);
+  const anos = React.useMemo(() => leeAnos(c.anos), [c]);
   const foco = Math.max(0, ...c.grandes.map((g) => Math.min(1, kG(s, g))), ...(c.focos ?? []).map(([a, a2, b, b2]) => tw(s, a, a2) * (1 - tw(s, b, b2))));
   const vj = c.cara?.tramos.find(([a, b]) => s >= a - 0.25 && s <= b + 0.55), e = vj ? tw(s, vj[0], vj[1]) : 0;
   const gp = c.golpes?.find((g) => s >= g + 0.14 && s < g + 0.5), am = gp === undefined ? 0 : 15 * Math.exp(-(s - gp - 0.14) * 11), sac = `translate(${am * Math.sin(s * 95)}px, ${am * Math.cos(s * 78)}px) scale(${1 + am * 0.0022})`;
@@ -233,7 +243,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
       {vj && c.cara && <Cara p={X([vj[2][0] + (vj[3][0] - vj[2][0]) * e, vj[2][1] + (vj[3][1] - vj[2][1]) * e])} quien={c.cara.quien} f={f} op={tw(s, vj[0] - 0.15, vj[0] + 0.05) * (1 - tw(s, vj[1] + (vj[4] ?? 0), vj[1] + (vj[4] ?? 0) + 0.2))} />}
     </svg>
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 46% at 50% 44%, rgba(9,14,30,.36), rgba(9,14,30,.64))', opacity: foco }} />
-    <Marca s={s} ano={aA[1]} kA={kA} tu={tu} />
+    <Marca s={s} anos={anos} tu={tu} />
     {c.grandes.map((g, i) => <Grande key={i} s={s} f={f} g={g} X={X} />)}
     <Titular a={c.gancho.a} b={c.gancho.b} k={1 - tw(s, c.gancho.fin - 0.1, c.gancho.fin + 0.1)} />
     {c.cabeceras.map(([a, b, x, y]) => <Titular key={a} a={x} b={y} s={x.length > 15 ? 96 : 118} sb={52} k={tw(s, a, a + 0.25, 0, 1, suave) * (1 - tw(s, b, b + 0.2))} />)}
@@ -243,6 +253,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
     <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
+    {anos.filter(([a, , de, y], i) => de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'tics-largo' : 'tics'} v={0.28} />)}
     {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={0.3} />)}
     {c.grandes.filter((g) => g.a > 0).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}
     {c.sonidos.map(([q, a, v], i) => <Sfx key={i} en={q} s={a} v={v} />)}

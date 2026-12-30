@@ -128,7 +128,7 @@ def gemini_api(salida):
     with wave.open(str(crudo), 'wb') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(frec); wf.writeframes(pcm)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(crudo), '-af',
-                    'silenceremove=start_periods=1:start_threshold=-45dB,' + GEMINI_POST + ',areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5',
+                    'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,' + GEMINI_POST + ',areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5',
                     '-ar', '48000', '-ac', '1', str(salida)], check=True)
 
 voz = sal / 'voz.wav'

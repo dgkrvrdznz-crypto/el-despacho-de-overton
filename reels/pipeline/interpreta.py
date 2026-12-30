@@ -16,6 +16,9 @@ import json, re, shutil, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 
+# Aire antes de la primera palabra (30-12-2026, Bitan: «la voz se atraganta un poco»): la voz empezaba en el instante 0 y el
+# móvil se come la primera décima al abrir el vídeo («Puigdemont» se oía «Pins de Montes»). La imagen y la música sí empiezan en 0.
+ENTRADA = 0.3
 RAIZ = Path(__file__).resolve().parent.parent
 TONOS = {
     'neutro': '',
@@ -109,7 +112,11 @@ def monta(frases, wav, datos, salida, exactas=False):
     # solo se corta donde cambia algo
     rit = lambda k: next((r for r, i, f in ritmos if i <= k < f), 1)
     puntos = [k for k in puntos if k in (0, len(ps)) or k in cortes or rit(k) != rit(k - 1)]
-    out, sil, t = [], [], 0.0; ultimo = 0; f10 = int(0.008 * sr)
+    m0 = np.convolve(m[:int(0.4 * sr)], np.ones(int(0.01 * sr)) / int(0.01 * sr), 'same'); chasquido = 0
+    bajo = np.flatnonzero(m0[:int(0.05 * sr)] < 0.012 * np.percentile(m, 95))  # chasquido suelto antes de la voz: se quita
+    if len(bajo): chasquido = int(bajo[-1])
+    x = x.copy(); x[:chasquido] = 0
+    h0 = int(ENTRADA * sr); out, sil, t = [np.zeros((h0, par.nchannels), np.float32)], [], h0 / sr; ultimo = 0; f10 = int(0.008 * sr)
     for a, b in zip(puntos, puntos[1:]):
         fin = max(ultimo, corte(b)); sigue = fin; pausa = cortes.get(b, 0)
         if b in tope and 0 < b < len(ps):
