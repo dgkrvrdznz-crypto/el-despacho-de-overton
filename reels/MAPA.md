@@ -77,6 +77,14 @@ Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como
 - Congreso: `ffmpeg -ss <s> -i <mp4 de static.congreso.es> -frames:v 1` saca un fotograma sin bajar el vídeo. Citar fuente y fecha.
 - Comprobar que la fecha y el lugar de la foto son los de la parada; si no, la fecha real va en la foto.
 
+## Mapa natural, portada, final en bucle y votos (Bitan, 30-12-2026 13:44): en TODOS los Reels
+- **Mapa:** tierra verde con bosques, cultivos y ciudades reales (ESA WorldCover), relieve y nieve; mar azul que se oscurece con la profundidad. Sin colores planos ni aspecto de videojuego. Fronteras, etiquetas y animaciones no se tocan. Está en `fuente-mapa/base.jpg` y `fuente-mapa-es/base.jpg` (project-files); el oscuro de antes, en `antes/`.
+- **Crédito obligatorio en el pie:** «Mapa: ESA WorldCover 2021 (CC BY 4.0), con datos Copernicus Sentinel modificados.»
+- **Rehacerlo:** `mapa-fuente/natural.py` (instrucciones dentro; de uno en uno, porque dos a la vez no caben en memoria).
+- **Portada:** campo `portada: { seg, a, b, s }` del caso; `node mapa.mjs <id> p` crea `portada.jpg`. Copiarla a `publicar/<id>.jpg` ANTES de subir el .json: la publicación la pone sola en Instagram. Titular de dos líneas y máximo seis palabras, entendible en pequeño; todo lo importante entre y=240 e y=1680 (recorte de la cuadrícula).
+- **Final en bucle:** automático. En los últimos 0,6 s el cierre se abre en círculo y deja el primer fotograma. En el guion, que la primera frase pueda leerse como respuesta a la última.
+- **Votos:** el flujo «Instagram · comentarios» cuenta los votos del 1 al 6 (líneas `VOTOS` del registro; un voto por persona). Con 10 o más y un ganador claro, ponerlos en el cierre del Reel siguiente: `cierre.antes: { tema: 'LA AMNISTÍA', votos: [n1..n6] }`. Con menos, no se enseñan. Nunca inventar ni redondear, y no llamarlo encuesta.
+
 ## Países y puntos
 Ya hechas: ESP, BEL, DEU, ITA, LUX, FRA, NLD, PRT, GBR, IRL, CHE, AUT, POL y UE (pinta los 27 a la vez, con las estrellas).
 ```

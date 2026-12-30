@@ -58,7 +58,7 @@ export const caso: CasoMapa = {
     { a: T.gen + 0.75, b: T.vale - 0.05, p: E.valencia, id: 'PERSONAJE_PEREZ_LLORCA_HABLANDO_01', vb: [600, 800], w: 1000, top: 300, corte: true },
     { a: T.gob2 - 0.1, b: T.bru - 0.15, p: E.madrid, id: 'PERSONAJE_SAIZ_HABLANDO_01', vb: [600, 800], w: 1000, top: 300, corte: true },
   ],
-  portada: { seg: 1.2, a: 'Ser español', b: 'ya no te da prioridad', s: 124 },
+  portada: { seg: 1.2, a: 'Ser español', b: 'ya no te da prioridad', s: 108 },
   gancho: { a: 'Ser español', b: 'ya no te da prioridad', fin: T.suena - 0.05 },
   cabeceras: [
     [T.suena + 0.05, T.val - 0.3, 'Suena rotundo', 'Pero hay letra pequeña'],

@@ -69,7 +69,7 @@ export const caso: CasoMapa = {
   aviso: 'Dibujos: recreación',
   golpes: [T.esto, T.muerta, T.golpes, T.basta],
   grandes: [],
-  portada: { seg: 1.24, a: 'La Unión Europea', b: 'solo sobrevivirá así', s: 132 },
+  portada: { seg: 1.24, a: 'Solo sobrevivirá', b: 'si hace esto', s: 134 },
   gancho: { a: 'Solo sobrevivirá', b: 'si hace esto', fin: T.dan - 0.05 },
   cabeceras: [
     [T.dan, T.fra - 0.3, 'Dada por muerta', 'Al menos una vez cada década'],
