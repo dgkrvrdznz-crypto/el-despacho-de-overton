@@ -45,6 +45,24 @@ Las sedes, personajes y objetos no son archivos: son dibujos de `src/biblioteca`
 
 Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como el TJUE). Personas de cuerpo o busto `vb [600,800]`, `w` 800 a 850, `top` 330 a 350, `corte: true`; en atril `vb [600,960]`, `w` 740. El protagonista termina en y=1205, donde empiezan los subtítulos.
 
+## Formato fijo para todos los Reels (Bitan, 30-12-2026, 01:52 y 01:55)
+«Quiero que a partir de ahora usemos este formato para todos los vídeos.» Sus respuestas:
+1. Tema sin un lugar claro (una ley de IA, un libro): el mapa va solo al principio o como añadido secundario. El resto lo llevan las fotos, los dibujos, los documentos y los sellos.
+2. Temas solo de España: `mapa: 'espana'` y se pintan únicamente las comunidades que salen en la historia (todas solo si el tema afecta a toda España).
+3. Fotos reales en todos los vídeos, entre tres y ocho, mezcladas con nuestros dibujos.
+4. Final fijo: «¿Dónde lo pones tú? Del 1 al 6».
+5. Uno muy bueno al día, y al menos tres noticias importantes a la semana.
+6. Los dos primeros con este formato se le enseñan antes de publicarlos. Si le convencen, vuelven a salir solos.
+
+## Mapa de España
+- En el caso: `mapa: 'espana'` y puntos de `PE` (no de `P`). Modelo: `casos/muestra-espana.tsx`.
+- Banderas: AN AR AS IB CN CB CM CL CT EX GA RI MD MC NC PV VC, y ESP para el país entero. Ceuta (CE) y Melilla (ML) están, pero son demasiado pequeñas para pintarlas: poner su punto y su bandera como imagen (`fuente-mapa-es/banderas/CE.png`).
+- Puntos: madrid barcelona valencia sevilla zaragoza santiago oviedo santander vitoria bilbao pamplona logrono valladolid toledo merida murcia palma ceuta melilla malaga alicante laspalmas santacruz.
+- Canarias va en un recuadro al suroeste, con su relieve real y al 75 % de su tamaño. Verla entera: cámara en (790, 6240), zoom 0,66.
+- Toda España, con Baleares y el recuadro: cámara en (2800, 4000), zoom 0,197. Una comunidad mediana llena la pantalla con zoom entre 0,6 y 0,9.
+- Rehacer banderas o contornos: `python3 mapa-fuente/comunidades.py [CT MD]`. Rehacer el relieve: `teselas-es.py` y `base-es.py`.
+- Créditos obligatorios en el pie cuando se pinte la bandera: ver `mapa-fuente/BANDERAS.md`.
+
 ## Piezas de la v3 (30-12-2026, `casos/41-puigdemont-mapa-v3.tsx` es el modelo)
 - `Avanza`: personaje que camina hacia la cámara desde un lado. Ya se ve en el fotograma 0; el mapa viaja detrás.
 - `golpes`: segundos en los que la pantalla se sacude (sellos importantes, máximo cuatro).

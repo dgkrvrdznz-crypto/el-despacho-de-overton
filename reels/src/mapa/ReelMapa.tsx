@@ -3,7 +3,8 @@ import React from 'react';
 import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { Activo, Persona, PERSONAS } from '../biblioteca';
 import { Marco } from '../Reel';
-import datos from './mapa.json';
+import datosEU from './mapa.json';
+import datosES from './mapa-es.json';
 
 export const FPS_P = 30;
 export type Pal = { w: string; s: number; e: number };
@@ -22,13 +23,20 @@ export const tw = (s: number, a: number, b: number, x = 0, y = 1, e: (n: number)
 
 export type XY = [number, number];
 /** Puntos del mapa por nombre (mapa.json > pts). Uno nuevo: mapa-fuente/pais.py --punto. */
-export const P = datos.pts as unknown as Record<string, XY>;
-const PAISES = datos.paises as Record<string, { x: number; y: number; w: number; h: number; d: string }>;
-const MW = 6400, MH = 9728, FX = 540, FY = 800;
+export const P = datosEU.pts as unknown as Record<string, XY>;
+/** Lo mismo en el mapa de España (`mapa: 'espana'`): capitales de comunidad, ceuta, melilla… */
+export const PE = datosES.pts as unknown as Record<string, XY>;
+type Pais = { x: number; y: number; w: number; h: number; d: string };
+type Mapa = { dir: string; paises: Record<string, Pais>; bordes: string; W: number; H: number; min: number; trazo: number };
+const MAPAS: Record<'europa' | 'espana', Mapa> = {
+  europa: { dir: 'mapa', paises: datosEU.paises as any, bordes: datosEU.bordes, W: 6400, H: 9728, min: 0.27, trazo: 1.8 },
+  espana: { dir: 'mapa-es', paises: datosES.paises as any, bordes: datosES.bordes, W: datosES.ancho, H: datosES.alto, min: 0.192, trazo: 2 },
+};
+const FX = 540, FY = 800;
 
 /** Cámara: [sale, llega, x, y, zoom, bajada]. Se aleja a mitad de viaje (bajada 0 a 0,5) y vuelve a bajar. */
 export type V = [number, number, number, number, number, number];
-const camara = (VIAJES: V[], s: number): [number, number, number] => {
+const camara = (VIAJES: V[], s: number, { W: MW, H: MH, min }: Mapa): [number, number, number] => {
   let [, , x, y, z] = VIAJES[0]; let quieta = 0;
   for (let i = 1; i < VIAJES.length; i++) {
     const [a, b, x1, y1, z1, d] = VIAJES[i]; if (s < a) break;
@@ -38,19 +46,19 @@ const camara = (VIAJES: V[], s: number): [number, number, number] => {
   }
   if (!VIAJES[1] || s < VIAJES[1][0]) quieta = s;
   z *= 1 + 0.045 * (1 - Math.exp(-quieta / 3)); // deriva lenta: nunca se queda congelada
-  z = Math.max(z, 0.27);
+  z = Math.max(z, min);
   y = Math.min(Math.max(y, FY / z), MH - (1920 - FY) / z); x = Math.min(Math.max(x, FX / z), MW - (1080 - FX) / z);
   return [x, y, z];
 };
 
 /** Bandera que se pinta sobre el país desde un punto. */
-const Bandera: React.FC<{ id: string; de: XY; k: number; op?: number; z: number }> = ({ id, de, k, op = 1, z }) => {
+const Bandera: React.FC<{ id: string; de: XY; k: number; op?: number; z: number; mp: Mapa }> = ({ id, de, k, op = 1, z, mp }) => {
   if (k <= 0 || op <= 0) return null;
-  const p = PAISES[id]; if (!p) throw new Error(`Falta la bandera ${id}: mapa-fuente/pais.py ${id}`);
+  const p = mp.paises[id]; if (!p) throw new Error(`Falta la bandera ${id} en ${mp.dir}: mapa-fuente/pais.py o comunidades.py ${id}`);
   const cx = de[0] - p.x, cy = de[1] - p.y, max = Math.hypot(Math.max(cx, p.w - cx), Math.max(cy, p.h - cy)) + 120, r = k * max, bl = 0.1 * max;
   const m = k >= 1 ? undefined : `radial-gradient(circle at ${cx}px ${cy}px, #000 ${Math.max(0, r - bl)}px, transparent ${r}px)`;
   return <div style={{ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, opacity: op, WebkitMaskImage: m, maskImage: m }}>
-    <Img src={staticFile(`mapa/${id}.webp`)} style={{ width: p.w, height: p.h, display: 'block' }} />
+    <Img src={staticFile(`${mp.dir}/${id}.webp`)} style={{ width: p.w, height: p.h, display: 'block' }} />
     <svg width={p.w} height={p.h} viewBox={`${p.x} ${p.y} ${p.w} ${p.h}`} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}><path d={p.d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={2.6 / z} strokeLinejoin="round" /></svg>
   </div>;
 };
@@ -158,6 +166,8 @@ const Contador: React.FC<{ s: number; c: NonNullable<CasoMapa['contador']>; tu: 
 
 /** Todo lo que cambia de un vídeo a otro. */
 export type CasoMapa = {
+  /** 'europa' (por defecto, puntos en P) o 'espana' (comunidades, puntos en PE). */
+  mapa?: 'europa' | 'espana';
   palabras: Pal[];
   /** Años y cifras dichos en palabras que se escriben en número: ['dos mil diecisiete', '2017'] */
   numeros?: [string, string][];
@@ -195,7 +205,7 @@ export type CasoMapa = {
 export const durMapa = (c: CasoMapa) => Math.ceil((c.palabras[c.palabras.length - 1].e + 2.6) * FPS_P);
 
 export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
-  const f = useCurrentFrame(), s = f / FPS_P; const [cx, cy, z] = camara(c.viajes, s);
+  const f = useCurrentFrame(), s = f / FPS_P, mp = MAPAS[c.mapa ?? 'europa'], MW = mp.W, MH = mp.H; const [cx, cy, z] = camara(c.viajes, s, mp);
   const TROZOS = React.useMemo(() => trocea(c.palabras, c.numeros ?? []), [c]), CLAVE = React.useMemo(() => new Set(c.claves), [c]);
   const tu = c.cierre.entra, FIN = c.palabras[c.palabras.length - 1].e;
   const X = (p: XY): XY => [FX + (p[0] - cx) * z, FY + (p[1] - cy) * z];
@@ -208,9 +218,9 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     <style>{[500, 700, 800].map((w) => `@font-face{font-family:Inter;font-weight:${w};src:url(${staticFile(`fuentes/inter-latin-${w}-normal.woff2`)})}`).join('') + [700, 800].map((w) => `@font-face{font-family:'Barlow Condensed';font-weight:${w};src:url(${staticFile(`fuentes/barlow-condensed-latin-${w}-normal.woff2`)})}`).join('') + `@font-face{font-family:'Instrument Serif';src:url(${staticFile('fuentes/instrument-serif-latin-400-normal.woff2')})}`}</style>
     {/* Mundo */}
     <div style={{ position: 'absolute', left: 0, top: 0, width: MW, height: MH, transformOrigin: '0 0', transform: `translate(${FX - cx * z}px,${FY - cy * z}px) scale(${z})` }}>
-      <Img src={staticFile('mapa/base.jpg')} style={{ position: 'absolute', width: MW, height: MH }} />
-      <svg width={MW} height={MH} style={{ position: 'absolute' }}><path d={datos.bordes} fill="none" stroke="#D8CDB4" strokeOpacity={0.42} strokeWidth={1.8 / z} strokeLinejoin="round" /></svg>
-      {c.banderas.map((b, i) => <Bandera key={i} id={b.id} de={b.de} k={b.k(s)} op={b.op ? b.op(s) : 1} z={z} />)}
+      <Img src={staticFile(`${mp.dir}/base.jpg`)} style={{ position: 'absolute', width: MW, height: MH }} />
+      <svg width={MW} height={MH} style={{ position: 'absolute' }}><path d={mp.bordes} fill="none" stroke="#D8CDB4" strokeOpacity={0.42} strokeWidth={mp.trazo / z} strokeLinejoin="round" /></svg>
+      {c.banderas.map((b, i) => <Bandera key={i} id={b.id} de={b.de} k={b.k(s)} op={b.op ? b.op(s) : 1} z={z} mp={mp} />)}
     </div>
     {/* Velos: viñeta y banda de lectura */}
     <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 42%, transparent 55%, rgba(10,10,14,.5) 100%)' }} />
