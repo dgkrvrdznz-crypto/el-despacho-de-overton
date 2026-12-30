@@ -1,4 +1,4 @@
-# 43 · El Supremo archiva la querella contra los jueces que no investigaron a Mazón · 30-12-2026, para hoy a las 22:00
+# 43 · El Supremo archiva la querella contra los jueces que no investigaron a Mazón · 30-12-2026, publicado a las 16:28
 
 - Pedido por Bitan (30-12 14:16): lo oyó en la tele como «Amazon»; era Mazón. Noticia de última hora (DIRECCION.md §9): gancho que no destripa, contexto, hechos, derecho, dos posturas.
 - Clave que se repite en vídeo y pie: el Supremo NO juzga la culpa de Mazón; solo dice que los jueces del TSJ y el fiscal no cometieron delito al no investigarle.
