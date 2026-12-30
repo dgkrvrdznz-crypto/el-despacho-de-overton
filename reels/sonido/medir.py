@@ -10,7 +10,7 @@ def mide(f):
     r['movil'] = round(float(10 * np.log10(P[F > 250].sum() / tot + 1e-9)), 1)  # dB que quedan en el altavoz de un móvil (sin graves)
     env = np.maximum(0, np.diff(np.log1p(1000 * np.sqrt(P)), axis=1)).sum(0); fs = sr / 256
     if len(x) / sr > 8:
-        env = env - np.convolve(env, np.ones(43) / 43, 'same'); a = np.correlate(env, env, 'full')[len(env) - 1:]; bpm = np.arange(60, 181); L = 60 * fs / bpm
+        env = env - np.convolve(env, np.ones(43) / 43, 'same'); a = np.fft.irfft(np.abs(np.fft.rfft(env, 2 * len(env))) ** 2)[:len(env)]; bpm = np.arange(60, 181); L = 60 * fs / bpm
         s = [(np.interp(l, range(len(a)), a) + .5 * np.interp(2 * l, range(len(a)), a) + .25 * np.interp(4 * l, range(len(a)), a)) * np.exp(-.5 * (np.log2(b / 105) / .6) ** 2) for l, b in zip(L, bpm)]
         r['bpm'] = int(bpm[int(np.argmax(s))]); r['claridad'] = round(float(max(s) / (a[0] + 1e-9)), 2)
     return r
