@@ -158,9 +158,9 @@ const Ventana: React.FC<{ s: number; c: Cierre }> = ({ s, c }) => {
 type Ano = [number, number, number, number, string];
 const leeAnos = (a: [number, string][]): Ano[] => { let antes = 0; return a.map(([q, t], i) => { const y = +(t.match(/\d{4}/)?.[0] ?? antes), de = i ? antes : y - 6, d = Math.min(0.95, 0.5 + 0.06 * Math.abs(y - de)), t0 = i ? q - 0.12 : 0.05; antes = y; return [t0, t0 + d, de, y, t.replace(/\d{4}/, '').trim()] as Ano; }); };
 /** Años en hojas (Bitan, 30-12-2026): un marcador de mesa con cuatro taquitos de hojas; la hoja se levanta por delante, pasa por encima de las anillas y deja ver el número siguiente. */
-const HW = 82, HH = 124;
+const HW = 80, HH = 116;
 const Cifra: React.FC<{ n: number; mitad: 'a' | 'b'; sombra?: number }> = ({ n, mitad, sombra = 0 }) => <div style={{ position: 'absolute', left: 0, top: 0, width: HW, height: HH / 2, overflow: 'hidden', background: mitad === 'a' ? 'linear-gradient(180deg,#FFFDF6,#F1EBDC)' : 'linear-gradient(180deg,#FBF7EC,#FFFDF6)', borderRadius: mitad === 'a' ? '10px 10px 0 0' : '0 0 10px 10px' }}>
-  <div style={{ position: 'absolute', left: 0, width: HW, height: HH, top: mitad === 'a' ? 0 : -HH / 2, lineHeight: `${HH + 4}px`, textAlign: 'center', fontSize: 122, color: TINTA }}>{n}</div><div style={{ position: 'absolute', inset: 0, background: '#0A0E1E', opacity: sombra }} /></div>;
+  <div style={{ position: 'absolute', left: 0, width: HW, height: HH, top: mitad === 'a' ? 0 : -HH / 2, lineHeight: `${HH + 4}px`, textAlign: 'center', fontSize: 114, color: TINTA }}>{n}</div><div style={{ position: 'absolute', inset: 0, background: '#0A0E1E', opacity: sombra }} /></div>;
 /** Un taquito: de la cifra d a la h, pasando por las hojas de en medio. k de 0 a 1. */
 const Taco: React.FC<{ hojas: number[]; k: number }> = ({ hojas, k }) => { const n = hojas.length - 1, q = Math.min(n, k * n), i = Math.min(Math.max(0, n - 1), Math.floor(q)), r = n ? q - i : 0, g = 180 * r, de = hojas[i], a = hojas[Math.min(n, i + 1)];
   return <div style={{ position: 'relative', width: HW, height: HH, perspective: 520, filter: 'drop-shadow(0 7px 9px rgba(0,0,0,.45))' }}>
@@ -177,7 +177,7 @@ const Libreta: React.FC<{ s: number; a: number; b: number; de: number; y: number
   const hojas = [d, ...Array.from({ length: pasos }, (_, j) => ((sube ? h - (pasos - 1 - j) : h + (pasos - 1 - j)) + 10) % 10)], t0 = a + (3 - i) * 0.06; return <Taco key={p} hojas={hojas} k={pasos ? tw(s, t0, Math.max(t0 + 0.3, b), 0, 1, Easing.inOut(Easing.quad)) : 0} />; })}</div>;
 const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic));
   return <>
-    <div style={{ position: 'absolute', right: 140, top: 206, display: 'flex', alignItems: 'center', gap: 26, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
+    <div style={{ position: 'absolute', right: 140, top: 194, display: 'flex', alignItems: 'center', gap: 26, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
       {rot && <span style={{ fontSize: 40, color: AMA, textTransform: 'uppercase', opacity: k, transform: `translateX(${(1 - k) * 18}px)` }}>{rot}</span>}
       <Libreta s={s} a={a} b={b} de={de} y={y} />
     </div>
@@ -267,7 +267,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     <Ventana s={s} c={c.cierre} />
     {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
-    <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
+    <Audio src={staticFile('v/voz.wav')} />{/* La música la pone mapa.mjs después: así se cambia sin volver a dibujar el vídeo */}
     {/* Nada suena fuerte sobre la primera palabra: sin sonido de hojas en el arranque y viaje más bajo */}
     {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'hojas-largo' : 'hojas'} v={0.42} />)}
     {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={v[0] < 1 ? 0.12 : 0.3} />)}

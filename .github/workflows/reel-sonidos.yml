@@ -3,7 +3,7 @@ name: Sonidos de la biblioteca
 on:
   push:
     branches: ['claude/**']
-    paths: ['reels/sonido/busqueda.json', 'reels/sonido/descarga.json']
+    paths: ['reels/sonido/busqueda.json', 'reels/sonido/descarga.json', 'reels/sonido/fuentes.json']
 permissions:
   contents: write
 jobs:
@@ -18,6 +18,7 @@ jobs:
         run: |
           C=$(git diff --name-only HEAD~1 HEAD)
           if echo "$C" | grep -q busqueda.json; then python3 -u sonido/buscar.py; fi
+          if echo "$C" | grep -q fuentes.json; then python3 -u sonido/fuentes.py; fi
           if echo "$C" | grep -q descarga.json; then python3 -u sonido/bajar.py; fi
       - name: Guardar en la rama de trabajo
         env: { RAMA: '${{ github.ref_name }}' }
