@@ -1,5 +1,5 @@
 # Trae muestras de la música que Instagram deja usar por su API (Instagram Audio API) para probarlas con un Reel.
-# Solo lectura: no publica nada ni guarda las canciones en el repositorio (salen como artefacto de 3 días).
+# Solo lectura: no publica nada ni guarda las canciones en el repositorio ni en artefactos: solo se miden.
 name: Muestras de música de Instagram
 on:
   push:
@@ -21,5 +21,17 @@ jobs:
             u=$(curl -s -G "https://graph.facebook.com/v23.0/ig_audio" --data-urlencode "user_id=$IG_USER_ID" --data-urlencode "access_token=$IG_TOKEN" -d audio_type=music --data-urlencode "search_query=$q" | jq -r --arg i "$id" '.audio[]?|select(.audio_id==$i)|.download_url // empty' | head -1)
             [ -n "$u" ] && curl -s -o "sal/$id.m4a" "$u"; echo "$id $q $(stat -c %s "sal/$id.m4a" 2>/dev/null)"
           done
-      - uses: actions/upload-artifact@v4
-        with: { name: muestras, path: sal/, retention-days: 3 }
+      - name: Medir (tempo, duración, volumen, energía por tramos) sin guardar las canciones
+        run: |
+          pip install -q librosa soundfile 2>/dev/null
+          python3 - <<'P'
+          import glob,json,subprocess,numpy as np,librosa
+          Q={x['id']:x for x in json.load(open('reels/musica/pedido.json'))}
+          for f in sorted(glob.glob('sal/*.m4a')):
+              try:
+                  subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-ac','1','-ar','22050','/tmp/a.wav'],check=True); x,sr=librosa.load('/tmp/a.wav',sr=22050)
+                  t=float(np.atleast_1d(librosa.beat.beat_track(y=x,sr=sr)[0])[0]); r=[float(20*np.log10(np.sqrt(np.mean(b**2))+1e-6)) for b in np.array_split(x,8)]
+                  S=np.abs(librosa.stft(x))**2; fr=librosa.fft_frequencies(sr=sr); v=S[(fr>300)&(fr<3400)].sum()/S.sum(); g=S[fr<150].sum()/S.sum()
+                  print('MEDIDA',f[4:-4],round(len(x)/sr,1),'s',round(t),'bpm','tramos',[round(q) for q in r],'banda_voz',round(float(v),2),'graves',round(float(g),2))
+              except Exception as e: print('MEDIDA',f,'error',e)
+          P

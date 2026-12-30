@@ -1,0 +1,27 @@
+# Biblioteca de sonido: busca (sonido/buscar.py) o descarga (sonido/bajar.py) recursos CC0 y CC BY. No publica nada.
+name: Sonidos de la biblioteca
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/sonido/busqueda.json', 'reels/sonido/descarga.json']
+permissions:
+  contents: write
+jobs:
+  sonidos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Buscar o descargar
+        working-directory: reels
+        run: |
+          C=$(git diff --name-only HEAD~1 HEAD)
+          if echo "$C" | grep -q busqueda.json; then python3 -u sonido/buscar.py; fi
+          if echo "$C" | grep -q descarga.json; then python3 -u sonido/bajar.py; fi
+      - name: Guardar en la rama de trabajo
+        env: { RAMA: '${{ github.ref_name }}' }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reels/sonido; git commit -qm "Sonidos de la biblioteca [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin "$RAMA" && git push origin "HEAD:$RAMA" && exit 0; sleep 5; done; exit 1
