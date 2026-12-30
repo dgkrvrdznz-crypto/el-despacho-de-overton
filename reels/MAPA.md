@@ -48,7 +48,7 @@ Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como
 ## Formato fijo para todos los Reels (Bitan, 30-12-2026, 01:52 y 01:55)
 «Quiero que a partir de ahora usemos este formato para todos los vídeos.» Sus respuestas:
 1. Tema sin un lugar claro (una ley de IA, un libro): el mapa va solo al principio o como añadido secundario. El resto lo llevan las fotos, los dibujos, los documentos y los sellos.
-2. Temas solo de España: `mapa: 'espana'` y se pintan únicamente las comunidades que salen en la historia.
+2. Temas solo de España: `mapa: 'espana'` y se pintan únicamente las comunidades que salen en la historia (todas solo si el tema afecta a toda España).
 3. Fotos reales en todos los vídeos, entre tres y ocho, mezcladas con nuestros dibujos.
 4. Final fijo: «¿Dónde lo pones tú? Del 1 al 6».
 5. Uno muy bueno al día, y al menos tres noticias importantes a la semana.
