@@ -9,7 +9,7 @@
    "fuentes": [
     "commons_web"
    ],
-   "n": 2,
+   "n": 1,
    "min_ancho": 700
   },
   {
@@ -21,19 +21,7 @@
    "fuentes": [
     "commons_web"
    ],
-   "n": 12,
-   "min_ancho": 700
-  },
-  {
-   "clave": "p2019",
-   "tipo": "imagen",
-   "categorias": [
-    "Carles Puigdemont in 2019"
-   ],
-   "fuentes": [
-    "commons_web"
-   ],
-   "n": 12,
+   "n": 6,
    "min_ancho": 700
   },
   {
@@ -45,7 +33,7 @@
    "fuentes": [
     "commons_web"
    ],
-   "n": 12,
+   "n": 6,
    "min_ancho": 700
   }
  ]
