@@ -17,6 +17,15 @@ CANAL=$(gql "$(jq -nc --arg o "$ORG" '{query:"query($o:OrganizationId!){ channel
         | jq -r '[.data.channels[] | select(.service=="tiktok" and (.isDisconnected|not))][0].id // empty')
 [ -n "$CANAL" ] || { echo "No hay ninguna cuenta de TikTok conectada en Buffer (o se ha desconectado)"; exit 1; }
 
+# Buffer puede agotar el tiempo y aun así publicar (Puigdemont, 30-12-2026). Antes de repetir o de dar error se mira si el vídeo ya está.
+# Si la consulta falla, se dice y se sigue como si no estuviera.
+INICIO=$(date -u +%Y-%m-%dT%H:%M:%S)
+ya_esta() {
+  local L; L=$(gql "$(jq -nc --arg o "$ORG" --arg c "$CANAL" '{query:"query($o:OrganizationId!,$c:[ChannelId!]){ posts(first:20,input:{organizationId:$o,filter:{channelIds:$c},sort:[{field:createdAt,direction:desc}]}){ edges{ node{ id status text createdAt } } } }",variables:{o:$o,c:[$c]}}')") || return 1
+  echo "$L" | jq -e '.data.posts.edges' >/dev/null 2>&1 || { echo "No se pudo consultar Buffer: $(echo "$L" | head -c 400)"; return 1; }
+  echo "$L" | jq -e --arg t "${1:0:120}" --arg i "$INICIO" '[.data.posts.edges[].node | select(.status!="error" and .createdAt>=$i and ((.text//"")|startswith($t)))] | length>0' >/dev/null
+}
+
 FALLOS=0
 for ID in "$@"; do
   VID="reels/publicar/$ID.mp4"; CASO="reels/casos/$ID/caso.json"
@@ -40,9 +49,14 @@ for ID in "$@"; do
       metadata:{tiktok:{isAiGenerated:true, isBrandedContent:false, isBrandOrganic:false}} }')
   Q='mutation($i:CreatePostInput!){ createPost(input:$i){ __typename ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }'
   for INTENTO in 1 2 3 4 5 6; do
-    P=$(gql "$(jq -nc --arg q "$Q" --argjson i "$ENTRADA" '{query:$q,variables:{i:$i}}')")
+    P=$(gql "$(jq -nc --arg q "$Q" --argjson i "$ENTRADA" '{query:$q,variables:{i:$i}}')" || true)
     echo "Buffer ($INTENTO): $P"
     echo "$P" | jq -e '.data.createPost.__typename=="PostActionSuccess"' >/dev/null && break
+    # Tiempo agotado o respuesta vacía: puede haber salido. No se repite a ciegas
+    if [ -z "$P" ] || echo "$P" | grep -qiE 'time.?out|timed out|gateway|<html'; then
+      for _ in 1 2 3 4 5 6; do sleep 30; if ya_esta "$TEXTO"; then P='{"data":{"createPost":{"__typename":"PostActionSuccess"}}}'; echo "Buffer dio error, pero el vídeo ya está enviado"; break; fi; done
+      break
+    fi
     # Si el vídeo aún se está procesando en Buffer, se espera y se reintenta
     echo "$P" | grep -qiE 'process|not ready|pending' || break
     sleep 20
