@@ -1,0 +1,25 @@
+# Trae muestras de la música que Instagram deja usar por su API (Instagram Audio API) para probarlas con un Reel.
+# Solo lectura: no publica nada ni guarda las canciones en el repositorio (salen como artefacto de 3 días).
+name: Muestras de música de Instagram
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/musica/pedido.json']
+permissions:
+  contents: read
+jobs:
+  muestras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar muestras
+        env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', IG_USER_ID: '${{ secrets.IG_USER_ID }}' }
+        run: |
+          mkdir sal
+          jq -r '.[]|[.id,.q]|@tsv' reels/musica/pedido.json | while IFS=$'\t' read -r id q; do
+            u=$(curl -s -G "https://graph.facebook.com/v23.0/ig_audio" --data-urlencode "user_id=$IG_USER_ID" --data-urlencode "access_token=$IG_TOKEN" -d audio_type=music --data-urlencode "search_query=$q" | jq -r --arg i "$id" '.audio[]?|select(.audio_id==$i)|.download_url // empty' | head -1)
+            [ -n "$u" ] && curl -s -o "sal/$id.m4a" "$u"; echo "$id $q $(stat -c %s "sal/$id.m4a" 2>/dev/null)"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: muestras, path: sal/, retention-days: 3 }
