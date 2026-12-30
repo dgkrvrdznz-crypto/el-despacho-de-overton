@@ -1,37 +1,5 @@
 [
  {
-  "archivo": "06_wws_telephone8211ringing_ogg.ogg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/WWS_Telephone8211ringing.ogg"
- },
- {
-  "archivo": "07_wws_typewriter_ogg.ogg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/WWS_Typewriter.ogg"
- },
- {
-  "archivo": "07_wws_cardcatalog_ogg.ogg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/WWS_Cardcatalog.ogg"
- },
- {
-  "archivo": "07_wws_clocking_inmachine_ogg.ogg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/WWS_Clocking-inmachine.ogg"
- },
- {
-  "archivo": "07_open_drawer_gravity_sound_wav.wav",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Open_drawer_%28Gravity_Sound%29.wav"
- },
- {
-  "archivo": "07_close_drawer_gravity_sound_wav.wav",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Close_drawer_%28Gravity_Sound%29.wav"
- },
- {
-  "archivo": "07_tight_door_lock_gravity_sound_wav.wav",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Tight_door_lock_%28Gravity_Sound%29.wav"
- },
- {
-  "archivo": "07_close_door_gravity_sound_wav.wav",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Close_door_%28Gravity_Sound%29.wav"
- },
- {
   "archivo": "08_selection_14_gravity_sound_wav.wav",
   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Selection_14_%28Gravity_Sound%29.wav"
  },
@@ -50,14 +18,6 @@
  {
   "archivo": "08_wws_cashregister_ogg.ogg",
   "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/WWS_Cashregister.ogg"
- },
- {
-  "archivo": "08_clock_ticking_ogg.ogg",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Clock_ticking.ogg"
- },
- {
-  "archivo": "08_notification_gravity_sound_wav.wav",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Notification_%28Gravity_Sound%29.wav"
  },
  {
   "archivo": "08_accept_10_gravity_sound_wav.wav",

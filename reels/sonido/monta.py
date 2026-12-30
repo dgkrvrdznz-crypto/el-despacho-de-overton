@@ -13,7 +13,8 @@ for d in list(ef.C.values()) + ['10_BACKGROUND_MUSIC']: (B / d).mkdir(parents=Tr
 L = [(v[0], v[1], k, v) for k, v in ef.E.items() if k not in FUERA]
 for c, nom, k, v in sorted(L, key=lambda q: (q[0], q[1].rsplit('_', 1)[1])):
     f = D / k
-    if not f.exists(): print('FALTA', k); continue
+    if not f.exists():  # se queda en el catálogo con su enlace, avisando
+        x = X[k]; print('FALTA', k); filas.append(dict(zip(COL, ['', nom, ef.C[c], v[2], x['titulo'], x['autor'], x['fuente'], x['origen'], 'SIN DESCARGAR: bajar a mano desde el enlace', x['licencia'], 'Obligatoria en el pie' if 'BY' in x['licencia'] else 'No obligatoria', 'Instagram, TikTok y web', 'Gratis', f"{float(x['dur'] or 0):.2f} s", '', v[6], v[3], v[4], v[5], 'Sin medir', 'Sin medir', v[7]]))); continue
     r = mide(str(f))
     if not r: print('VACÍO', k); continue
     x = X[k]; dest = B / ef.C[c] / (nom + f.suffix); shutil.copyfile(f, dest); by = 'BY' in x['licencia']
@@ -22,7 +23,7 @@ for c, nom, k, v in sorted(L, key=lambda q: (q[0], q[1].rsplit('_', 1)[1])):
 for f in sorted(P.glob('*/overton_*.wav')):
     v = ef.O[f.stem]; r = mide(str(f)); dest = B / ef.C[v[0]] / f.name; shutil.copyfile(f, dest)
     filas.append(dict(zip(COL, ['', f.stem, ef.C[v[0]], v[1], v[1], 'El Despacho de Overton', 'Propio', '', f'{ef.C[v[0]]}/{f.name}', 'Propia', 'No', 'Instagram, TikTok y web', 'Gratis', f"{r['dur']:.2f} s", '', v[5], v[2], v[3], v[4], voz(r, r['dur']), mov(r), 'Creado para la cuenta'])))
-filas.sort(key=lambda q: q['Archivo local'])
+filas.sort(key=lambda q: (q['Categoría'], q['Nombre'].rsplit('_', 1)[-1]))
 for i, q in enumerate(filas, 1): q['ID'] = f'SFX-{i:02d}'
 sys.path.insert(0, '/tmp'); import musdoc; R, m = musdoc.carga()
 INT = {'Todos': 3}
