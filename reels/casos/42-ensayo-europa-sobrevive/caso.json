@@ -1,151 +1,151 @@
 {
- "id": "42-ensayo-europa-sobrevive",
- "formato": "explicador",
- "tipo": "ensayo",
- "estetica": "mapa",
- "gancho_pantalla": "Solo sobrevivirá si hace esto",
- "ficha": {
-  "fuentes": [
-   "De Vries y Kentikelenis, How Europe Survives, Oxford University Press, 2026",
-   "Entrevista de CIVICA a los autores, 17-12-2026",
-   "Mario Draghi, KU Leuven, 2-2-2026 (Eunews, Euronews)"
-  ],
-  "afirmaciones": [
-   [
-    "muerta desde los sesenta",
-    "Kentikelenis, CIVICA",
-    "ok",
-    "«at least once a decade since the 1960s»"
-   ],
-   [
-    "organismo, no máquina",
-    "Kentikelenis, CIVICA",
-    "ok",
-    ""
-   ],
-   [
-    "lo justo ya no basta",
-    "«just enough is no longer enough»",
-    "ok",
-    ""
-   ],
-   [
-    "más social",
-    "«Europe needs a social dimension to be credible»",
-    "ok",
-    ""
-   ],
-   [
+  "id": "42-ensayo-europa-sobrevive",
+  "formato": "explicador",
+  "tipo": "ensayo",
+  "estetica": "mapa",
+  "gancho_pantalla": "Solo sobrevivirá si hace esto",
+  "ficha": {
+    "fuentes": [
+      "De Vries y Kentikelenis, How Europe Survives, Oxford University Press, 2026",
+      "Entrevista de CIVICA a los autores, 17-12-2026",
+      "Mario Draghi, KU Leuven, 2-2-2026 (Eunews, Euronews)"
+    ],
+    "afirmaciones": [
+      [
+        "muerta desde los sesenta",
+        "Kentikelenis, CIVICA",
+        "ok",
+        "«at least once a decade since the 1960s»"
+      ],
+      [
+        "organismo, no máquina",
+        "Kentikelenis, CIVICA",
+        "ok",
+        ""
+      ],
+      [
+        "lo justo ya no basta",
+        "«just enough is no longer enough»",
+        "ok",
+        ""
+      ],
+      [
+        "más social",
+        "«Europe needs a social dimension to be credible»",
+        "ok",
+        ""
+      ],
+      [
+        "inacabada",
+        "«The EU works by being unfinished»",
+        "ok",
+        ""
+      ],
+      [
+        "federación y poder",
+        "«Power requires Europe to move from confederation to federation»",
+        "ok",
+        "paráfrasis"
+      ]
+    ]
+  },
+  "voz": {
+    "modo": "continuo",
+    "velocidad": 1.12,
+    "instrucciones": "Sobrio, intrigante, documental, con ironía contenida.",
+    "frases": [
+      {
+        "t": "La Unión Europea solo sobrevivirá si hace *esto*.",
+        "tono": "gravedad",
+        "silencio": 0.3,
+        "pausa": 0.3,
+        "vel": 1.12
+      },
+      {
+        "t": "La dan por muerta… ‖{0.3} desde los años *sesenta*.",
+        "tono": "ironia",
+        "silencio": 0.3,
+        "pausa": 0.3,
+        "vel": 1.12
+      },
+      {
+        "t": "Francia y Países Bajos tumban su Constitución. *Sigue*. Estalla la crisis del euro. *Sigue*. El Reino Unido se va. *Sigue*.",
+        "tono": "contundencia",
+        "silencio": 0.4,
+        "pausa": 0.3,
+        "vel": 1.12,
+        "ritmo": 0.95
+      },
+      {
+        "t": "Dos profesores han escrito el porqué. No es una máquina. Es un *organismo*: aprende a golpes.",
+        "tono": "sorpresa",
+        "silencio": 0.4,
+        "pausa": 0.35,
+        "vel": 1.12
+      },
+      {
+        "t": "Pero avisan. Europa hace lo justo, justo a tiempo. Y eso… ‖{0.35} ya *no basta*.",
+        "tono": "gravedad",
+        "silencio": 0.45,
+        "pausa": 0.4,
+        "vel": 1.12
+      },
+      {
+        "t": "Entonces, ¿qué es *esto*?",
+        "tono": "expectacion",
+        "silencio": 0.4,
+        "pausa": 0.3,
+        "vel": 1.12
+      },
+      {
+        "t": "Para ellos, una Europa más *social*. Y asumir que siempre estará *inacabada*.",
+        "tono": "contundencia",
+        "silencio": 0.45,
+        "pausa": 0.3,
+        "vel": 1.12
+      },
+      {
+        "t": "Para Mario Draghi, un salto mayor: ser una *federación*. Porque sin eso no hay *poder*.",
+        "tono": "contundencia",
+        "silencio": 0.45,
+        "pausa": 0.3,
+        "vel": 1.12
+      },
+      {
+        "t": "Y tú, ¿dónde pones una Europa federal? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+        "tono": "complicidad",
+        "silencio": 0,
+        "pausa": 0,
+        "vel": 1.12
+      }
+    ]
+  },
+  "resaltar": [
+    "esto",
+    "sesenta",
+    "Sigue",
+    "organismo",
+    "no basta",
+    "social",
     "inacabada",
-    "«The EU works by being unfinished»",
-    "ok",
-    ""
-   ],
-   [
-    "federación y poder",
-    "«Power requires Europe to move from confederation to federation»",
-    "ok",
-    "paráfrasis"
-   ]
-  ]
- },
- "voz": {
-  "modo": "continuo",
-  "velocidad": 1.12,
-  "instrucciones": "Sobrio, intrigante, documental, con ironía contenida.",
-  "frases": [
-   {
-    "t": "La Unión Europea solo sobrevivirá si hace *esto*.",
-    "tono": "gravedad",
-    "silencio": 0.3,
-    "pausa": 0.3,
-    "vel": 1.12
-   },
-   {
-    "t": "La dan por muerta… ‖{0.3} desde los años *sesenta*.",
-    "tono": "ironia",
-    "silencio": 0.3,
-    "pausa": 0.3,
-    "vel": 1.12
-   },
-   {
-    "t": "Francia y Países Bajos tumban su Constitución. *Sigue*. Estalla la crisis del euro. *Sigue*. El Reino Unido se va. *Sigue*.",
-    "tono": "contundencia",
-    "silencio": 0.4,
-    "pausa": 0.3,
-    "vel": 1.12,
-    "ritmo": 0.95
-   },
-   {
-    "t": "Dos profesores han escrito el porqué. No es una máquina. Es un *organismo*: aprende a golpes.",
-    "tono": "sorpresa",
-    "silencio": 0.4,
-    "pausa": 0.35,
-    "vel": 1.12
-   },
-   {
-    "t": "Pero avisan. Europa hace lo justo, justo a tiempo. Y eso… ‖{0.35} ya *no basta*.",
-    "tono": "gravedad",
-    "silencio": 0.45,
-    "pausa": 0.4,
-    "vel": 1.12
-   },
-   {
-    "t": "Entonces, ¿qué es *esto*?",
-    "tono": "expectacion",
-    "silencio": 0.4,
-    "pausa": 0.3,
-    "vel": 1.12
-   },
-   {
-    "t": "Para ellos, una Europa más *social*. Y asumir que siempre estará *inacabada*.",
-    "tono": "contundencia",
-    "silencio": 0.45,
-    "pausa": 0.3,
-    "vel": 1.12
-   },
-   {
-    "t": "Para Mario Draghi, un salto mayor: ser una *federación*. Porque sin eso no hay *poder*.",
-    "tono": "contundencia",
-    "silencio": 0.45,
-    "pausa": 0.3,
-    "vel": 1.12
-   },
-   {
-    "t": "Y tú, ¿dónde pones una Europa federal? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
-    "tono": "complicidad",
-    "silencio": 0,
-    "pausa": 0,
-    "vel": 1.12
-   }
-  ]
- },
- "resaltar": [
-  "esto",
-  "sesenta",
-  "Sigue",
-  "organismo",
-  "no basta",
-  "social",
-  "inacabada",
-  "federación",
-  "poder",
-  "impensable",
-  "número"
- ],
- "banda": {
-  "giro": "Pero avisan",
-  "golpes": [
-   "no basta"
+    "federación",
+    "poder",
+    "impensable",
+    "número"
   ],
-  "bpm": 90,
-  "tono": "la",
-  "estilo": "animado"
- },
- "subtitulos": {
-  "modo": "acumula"
- },
- "musica_vol": 0.18,
- "escenas": [],
- "pie": ""
+  "banda": {
+    "giro": "Pero avisan",
+    "golpes": [
+      "no basta"
+    ],
+    "bpm": 90,
+    "tono": "la",
+    "estilo": "animado"
+  },
+  "subtitulos": {
+    "modo": "acumula"
+  },
+  "musica_vol": 0.18,
+  "escenas": [],
+  "pie": "La Unión Europea solo sobrevivirá si hace esto. ¿Y qué es «esto»? Depende de a quién preguntes.\n\nDos profesores, Catherine E. De Vries y Alexandros Kentikelenis, acaban de publicar «How Europe Survives» (Oxford University Press, 2026). Recuerdan que la muerte de la Unión se anuncia al menos una vez por década desde los años sesenta. Y sigue: tras el «no» de Francia y Países Bajos a la Constitución europea, tras la crisis del euro y tras el Brexit.\n\nSu explicación: la Unión no es una máquina, es un organismo que aprende a golpes. Su aviso: Europa hace lo justo, justo a tiempo, y con varias crisis a la vez eso ya no basta.\n\nSu respuesta: una Europa más social, que asuma que siempre estará inacabada.\n\nLa de Mario Draghi va por otro camino: pasar de la confederación a la federación, porque sin eso no hay poder.\n\n¿Dónde pones una Europa federal? Del 1 (impensable) al 6 (ley). Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: entrevista de CIVICA a los autores (17-12-2026); discurso de Mario Draghi en KU Leuven (2-2-2026), recogido por Eunews. Las citas están traducidas por nosotros.\n\nFotos: Justinc (CC BY-SA 2.0), Andrew Davidson (CC BY-SA 4.0), Derzsi Elekes Andor (CC BY-SA 3.0) y Grunpfnul (CC BY-SA 4.0), en Wikimedia Commons. El libro y los dibujos son recreación.\n\n#UniónEuropea #Draghi #Europa"
 }
