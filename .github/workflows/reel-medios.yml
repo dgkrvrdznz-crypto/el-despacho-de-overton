@@ -1,6 +1,6 @@
 # Busca y descarga fotos reales con licencia libre para un Reel (pipeline/medios.py) desde un runner de GitHub,
 # porque Wikimedia limita mucho la IP del entorno de trabajo. Solo lectura del repo: el resultado sale como
-# artefacto («medios») y se baja con gh api. No publica nada ni escribe en el repositorio.
+# artefacto («medios») y además se guarda en la rama de trabajo (reels/medios/<id>/), igual que las voces. No publica nada.
 name: Medios de un Reel
 on:
   push:
@@ -14,6 +14,7 @@ permissions:
 jobs:
   medios:
     runs-on: ubuntu-latest
+    outputs: { lista: '${{ steps.casos.outputs.lista }}' }
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -32,3 +33,23 @@ jobs:
           name: medios
           path: reels/public/*/medios/
           retention-days: 7
+  guardar:
+    needs: medios
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: medios, path: medios-tmp }
+      - name: Guardar en la rama de trabajo
+        env: { LISTA: '${{ needs.medios.outputs.lista }}', RAMA: '${{ github.ref_name }}' }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          C=$(echo $LISTA | cut -d' ' -f1); mkdir -p "reels/medios/$C"; cp -r medios-tmp/*/medios/. "reels/medios/$C/"; rm -rf medios-tmp
+          git add -f reels/medios
+          git commit -qm "Medios descargados (ejecución ${{ github.run_id }}) [skip ci]"
+          git pull --rebase -X theirs -q origin "$RAMA"
+          git push origin "HEAD:$RAMA"
