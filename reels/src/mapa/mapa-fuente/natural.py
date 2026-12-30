@@ -91,4 +91,5 @@ if Q == 'es':  # recuadro de Canarias, en el mismo sitio que ya tenía
     B[PY:PY + ch, PX:PX + cw] = pinta(Ec, mascara(can, wc, hc), *ejes(wc, hc, cx0, cy0, K), K)[b:b + ch, a:a + cw]
     for g in range(5):
         for sl in [(PY + g, slice(PX, PX + cw)), (PY + ch - 1 - g, slice(PX, PX + cw)), (slice(PY, PY + ch), PX + g), (slice(PY, PY + ch), PX + cw - 1 - g)]: B[sl] = [214, 222, 226]
+B = 255 * .72 * (B / 255) ** 1.18  # «algo más oscuros los tonos» (Bitan, 30-12-2026 14:10)
 Image.fromarray(B.astype(np.uint8)).save(SAL, quality=90, subsampling=0)
