@@ -1,0 +1,12 @@
+name: Sondeo de fuentes de sonido
+on:
+  push: { branches: ['claude/**'], paths: ['reels/sonido/sondeo.py'] }
+permissions: { contents: read }
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: reels/sonido }
+      - run: python3 -u reels/sonido/sondeo.py
