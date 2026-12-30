@@ -253,8 +253,9 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
     <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
-    {anos.filter(([a, , de, y], i) => de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'tics-largo' : 'tics'} v={0.28} />)}
-    {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={0.3} />)}
+    {/* Nada suena fuerte sobre la primera palabra: sin tictac en el arranque y viaje más bajo */}
+    {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'tics-largo' : 'tics'} v={0.28} />)}
+    {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={v[0] < 1 ? 0.12 : 0.3} />)}
     {c.grandes.filter((g) => g.a > 0).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}
     {c.sonidos.map(([q, a, v], i) => <Sfx key={i} en={q} s={a} v={v} />)}
   </AbsoluteFill>;

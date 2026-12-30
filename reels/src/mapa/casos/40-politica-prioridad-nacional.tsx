@@ -95,6 +95,6 @@ export const caso: CasoMapa = {
     <Sello s={s} a={T.meses} b={T.tu - 0.2} t="MÁXIMO CINCO MESES" c={AZUL} y={940} z={92} />
   </>,
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'PRIORIDAD NACIONAL', pregunta: '¿DÓNDE LA PONES TÚ?' },
-  sonidos: [[0.1, 'whoosh', 0.3], ...[T.no, T.exacto, T.pn, T.ser, T.sus, T.prim, T.toda + 0.1, T.igual, T.cinco, T.meses].map((q) => [q, 'sello', 0.42]), ...[T.val + 0.1, T.opt, T.diez - 0.3, T.pide, T.gen, T.bru, T.tri].map((q) => [q, 'papel', 0.42]), [T.sus, 'mazo', 0.35]] as [number, string, number][],
+  sonidos: [[0.1, 'whoosh', 0.1], ...[T.no, T.exacto, T.pn, T.ser, T.sus, T.prim, T.toda + 0.1, T.igual, T.cinco, T.meses].map((q) => [q, 'sello', 0.42]), ...[T.val + 0.1, T.opt, T.diez - 0.3, T.pide, T.gen, T.bru, T.tri].map((q) => [q, 'papel', 0.42]), [T.sus, 'mazo', 0.35]] as [number, string, number][],
 };
 void AMA; void VERDE;

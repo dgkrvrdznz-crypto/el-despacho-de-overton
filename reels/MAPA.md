@@ -118,5 +118,6 @@ Los datos salen de `naturalearth.s3.amazonaws.com` y `s3.amazonaws.com/elevation
 
 ## Desde el 30-12-2026 (peticiones de Bitan)
 - **Arranque de la voz:** `interpreta.py` deja 0,3 s antes de la primera palabra (`ENTRADA`) y quita chasquidos. Antes empezaba en el instante 0 y el móvil se comía la primera décima («Puigdemont» → «Pins de Montes»). La imagen, la música y el contador sí empiezan en 0. No quitarlo para ganar tiempo.
+- **Primera palabra limpia:** en el primer segundo no suena nada por encima de 0,12 (ni tictac ni whoosh). Comprobarlo transcribiendo el vídeo FINAL, no solo la voz, y otra vez quitándole los primeros 0,15 y 0,25 s.
 - **Contador de años:** `anos` corre solo de un año a otro, con tictac. Formato: `[segundo, '2017']`, o con rótulo delante: `'julio 2026'`, `'desde 2016'`, `'años 60 1960'`. Cada vez que el guion cambia de fecha, el contador cambia; si todo pasa en el mismo año, buscar plazos («diez años de padrón» → `desde 2016`).
 - **Etiqueta de IA:** la publicación la activa sola en Instagram (`is_ai_generated`) y en TikTok (`isAiGenerated`).

@@ -105,6 +105,6 @@ export const caso: CasoMapa = {
     <div style={{ position: 'absolute', left: 495, top: 1050, width: 430, fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: 21, lineHeight: 1.3, color: '#C9D2E6', opacity: tw(s, T.asu + 0.3, T.asu + 0.5) * (1 - tw(s, T.tu - 0.1, T.tu + 0.2)) }}>Foto: Aquisgrán, 13‑5‑2026<br />Grunpfnul · CC BY‑SA 4.0</div>
   </>,
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'EUROPA FEDERAL', pregunta: '¿DÓNDE LA PONES TÚ?' },
-  sonidos: [...LATE.slice(0, 3).map((q) => [q, 'golpe', 0.3]), [T.muerta, 'golpes', 0.4], ...[T.s1, T.s2, T.s3, T.golpes, T.basta].map((q) => [q, 'sello', 0.42]), [T.euro + 0.5, 'golpe', 0.4], [T.maq + 0.35, 'whoosh', 0.3], ...[T.fra + 0.5, T.uk, T.dos].map((q) => [q, 'papel', 0.42]), [T.ellos, 'papel', 0.42], [T.asu, 'golpe', 0.35], [T.dra, 'golpe', 0.35]] as [number, string, number][],
+  sonidos: [...LATE.slice(0, 3).map((q, i) => [q, 'golpe', i ? 0.3 : 0.08]), [T.muerta, 'golpes', 0.4], ...[T.s1, T.s2, T.s3, T.golpes, T.basta].map((q) => [q, 'sello', 0.42]), [T.euro + 0.5, 'golpe', 0.4], [T.maq + 0.35, 'whoosh', 0.3], ...[T.fra + 0.5, T.uk, T.dos].map((q) => [q, 'papel', 0.42]), [T.ellos, 'papel', 0.42], [T.asu, 'golpe', 0.35], [T.dra, 'golpe', 0.35]] as [number, string, number][],
 };
 void COND;
