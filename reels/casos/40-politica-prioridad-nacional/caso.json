@@ -1,0 +1,150 @@
+{
+ "id": "40-politica-prioridad-nacional",
+ "formato": "explicador",
+ "tipo": "politica",
+ "estetica": "mapa",
+ "gancho_pantalla": "Ser español ya no te da prioridad",
+ "ficha": {
+  "fuentes": [
+   "Ley 5/2026, de 31 de julio, de la Generalitat, art. 45 (BOE-A-2026-19331)",
+   "BOE 23-12-2026 (BOE-A-2026-26912)",
+   "elDiario.es y The Objective, 22-12-2026",
+   "Infobae, 27-11-2026",
+   "EFE/Infobae, 10-11-2026",
+   "Demócrata y Moncloa.com, 23-12-2026"
+  ],
+  "afirmaciones": [
+   [
+    "diez años de padrón para inscribirse a comprar vivienda protegida",
+    "art. 45, citado por elDiario.es e Infobae",
+    "ok",
+    "en la C. Valenciana o en España, seguidos o no"
+   ],
+   [
+    "no pide ser español",
+    "redacción del requisito: empadronamiento, no nacionalidad",
+    "ok",
+    "solo se afirma del requisito de compra"
+   ],
+   [
+    "suspendida en automático, sin sentencia",
+    "art. 161.2 CE; admisión del 22-12-2026",
+    "ok",
+    "todos los recurridos salvo el 71"
+   ],
+   [
+    "tope de cinco años",
+    "Comisión Europea (Brunner), Directiva 2003/109/CE",
+    "ok",
+    "se refiere a residentes de larga duración de fuera de la UE"
+   ],
+   [
+    "cinco meses",
+    "art. 161.2 CE",
+    "ok",
+    "máximo"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Firme, periodístico, con ironía contenida y sin inclinarse por nadie.",
+  "frases": [
+   {
+    "t": "Ser español ya *no* te da prioridad en tu propio país.",
+    "tono": "incredulidad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Suena rotundo. Y no es… ‖{0.3} *exacto*.",
+    "tono": "ironia",
+    "silencio": 0.35,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Valencia, julio. PP y Vox aprueban la *prioridad nacional*. Para optar a comprar vivienda protegida: diez años de *padrón*.",
+    "tono": "neutro",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Ojo: no pide ser español. Pide *años*.",
+    "tono": "sorpresa",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12,
+    "ritmo": 0.92
+   },
+   {
+    "t": "El Gobierno la lleva al *Constitucional*. Y queda *suspendida*. En automático. Sin sentencia.",
+    "tono": "gravedad",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "La Generalitat defiende que primero va quien lleva más *años* aquí. Y vale el padrón de toda *España*.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "El Gobierno responde que eso rompe la *igualdad*. Y Bruselas avisa: el tope son *cinco* años.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "El tribunal tiene cinco *meses* para decidir si sigue parada.",
+    "tono": "expectacion",
+    "silencio": 0.4,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones la prioridad nacional? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "no",
+  "exacto",
+  "prioridad nacional",
+  "padrón",
+  "años",
+  "Constitucional",
+  "suspendida",
+  "igualdad",
+  "España",
+  "cinco",
+  "impensable",
+  "número"
+ ],
+ "banda": {
+  "giro": "El Gobierno la lleva",
+  "golpes": [
+   "Pide años",
+   "suspendida"
+  ],
+  "bpm": 94,
+  "tono": "re",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": ""
+}

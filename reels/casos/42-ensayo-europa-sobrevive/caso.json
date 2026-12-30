@@ -1,0 +1,151 @@
+{
+ "id": "42-ensayo-europa-sobrevive",
+ "formato": "explicador",
+ "tipo": "ensayo",
+ "estetica": "mapa",
+ "gancho_pantalla": "Solo sobrevivirá si hace esto",
+ "ficha": {
+  "fuentes": [
+   "De Vries y Kentikelenis, How Europe Survives, Oxford University Press, 2026",
+   "Entrevista de CIVICA a los autores, 17-12-2026",
+   "Mario Draghi, KU Leuven, 2-2-2026 (Eunews, Euronews)"
+  ],
+  "afirmaciones": [
+   [
+    "muerta desde los sesenta",
+    "Kentikelenis, CIVICA",
+    "ok",
+    "«at least once a decade since the 1960s»"
+   ],
+   [
+    "organismo, no máquina",
+    "Kentikelenis, CIVICA",
+    "ok",
+    ""
+   ],
+   [
+    "lo justo ya no basta",
+    "«just enough is no longer enough»",
+    "ok",
+    ""
+   ],
+   [
+    "más social",
+    "«Europe needs a social dimension to be credible»",
+    "ok",
+    ""
+   ],
+   [
+    "inacabada",
+    "«The EU works by being unfinished»",
+    "ok",
+    ""
+   ],
+   [
+    "federación y poder",
+    "«Power requires Europe to move from confederation to federation»",
+    "ok",
+    "paráfrasis"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Sobrio, intrigante, documental, con ironía contenida.",
+  "frases": [
+   {
+    "t": "La Unión Europea solo sobrevivirá si hace *esto*.",
+    "tono": "gravedad",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "La dan por muerta… ‖{0.3} desde los años *sesenta*.",
+    "tono": "ironia",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Francia y Países Bajos tumban su Constitución. *Sigue*. Estalla la crisis del euro. *Sigue*. El Reino Unido se va. *Sigue*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.3,
+    "vel": 1.12,
+    "ritmo": 0.95
+   },
+   {
+    "t": "Dos profesores han escrito el porqué. No es una máquina. Es un *organismo*: aprende a golpes.",
+    "tono": "sorpresa",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero avisan. Europa hace lo justo, justo a tiempo. Y eso… ‖{0.35} ya *no basta*.",
+    "tono": "gravedad",
+    "silencio": 0.45,
+    "pausa": 0.4,
+    "vel": 1.12
+   },
+   {
+    "t": "Entonces, ¿qué es *esto*?",
+    "tono": "expectacion",
+    "silencio": 0.4,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Para ellos, una Europa más *social*. Y asumir que siempre estará *inacabada*.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Para Mario Draghi, un salto mayor: ser una *federación*. Porque sin eso no hay *poder*.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones una Europa federal? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "esto",
+  "sesenta",
+  "Sigue",
+  "organismo",
+  "no basta",
+  "social",
+  "inacabada",
+  "federación",
+  "poder",
+  "impensable",
+  "número"
+ ],
+ "banda": {
+  "giro": "Pero avisan",
+  "golpes": [
+   "no basta"
+  ],
+  "bpm": 90,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": ""
+}
