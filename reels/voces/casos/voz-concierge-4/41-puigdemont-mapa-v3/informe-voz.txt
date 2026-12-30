@@ -1,3 +1,4 @@
-Duración: 36.1 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
-Palabras: 115 · diferencias detectadas: 1
-  guion «eligen eurodiputado.» → se oye «elige Neurodiputado.»
+Duración: 35.5 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 115 · diferencias detectadas: 2
+  guion «Junts.» → se oye «Júns.»
+  guion «incluía» → se oye «incluye a»
