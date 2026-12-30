@@ -1,6 +1,6 @@
 // Motor de los Reels con mapa (norma de Bitan, 29-12-2026). Aquí va lo común; los datos de cada vídeo, en casos/<id>.tsx. Guía: reels/MAPA.md
 import React from 'react';
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from 'remotion';
 import { Activo, Persona, PERSONAS } from '../biblioteca';
 import { Marco } from '../Reel';
 import datosEU from './mapa.json';
@@ -137,19 +137,26 @@ export const Documento: React.FC<{ s: number; a: number; b: number; rojo: number
 };
 
 /** Cierre fijo: ventana de Overton del 1 al 6. */
-export type Cierre = { entra: number; uno: number; seis: number; pide: number; tema: string; pregunta: string };
+export type Cierre = { entra: number; uno: number; seis: number; pide: number; tema: string; pregunta: string;
+  /** Lo que votó la gente en un Reel anterior (solo con datos reales de pipeline/votos: 10 votos o más). `votos` = cuántos pusieron cada número, del 1 al 6. */
+  antes?: { tema: string; votos: number[] } };
+const Votos: React.FC<{ tema: string; votos: number[]; k: number }> = ({ tema, votos, k }) => { const n = votos.reduce((x, y) => x + y, 0), M = Math.max(...votos), gana = votos.indexOf(M) + 1; if (n < 10) throw new Error('Votos: hacen falta 10 o más'); if (votos.filter((v) => v === M).length > 1) throw new Error('Votos: hay empate, no se puede decir cuál ganó');
+  return <div style={{ marginTop: 34, height: 266 }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 46, color: BL }}>{tema}: LO MÁS VOTADO, <span style={{ color: AMA }}>UN {gana}</span></div>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 16, height: 130, marginTop: 8 }}>{votos.map((v, i) => <div key={i} style={{ width: 74 }}><div style={{ height: Math.max(4, (84 * v * k) / M), background: i + 1 === gana ? AMA : '#5C75B8', borderRadius: 6 }} /><div style={{ fontFamily: COND, fontWeight: 700, fontSize: 32, color: BL }}>{i + 1}</div></div>)}</div>
+    <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 25, color: '#C9D2E6', marginTop: 10 }}>{n} votos en los comentarios. No es una encuesta.</div></div>; };
 const Ventana: React.FC<{ s: number; c: Cierre }> = ({ s, c }) => {
   const k = tw(s, c.entra - 0.1, c.entra + 0.5); if (k <= 0) return null; const G = ['Impensable', 'Radical', 'Aceptable', 'Sensato', 'Popular', 'Ley'];
   const m = interpolate(s, [c.uno, c.uno + 0.3, c.seis, c.seis + 0.3], [0, 0, 5, 5], { ...cl, easing: io }), todo = tw(s, c.pide - 0.1, c.pide + 0.4), kf = tw(s, c.pide, c.pide + 0.5), A = 134;
   return <AbsoluteFill style={{ opacity: k }}>
-    <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(8,12,24,.80),rgba(8,12,24,.88))' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg,rgba(8,14,30,.66),rgba(8,14,30,.80))' }} />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', fontFamily: COND, fontWeight: 800, fontSize: 104, lineHeight: 0.98, color: BL }}>{c.tema}<div style={{ color: AMA }}>{c.pregunta}</div></div>
     <svg width={1080} height={420} viewBox="0 0 1080 420" style={{ position: 'absolute', left: 0, top: 640 }}>
       {G.map((g, i) => { const q = tw(s, c.entra + 0.3 + i * 0.09, c.entra + 0.65 + i * 0.09, 0, 1, sale), on = todo > 0 || Math.round(m) === i; return <g key={g} transform={`translate(${540 + (i - 2.5) * A} 110) scale(${q})`}><rect x={-60} y={-86} width={120} height={172} rx={10} fill={on ? '#1C3488' : '#13204A'} stroke="#5C75B8" strokeWidth={2.5} /><text textAnchor="middle" y={32} fontFamily={COND} fontWeight={800} fontSize={92} fill={BL}>{i + 1}</text><text textAnchor="middle" y={128} fontFamily={COND} fontWeight={700} fontSize={31} fill={on ? AMA : '#C9D2E6'}>{g}</text></g>; })}
       {s > c.uno - 0.1 && <rect x={540 + (m - 2.5) * A * (1 - todo) - 68 - 335 * todo} y={16} width={136 + 670 * todo} height={188} rx={14} fill="none" stroke={AMA} strokeWidth={9} />}
     </svg>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 950, textAlign: 'center', opacity: kf, transform: `translateY(${(1 - kf) * 20}px)` }}><span style={{ fontFamily: COND, fontWeight: 800, fontSize: 58, background: AMA, color: NAVY, padding: '8px 30px 12px' }}>COMENTA TU NÚMERO</span>
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, marginTop: 340 }}><Marco tam={62} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 50, color: BL }}>El Despacho de Overton</span></div>
+      {c.antes && <Votos {...c.antes} k={kf} />}
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, marginTop: c.antes ? 40 : 340 }}><Marco tam={62} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 50, color: BL }}>El Despacho de Overton</span></div>
       <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 25, color: '#C9D2E6', marginTop: 12 }}>Medio neutral · Sin afiliación a partidos · Solo datos</div></div>
   </AbsoluteFill>;
 };
@@ -224,14 +231,29 @@ export type CasoMapa = {
   /** Sellos, objetos y papeles, por encima de los protagonistas. */
   piezas: (s: number) => React.ReactNode;
   cierre: Cierre;
+  /** Portada: segundo del vídeo que se congela y titular en dos líneas (por defecto, el gancho en el segundo 1). */
+  portada?: { seg: number; a: string; b: string; s?: number };
   /** Efectos propios: [segundo, archivo de sonidos/, volumen]. Viajes y protagonistas ya suenan solos. */
   sonidos: [number, string, number][];
   /** Firma sonora de Overton en el cierre (sí por defecto). */
   firma?: boolean;
 };
+const PortadaTexto: React.FC<{ c: CasoMapa }> = ({ c }) => { const p = c.portada ?? { a: c.gancho.a, b: c.gancho.b, s: 150 }; return <>
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg, transparent 1010px, rgba(6,14,30,.88) 1230px, rgba(6,14,30,.92) 1920px)' }} />
+  <Titular a={p.a} b={p.b} k={1} y={1190} s={p.s ?? 150} />
+  <div style={{ position: 'absolute', left: 440, top: 1550, width: 200, height: 12, borderRadius: 6, background: AMA }} /></>; };
 export const durMapa = (c: CasoMapa) => Math.ceil((c.palabras[c.palabras.length - 1].e + 2.6) * FPS_P);
 
+/** Final en bucle (Bitan, 30-12-2026): el cierre se abre en círculo y deja ver el primer fotograma, así que la repetición empieza sin corte. */
+export const BUCLE = 0.6;
 export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
+  const f = useCurrentFrame(), D = durMapa(c), k = interpolate(f, [D - 1 - BUCLE * FPS_P, D - 2], [0, 1], { ...cl, easing: io }), r = k * 1220;
+  return <AbsoluteFill><Escena c={c} />{k > 0 && <AbsoluteFill style={{ clipPath: `circle(${r}px at 540px 800px)` }}><Freeze frame={0}><Escena c={c} modo="mudo" /></Freeze></AbsoluteFill>}{k > 0 && k < 1 && <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}><circle cx={540} cy={800} r={r} fill="none" stroke={AMA} strokeWidth={10} opacity={1 - k} /></svg>}</AbsoluteFill>;
+};
+/** Portada para la cuadrícula: un momento del vídeo sin contador, subtítulos ni aviso, con el titular grande. Datos en `portada` del caso. */
+export const PortadaMapa: React.FC<{ c: CasoMapa }> = ({ c }) => <Freeze frame={Math.round((c.portada?.seg ?? 1) * FPS_P)}><Escena c={c} modo="portada" /></Freeze>;
+
+const Escena: React.FC<{ c: CasoMapa; modo?: 'mudo' | 'portada' }> = ({ c, modo }) => {
   const f = useCurrentFrame(), s = f / FPS_P, mp = MAPAS[c.mapa ?? 'europa'], MW = mp.W, MH = mp.H; const [cx, cy, z] = camara(c.viajes, s, mp);
   const TROZOS = React.useMemo(() => trocea(c.palabras, c.numeros ?? []), [c]), CLAVE = React.useMemo(() => new Set(c.claves), [c]);
   const tu = c.cierre.entra, FIN = c.palabras[c.palabras.length - 1].e;
@@ -241,7 +263,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
   const foco = Math.max(0, ...c.grandes.map((g) => Math.min(1, kG(s, g))), ...(c.focos ?? []).map(([a, a2, b, b2]) => tw(s, a, a2) * (1 - tw(s, b, b2))));
   const vj = c.cara?.tramos.find(([a, b]) => s >= a - 0.25 && s <= b + 0.55), e = vj ? tw(s, vj[0], vj[1]) : 0;
   const gp = c.golpes?.find((g) => s >= g + 0.14 && s < g + 0.5), am = gp === undefined ? 0 : 15 * Math.exp(-(s - gp - 0.14) * 11), sac = `translate(${am * Math.sin(s * 95)}px, ${am * Math.cos(s * 78)}px) scale(${1 + am * 0.0022})`;
-  return <AbsoluteFill style={{ background: '#CDBE9F', overflow: 'hidden', transform: am > 0.2 ? sac : undefined }}>
+  return <AbsoluteFill style={{ background: '#0F3866', overflow: 'hidden', transform: am > 0.2 ? sac : undefined }}>
     <style>{[500, 700, 800].map((w) => `@font-face{font-family:Inter;font-weight:${w};src:url(${staticFile(`fuentes/inter-latin-${w}-normal.woff2`)})}`).join('') + [700, 800].map((w) => `@font-face{font-family:'Barlow Condensed';font-weight:${w};src:url(${staticFile(`fuentes/barlow-condensed-latin-${w}-normal.woff2`)})}`).join('') + `@font-face{font-family:'Instrument Serif';src:url(${staticFile('fuentes/instrument-serif-latin-400-normal.woff2')})}`}</style>
     {/* Mundo */}
     <div style={{ position: 'absolute', left: 0, top: 0, width: MW, height: MH, transformOrigin: '0 0', transform: `translate(${FX - cx * z}px,${FY - cy * z}px) scale(${z})` }}>
@@ -250,7 +272,7 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
       {c.banderas.map((b, i) => <Bandera key={i} id={b.id} de={b.de} k={b.k(s)} op={b.op ? b.op(s) : 1} z={z} mp={mp} />)}
     </div>
     {/* Velos: viñeta y banda de lectura */}
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 42%, transparent 55%, rgba(10,10,14,.5) 100%)' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 62% at 50% 42%, transparent 58%, rgba(6,14,24,.36) 100%)' }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,10,14,.62) 0, rgba(10,10,14,.22) 420px, transparent 560px, transparent 1060px, rgba(10,10,14,.80) 1200px, rgba(10,10,14,.80) 1370px, rgba(10,10,14,.35) 1560px, rgba(10,10,14,.6) 1920px)' }} />
     {/* Rutas y fichas */}
     <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
@@ -259,16 +281,18 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
       {c.puntos.map(([p, a, b], i) => { const q = X(p); return s > a && s < b ? <g key={i} transform={`translate(${q[0]} ${q[1]})`}><circle r={16 + 22 * ((s * 1.1) % 1)} fill="none" stroke={AMA} strokeWidth={4} opacity={1 - ((s * 1.1) % 1)} /><circle r={11} fill={AMA} stroke={TINTA} strokeWidth={5} /></g> : null; })}
       {vj && c.cara && <Cara p={X([vj[2][0] + (vj[3][0] - vj[2][0]) * e, vj[2][1] + (vj[3][1] - vj[2][1]) * e])} quien={c.cara.quien} f={f} op={tw(s, vj[0] - 0.15, vj[0] + 0.05) * (1 - tw(s, vj[1] + (vj[4] ?? 0), vj[1] + (vj[4] ?? 0) + 0.2))} />}
     </svg>
-    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 46% at 50% 44%, rgba(9,14,30,.36), rgba(9,14,30,.64))', opacity: foco }} />
-    <Marca s={s} anos={anos} tu={tu} />
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 46% at 50% 44%, rgba(9,14,30,.20), rgba(9,14,30,.48))', opacity: foco }} />
+    {modo !== 'portada' && <Marca s={s} anos={anos} tu={tu} />}
     {c.grandes.map((g, i) => <Grande key={i} s={s} f={f} g={g} X={X} />)}
+    {modo === 'portada' ? <PortadaTexto c={c} /> : <>
     <Titular a={c.gancho.a} b={c.gancho.b} k={1 - tw(s, c.gancho.fin - 0.1, c.gancho.fin + 0.1)} />
-    {c.cabeceras.map(([a, b, x, y]) => <Titular key={a} a={x} b={y} s={x.length > 15 ? 96 : 118} sb={52} k={tw(s, a, a + 0.25, 0, 1, suave) * (1 - tw(s, b, b + 0.2))} />)}
+    {c.cabeceras.map(([a, b, x, y]) => <Titular key={a} a={x} b={y} s={x.length > 15 ? 96 : 118} sb={52} k={tw(s, a, a + 0.25, 0, 1, suave) * (1 - tw(s, b, b + 0.2))} />)}</>}
     {c.piezas(s)}
-    {c.contador && <Contador s={s} c={c.contador} tu={c.contador.fin ?? tu} />}
+    {modo !== 'portada' && c.contador && <Contador s={s} c={c.contador} tu={c.contador.fin ?? tu} />}
     <Ventana s={s} c={c.cierre} />
-    {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
+    {modo !== 'portada' && (s < c.cierre.pide + 0.1 || s < FIN + 0.2) ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
+    {modo !== 'portada' && <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>}
+    {!modo && <>
     <Audio src={staticFile('v/voz.wav')} />{/* La música la pone mapa.mjs después: así se cambia sin volver a dibujar el vídeo */}
     {/* Nada suena fuerte sobre la primera palabra: sin sonido de hojas en el arranque y viaje más bajo */}
     {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'hojas-largo' : 'hojas'} v={0.42} />)}
@@ -276,5 +300,6 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     {/* Los edificios y personas ya no llevan golpe automático (30-12-2026): cada golpe se decide en `sonidos` del caso. Firma de seis pasos al acabar la voz, sobre los números del 1 al 6 */}
     {c.firma !== false && <Sfx en={FIN + 0.12} s="firma-seis-pasos" v={0.6} />}
     {c.sonidos.map(([q, a, v], i) => <Sfx key={i} en={q} s={a} v={v} />)}
+    </>}
   </AbsoluteFill>;
 };

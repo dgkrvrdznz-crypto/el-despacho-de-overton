@@ -68,6 +68,7 @@ export const caso: CasoMapa = {
   { a: T.lux + 0.0, b: T.sup - 0.4, p: P.lux, id: 'INSTITUCION_TJUE_01', vb: [900, 900], w: 920, top: 345 },
   { a: T.sup - 0.15, b: T.unos - 0.35, p: P.mad, id: 'INSTITUCION_TRIBUNAL_SUPREMO_01', vb: [900, 900], w: 960, top: 270 },
   ],
+  portada: { seg: 1, a: 'Se fue en 2017.', b: 'Ha vuelto.', s: 156 },
   gancho: { a: 'Se fue en 2017.', b: 'Ha vuelto.', fin: T.todo },
   cabeceras: [
   [T.todo + 0.02, T.dosmil - 0.15, 'Siete votos', 'Y todo cambió'],
