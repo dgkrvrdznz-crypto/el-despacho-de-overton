@@ -41,3 +41,15 @@ jobs:
           curl -s "https://$HOST/$V/$IG_USER_ID/content_publishing_limit?fields=config,quota_usage&access_token=$IG_TOKEN"; echo
           if grep -q '"error"' me.json; then echo "El token NO funciona en $HOST"; exit 1; fi
           echo "Conexión correcta."
+      - name: ¿Admite la API la etiqueta de IA? (crea borradores que no se publican)
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          URL="https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/reels/publicar/40-politica-prioridad-nacional.mp4"
+          for V in v23.0 v25.0 v27.0; do for X in true platano; do
+            R=$(curl -s -X POST "https://graph.facebook.com/$V/$IG_USER_ID/media" --data-urlencode "media_type=REELS" --data-urlencode "video_url=$URL" --data-urlencode "caption=prueba, no publicar" --data-urlencode "is_ai_generated=$X" --data-urlencode "access_token=$IG_TOKEN")
+            echo "$V is_ai_generated=$X → $(echo "$R" | jq -c '{id, error: .error.message, code: .error.code}')"
+            C=$(echo "$R" | jq -r '.id // empty')
+            [ -n "$C" ] && [ "$X" = true ] && curl -s "https://graph.facebook.com/$V/$C?fields=id,status_code,is_ai_generated&access_token=$IG_TOKEN" | jq -c '.error.message // .'
+          done; done; true
