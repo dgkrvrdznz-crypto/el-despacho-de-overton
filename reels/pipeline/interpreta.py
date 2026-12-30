@@ -20,9 +20,9 @@ import numpy as np
 # móvil se come la primera décima al abrir el vídeo («Puigdemont» se oía «Pins de Montes»). La imagen y la música sí empiezan en 0.
 ENTRADA = 0.3
 # Velocidad general (30-12-2026, Bitan: «los vídeos van demasiado rápidos […] deberíamos ralentizarlos un pelín»). La voz base ya viene
-# acelerada x1,2: con 0,92 queda en x1,1. El objetivo es 185-200 palabras por minuto, contando las respiraciones; antes, 214-228.
+# acelerada x1,2: con 0,98 queda en x1,18 (0,92 le pareció lento, 30-12 15:25). El objetivo es 203-216 palabras por minuto, contando las respiraciones; antes, 214-228.
 # "general" en voz (caso.json) lo cambia en un vídeo concreto.
-GENERAL = 0.92
+GENERAL = 0.98
 RAIZ = Path(__file__).resolve().parent.parent
 TONOS = {
     'neutro': '',
@@ -91,7 +91,7 @@ def respira(cortes, n, fuertes=3):
     return {k: 0.5 if k in top else 0.3 for k in cortes}
 
 
-FIN_IDEA, FIN_FRASE, DENTRO = 0.42, 0.26, 0.09  # silencio, en segundos: entre ideas (cambio de frase del guion), tras . ? ! y dentro de una frase
+FIN_IDEA, FIN_FRASE, DENTRO = 0.27, 0.19, 0.07  # silencio, en segundos: entre ideas (cambio de frase del guion), tras . ? ! y dentro de una frase
 
 
 def sin_pausas(y, ps, sr, ideas=()):
@@ -196,5 +196,5 @@ if __name__ == '__main__':
         for f in ('voz-base.wav', 'palabras-base.json', 'informe-voz.txt'): shutil.copy(ori / f, pub / f)
     d = monta(caso['voz']['frases'], pub / 'voz-base.wav', json.loads((pub / 'palabras-base.json').read_text()), pub / 'voz.wav', caso['voz'].get('pausas') == 'exactas', float(caso['voz'].get('general') or GENERAL))
     (pub / 'palabras.json').write_text(json.dumps(d, ensure_ascii=False, indent=1))
-    pp = d['palabras']; print(f"{len(pp) / (pp[-1]['e'] - pp[0]['s']) * 60:.0f} palabras por minuto (objetivo 185-200)")
+    pp = d['palabras']; print(f"{len(pp) / (pp[-1]['e'] - pp[0]['s']) * 60:.0f} palabras por minuto (objetivo 203-216)")
     print(f"{d['duracion']} s · silencios {len(d['silencios'])} · énfasis {len(d['enfasis'])} · tonos: {' → '.join(x['tono'] for x in d['tonos'])}\nAhora: banda.py, subtitulos.py y expresion.py")
