@@ -1,0 +1,22 @@
+# Biblioteca de sonido: descarga recursos CC0/CC BY de sonido/lote-*.json a un borrador de release (privado y temporal). No publica nada.
+name: Descarga de la biblioteca
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['reels/sonido/lote-*.json']
+permissions:
+  contents: write
+jobs:
+  descarga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, sparse-checkout: reels/sonido }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for l in $(git diff --name-only HEAD~1 -- 'reels/sonido/lote-*.json'); do
+            n=$(basename "$l" .json); python3 -u reels/sonido/lote.py "$l" /tmp/$n
+            (cd /tmp/$n && zip -0 -q -r ../$n.zip .); ls -la /tmp/$n.zip
+            gh release create "tmp-$n-$GITHUB_RUN_ID" /tmp/$n.zip --draft --title "$n (temporal)" --notes "Temporal" -R "$GITHUB_REPOSITORY"
+          done

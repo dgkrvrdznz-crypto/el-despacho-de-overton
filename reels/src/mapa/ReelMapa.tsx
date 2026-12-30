@@ -87,7 +87,7 @@ const trocea = (PAL: Pal[], NUM: [string, string][]): Tr[] => {
 const Subs: React.FC<{ s: number; TROZOS: Tr[]; CLAVE: Set<string> }> = ({ s, TROZOS, CLAVE }) => { const i = TROZOS.findIndex((t, j) => s >= t.s - 0.12 && s < (TROZOS[j + 1] ? Math.min(TROZOS[j + 1].s - 0.12, t.e + 0.7) : t.e + 0.8)); if (i < 0) return null; const t = TROZOS[i];
   return <div style={{ position: 'absolute', left: 130, right: 130, top: 1218, textAlign: 'center', fontFamily: UI, fontWeight: 800, fontSize: 54, lineHeight: 1.18, letterSpacing: -0.9, textShadow: '0 3px 14px rgba(0,0,0,.85)', textWrap: 'balance' as any }}>{t.ps.map((p, j) => { const ya = s >= p.s - 0.05, cv = CLAVE.has(nrm(p.w)); return <span key={j} style={{ color: ya ? (cv ? AMA : BL) : 'rgba(255,255,255,.42)' }}>{p.w}{j < t.ps.length - 1 ? ' ' : ''}</span>; })}</div>; };
 
-export const Sfx: React.FC<{ en: number; s: string; v: number }> = ({ en: t, s, v }) => <Sequence from={Math.max(0, Math.round(t * FPS_P))} durationInFrames={60}><Audio src={staticFile(`sonidos/${s}.wav`)} volume={v} /></Sequence>;
+export const Sfx: React.FC<{ en: number; s: string; v: number }> = ({ en: t, s, v }) => <Sequence from={Math.max(0, Math.round(t * FPS_P))} durationInFrames={90}><Audio src={staticFile(`sonidos/${s}.wav`)} volume={v} /></Sequence>;
 
 /** Protagonista: nace en su punto del mapa, crece hasta llenar la pantalla y vuelve a él. */
 export type G = { a: number; b: number; p: XY; id: string; vb: [number, number]; w: number; top: number; corte?: boolean };
@@ -226,6 +226,8 @@ export type CasoMapa = {
   cierre: Cierre;
   /** Efectos propios: [segundo, archivo de sonidos/, volumen]. Viajes y protagonistas ya suenan solos. */
   sonidos: [number, string, number][];
+  /** Firma sonora de Overton en el cierre (sí por defecto). */
+  firma?: boolean;
 };
 export const durMapa = (c: CasoMapa) => Math.ceil((c.palabras[c.palabras.length - 1].e + 2.6) * FPS_P);
 
@@ -270,8 +272,9 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     <Audio src={staticFile('v/voz.wav')} />{/* La música la pone mapa.mjs después: así se cambia sin volver a dibujar el vídeo */}
     {/* Nada suena fuerte sobre la primera palabra: sin sonido de hojas en el arranque y viaje más bajo */}
     {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'hojas-largo' : 'hojas'} v={0.42} />)}
-    {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={v[0] < 1 ? 0.12 : 0.3} />)}
-    {c.grandes.filter((g) => g.a > 0).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}
+    {c.viajes.slice(1).filter((v, i, L) => { let u = -9, si = false; for (const w of L.slice(0, i + 1)) { si = w[0] - u >= 2.4; if (si) u = w[0]; } return si; }).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={v[0] < 1 ? 0.12 : 0.3} />)}
+    {/* Los edificios y personas ya no llevan golpe automático (30-12-2026): cada golpe se decide en `sonidos` del caso. Firma de seis pasos al acabar la voz, sobre los números del 1 al 6 */}
+    {c.firma !== false && <Sfx en={FIN + 0.12} s="firma-seis-pasos" v={0.6} />}
     {c.sonidos.map(([q, a, v], i) => <Sfx key={i} en={q} s={a} v={v} />)}
   </AbsoluteFill>;
 };
