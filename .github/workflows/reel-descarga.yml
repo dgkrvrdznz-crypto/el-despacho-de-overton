@@ -13,9 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2, sparse-checkout: reels/sonido }
-      - env: { GH_TOKEN: '${{ github.token }}' }
+      - env: { GH_TOKEN: '${{ github.token }}', ANTES: '${{ github.event.before }}' }
         run: |
-          for l in $(git diff --name-only HEAD~1 -- 'reels/sonido/lote-*.json'); do
+          git fetch -q --depth=50 origin "$GITHUB_REF_NAME"
+          for l in $(git diff --name-only "$ANTES" "$GITHUB_SHA" -- 'reels/sonido/lote-*.json'); do
             n=$(basename "$l" .json); python3 -u reels/sonido/lote.py "$l" /tmp/$n
             (cd /tmp/$n && zip -0 -q -r ../$n.zip .); ls -la /tmp/$n.zip
             gh release create "tmp-$n-$GITHUB_RUN_ID" /tmp/$n.zip --draft --title "$n (temporal)" --notes "Temporal" -R "$GITHUB_REPOSITORY"
