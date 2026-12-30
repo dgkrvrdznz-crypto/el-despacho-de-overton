@@ -5,9 +5,9 @@ A = Path(__file__).resolve().parent; (A / 'bajados').mkdir(exist_ok=True); UA = 
 for x in json.loads((A / 'descarga.json').read_text()):
     f = A / 'bajados' / x['archivo']
     if f.exists(): continue
-    for k in range(4):
+    for k in range(3):
         try:
-            f.write_bytes(urllib.request.urlopen(urllib.request.Request(x['url'], headers={'User-Agent': UA}), timeout=60).read()); print('OK', f.name, f.stat().st_size, flush=True); break
+            f.write_bytes(urllib.request.urlopen(urllib.request.Request(x['url'], headers={'User-Agent': UA}), timeout=25).read()); print('OK', f.name, f.stat().st_size, flush=True); break
         except Exception as e:
-            print('FALLO', f.name, str(e)[:80], flush=True); time.sleep(8 * (k + 1))
+            print('FALLO', f.name, str(e)[:80], flush=True); time.sleep(6 * (k + 1))
     time.sleep(2.5 if 'wikimedia' in x['url'] else .5)

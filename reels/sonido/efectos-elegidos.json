@@ -647,28 +647,6 @@
   "archivo": "05_stinger_3_wav.mp3"
  },
  {
-  "titulo": "360703 eguobyte large-crowd-medium-distance-stereo.wav",
-  "dur": 57.18,
-  "licencia": "CC0",
-  "autor": "eguobyte",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/360703_eguobyte_large-crowd-medium-distance-stereo.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav",
-  "cat": "06",
-  "archivo": "06_360703_eguobyte_large_crowd_medium_dista.wav"
- },
- {
-  "titulo": "211146 unfa another-crowd.flac",
-  "dur": 55.42,
-  "licencia": "CC0",
-  "autor": "unfa",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/211146_unfa_another-crowd.flac",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:211146_unfa_another-crowd.flac",
-  "cat": "06",
-  "archivo": "06_211146_unfa_another_crowd_flac.flac"
- },
- {
   "titulo": "261007 polecatz camera-canon-5d-iii.wav",
   "dur": 4.66,
   "licencia": "CC0",
@@ -1198,17 +1176,6 @@
   "archivo": "09_soft_whistle_ogg.ogg"
  },
  {
-  "titulo": "Offbeat boop (Gravity Sound).wav",
-  "dur": 14.33,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Offbeat_boop_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Offbeat_boop_%28Gravity_Sound%29.wav",
-  "cat": "09",
-  "archivo": "09_offbeat_boop_gravity_sound_wav.wav"
- },
- {
   "titulo": "WWS Projectorrunningwiththelighton.ogg",
   "dur": 56.19,
   "licencia": "CC BY 4.0",
@@ -1251,17 +1218,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:Glass_breaking_%28Gravity_Sound%29.wav",
   "cat": "12",
   "archivo": "12_glass_breaking_gravity_sound_wav.wav"
- },
- {
-  "titulo": "WWS Escalator.ogg",
-  "dur": 40.3,
-  "licencia": "CC BY 4.0",
-  "autor": "Work With Sounds / La Fonderie",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/WWS_Escalator.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:WWS_Escalator.ogg",
-  "cat": "12",
-  "archivo": "12_wws_escalator_ogg.ogg"
  },
  {
   "titulo": "Completion Sound 8 (Gravity Sound).wav",

@@ -9,15 +9,15 @@ permissions:
 jobs:
   sonidos:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 2 }
+        with: { fetch-depth: 1, sparse-checkout: reels/sonido }
       - name: Buscar o descargar
         working-directory: reels
         run: |
           # cada paso se salta lo que ya está hecho
-          python3 -u sonido/buscar.py; [ -f sonido/fuentes-musica.json ] || python3 -u sonido/fuentes.py; [ -f sonido/descarga.json ] && python3 -u sonido/bajar.py || true
+          [ -f sonido/fuentes-musica.json ] || python3 -u sonido/fuentes.py; [ -f sonido/descarga.json ] && python3 -u sonido/bajar.py || true
       - name: Guardar en la rama de trabajo
         env: { RAMA: '${{ github.ref_name }}' }
         run: |
