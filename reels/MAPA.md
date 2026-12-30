@@ -31,7 +31,7 @@ Las sedes, personajes y objetos no son archivos: son dibujos de `src/biblioteca`
 2. Copiar la voz a `public/<id>/` y pasar `interpreta.py`, `banda.py` y `subtitulos.py`, como siempre. Copiar `public/<id>/palabras.json` a `src/mapa/casos/<id>.palabras.json`.
 3. Copiar `casos/41-puigdemont-mapa.tsx` a `casos/<id>.tsx` y cambiar los datos. No hay que registrarlo en ningún sitio.
 4. Fotogramas: `node mapa.mjs <id> 0.2,3,7.5` (salen en `/tmp/mapa-sal/<id>/`; doce tardan entre uno y dos minutos). Mirar al menos uno por parada y uno a mitad de cada viaje.
-5. Vídeo: `node mapa.mjs <id> v`, en segundo plano. **38 segundos de vídeo tardaron unos 9 minutos** con 4 procesadores, y luego un minuto de conversión. Sale ya en yuv420p, faststart y -15 LUFS.
+5. Vídeo: `node mapa.mjs <id> v`, en segundo plano. **38 segundos de vídeo tardaron unos 9 minutos** con 4 procesadores, y luego un minuto de conversión. Sale ya en yuv420p, faststart y -15 LUFS. **Siempre con `CON=1`** (es lo normal desde el 30-12-2026): con varias pestañas a la vez, este contenedor repetía trozos de la imagen en decenas de fotogramas. `mapa.mjs` lo comprueba al final con `pipeline/rotos.py`; si dice que hay fotogramas rotos, el vídeo no vale. Para ir más deprisa, generar dos vídeos en dos procesos, no en dos pestañas.
 
 ## Sincronizar con la voz
 `en('frase')` busca la frase en `palabras.json` y da el segundo en que empieza; `en('frase', 1)` es la segunda vez que se dice. Si la frase no está, el programa falla con su nombre. Con eso se llena `T`, y todo lo demás son márgenes sobre `T`. Los que funcionan:

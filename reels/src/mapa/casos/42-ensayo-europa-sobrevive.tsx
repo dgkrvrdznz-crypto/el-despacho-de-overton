@@ -99,7 +99,7 @@ export const caso: CasoMapa = {
     <Objeto s={s} a={T.avi} b={T.ent - 0.3} id="OBJETO_RELOJ_ARENA_01" w={700} x={540} y={840} />
     <Sello s={s} a={T.basta - 0.05} b={T.ent - 0.3} t="YA NO BASTA" c={ROJO} y={1120} z={116} />
     <Corazon s={s} a={T.ent - 0.1} b={T.ellos - 0.35} x={540} y={850} w={560} t={[-9, -9, -9]} />
-    <Foto s={s} a={T.ellos - 0.25} b={T.asu - 0.3} src="social.jpg" y={552} w={820} h={480} pie="Sindicatos, Budapest, 9‑4‑2011" autor="Foto: Derzsi Elekes Andor · CC BY‑SA 3.0" />
+    <Foto s={s} a={T.ellos - 0.25} b={T.asu - 0.3} src="social.jpg" y={552} w={820} h={480} pos="0% 40%" pie="Budapest, 9‑4‑2011" autor="Foto: Derzsi Elekes Andor · CC BY‑SA 3.0" />
     <Corazon s={s} a={T.social - 0.1} b={T.asu - 0.3} {...C} t={[-9, -9, -9]} />
     <Choque s={s} a={T.asu - 0.15} b={T.tu - 0.1} fuente="Traducción propia · fuente en el pie" uno={{ src: 'libro.png', pos: '50% 50%', nombre: 'Kentikelenis', partido: 'autor', cita: '«La Unión Europea funciona estando inacabada»', a: T.asu }} otro={{ src: 'draghi.jpg', pos: '72% 30%', nombre: 'Draghi', partido: '2‑2‑2026', cita: '«El poder exige pasar de la confederación a la federación»', a: T.dra }} />
     <div style={{ position: 'absolute', left: 495, top: 1050, width: 430, fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: 21, lineHeight: 1.3, color: '#C9D2E6', opacity: tw(s, T.asu + 0.3, T.asu + 0.5) * (1 - tw(s, T.tu - 0.1, T.tu + 0.2)) }}>Foto: Aquisgrán, 13‑5‑2026<br />Grunpfnul · CC BY‑SA 4.0</div>

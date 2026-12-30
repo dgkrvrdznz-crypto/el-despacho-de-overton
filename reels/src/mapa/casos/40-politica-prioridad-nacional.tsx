@@ -85,14 +85,14 @@ export const caso: CasoMapa = {
     <Sello s={s} a={T.ser} b={T.pide - 0.15} t="NO LO PIDE" c={ROJO} y={1110} z={112} />
     <Hojas s={s} a={T.pide - 0.1} b={T.gob - 0.3} />
     <Sello s={s} a={T.sus} b={T.gen - 0.4} t="SUSPENDIDA" c={ROJO} y={1110} z={118} />
-    <Foto s={s} a={T.gen - 0.1} b={T.gen + 0.75} src="palau.jpg" y={545} w={800} h={520} pos="60% 40%" pie="València, 31‑7‑2026" autor="Foto: Enric · CC BY‑SA 4.0" />
+    <Foto s={s} a={T.gen - 0.1} b={T.gen + 0.75} src="palau.jpg" y={562} w={800} h={520} pos="60% 40%" pie="València, 31‑7‑2026" autor="Foto: Enric · CC BY‑SA 4.0" />
     <Sello s={s} a={T.prim} b={T.vale - 0.1} t="PRIMERO, MÁS AÑOS" c={AZUL} y={1135} z={94} />
     <Sello s={s} a={T.toda + 0.1} b={T.gob2 - 0.3} t="VALE EN TODA ESPAÑA" c={AZUL} y={1110} z={82} />
     <Sello s={s} a={T.igual} b={T.bru - 0.15} t="ROMPE LA IGUALDAD" c={AZUL} y={1135} z={94} />
     <Foto s={s} a={T.bru - 0.1} b={T.tri - 0.3} src="brunner.jpg" y={545} w={640} h={520} pos="50% 20%" pie="Magnus Brunner, 2020" autor="Foto: BMF Austria · CC BY 2.0" rot={1.3} />
     <Sello s={s} a={T.cinco} b={T.tri - 0.3} t="TOPE: CINCO AÑOS" c={AZUL} y={1000} z={94} />
     <Foto s={s} a={T.tri - 0.1} b={T.tu - 0.2} src="tc.jpg" y={545} w={820} h={470} pie="Madrid, 24‑2‑2013" autor="Foto: K3T0 · CC BY 3.0" />
-    <Sello s={s} a={T.meses} b={T.tu - 0.2} t="MÁXIMO CINCO MESES" c={AZUL} y={965} z={92} />
+    <Sello s={s} a={T.meses} b={T.tu - 0.2} t="MÁXIMO CINCO MESES" c={AZUL} y={940} z={92} />
   </>,
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'PRIORIDAD NACIONAL', pregunta: '¿DÓNDE LA PONES TÚ?' },
   sonidos: [[0.1, 'whoosh', 0.3], ...[T.no, T.exacto, T.pn, T.ser, T.sus, T.prim, T.toda + 0.1, T.igual, T.cinco, T.meses].map((q) => [q, 'sello', 0.42]), ...[T.val + 0.1, T.opt, T.diez - 0.3, T.pide, T.gen, T.bru, T.tri].map((q) => [q, 'papel', 0.42]), [T.sus, 'mazo', 0.35]] as [number, string, number][],
