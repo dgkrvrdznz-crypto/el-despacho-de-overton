@@ -1,0 +1,4 @@
+Duración: 42.9 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 132 · diferencias detectadas: 2
+  guion «2024.» → se oye «dos mil veinticuatro .»
+  guion «exconsellera» → se oye «ex consellera»
