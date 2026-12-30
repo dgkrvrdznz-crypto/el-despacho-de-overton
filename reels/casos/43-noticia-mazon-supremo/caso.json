@@ -1,0 +1,171 @@
+{
+ "id": "43-noticia-mazon-supremo",
+ "formato": "explicador",
+ "tipo": "politica",
+ "estetica": "mapa",
+ "gancho_pantalla": "Lo que ha decidido el Supremo sobre Mazón",
+ "ficha": {
+  "fuentes": [
+   "Auto de la Sala de lo Penal del Tribunal Supremo, 9-12-2026 (ponente: Vicente Magro), conocido el 30-12-2026: EFE/Infobae, elDiario.es, El Español, El Debate, El Constitucional",
+   "Autos del TSJCV de 16-3-2026 y 27-4-2026: Legal Today, Última Hora",
+   "ESdiario, 29-12-2026 (asociaciones de víctimas)"
+  ],
+  "afirmaciones": [
+   [
+    "233 muertos",
+    "elDiario.es 30-12-2026; ESdiario 29-12-2026 (233 sillas vacías)",
+    "ok",
+    "cifra reconocida por la Audiencia Provincial"
+   ],
+   [
+    "aforado; decide el TSJCV",
+    "Legal Today 16-3-2026: diputado en Les Corts y por tanto aforado",
+    "ok",
+    ""
+   ],
+   [
+    "cinco jueces, unanimidad, marzo",
+    "TSJCV 16-3-2026, confirmado 27-4-2026",
+    "ok",
+    ""
+   ],
+   [
+    "el Supremo archiva la querella",
+    "EFE/Infobae, elDiario.es 30-12-2026",
+    "ok",
+    "querella de la Asociación Preeminencia del Derecho contra los magistrados y el fiscal"
+   ],
+   [
+    "no juzga a Mazón",
+    "El Constitucional: no cierra la investigación general; Mazón no está investigado",
+    "ok",
+    ""
+   ],
+   [
+    "la ley permitía, no obligaba",
+    "El Debate y El Constitucional, cita del auto",
+    "ok",
+    ""
+   ],
+   [
+    "probarlo víctima por víctima",
+    "El Debate: «no puede construirse en términos estadísticos»; El Constitucional",
+    "ok",
+    ""
+   ],
+   [
+    "víctimas: impunidad, entregar el acta",
+    "ESdiario 29-12-2026 (Mariló Gradolí, Rosa Álvarez)",
+    "ok",
+    ""
+   ],
+   [
+    "Pradas investigada, causa abierta",
+    "El Constitucional 30-12-2026",
+    "ok",
+    ""
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "general": 0.92,
+  "instrucciones": "Sobria, periodística, con gravedad y respeto: hubo muertos. Sin ironía ni humor. Sin inclinarse por nadie.",
+  "frases": [
+   {
+    "t": "Lo que ha decidido el *Supremo* sobre Mazón, y nadie te cuenta.",
+    "tono": "expectacion",
+    "silencio": 0.3,
+    "pausa": 0.3,
+    "vel": 1.12
+   },
+   {
+    "t": "Valencia, 2024. La dana: doscientos treinta y tres *muertos*.",
+    "tono": "gravedad",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "La jueza de Catarroja quiere investigar a Mazón. Pero está *aforado*, y el Tribunal Superior valenciano dice que *no*.",
+    "tono": "contundencia",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Una asociación se querella contra esos jueces. Y el Supremo la *archiva*.",
+    "tono": "gravedad",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Ojo: no habla de la culpa de Mazón. Dice que esos jueces *no* cometieron delito.",
+    "tono": "sorpresa",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Su razón: la ley *permitía* a Mazón dirigir la emergencia, no le *obligaba*. Y cada muerte habría que probarla una a una.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "Las víctimas lo llaman *impunidad*. Piden que Mazón deje su acta, para que le investigue la jueza de Catarroja.",
+    "tono": "contundencia",
+    "silencio": 0.45,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "La causa sigue, con la exconsellera Pradas *investigada*.",
+    "tono": "neutro",
+    "silencio": 0.4,
+    "pausa": 0.35,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Dónde lo pones tú? Del uno, *bien archivado*, al seis, *que le investiguen*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "Supremo",
+  "muertos",
+  "aforado",
+  "no",
+  "archiva",
+  "permitía",
+  "obligaba",
+  "impunidad",
+  "investigada",
+  "bien archivado",
+  "que le investiguen",
+  "número"
+ ],
+ "banda": {
+  "giro": "Ojo",
+  "golpes": [
+   "archiva",
+   "impunidad"
+  ],
+  "bpm": 88,
+  "tono": "re",
+  "estilo": "sobrio"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.16,
+ "escenas": [],
+ "pie": ""
+}

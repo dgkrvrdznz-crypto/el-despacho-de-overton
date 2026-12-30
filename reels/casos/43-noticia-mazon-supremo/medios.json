@@ -1,0 +1,10 @@
+{
+ "pedidos": [
+  {"clave": "mazon", "tipo": "imagen", "categorias": ["Carlos Mazón", "Carlos Mazón in 2024", "Carlos Mazón in 2023"], "fuentes": ["commons_web"], "n": 5, "min_ancho": 700},
+  {"clave": "dana", "tipo": "imagen", "categorias": ["2024 Spanish floods", "October 2024 floods in Valencia", "2024 Valencia floods", "DANA 2024 in Valencia", "Floods of October 2024 in the Valencian Community"], "fuentes": ["commons_web"], "n": 6, "min_ancho": 700},
+  {"clave": "tsj", "tipo": "imagen", "categorias": ["Palau de Justícia (València)", "Palace of Justice (Valencia)", "Tribunal Superior de Justicia de la Comunidad Valenciana"], "fuentes": ["commons_web"], "n": 5, "min_ancho": 700},
+  {"clave": "ts", "tipo": "imagen", "categorias": ["Palacio de Justicia (Madrid)", "Tribunal Supremo de España", "Convento de las Salesas Reales (Madrid)"], "fuentes": ["commons_web"], "n": 5, "min_ancho": 700},
+  {"clave": "catarroja", "tipo": "imagen", "categorias": ["Catarroja"], "fuentes": ["commons_web"], "n": 5, "min_ancho": 700},
+  {"clave": "pradas", "tipo": "imagen", "categorias": ["Salomé Pradas"], "fuentes": ["commons_web"], "n": 4, "min_ancho": 700}
+ ]
+}
