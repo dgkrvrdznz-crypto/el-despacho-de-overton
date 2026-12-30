@@ -15,8 +15,9 @@ const serveUrl = await bundle({ entryPoint: `${R}/src/mapa/index.tsx`, publicDir
 const composition = await selectComposition({ serveUrl, id, ...nav });
 if (que === 'v') {
   const crudo = `${sal}/crudo.mp4`, fin = `${sal}/${id}.mp4`; let u = 0;
-  await renderMedia({ composition, serveUrl, codec: 'h264', crf: 19, outputLocation: crudo, concurrency: +(process.env.CON || 4), imageFormat: 'jpeg', jpegQuality: 92, onProgress: ({ progress }) => { if (progress >= u + 0.1) { u = progress; console.log(`${Math.round(progress * 100)} %`); } }, ...nav });
+  await renderMedia({ composition, serveUrl, codec: 'h264', crf: 19, outputLocation: crudo, concurrency: +(process.env.CON || 1), imageFormat: 'jpeg', jpegQuality: 92, onProgress: ({ progress }) => { if (progress >= u + 0.1) { u = progress; console.log(`${Math.round(progress * 100)} %`); } }, ...nav });
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', crudo, '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-af', 'loudnorm=I=-15:TP=-2.5:LRA=11,alimiter=limit=0.8:level=false', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', fin]);
-  console.log(fin);
+  // control: con varias pestañas a la vez el navegador puede repetir trozos de la imagen (30-12-2026). Si hay fotogramas rotos, no vale.
+  console.log(execFileSync('python3', [`${R}/pipeline/rotos.py`, fin], { encoding: 'utf8' }).trim()); console.log(fin);
 } else { const T = que.split(',').map(Number); let i = 0; await Promise.all([0, 1, 2].map(async () => { for (; i < T.length;) { const k = i++; await renderStill({ composition, serveUrl, frame: Math.round(T[k] * FPS()), output: `${sal}/p-${String(k).padStart(2, '0')}.jpg`, imageFormat: 'jpeg', scale: 0.5, ...nav }); } })); console.log(sal); }
 function FPS() { return composition.fps; }
