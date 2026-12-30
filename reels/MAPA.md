@@ -51,7 +51,7 @@ Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como
 2. Temas solo de España: `mapa: 'espana'` y se pintan únicamente las comunidades que salen en la historia (todas solo si el tema afecta a toda España).
 3. Fotos reales en todos los vídeos, entre tres y ocho, mezcladas con nuestros dibujos.
 4. Final fijo: «¿Dónde lo pones tú? Del 1 al 6».
-5. Uno muy bueno al día, y al menos tres noticias importantes a la semana.
+5. Uno muy bueno al día, y aparte, al menos cuatro noticias importantes extra a la semana.
 6. Los dos primeros con este formato se le enseñan antes de publicarlos. Si le convencen, vuelven a salir solos.
 
 ## Mapa de España

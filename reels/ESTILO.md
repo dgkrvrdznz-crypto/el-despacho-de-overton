@@ -30,7 +30,7 @@ Bitan (22-12, 14:29): «Este último vídeo es el estándar que quiero mantener.
   2. **Banderas:** solo las de las comunidades que salen en la historia; todas, únicamente si el tema afecta a toda España.
   3. **Fotos reales en todos**, entre tres y ocho, mezcladas con nuestros dibujos; libres, con lugar, fecha y autor en pantalla. Cómo buscarlas, en MAPA.md.
   4. **Final fijo:** «¿Dónde lo pones tú? Del 1 al 6», con «Comenta tu número» y la línea de medio neutral.
-  5. **Cadencia:** desde el 1-01, un Reel muy bueno al día a las 19:00, alternando España e internacional; un segundo solo con noticia fuerte; mínimo tres noticias importantes a la semana, contando los dos. El 31-12 salen los dos previstos.
+  5. **Cadencia:** desde el 1-01, un Reel muy bueno al día a las 19:00, alternando España e internacional; y aparte, mínimo cuatro Reels de noticias importantes extra a la semana (Bitan, 30-12 20:43); el diario no cuenta. El 31-12 salen los dos previstos.
   6. **Los dos del 31-12 se le enseñan antes** y esperan su sí; si le convencen, se vuelve a publicar solo.
 - **El mapa guía, no protagoniza.** Un solo mapa realista y sobrio; la cámara viaja entre puntos sin cortes, y se aleja a mitad de camino.
 - **Lo importante crece desde su punto del mapa** hasta llenar la pantalla, con el mapa oscurecido detrás: personas, sedes (Generalitat, Congreso, Supremo, Bruselas, Parlamento Europeo, TJUE), la ley con el círculo rojo. Con los dibujos de nuestra biblioteca, sin perder los elementos gráficos.
