@@ -156,15 +156,30 @@ const Ventana: React.FC<{ s: number; c: Cierre }> = ({ s, c }) => {
 
 /** Años de la esquina ya leídos: [segundo en que empieza a correr, segundo en que llega, año de antes, año, rótulo]. */
 type Ano = [number, number, number, number, string];
-const leeAnos = (a: [number, string][]): Ano[] => { let antes = 0; return a.map(([q, t], i) => { const y = +(t.match(/\d{4}/)?.[0] ?? antes), de = i ? antes : y - 6, d = Math.min(0.95, 0.4 + 0.035 * Math.abs(y - de)), t0 = i ? q - 0.12 : 0.05; antes = y; return [t0, t0 + d, de, y, t.replace(/\d{4}/, '').trim()] as Ano; }); };
-/** Contador de años (Bitan, 30-12-2026): los números corren hasta el año del que se habla, como un cuentakilómetros. */
-const Rueda: React.FC<{ v: number; tam: number }> = ({ v, tam }) => <div style={{ display: 'flex' }}>{[3, 2, 1, 0].map((p) => { const e = 10 ** p, n = Math.floor(v / e), r = v / e - n, k = p ? Math.max(0, (r * e - (e - 1))) : r, L = Math.round(tam * 0.88);
-  return <div key={p} style={{ width: tam * 0.475, height: L, overflow: 'hidden' }}><div style={{ transform: `translateY(${-k * L}px)` }}>{[n, n + 1].map((x) => <div key={x} style={{ height: L, lineHeight: `${L}px`, textAlign: 'center' }}>{((x % 10) + 10) % 10}</div>)}</div></div>; })}</div>;
-const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic)), v = de + (y - de) * k, corre = tw(s, a, a + 0.1) * (1 - tw(s, b, b + 0.22));
+const leeAnos = (a: [number, string][]): Ano[] => { let antes = 0; return a.map(([q, t], i) => { const y = +(t.match(/\d{4}/)?.[0] ?? antes), de = i ? antes : y - 6, d = Math.min(0.95, 0.5 + 0.06 * Math.abs(y - de)), t0 = i ? q - 0.12 : 0.05; antes = y; return [t0, t0 + d, de, y, t.replace(/\d{4}/, '').trim()] as Ano; }); };
+/** Años en hojas (Bitan, 30-12-2026): un marcador de mesa con cuatro taquitos de hojas; la hoja se levanta por delante, pasa por encima de las anillas y deja ver el número siguiente. */
+const HW = 82, HH = 124;
+const Cifra: React.FC<{ n: number; mitad: 'a' | 'b'; sombra?: number }> = ({ n, mitad, sombra = 0 }) => <div style={{ position: 'absolute', left: 0, top: 0, width: HW, height: HH / 2, overflow: 'hidden', background: mitad === 'a' ? 'linear-gradient(180deg,#FFFDF6,#F1EBDC)' : 'linear-gradient(180deg,#FBF7EC,#FFFDF6)', borderRadius: mitad === 'a' ? '10px 10px 0 0' : '0 0 10px 10px' }}>
+  <div style={{ position: 'absolute', left: 0, width: HW, height: HH, top: mitad === 'a' ? 0 : -HH / 2, lineHeight: `${HH + 4}px`, textAlign: 'center', fontSize: 122, color: TINTA }}>{n}</div><div style={{ position: 'absolute', inset: 0, background: '#0A0E1E', opacity: sombra }} /></div>;
+/** Un taquito: de la cifra d a la h, pasando por las hojas de en medio. k de 0 a 1. */
+const Taco: React.FC<{ hojas: number[]; k: number }> = ({ hojas, k }) => { const n = hojas.length - 1, q = Math.min(n, k * n), i = Math.min(Math.max(0, n - 1), Math.floor(q)), r = n ? q - i : 0, g = 180 * r, de = hojas[i], a = hojas[Math.min(n, i + 1)];
+  return <div style={{ position: 'relative', width: HW, height: HH, perspective: 520, filter: 'drop-shadow(0 7px 9px rgba(0,0,0,.45))' }}>
+    <div style={{ position: 'absolute', left: 3, right: -3, bottom: -8, height: 30, borderRadius: 10, background: '#CFC6B0' }} /><div style={{ position: 'absolute', left: 1.5, right: -1.5, bottom: -4, height: 30, borderRadius: 10, background: '#E3DCCA' }} />
+    <div style={{ position: 'absolute', top: 0 }}><Cifra n={r > 0 ? de : a === de ? de : hojas[i]} mitad="a" /></div>
+    <div style={{ position: 'absolute', top: HH / 2 }}><Cifra n={r > 0 ? a : de} mitad="b" sombra={r > 0 && r < 0.5 ? 0.34 * (1 - r * 2) : 0} /></div>
+    {r > 0 && (g < 90 ? <div style={{ position: 'absolute', top: HH / 2, width: HW, height: HH / 2, transformOrigin: '50% 0', transform: `rotateX(${g}deg)` }}><Cifra n={de} mitad="b" sombra={g / 90 * 0.12} /></div>
+      : <div style={{ position: 'absolute', top: 0, width: HW, height: HH / 2, transformOrigin: '50% 100%', transform: `rotateX(${g - 180}deg)` }}><Cifra n={a} mitad="a" sombra={(180 - g) / 90 * 0.3} /></div>)}
+    <div style={{ position: 'absolute', top: HH / 2 - 1, width: HW, height: 2, background: 'rgba(20,24,40,.28)' }} />
+    {[0.13, 0.87].map((x) => <div key={x} style={{ position: 'absolute', left: HW * x - 5, top: HH / 2 - 10, width: 10, height: 20, borderRadius: 5, background: 'linear-gradient(90deg,#8C94A8,#F4F6FB 45%,#6D7488)', boxShadow: '0 1px 2px rgba(0,0,0,.5)' }} />)}
+  </div>; };
+const Libreta: React.FC<{ s: number; a: number; b: number; de: number; y: number }> = ({ s, a, b, de, y }) => <div style={{ display: 'flex', gap: 7, textShadow: 'none' }}>{[3, 2, 1, 0].map((p, i) => { const d = Math.floor(de / 10 ** p) % 10, h = Math.floor(y / 10 ** p) % 10, sube = y >= de, pasos = d === h ? 0 : Math.min(3, sube ? (h - d + 10) % 10 : (d - h + 10) % 10);
+  // como mucho tres hojas por cifra: se ven pasar y no marea; las unidades arrancan antes
+  const hojas = [d, ...Array.from({ length: pasos }, (_, j) => ((sube ? h - (pasos - 1 - j) : h + (pasos - 1 - j)) + 10) % 10)], t0 = a + (3 - i) * 0.06; return <Taco key={p} hojas={hojas} k={pasos ? tw(s, t0, Math.max(t0 + 0.3, b), 0, 1, Easing.inOut(Easing.quad)) : 0} />; })}</div>;
+const Marca: React.FC<{ s: number; anos: Ano[]; tu: number }> = ({ s, anos, tu }) => { const i = Math.max(0, anos.filter(([q]) => q <= s).length - 1), [a, b, de, y, rot] = anos[i], k = tw(s, a, b, 0, 1, Easing.inOut(Easing.cubic));
   return <>
-    <div style={{ position: 'absolute', right: 140, top: 230, display: 'flex', alignItems: 'center', gap: 34, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
+    <div style={{ position: 'absolute', right: 140, top: 206, display: 'flex', alignItems: 'center', gap: 26, opacity: 1 - tw(s, tu - 0.3, tu), fontFamily: COND, fontWeight: 800, textShadow: '0 3px 14px rgba(0,0,0,.6)' }}>
       {rot && <span style={{ fontSize: 40, color: AMA, textTransform: 'uppercase', opacity: k, transform: `translateX(${(1 - k) * 18}px)` }}>{rot}</span>}
-      <div style={{ borderLeft: `8px solid ${AMA}`, paddingLeft: 14, fontSize: 96, color: corre > 0.5 ? AMA : BL, transform: `scale(${1 + 0.13 * corre})`, transformOrigin: '100% 50%' }}><Rueda v={v} tam={96} /></div>
+      <Libreta s={s} a={a} b={b} de={de} y={y} />
     </div>
     <div style={{ position: 'absolute', left: 140, top: 240, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - tw(s, tu - 0.3, tu) }}><Marco tam={46} tinta="#fff" azul={AMA} /><span style={{ fontFamily: SERIF, fontSize: 32, lineHeight: 0.95, color: BL, textShadow: '0 2px 10px rgba(0,0,0,.7)' }}>El Despacho<br />de Overton</span></div>
   </>; };
@@ -253,8 +268,8 @@ export const ReelMapa: React.FC<{ c: CasoMapa }> = ({ c }) => {
     {s < c.cierre.pide + 0.1 || s < FIN + 0.2 ? <Subs s={s} TROZOS={TROZOS} CLAVE={CLAVE} /> : null}
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1490, textAlign: 'center', fontFamily: UI, fontWeight: 700, fontSize: 25, color: 'rgba(255,255,255,.8)', opacity: 1 - tw(s, tu - 0.3, tu) }}>eldespachodeoverton.es · {c.aviso ?? 'Recreación ilustrada'}</div>
     <Audio src={staticFile('v/voz.wav')} /><Audio src={staticFile('v/musica.wav')} volume={0.2} />
-    {/* Nada suena fuerte sobre la primera palabra: sin tictac en el arranque y viaje más bajo */}
-    {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'tics-largo' : 'tics'} v={0.28} />)}
+    {/* Nada suena fuerte sobre la primera palabra: sin sonido de hojas en el arranque y viaje más bajo */}
+    {anos.filter(([a, , de, y], i) => i && de !== y && a < tu).map(([a, b]) => <Sfx key={`t${a}`} en={a} s={b - a > 0.7 ? 'hojas-largo' : 'hojas'} v={0.42} />)}
     {c.viajes.slice(1).map((v) => <Sfx key={v[0]} en={v[0]} s="whoosh" v={v[0] < 1 ? 0.12 : 0.3} />)}
     {c.grandes.filter((g) => g.a > 0).map((g) => <Sfx key={g.a} en={g.a + 0.12} s="golpe" v={0.3} />)}
     {c.sonidos.map(([q, a, v], i) => <Sfx key={i} en={q} s={a} v={v} />)}

@@ -41,3 +41,7 @@ jobs:
           curl -s "https://$HOST/$V/$IG_USER_ID/content_publishing_limit?fields=config,quota_usage&access_token=$IG_TOKEN"; echo
           if grep -q '"error"' me.json; then echo "El token NO funciona en $HOST"; exit 1; fi
           echo "Conexión correcta."
+          echo "--- música de Instagram disponible por la API (solo lectura; docs: Instagram Audio API)"
+          audio() { curl -s -G "https://$HOST/$V/ig_audio" --data-urlencode "user_id=$IG_USER_ID" --data-urlencode "access_token=$IG_TOKEN" "$@" | jq -c 'if .error then {error:.error.message,code:.error.code} else (.data // .)[:30][]? | del(.download_url,.profile_picture_url,.cover_artwork_thumbnail_uri) end'; }
+          echo "## tendencia"; audio -d audio_type=music
+          for q in "cinematic tension" "investigation" "documentary" "dark piano" "suspense" "instrumental hip hop"; do echo "## $q"; audio -d audio_type=music --data-urlencode "search_query=$q"; done

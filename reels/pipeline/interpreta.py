@@ -87,6 +87,37 @@ def respira(cortes, n, fuertes=3):
     return {k: 0.5 if k in top else 0.3 for k in cortes}
 
 
+FIN_FRASE, DENTRO = 0.17, 0.07  # silencio máximo, en segundos, tras . ? ! y dentro de una frase
+
+
+def sin_pausas(y, ps, sr):
+    """Bitan, 30-12-2026: «tienes que quitar los 3 puntos, las pausas esas que hace, que son rarísimas». Recorta TODOS los silencios
+    entre palabras, también los que trae la voz, y mueve los tiempos (ps se modifica). Devuelve el audio y los silencios que quedan."""
+    m = np.abs(y).mean(1); v = int(0.01 * sr); mv = np.convolve(m, np.ones(v) / v, 'same'); umbral = 0.055 * np.percentile(m, 95)
+    f = int(0.006 * sr); cortes = []
+    for k in range(1, len(ps)):
+        a, b = int((ps[k - 1]['s'] + 0.4 * (ps[k - 1]['e'] - ps[k - 1]['s'])) * sr), int(min(ps[k]['s'] + 0.12, ps[k]['e']) * sr)
+        callado = np.flatnonzero(mv[a:b] < umbral)
+        if not len(callado): continue
+        tramos = np.split(callado, np.flatnonzero(np.diff(callado) > int(0.012 * sr)) + 1)  # un ruidito de respiración no parte el silencio
+        q = max(tramos, key=len); h0, h1 = a + int(q[0]), a + int(q[-1])
+        tope = FIN_FRASE if ps[k - 1]['w'].rstrip('»"”')[-1:] in '.?!…' else DENTRO
+        if (h1 - h0) / sr > tope + 0.02: r = int(tope * sr); cortes.append((h0 + int(r * 0.6), h1 - (r - int(r * 0.6))))
+    out, ult = [], 0
+    for a, b in cortes:
+        s = y[ult:a].copy(); g = np.linspace(0, 1, f)[:, None]
+        if ult and len(s) > 2 * f: s[:f] *= g
+        if len(s) > 2 * f: s[-f:] *= g[::-1]
+        out.append(s); ult = b
+    s = y[ult:].copy()
+    if ult: s[:f] *= np.linspace(0, 1, f)[:, None]
+    out.append(s)
+    def mueve(t):
+        x = t * sr; return round((x - sum(min(x, b) - a for a, b in cortes if x > a)) / sr, 3)
+    for p in ps: p['s'], p['e'] = mueve(p['s']), mueve(p['e'])
+    return np.concatenate(out), []
+
+
 def monta(frases, wav, datos, salida, exactas=False):
     """Aplica silencios y ritmo al audio y mueve los tiempos. Devuelve el diccionario de palabras.json."""
     tonos, enf, cortes, ritmos, n = plan(frases); ps = [dict(p) for p in datos['palabras']]
@@ -137,7 +168,9 @@ def monta(frases, wav, datos, salida, exactas=False):
         out.append(s2); t += len(s2) / sr; ultimo = sigue
         if pausa > 0.02:
             h = int(pausa * sr); out.append(np.zeros((h, par.nchannels), np.float32)); sil.append({'s': round(t, 3), 'e': round(t + h / sr, 3)}); t += h / sr
-    y = np.concatenate(out).clip(-32768, 32767).astype('<i2')
+    y = np.concatenate(out)
+    if not exactas: y, sil = sin_pausas(y, ps, sr); t = len(y) / sr
+    y = y.clip(-32768, 32767).astype('<i2')
     with wave.open(str(salida), 'wb') as w: w.setparams(par); w.writeframes(y.tobytes())
     return {**{k: v for k, v in datos.items() if k != 'subs'}, 'duracion': round(len(y) / sr, 3), 'palabras': ps,
             'tonos': [{'tono': n, 's': ps[i]['s'], 'e': ps[f - 1]['e']} for n, i, f in tonos if f > i],
