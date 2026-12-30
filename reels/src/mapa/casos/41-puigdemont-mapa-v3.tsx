@@ -106,5 +106,5 @@ export const caso: CasoMapa = {
     <Choque s={s} a={T.unos - 0.3} b={T.tu - 0.1} fuente={CONGRESO} uno={{ src: 'feijoo.jpg', pos: '51% 40%', nombre: 'Feijóo', partido: 'PP', cita: '«La amnistía no mejora la convivencia, la destruye»', a: T.unos }} otro={{ src: 'sanchez.jpg', pos: '54% 40%', nombre: 'Sánchez', partido: 'PSOE', cita: '«Por un futuro de reconciliación y de concordia»', a: T.otros }} />
   </>,
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'LA AMNISTÍA', pregunta: '¿DÓNDE LA PONES TÚ?' },
-  sonidos: [[T.vuelta, 'golpes', 0.5], [0.15, 'whoosh', 0.3], ...[T.vuelta, T.destituye, T.libre1, T.euro + 0.1, T.libre2 + 0.1, T.horas, T.sj, T.casi - 0.2, T.choque].map((q) => [q, 'sello', 0.42]), ...[T.v7a, T.siete, T.acu, T.ley - 0.2].map((q) => [q, 'papel', 0.45]), [T.unos - 0.2, 'whoosh', 0.3], [T.unos, 'golpe', 0.35], [T.otros, 'golpe', 0.35], [T.sj, 'mazo', 0.4]] as [number, string, number][],
+  sonidos: [[T.vuelta, 'golpes', 0.5], [0.15, 'whoosh', 0.1], ...[T.vuelta, T.destituye, T.libre1, T.euro + 0.1, T.libre2 + 0.1, T.horas, T.sj, T.casi - 0.2, T.choque].map((q) => [q, 'sello', 0.42]), ...[T.v7a, T.siete, T.acu, T.ley - 0.2].map((q) => [q, 'papel', 0.45]), [T.unos - 0.2, 'whoosh', 0.3], [T.unos, 'golpe', 0.35], [T.otros, 'golpe', 0.35], [T.sj, 'mazo', 0.4]] as [number, string, number][],
 };

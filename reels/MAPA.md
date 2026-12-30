@@ -31,7 +31,7 @@ Las sedes, personajes y objetos no son archivos: son dibujos de `src/biblioteca`
 2. Copiar la voz a `public/<id>/` y pasar `interpreta.py`, `banda.py` y `subtitulos.py`, como siempre. Copiar `public/<id>/palabras.json` a `src/mapa/casos/<id>.palabras.json`.
 3. Copiar `casos/41-puigdemont-mapa.tsx` a `casos/<id>.tsx` y cambiar los datos. No hay que registrarlo en ningún sitio.
 4. Fotogramas: `node mapa.mjs <id> 0.2,3,7.5` (salen en `/tmp/mapa-sal/<id>/`; doce tardan entre uno y dos minutos). Mirar al menos uno por parada y uno a mitad de cada viaje.
-5. Vídeo: `node mapa.mjs <id> v`, en segundo plano. **38 segundos de vídeo tardaron unos 9 minutos** con 4 procesadores, y luego un minuto de conversión. Sale ya en yuv420p, faststart y -15 LUFS.
+5. Vídeo: `node mapa.mjs <id> v`, en segundo plano. **38 segundos de vídeo tardaron unos 9 minutos** con 4 procesadores, y luego un minuto de conversión. Sale ya en yuv420p, faststart y -15 LUFS. **Siempre con `CON=1`** (es lo normal desde el 30-12-2026): con varias pestañas a la vez, este contenedor repetía trozos de la imagen en decenas de fotogramas. `mapa.mjs` lo comprueba al final con `pipeline/rotos.py`; si dice que hay fotogramas rotos, el vídeo no vale. Para ir más deprisa, generar dos vídeos en dos procesos, no en dos pestañas. Para corregir solo unos segundos de un vídeo ya generado: `TRAMO=630-715 node mapa.mjs <id> v` (fotogramas).
 
 ## Sincronizar con la voz
 `en('frase')` busca la frase en `palabras.json` y da el segundo en que empieza; `en('frase', 1)` es la segunda vez que se dice. Si la frase no está, el programa falla con su nombre. Con eso se llena `T`, y todo lo demás son márgenes sobre `T`. Los que funcionan:
@@ -115,3 +115,9 @@ Los datos salen de `naturalearth.s3.amazonaws.com` y `s3.amazonaws.com/elevation
 - Lo clave entre x=140 y x=940; nada cortado; subtítulo sin tapar.
 - Las dos posturas duran lo mismo (en el 41, 5,4 s cada una).
 - Siguen vigentes DIRECCION.md §8 (neutralidad), la nota mínima de 85 y «Recreación ilustrada».
+
+## Desde el 30-12-2026 (peticiones de Bitan)
+- **Arranque de la voz:** `interpreta.py` deja 0,3 s antes de la primera palabra (`ENTRADA`) y quita chasquidos. Antes empezaba en el instante 0 y el móvil se comía la primera décima («Puigdemont» → «Pins de Montes»). La imagen, la música y el contador sí empiezan en 0. No quitarlo para ganar tiempo.
+- **Primera palabra limpia:** en el primer segundo no suena nada por encima de 0,12 (ni tictac ni whoosh). Comprobarlo transcribiendo el vídeo FINAL, no solo la voz, y otra vez quitándole los primeros 0,15 y 0,25 s.
+- **Contador de años:** `anos` corre solo de un año a otro, con tictac. Formato: `[segundo, '2017']`, o con rótulo delante: `'julio 2026'`, `'desde 2016'`, `'años 60 1960'`. Cada vez que el guion cambia de fecha, el contador cambia; si todo pasa en el mismo año, buscar plazos («diez años de padrón» → `desde 2016`).
+- **Etiqueta de IA:** la publicación la activa sola en Instagram (`is_ai_generated`) y en TikTok (`isAiGenerated`).
