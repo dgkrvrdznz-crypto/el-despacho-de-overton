@@ -43,6 +43,8 @@ Lo automático es el fondo común. El chiste o la revelación los pone siempre l
 ```json
 {"t": "Venían de un solo país. ‖{0.6} *Alemania*.", "tono": "expectacion", "ritmo": 0.94, "silencio": 0.3}
 ```
+**Desde el 30-12-2026 no se usan `‖`, puntos suspensivos ni silencios largos: a Bitan le suenan rarísimos. `interpreta.py` los recorta.**
+
 `*palabra*` énfasis · `‖` respiración corta · `‖{0.6}` silencio exacto · `silencio` al acabar la frase · `ritmo` de 0.85 a 1.1. Sin estos campos todo funciona como antes. Con la voz de reserva (Fenrir) no hay tonos en la voz, pero sí silencios, ritmo, énfasis de cámara y música.
 
 ```
