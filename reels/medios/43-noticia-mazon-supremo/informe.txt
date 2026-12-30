@@ -1,6 +1,3 @@
-mazon: 5 de 5 (Wikimedia Commons · CC BY 4.0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC0, Wikimedia Commons · CC BY-SA 4.0)
-dana: 0 de 6 ()
-tsj: 0 de 5 ()
+dana: 8 de 8 (Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC0, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC0)
 ts: 0 de 5 ()
-catarroja: 3 de 5 (Wikimedia Commons · CC BY 2.0, Wikimedia Commons · Public domain, Wikimedia Commons · Public domain)
-pradas: 2 de 4 (Wikimedia Commons · CC0, Wikimedia Commons · CC BY-SA 4.0)
+tsj: 5 de 5 (Wikimedia Commons · Public domain, Wikimedia Commons · CC BY-SA 4.0, Wikimedia Commons · CC BY-SA 3.0, Wikimedia Commons · Public domain, Wikimedia Commons · CC BY-SA 3.0)
