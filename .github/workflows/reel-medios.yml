@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          C=$(echo $LISTA | cut -d' ' -f1); mkdir -p "reels/medios/$C"; cp -r medios-tmp/. "reels/medios/$C/"; rm -rf medios-tmp
+          C=$(echo $LISTA | cut -d' ' -f1); mkdir -p "reels/medios/$C"; cp -r medios-tmp/*/medios/. "reels/medios/$C/"; rm -rf medios-tmp
           git add -f reels/medios
           git commit -qm "Medios descargados (ejecución ${{ github.run_id }}) [skip ci]"
           git pull --rebase -X theirs -q origin "$RAMA"

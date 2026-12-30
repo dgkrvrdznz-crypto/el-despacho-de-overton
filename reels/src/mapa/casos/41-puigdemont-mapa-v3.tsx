@@ -63,7 +63,6 @@ export const caso: CasoMapa = {
   { a: T.dosmil + 0.05, b: T.marcha - 0.1, p: P.bcn, id: 'INSTITUCION_PALAU_GENERALITAT_01', vb: [900, 900], w: 960, top: 270 },
   { a: T.belgica - 0.2, b: T.ale - 0.35, p: P.bru, id: 'INSTITUCION_COMISION_BERLAYMONT_01', vb: [900, 900], w: 960, top: 270 },
   { a: T.det1 - 0.1, b: T.queda - 0.1, p: P.sh, id: 'FIGURA_POLICIA_BUSTO_01', vb: [600, 800], w: 660, top: 480, corte: true },
-  { a: T.euro - 0.3, b: T.ita - 0.3, p: P.est, id: 'INSTITUCION_PARLAMENTO_EUROPEO_01', vb: [900, 900], w: 960, top: 290 },
   { a: T.san - 0.25, b: T.ley - 0.3, p: P.mad, id: 'PERSONAJE_SANCHEZ_HABLANDO_01', vb: [600, 800], w: 800, top: 330, corte: true },
   { a: T.cons - 0.25, b: T.lux - 0.4, p: P.mad, id: 'INSTITUCION_TRIBUNAL_CONSTITUCIONAL_01', vb: [900, 900], w: 960, top: 270 },
   { a: T.lux + 0.0, b: T.sup - 0.4, p: P.lux, id: 'INSTITUCION_TJUE_01', vb: [900, 900], w: 920, top: 345 },
@@ -73,13 +72,13 @@ export const caso: CasoMapa = {
   cabeceras: [
   [T.todo + 0.02, T.dosmil - 0.15, 'Siete votos', 'Y todo cambió'],
   [T.dosmil + 0.1, T.marcha, 'Generalitat', 'Artículo 155'], [T.belgica - 0.05, T.ale - 0.3, 'Bruselas', 'Sede de la Unión Europea'],
-  [T.ale + 0.1, T.eli - 0.25, 'Alemania', 'Detenido el 25 de marzo de 2018'], [T.eli + 0.15, T.ita - 0.3, 'Parlamento Europeo', 'Elecciones de 2019'], [T.ita + 0.1, T.v24 - 0.25, 'Italia', 'Detenido el 23 de septiembre de 2021'],
+  [T.ale + 0.1, T.eli - 0.1, 'Alemania', 'Detenido el 25 de marzo de 2018'], [T.eli + 0.2, T.ita - 0.2, 'Parlamento Europeo', 'Elecciones de 2019'], [T.ita + 0.1, T.v24 - 0.1, 'Italia', 'Detenido el 23 de septiembre de 2021'],
   [T.pisa, T.ir - 0.05, 'Barcelona', '8 de agosto de 2024'], [T.cambia + 0.1, T.san - 0.25, 'Siete votos', 'Investidura de noviembre de 2023'],
   [T.san - 0.15, T.ley - 0.3, 'El acuerdo', '9 de noviembre de 2023'],
   [T.cons - 0.15, T.lux - 0.4, 'Constitucional', '26 de junio de 2025'], [T.lux - 0.05, T.sup - 0.35, 'Tribunal de Justicia UE', '16 de julio de 2026'],
   [T.sup - 0.1, T.unos - 0.3, 'Tribunal Supremo', '23 de noviembre de 2026'],
   ],
-  focos: [[T.todo - 0.1, T.todo + 0.2, T.dosmil - 0.3, T.dosmil], [T.queda - 0.1, T.queda + 0.2, T.eli - 0.3, T.eli], [T.libre2 - 0.1, T.libre2 + 0.2, T.v24 - 0.3, T.v24], [T.pisa, T.pisa + 0.3, T.ir - 0.1, T.ir + 0.2], [T.cambia, T.cambia + 0.3, T.san - 0.1, T.san + 0.2], [T.ley - 0.3, T.ley, T.cons - 0.3, T.cons], [T.unos - 0.2, T.unos + 0.1, T.tu - 0.2, T.tu + 0.2]],
+  focos: [[T.todo - 0.1, T.todo + 0.2, T.dosmil - 0.3, T.dosmil], [T.queda - 0.1, T.queda + 0.2, T.ita - 0.35, T.ita], [T.libre2 - 0.1, T.libre2 + 0.2, T.v24 - 0.3, T.v24], [T.pisa, T.pisa + 0.3, T.ir - 0.1, T.ir + 0.2], [T.cambia, T.cambia + 0.3, T.san - 0.1, T.san + 0.2], [T.ley - 0.3, T.ley, T.cons - 0.3, T.cons], [T.unos - 0.2, T.unos + 0.1, T.tu - 0.2, T.tu + 0.2]],
   piezas: (s) => <>
     <Avanza s={s} hasta={T.vuelta - 0.2} b={T.todo - 0.2} id="PERSONAJE_PUIGDEMONT_CAMINANDO_01" w={640} top={425} x0={900} e0={0.72} />
     <Sello s={s} a={T.vuelta} b={T.todo - 0.25} t="SIN JUICIO" c={ROJO} y={1105} z={140} />
@@ -87,12 +86,13 @@ export const caso: CasoMapa = {
     <Votos s={s} a={T.v7a - 0.05} b={T.dosmil - 0.2} y={1055} />
     <Sello s={s} a={T.destituye} b={T.marcha - 0.15} t="DESTITUIDO" c={ROJO} />
     <Objeto s={s} a={T.det1 + 0.15} b={T.queda - 0.1} id="OBJETO_ESPOSAS_01" w={620} x={540} y={1020} />
-    <Foto s={s} a={T.queda - 0.1} b={T.eli - 0.3} src="berlin.jpg" y={540} w={780} h={500} pie="Berlín, 26‑4‑2018" autor="Foto: Lukas Uhde · CC BY‑SA 4.0" de={[600, 700]} />
-    <Sello s={s} a={T.libre1} b={T.eli - 0.3} t="LIBRE" c={VERDE} y={1120} />
-    <Sello s={s} a={T.euro + 0.1} b={T.ita - 0.35} t="EURODIPUTADO" c="#1C47B8" />
+    <Foto s={s} a={T.queda - 0.1} b={T.eli - 0.1} src="berlin.jpg" pos="50% 12%" y={540} w={780} h={480} pie="Berlín, 26‑4‑2018" autor="Foto: Lukas Uhde · CC BY‑SA 4.0" de={[600, 700]} />
+    <Sello s={s} a={T.libre1} b={T.eli - 0.1} t="LIBRE" c={VERDE} y={925} />
+    <Foto s={s} a={T.eli + 0.1} b={T.ita - 0.2} src="estrasburgo.jpg" y={540} w={780} h={480} pos="50% 30%" pie="Estrasburgo, enero de 2020" autor="Foto: Parlamento Europeo · CC BY 2.0" rot={1.2} de={[560, 760]} />
+    <Sello s={s} a={T.euro + 0.1} b={T.ita - 0.2} t="EURODIPUTADO" c="#1C47B8" y={925} />
     <Objeto s={s} a={T.det2 - 0.1} b={T.libre2 - 0.15} id="OBJETO_ESPOSAS_01" w={900} x={540} y={860} rot={-6} />
-    <Foto s={s} a={T.libre2 - 0.12} b={T.v24 - 0.3} src="alguer.jpg" y={540} w={780} h={500} pie="Alguer, 25‑9‑2021" autor="Foto: Medol · CC BY‑SA 4.0" rot={1.5} de={[480, 800]} />
-    <Sello s={s} a={T.libre2 + 0.1} b={T.v24 - 0.3} t="LIBRE OTRA VEZ" c={VERDE} y={1120} />
+    <Foto s={s} a={T.libre2 - 0.12} b={T.v24 - 0.1} src="alguer.jpg" y={540} w={780} h={480} pie="Alguer, 25‑9‑2021" autor="Foto: Medol · CC BY‑SA 4.0" rot={1.5} de={[480, 800]} />
+    <Sello s={s} a={T.libre2 + 0.1} b={T.v24 - 0.1} t="LIBRE OTRA VEZ" c={VERDE} y={925} />
     <Foto s={s} a={T.pisa} b={T.ir - 0.1} src="bcn2024.jpg" y={555} w={600} h={530} pos="55% 32%" pie="Barcelona, 8‑8‑2024" autor="Foto: Beusson · CC0" />
     <Sello s={s} a={T.horas} b={T.ir - 0.1} t="UNAS HORAS" c={ROJO} y={1010} />
     <Foto s={s} a={T.cambia} b={T.san - 0.3} src="congreso.jpg" y={540} w={800} h={420} pie="Congreso, 16‑11‑2023" autor="Fuente: Congreso de los Diputados" rot={1.2} />
@@ -103,7 +103,7 @@ export const caso: CasoMapa = {
     <Sello s={s} a={T.choque} b={T.sup - 0.4} t="«NO SE OPONE»" c="#1C47B8" />
     <Objeto s={s} a={T.causa - 0.35} b={T.unos - 0.35} id="OBJETO_MAZO_JUDICIAL_01" w={330} x={835} y={655} />
     <Sello s={s} a={T.sj} b={T.unos - 0.35} t="SIN JUICIO" c={ROJO} z={120} />
-    <Choque s={s} a={T.unos - 0.25} b={T.tu - 0.3} fuente={CONGRESO} uno={{ src: 'feijoo.jpg', pos: '51% 40%', nombre: 'Feijóo', partido: 'PP', cita: '«La amnistía no mejora la convivencia, la destruye»', a: T.unos }} otro={{ src: 'sanchez.jpg', pos: '54% 40%', nombre: 'Sánchez', partido: 'PSOE', cita: '«Por un futuro de reconciliación y de concordia»', a: T.otros }} />
+    <Choque s={s} a={T.unos - 0.3} b={T.tu - 0.1} fuente={CONGRESO} uno={{ src: 'feijoo.jpg', pos: '51% 40%', nombre: 'Feijóo', partido: 'PP', cita: '«La amnistía no mejora la convivencia, la destruye»', a: T.unos }} otro={{ src: 'sanchez.jpg', pos: '54% 40%', nombre: 'Sánchez', partido: 'PSOE', cita: '«Por un futuro de reconciliación y de concordia»', a: T.otros }} />
   </>,
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'LA AMNISTÍA', pregunta: '¿DÓNDE LA PONES TÚ?' },
   sonidos: [[T.vuelta, 'golpes', 0.5], [0.15, 'whoosh', 0.3], ...[T.vuelta, T.destituye, T.libre1, T.euro + 0.1, T.libre2 + 0.1, T.horas, T.sj, T.casi - 0.2, T.choque].map((q) => [q, 'sello', 0.42]), ...[T.v7a, T.siete, T.acu, T.ley - 0.2].map((q) => [q, 'papel', 0.45]), [T.unos - 0.2, 'whoosh', 0.3], [T.unos, 'golpe', 0.35], [T.otros, 'golpe', 0.35], [T.sj, 'mazo', 0.4]] as [number, string, number][],
