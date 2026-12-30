@@ -1,100 +1,75 @@
 {
  "pedidos": [
   {
-   "clave": "draghi",
+   "clave": "brex",
    "tipo": "imagen",
-   "categorias": [
-    "Mario Draghi in 2026",
-    "Mario Draghi in 2025",
-    "Mario Draghi in 2024"
+   "buscar": [
+    "Brexit day Parliament Square 31 January 2020",
+    "Brexit demonstration London"
    ],
    "fuentes": [
-    "commons_web"
+    "commons",
+    "openverse"
    ],
-   "n": 6,
-   "min_ancho": 700
+   "n": 5,
+   "min_ancho": 800
   },
   {
-   "clave": "devries",
+   "clave": "grec",
    "tipo": "imagen",
-   "categorias": [
-    "Catherine De Vries",
+   "buscar": [
+    "Syntagma square protest 2011 Greece austerity",
+    "Athens protest June 2011"
+   ],
+   "fuentes": [
+    "commons",
+    "openverse"
+   ],
+   "n": 5,
+   "min_ancho": 800
+  },
+  {
+   "clave": "nonn",
+   "tipo": "imagen",
+   "buscar": [
+    "référendum 2005 constitution européenne non affiche",
+    "European constitution referendum 2005 poster"
+   ],
+   "fuentes": [
+    "commons",
+    "openverse"
+   ],
+   "n": 5,
+   "min_ancho": 800
+  },
+  {
+   "clave": "autor",
+   "tipo": "imagen",
+   "buscar": [
+    "Catherine De Vries professor",
     "Catherine E. De Vries",
-    "Catherine de Vries (political scientist)"
-   ],
-   "fuentes": [
-    "commons_web"
-   ],
-   "n": 4,
-   "min_ancho": 700
-  },
-  {
-   "clave": "kentik",
-   "tipo": "imagen",
-   "categorias": [
     "Alexandros Kentikelenis"
    ],
    "fuentes": [
-    "commons_web"
+    "commons",
+    "openverse"
    ],
-   "n": 3,
-   "min_ancho": 700
+   "n": 4,
+   "min_ancho": 800
   },
   {
-   "clave": "no2005",
+   "clave": "leuven",
    "tipo": "imagen",
-   "categorias": [
-    "2005 French European Constitution referendum",
-    "French European Constitution referendum, 2005",
-    "Dutch European Constitution referendum, 2005"
+   "buscar": [
+    "Mario Draghi KU Leuven 2026",
+    "Mario Draghi 2026"
    ],
    "fuentes": [
-    "commons_web"
+    "commons",
+    "openverse"
    ],
-   "n": 5,
-   "min_ancho": 700
-  },
-  {
-   "clave": "grecia",
-   "tipo": "imagen",
-   "categorias": [
-    "2011 Greek protests",
-    "Anti-austerity movement in Greece",
-    "2010–2011 Greek protests"
-   ],
-   "fuentes": [
-    "commons_web"
-   ],
-   "n": 5,
-   "min_ancho": 700
-  },
-  {
-   "clave": "brexit",
-   "tipo": "imagen",
-   "categorias": [
-    "Brexit celebrations in Parliament Square, 31 January 2020",
-    "Brexit Day",
-    "Demonstrations and protests in London related to Brexit"
-   ],
-   "fuentes": [
-    "commons_web"
-   ],
-   "n": 5,
-   "min_ancho": 700
-  },
-  {
-   "clave": "social",
-   "tipo": "imagen",
-   "categorias": [
-    "Demonstrations and protests in Brussels in 2025",
-    "European Trade Union Confederation",
-    "Demonstrations and protests against austerity in Brussels"
-   ],
-   "fuentes": [
-    "commons_web"
-   ],
-   "n": 5,
-   "min_ancho": 700
+   "n": 4,
+   "min_ancho": 800
   }
  ]
 }
