@@ -109,29 +109,6 @@
   "archivo": "02_vs_short_whoosh_1_mp3.mp3"
  },
  {
-  "titulo": "VS_Short Whoosh 4.mp3",
-  "autor": "Vilkas_Sound",
-  "licencia": "CC BY 4.0",
-  "dur": 1.22,
-  "origen": "https://freesound.org/people/Vilkas_Sound/sounds/460469",
-  "url": "https://cdn.freesound.org/previews/460/460469_9658839-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "effect",
-   "fast",
-   "foley",
-   "fx",
-   "game",
-   "sfx",
-   "short",
-   "sound"
-  ],
-  "descargas": "4.1K",
-  "nota": "4.6",
-  "cat": "02",
-  "archivo": "02_vs_short_whoosh_4_mp3.mp3"
- },
- {
   "titulo": "whoosh.wav",
   "autor": "LloydEvans09",
   "licencia": "CC0",
@@ -224,40 +201,6 @@
   "archivo": "02_whip_9.mp3"
  },
  {
-  "titulo": "Whoosh Simple High",
-  "autor": "original_sound",
-  "licencia": "CC BY 3.0",
-  "dur": 2.0,
-  "origen": "https://freesound.org/people/original_sound/sounds/365155",
-  "url": "https://cdn.freesound.org/previews/365/365155_6687700-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "move",
-   "download",
-   "close",
-   "sounds",
-   "open",
-   "archive",
-   "tactile",
-   "transmission"
-  ],
-  "descargas": "852",
-  "nota": "4.5",
-  "cat": "02",
-  "archivo": "02_whoosh_simple_high.mp3"
- },
- {
-  "titulo": "Swipe (Gravity Sound).wav",
-  "dur": 1.0,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Swipe_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Swipe_%28Gravity_Sound%29.wav",
-  "cat": "02",
-  "archivo": "02_swipe_gravity_sound_wav.wav"
- },
- {
   "titulo": "rise5.wav",
   "autor": "soneproject",
   "licencia": "CC0",
@@ -327,29 +270,6 @@
   "archivo": "03_inhale_with_glass_wav.mp3"
  },
  {
-  "titulo": "Breath riser loud.wav",
-  "autor": "Duisterwho",
-  "licencia": "CC0",
-  "dur": 8.0,
-  "origen": "https://freesound.org/people/Duisterwho/sounds/644895",
-  "url": "https://cdn.freesound.org/previews/644/644895_13590673-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "2",
-   "Breath",
-   "breath",
-   "build-up",
-   "loud",
-   "noise",
-   "riser",
-   "tension"
-  ],
-  "descargas": null,
-  "nota": null,
-  "cat": "03",
-  "archivo": "03_breath_riser_loud_wav.mp3"
- },
- {
   "titulo": "Build-up riser ticking metal",
   "autor": "Duisterwho",
   "licencia": "CC0",
@@ -371,51 +291,6 @@
   "nota": null,
   "cat": "03",
   "archivo": "03_build_up_riser_ticking_metal.mp3"
- },
- {
-  "titulo": "Heartbeat speedsup.wav",
-  "dur": 12.99,
-  "licencia": "CC BY 4.0",
-  "autor": "Bob Smaude",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Heartbeat_speedsup.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Heartbeat_speedsup.wav",
-  "cat": "03",
-  "archivo": "03_heartbeat_speedsup_wav.wav"
- },
- {
-  "titulo": "Countdown 2 (Gravity Sound).wav",
-  "dur": 2.5,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Countdown_2_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Countdown_2_%28Gravity_Sound%29.wav",
-  "cat": "03",
-  "archivo": "03_countdown_2_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Horror Build up 3_Repressed Memories.wav",
-  "autor": "UlrichWehner",
-  "licencia": "CC BY 4.0",
-  "dur": 9.13,
-  "origen": "https://freesound.org/people/UlrichWehner/sounds/639976",
-  "url": "https://cdn.freesound.org/previews/639/639976_14046102-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "anticipation",
-   "build-up",
-   "dread",
-   "haunted",
-   "horror",
-   "repressed-memories",
-   "repressed-memory",
-   "riser"
-  ],
-  "descargas": "586",
-  "nota": "4.9",
-  "cat": "03",
-  "archivo": "03_horror_build_up_3_repressed_memories_wav.mp3"
  },
  {
   "titulo": "thick-stamp.wav",
@@ -483,50 +358,6 @@
   "nota": "4.5",
   "cat": "04",
   "archivo": "04_sub_bass_4_secondsssss_wav.mp3"
- },
- {
-  "titulo": "Deep hit (Gravity Sound).wav",
-  "dur": 2.0,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Deep_hit_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Deep_hit_%28Gravity_Sound%29.wav",
-  "cat": "04",
-  "archivo": "04_deep_hit_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Crash hit (Gravity Sound).wav",
-  "dur": 2.67,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Crash_hit_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Crash_hit_%28Gravity_Sound%29.wav",
-  "cat": "04",
-  "archivo": "04_crash_hit_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Dramatic chords (Gravity Sound).wav",
-  "dur": 7.56,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Dramatic_chords_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Dramatic_chords_%28Gravity_Sound%29.wav",
-  "cat": "04",
-  "archivo": "04_dramatic_chords_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Hollow hit (Gravity Sound).wav",
-  "dur": 0.62,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Hollow_hit_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Hollow_hit_%28Gravity_Sound%29.wav",
-  "cat": "04",
-  "archivo": "04_hollow_hit_gravity_sound_wav.wav"
  },
  {
   "titulo": "Sci Fi Glitch Transition Swoosh",
@@ -613,38 +444,179 @@
   "archivo": "05_shaking_glitch_noisy_4lrs_mltprcssng_wav.mp3"
  },
  {
-  "titulo": "Computer sounds 2 (Gravity Sound).wav",
-  "dur": 0.25,
+  "titulo": "Gavel - 1 strike with room reverb",
+  "autor": "odditonic",
   "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Computer_sounds_2_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Computer_sounds_2_%28Gravity_Sound%29.wav",
-  "cat": "05",
-  "archivo": "05_computer_sounds_2_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Stinger 3.wav",
-  "autor": "AudioPapkin",
-  "licencia": "CC0",
-  "dur": 2.0,
-  "origen": "https://freesound.org/people/AudioPapkin/sounds/441342",
-  "url": "https://cdn.freesound.org/previews/441/441342_8698658-hq.mp3",
+  "dur": 2.25,
+  "origen": "https://freesound.org/people/odditonic/sounds/187706",
+  "url": "https://cdn.freesound.org/previews/187/187706_55755-hq.mp3",
   "fuente": "Freesound (vía Openverse)",
   "tags": [
-   "Sci-fi",
-   "abstract",
-   "atmosphere",
-   "background",
-   "cinematic",
-   "dark",
-   "destruction",
-   "drone"
+   "gavel",
+   "hammer",
+   "reverb",
+   "slap",
+   "smack",
+   "strike"
   ],
-  "descargas": null,
-  "nota": null,
-  "cat": "05",
-  "archivo": "05_stinger_3_wav.mp3"
+  "descargas": "3.7K",
+  "nota": "4.4",
+  "cat": "07",
+  "archivo": "07_gavel_1_strike_with_room_reverb.mp3"
+ },
+ {
+  "titulo": "Gavel - 3 Strikes with room reverb",
+  "autor": "odditonic",
+  "licencia": "CC BY 4.0",
+  "dur": 4.0,
+  "origen": "https://freesound.org/people/odditonic/sounds/187705",
+  "url": "https://cdn.freesound.org/previews/187/187705_55755-hq.mp3",
+  "fuente": "Freesound (vía Openverse)",
+  "tags": [
+   "Foley",
+   "gavel",
+   "hammer",
+   "reverb",
+   "slap",
+   "smack",
+   "strike"
+  ],
+  "descargas": "3.5K",
+  "nota": "4.8",
+  "cat": "07",
+  "archivo": "07_gavel_3_strikes_with_room_reverb.mp3"
+ },
+ {
+  "titulo": "Book slamming shut 1",
+  "autor": "zmobie",
+  "licencia": "CC0",
+  "dur": 0.39,
+  "origen": "https://freesound.org/people/zmobie/sounds/319809",
+  "url": "https://cdn.freesound.org/previews/319/319809_3262745-hq.mp3",
+  "fuente": "Freesound (vía Openverse)",
+  "tags": [
+   "book",
+   "close",
+   "closing",
+   "hit",
+   "paper",
+   "percussion",
+   "shut",
+   "slam"
+  ],
+  "descargas": "1.1K",
+  "nota": "4.4",
+  "cat": "07",
+  "archivo": "07_book_slamming_shut_1.mp3"
+ },
+ {
+  "titulo": "Keyboard Typing 001.wav",
+  "autor": "ristooooo1",
+  "licencia": "CC0",
+  "dur": 3.65,
+  "origen": "https://freesound.org/people/ristooooo1/sounds/539146",
+  "url": "https://cdn.freesound.org/previews/539/539146_6205597-hq.mp3",
+  "fuente": "Freesound (vía Openverse)",
+  "tags": [
+   "computer",
+   "internet",
+   "key",
+   "keyboard",
+   "keys",
+   "keystroke",
+   "laptop",
+   "mac"
+  ],
+  "descargas": "801",
+  "nota": "4.0",
+  "cat": "07",
+  "archivo": "07_keyboard_typing_001_wav.mp3"
+ },
+ {
+  "titulo": "record_scratch.wav",
+  "autor": "ludvique",
+  "licencia": "CC0",
+  "dur": 0.45,
+  "origen": "https://freesound.org/people/ludvique/sounds/71853",
+  "url": "https://cdn.freesound.org/previews/71/71853_1062668-hq.mp3",
+  "fuente": "Freesound (vía Openverse)",
+  "tags": [
+   "old",
+   "record",
+   "scrape",
+   "scratch",
+   "vinyl"
+  ],
+  "descargas": "19.6K",
+  "nota": "4.5",
+  "cat": "09",
+  "archivo": "09_record_scratch_wav.mp3"
+ },
+ {
+  "titulo": "Heartbeat speedsup.wav",
+  "dur": 12.99,
+  "licencia": "CC BY 4.0",
+  "autor": "Bob Smaude",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Heartbeat_speedsup.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Heartbeat_speedsup.wav",
+  "cat": "03",
+  "archivo": "03_heartbeat_speedsup_wav.wav"
+ },
+ {
+  "titulo": "Countdown 2 (Gravity Sound).wav",
+  "dur": 2.5,
+  "licencia": "CC BY 4.0",
+  "autor": "Gravity Sound",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Countdown_2_%28Gravity_Sound%29.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Countdown_2_%28Gravity_Sound%29.wav",
+  "cat": "03",
+  "archivo": "03_countdown_2_gravity_sound_wav.wav"
+ },
+ {
+  "titulo": "Deep hit (Gravity Sound).wav",
+  "dur": 2.0,
+  "licencia": "CC BY 4.0",
+  "autor": "Gravity Sound",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Deep_hit_%28Gravity_Sound%29.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Deep_hit_%28Gravity_Sound%29.wav",
+  "cat": "04",
+  "archivo": "04_deep_hit_gravity_sound_wav.wav"
+ },
+ {
+  "titulo": "Crash hit (Gravity Sound).wav",
+  "dur": 2.67,
+  "licencia": "CC BY 4.0",
+  "autor": "Gravity Sound",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Crash_hit_%28Gravity_Sound%29.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Crash_hit_%28Gravity_Sound%29.wav",
+  "cat": "04",
+  "archivo": "04_crash_hit_gravity_sound_wav.wav"
+ },
+ {
+  "titulo": "Dramatic chords (Gravity Sound).wav",
+  "dur": 7.56,
+  "licencia": "CC BY 4.0",
+  "autor": "Gravity Sound",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Dramatic_chords_%28Gravity_Sound%29.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Dramatic_chords_%28Gravity_Sound%29.wav",
+  "cat": "04",
+  "archivo": "04_dramatic_chords_gravity_sound_wav.wav"
+ },
+ {
+  "titulo": "Hollow hit (Gravity Sound).wav",
+  "dur": 0.62,
+  "licencia": "CC BY 4.0",
+  "autor": "Gravity Sound",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Hollow_hit_%28Gravity_Sound%29.wav",
+  "fuente": "Wikimedia Commons",
+  "origen": "https://commons.wikimedia.org/wiki/File:Hollow_hit_%28Gravity_Sound%29.wav",
+  "cat": "04",
+  "archivo": "04_hollow_hit_gravity_sound_wav.wav"
  },
  {
   "titulo": "261007 polecatz camera-canon-5d-iii.wav",
@@ -691,17 +663,6 @@
   "archivo": "06_wws_telephone8211ringing_ogg.ogg"
  },
  {
-  "titulo": "Camera focus.oga",
-  "dur": 0.36,
-  "licencia": "CC0",
-  "autor": "Lycopene579",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Camera_focus.oga",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Camera_focus.oga",
-  "cat": "06",
-  "archivo": "06_camera_focus_oga.oga"
- },
- {
   "titulo": "WWS Signalbell.ogg",
   "dur": 11.0,
   "licencia": "CC BY 4.0",
@@ -711,71 +672,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:WWS_Signalbell.ogg",
   "cat": "06",
   "archivo": "06_wws_signalbell_ogg.ogg"
- },
- {
-  "titulo": "Gavel - 1 strike with room reverb",
-  "autor": "odditonic",
-  "licencia": "CC BY 4.0",
-  "dur": 2.25,
-  "origen": "https://freesound.org/people/odditonic/sounds/187706",
-  "url": "https://cdn.freesound.org/previews/187/187706_55755-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "gavel",
-   "hammer",
-   "reverb",
-   "slap",
-   "smack",
-   "strike"
-  ],
-  "descargas": "3.7K",
-  "nota": "4.4",
-  "cat": "07",
-  "archivo": "07_gavel_1_strike_with_room_reverb.mp3"
- },
- {
-  "titulo": "Gavel - 3 Strikes with room reverb",
-  "autor": "odditonic",
-  "licencia": "CC BY 4.0",
-  "dur": 4.0,
-  "origen": "https://freesound.org/people/odditonic/sounds/187705",
-  "url": "https://cdn.freesound.org/previews/187/187705_55755-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "Foley",
-   "gavel",
-   "hammer",
-   "reverb",
-   "slap",
-   "smack",
-   "strike"
-  ],
-  "descargas": "3.5K",
-  "nota": "4.8",
-  "cat": "07",
-  "archivo": "07_gavel_3_strikes_with_room_reverb.mp3"
- },
- {
-  "titulo": "wood hammer, gavel, knock, pound, jury, court.mp3",
-  "autor": "JohnsonBrandEditing",
-  "licencia": "CC0",
-  "dur": 3.61,
-  "origen": "https://freesound.org/people/JohnsonBrandEditing/sounds/173941",
-  "url": "https://cdn.freesound.org/previews/173/173941_3229685-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "court",
-   "gavel",
-   "hammer",
-   "jury",
-   "knock",
-   "pound",
-   "wood"
-  ],
-  "descargas": "5.5K",
-  "nota": "4.2",
-  "cat": "07",
-  "archivo": "07_wood_hammer_gavel_knock_pound_jury_court.mp3"
  },
  {
   "titulo": "WWS Typewriter.ogg",
@@ -833,17 +729,6 @@
   "archivo": "07_wws_clocking_inmachine_ogg.ogg"
  },
  {
-  "titulo": "292934-152 Writing-pen-paper-various marks and lines.wav",
-  "dur": 23.88,
-  "licencia": "CC0",
-  "autor": "soundsnap",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/292934-152_Writing-pen-paper-various_marks_and_lines.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:292934-152_Writing-pen-paper-various_marks_and_lines.wav",
-  "cat": "07",
-  "archivo": "07_292934_152_writing_pen_paper_various_mar.wav"
- },
- {
   "titulo": "Open drawer (Gravity Sound).wav",
   "dur": 2.0,
   "licencia": "CC BY 4.0",
@@ -864,52 +749,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:Close_drawer_%28Gravity_Sound%29.wav",
   "cat": "07",
   "archivo": "07_close_drawer_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Book slamming shut 1",
-  "autor": "zmobie",
-  "licencia": "CC0",
-  "dur": 0.39,
-  "origen": "https://freesound.org/people/zmobie/sounds/319809",
-  "url": "https://cdn.freesound.org/previews/319/319809_3262745-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "book",
-   "close",
-   "closing",
-   "hit",
-   "paper",
-   "percussion",
-   "shut",
-   "slam"
-  ],
-  "descargas": "1.1K",
-  "nota": "4.4",
-  "cat": "07",
-  "archivo": "07_book_slamming_shut_1.mp3"
- },
- {
-  "titulo": "Keyboard Typing 001.wav",
-  "autor": "ristooooo1",
-  "licencia": "CC0",
-  "dur": 3.65,
-  "origen": "https://freesound.org/people/ristooooo1/sounds/539146",
-  "url": "https://cdn.freesound.org/previews/539/539146_6205597-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "computer",
-   "internet",
-   "key",
-   "keyboard",
-   "keys",
-   "keystroke",
-   "laptop",
-   "mac"
-  ],
-  "descargas": "801",
-  "nota": "4.0",
-  "cat": "07",
-  "archivo": "07_keyboard_typing_001_wav.mp3"
  },
  {
   "titulo": "Tight door lock (Gravity Sound).wav",
@@ -943,28 +782,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:Selection_14_%28Gravity_Sound%29.wav",
   "cat": "08",
   "archivo": "08_selection_14_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Selection 2 (Gravity Sound).wav",
-  "dur": 0.5,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Selection_2_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Selection_2_%28Gravity_Sound%29.wav",
-  "cat": "08",
-  "archivo": "08_selection_2_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Points (Gravity Sound).wav",
-  "dur": 0.12,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Points_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Points_%28Gravity_Sound%29.wav",
-  "cat": "08",
-  "archivo": "08_points_gravity_sound_wav.wav"
  },
  {
   "titulo": "Input number (Gravity Sound).wav",
@@ -1044,94 +861,6 @@
   "archivo": "08_accept_10_gravity_sound_wav.wav"
  },
  {
-  "titulo": "Received info (Gravity Sound).wav",
-  "dur": 0.75,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Received_info_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Received_info_%28Gravity_Sound%29.wav",
-  "cat": "08",
-  "archivo": "08_received_info_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Lock (Gravity Sound).wav",
-  "dur": 0.38,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Lock_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Lock_%28Gravity_Sound%29.wav",
-  "cat": "08",
-  "archivo": "08_lock_gravity_sound_wav.wav"
- },
- {
-  "titulo": "record_scratch.wav",
-  "autor": "ludvique",
-  "licencia": "CC0",
-  "dur": 0.45,
-  "origen": "https://freesound.org/people/ludvique/sounds/71853",
-  "url": "https://cdn.freesound.org/previews/71/71853_1062668-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "old",
-   "record",
-   "scrape",
-   "scratch",
-   "vinyl"
-  ],
-  "descargas": "19.6K",
-  "nota": "4.5",
-  "cat": "09",
-  "archivo": "09_record_scratch_wav.mp3"
- },
- {
-  "titulo": "Record Scratch #2",
-  "autor": "musicvision31",
-  "licencia": "CC0",
-  "dur": 1.88,
-  "origen": "https://freesound.org/people/musicvision31/sounds/431773",
-  "url": "https://cdn.freesound.org/previews/431/431773_817038-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "comedy",
-   "crackle",
-   "effect",
-   "lp",
-   "needle",
-   "noise",
-   "phonograph",
-   "record"
-  ],
-  "descargas": "3.9K",
-  "nota": "4.9",
-  "cat": "09",
-  "archivo": "09_record_scratch_2.mp3"
- },
- {
-  "titulo": "Scratch Speed.wav",
-  "autor": "Racche",
-  "licencia": "CC BY 3.0",
-  "dur": 0.38,
-  "origen": "https://freesound.org/people/Racche/sounds/160909",
-  "url": "https://cdn.freesound.org/previews/160/160909_2900466-hq.mp3",
-  "fuente": "Freesound (vía Openverse)",
-  "tags": [
-   "cue",
-   "error",
-   "fail",
-   "mistake",
-   "oops",
-   "record",
-   "request",
-   "scratch"
-  ],
-  "descargas": "14.3K",
-  "nota": "4.8",
-  "cat": "09",
-  "archivo": "09_scratch_speed_wav.mp3"
- },
- {
   "titulo": "218318 splicesound referee-whistle-blow-gymnasium.wav",
   "dur": 3.33,
   "licencia": "CC0",
@@ -1154,28 +883,6 @@
   "archivo": "09_error_2_gravity_sound_wav.wav"
  },
  {
-  "titulo": "Error Sound 10 (Gravity Sound).wav",
-  "dur": 0.12,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Error_Sound_10_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Error_Sound_10_%28Gravity_Sound%29.wav",
-  "cat": "09",
-  "archivo": "09_error_sound_10_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Soft whistle.ogg",
-  "dur": 5.43,
-  "licencia": "Public domain",
-  "autor": "stilgar",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Soft_whistle.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Soft_whistle.ogg",
-  "cat": "09",
-  "archivo": "09_soft_whistle_ogg.ogg"
- },
- {
   "titulo": "WWS Projectorrunningwiththelighton.ogg",
   "dur": 56.19,
   "licencia": "CC BY 4.0",
@@ -1185,17 +892,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:WWS_Projectorrunningwiththelighton.ogg",
   "cat": "12",
   "archivo": "12_wws_projectorrunningwiththelighton_ogg.ogg"
- },
- {
-  "titulo": "Heartbeat mitral valve 150 bpm.ogg",
-  "dur": 11.15,
-  "licencia": "Public domain",
-  "autor": "ezwa",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Heartbeat_mitral_valve_150_bpm.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg",
-  "cat": "12",
-  "archivo": "12_heartbeat_mitral_valve_150_bpm_ogg.ogg"
  },
  {
   "titulo": "Fade (Gravity Sound).mp3",
@@ -1231,39 +927,6 @@
   "archivo": "11_completion_sound_8_gravity_sound_wav.wav"
  },
  {
-  "titulo": "Completion Sound 2 (Gravity Sound).wav",
-  "dur": 2.0,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Completion_Sound_2_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Completion_Sound_2_%28Gravity_Sound%29.wav",
-  "cat": "11",
-  "archivo": "11_completion_sound_2_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Bells 2 (Gravity Sound).wav",
-  "dur": 4.0,
-  "licencia": "CC BY 4.0",
-  "autor": "Gravity Sound",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Bells_2_%28Gravity_Sound%29.wav",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Bells_2_%28Gravity_Sound%29.wav",
-  "cat": "11",
-  "archivo": "11_bells_2_gravity_sound_wav.wav"
- },
- {
-  "titulo": "Orchestra Hit - Sound Canvas.ogg",
-  "dur": 0.94,
-  "licencia": "CC0",
-  "autor": "Mckuhei",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Orchestra_Hit_-_Sound_Canvas.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Orchestra_Hit_-_Sound_Canvas.ogg",
-  "cat": "04",
-  "archivo": "04_orchestra_hit_sound_canvas.ogg"
- },
- {
   "titulo": "277021 sandermotions applause-2.wav",
   "dur": 6.32,
   "licencia": "CC0",
@@ -1273,17 +936,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:277021_sandermotions_applause-2.wav",
   "cat": "06",
   "archivo": "06_277021_sandermotions_applause_2.wav"
- },
- {
-  "titulo": "Applause i.ogg",
-  "dur": 17.29,
-  "licencia": "Public domain",
-  "autor": "thore",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Applause_i.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Applause_i.ogg",
-  "cat": "06",
-  "archivo": "06_applause_i.ogg"
  },
  {
   "titulo": "Turning a page.ogg",
@@ -1317,17 +969,6 @@
   "origen": "https://commons.wikimedia.org/wiki/File:Coin_dropped_on_wooden_floor.ogg",
   "cat": "08",
   "archivo": "08_coin_dropped_on_wooden_floor.ogg"
- },
- {
-  "titulo": "Coins dropped in metallic moneybox 0.ogg",
-  "dur": 3.34,
-  "licencia": "Public domain",
-  "autor": "ezwa",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Coins_dropped_in_metallic_moneybox_0.ogg",
-  "fuente": "Wikimedia Commons",
-  "origen": "https://commons.wikimedia.org/wiki/File:Coins_dropped_in_metallic_moneybox_0.ogg",
-  "cat": "08",
-  "archivo": "08_coins_dropped_in_metallic_moneybox_0.ogg"
  },
  {
   "titulo": "Cute doop.ogg",
