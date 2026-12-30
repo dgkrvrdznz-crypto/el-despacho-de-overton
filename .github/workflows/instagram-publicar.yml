@@ -33,10 +33,17 @@ jobs:
           HOST=graph.facebook.com; V=v23.0   # el token es de inicio de sesión de Facebook (EAA…), comprobado el 16-12-2026
           PEDIDOS=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'reels/publicar/*.json' || true)
           [ -z "$PEDIDOS" ] && { echo "No hay pedidos nuevos de publicación."; exit 0; }
+          # Enlace de un Reel de las últimas 48 h con la misma primera línea en el pie: evita publicar dos veces (30-12-2026)
+          ya_esta() {
+            curl -s -G "https://$HOST/$V/$IG_USER_ID/media" -d "fields=caption,permalink,timestamp" -d limit=10 --data-urlencode "access_token=$IG_TOKEN" > /tmp/media.json
+            jq -e '.data | type == "array"' /tmp/media.json >/dev/null || { echo "No se puede leer la lista de publicaciones: $(jq -c '.error' /tmp/media.json)" >&2; exit 1; }
+            jq -r --arg l "$(printf '%s' "$PIE" | head -n 1)" '[.data[] | select(((.caption // "") | split("\n")[0]) == $l and ((.timestamp | sub("\\+0000$"; "Z") | fromdate) > (now - 172800))) | .permalink][0] // empty' /tmp/media.json
+          }
           for P in $PEDIDOS; do
             ID=$(basename "$P" .json)
             test -f "reels/publicar/$ID.mp4" || { echo "Falta reels/publicar/$ID.mp4"; exit 1; }
             PIE=$(jq -r '.pie' "reels/casos/$ID/caso.json")
+            YA=$(ya_esta); [ -n "$YA" ] && { echo "Ya estaba publicado, no se repite: $YA"; echo "Publicado: $ID"; continue; }
             VID="reels/publicar/$ID.mp4"; TAM=$(stat -c %s "$VID")
             echo "== $ID · $TAM bytes"
             # Subida directa (reanudable) a Instagram: no depende de que una URL pública sirva bien el vídeo
@@ -66,8 +73,15 @@ jobs:
               sleep 10
             done
             [ "$S" = FINISHED ] || { echo "Tiempo agotado esperando al vídeo"; exit 1; }
-            M=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$C" --data-urlencode "access_token=$IG_TOKEN")
-            MID=$(echo "$M" | jq -r '.id // empty'); [ -z "$MID" ] && { echo "Error al publicar: $M"; exit 1; }
-            curl -s "https://$HOST/$V/$MID?fields=permalink,timestamp&access_token=$IG_TOKEN"; echo
+            # A veces el último paso devuelve un error genérico: se mira si salió igualmente y, si no, se repite solo ese paso
+            MID=""; YA=""
+            for i in 1 2 3 4; do
+              M=$(curl -s -X POST "https://$HOST/$V/$IG_USER_ID/media_publish" --data-urlencode "creation_id=$C" --data-urlencode "access_token=$IG_TOKEN")
+              MID=$(echo "$M" | jq -r '.id // empty'); [ -n "$MID" ] && break
+              echo "Intento $i, error al publicar: $M"; sleep 40
+              YA=$(ya_esta); [ -n "$YA" ] && { echo "Salió a pesar del error: $YA"; break; }
+            done
+            [ -z "$MID$YA" ] && { echo "Error al publicar tras varios intentos"; exit 1; }
+            [ -n "$MID" ] && { curl -s "https://$HOST/$V/$MID?fields=permalink,timestamp&access_token=$IG_TOKEN"; echo; }
             echo "Publicado: $ID"
           done
