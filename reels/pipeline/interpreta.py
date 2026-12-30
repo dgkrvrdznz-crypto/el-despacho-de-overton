@@ -101,7 +101,11 @@ def sin_pausas(y, ps, sr):
         if not len(callado): continue
         tramos = np.split(callado, np.flatnonzero(np.diff(callado) > int(0.012 * sr)) + 1)  # un ruidito de respiración no parte el silencio
         q = max(tramos, key=len); h0, h1 = a + int(q[0]), a + int(q[-1])
+        # los finales de palabra suaves («página», «Generalitat») suenan por debajo del umbral: no se cortan (30-12-2026)
+        viejo = h1 - h0; flojo = 0.3 * umbral; cola = np.flatnonzero(mv[h0:min(h1, h0 + int(0.12 * sr))] >= flojo); h0 += int(cola[-1]) if len(cola) else 0
+        ini = np.flatnonzero(mv[max(h0, h1 - int(0.05 * sr)):h1] >= flojo); h1 = max(h0, h1 - int(0.05 * sr)) + int(ini[0]) if len(ini) else h1
         tope = FIN_FRASE if ps[k - 1]['w'].rstrip('»"”')[-1:] in '.?!…' else DENTRO
+        tope = max(0.03, tope - (viejo - (h1 - h0)) / sr)  # lo que se respeta de la palabra cuenta como pausa: el ritmo no cambia
         if (h1 - h0) / sr > tope + 0.02: r = int(tope * sr); cortes.append((h0 + int(r * 0.6), h1 - (r - int(r * 0.6))))
     out, ult = [], 0
     for a, b in cortes:
