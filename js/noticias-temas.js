@@ -3,12 +3,12 @@
    Si no hay coincidencia clara, no se pone lámina ni país: mejor nada que una etiqueta equivocada. */
 (function(g){
   var TEMAS = [
-    ['sentencia',  /\b(sentencias?|conclusiones|abogad[oa] general|tribunal general|tribunal de justicia|court of justice|general court|cjeu|ecj|judgments?|rulings?|arr[eê]t)\b/i],
+    ['sentencia',  /\b(sentencias?|abogad[oa] general|tribunal general|tribunal de justicia|court of justice|general court|cjeu|ecj|judgments?|rulings?|arr[eê]t)\b/i],
     ['elecciones', /\b(elecciones|electoral|elections?|élections?|referend(um|o|ums)|réf[ée]rendum|snap polls?|ballot|comicios)\b/i],
-    ['migracion',  /\b(migra\w*|asylum|asilo|asile|smuggl\w*|refugee\w*|refugiad\w*|frontex|border control)\b/i],
+    ['migracion',  /\b((in|e|im)?migra(ci[oó]n|ciones|tion|tions|tory|torias?|torios?|nts?|ntes?)|asylum|asilo|asile|smuggl\w*|refugee\w*|refugiad\w*|frontex|border control)\b/i],
     ['comercio',   /\b(trade|tariffs?|aranceles?|mercosur|exports?|imports?|quotas?|cuotas?|customs|aduanas?|commerce|comercio)\b/i],
     ['energia',    /\b(energy|energ[ií]a|énergie|gas|electricity|electricidad|ets|carbon|carbono|climate|clima|emissions?|emisiones|renewables?|renovables?|nuclear)\b/i],
-    ['diplomacia', /\b(sanctions?|sanciones|summit|cumbre|sommet|envoy|g20|g7|nato|otan|diplomat\w*|kremlin|ambassador|embajador|secretary general|peace talks)\b/i],
+    ['diplomacia', /\b(sanctions?|sanciones|medidas restrictivas|summit|cumbre|sommet|envoy|g20|g7|nato|otan|diplomat\w*|kremlin|ambassador|embajador|secretary general|peace talks)\b/i],
     ['economia',   /\b(budget|presupuestos?|budget|ecb|bce|banknotes?|billetes|euro notes|digital euro|euro digital|inflation|inflaci[oó]n|banks?|banca|financial|financier\w*|fiscal|debt|deuda|chips?|industr\w*)\b/i],
     ['datos',      /\b(eurobar[oó]metro?|eurobarometer|survey|encuesta|sondage|statistics|estad[ií]sticas?|data|datos|artificial intelligence|inteligencia artificial)\b/i]
   ];
@@ -44,7 +44,7 @@
   ];
   function primero(lista, t){ for (var i = 0; i < lista.length; i++) if (lista[i][1].test(t)) return lista[i][0]; return null; }
   g.NT_TEMAS = {
-    tema: function(t){ return primero(TEMAS, t || ''); },
+    tema: function(t){ return primero(TEMAS, (t || '').replace(/west bank/ig, '')); },
     pais: function(t){ return primero(PAISES, t || ''); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

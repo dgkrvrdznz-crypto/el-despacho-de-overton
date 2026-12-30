@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths: ['scripts/noticias.mjs', '.github/workflows/noticias.yml']
   schedule:
-    - cron: '23 6 */3 * *'   # cada 3 días, a primera hora (hora de Madrid: 07:23 u 08:23)
+    # Cada 3 días. GitHub lanza las tareas con 5-10 h de retraso (medido del 16 al 28-12-2026: la de las 06:23 salía
+    # entre las 12:33 y las 17:25). Pedida a las 23:23 UTC, la lista queda lista por la mañana.
+    - cron: '23 23 */3 * *'
   workflow_dispatch:          # GitHub → Actions → Noticias → Run workflow, para actualizar a mano
 
 permissions:
