@@ -112,7 +112,7 @@ export const caso: CasoMapa = {
     <Papeletas s={s} a={T.vot} b={T.fav - 0.3} y={600} />
     <Sello s={s} a={T.bloq - 0.05} b={T.fav - 0.3} t="11 BLOQUEOS" c={ROJO} y={1040} z={118} />
     <Asientos s={s} a={T.fav + 0.1} b={T.cinco - 0.3} y={560} />
-    <Sello s={s} a={T.basta} b={T.cinco - 0.3} t="2 CON VETO, EN CONTRA" c={ROJO} y={1110} z={80} />
+    <Sello s={s} a={T.basta} b={T.cinco - 0.3} t="2 CON VETO, EN CONTRA" c={ROJO} y={1150} z={76} />
     <Cinco s={s} a={T.cinco} b={T.secr - 0.25} y={690} />
     <Sello s={s} a={T.veto} b={T.secr - 0.25} t="DERECHO DE VETO" c={ROJO} y={1010} z={104} />
     <Foto s={s} a={T.secr - 0.05} b={T.asi - 0.3} src="asientos.jpg" y={552} w={800} h={370} pos="35% 60%" pie="El Consejo, 23‑9‑2016" autor="Foto: Dpto. de Estado de EE. UU." rot={1} />
