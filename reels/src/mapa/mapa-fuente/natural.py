@@ -1,5 +1,5 @@
 """Acabado natural del mapa (Bitan, 30-12-2026): tierra verde con vegetación, relieve y profundidad; mar azul con fondo marino.
-Misma geometría que sobrio.py y base-es.py: solo cambia el color. Uso: natural.py eu|es <carpeta con t/> <NE2_HR_LC.tif> <salida.jpg> <carpeta wc/>
+Misma geometría que sobrio.py y base-es.py: solo cambia el color. Uso: natural.py eu|es|mu <carpeta con t/> <NE2_HR_LC.tif> <salida.jpg> <carpeta wc/>
 Alturas y fondo marino: elevation-tiles-prod (Terrarium). Bosques, cultivos, matorral y ciudades reales: ESA WorldCover 2021 (CC BY 4.0, hay que citarlo). Zonas áridas: Natural Earth II, dominio público.
 Prueba rápida de una zona: RECORTE=x0,y0,x1,y1 (teselas)."""
 import numpy as np, math, fiona, sys, json, os, warnings
@@ -12,9 +12,9 @@ from rasterio.transform import Affine
 from shapely.geometry import shape, mapping, box
 from shapely.ops import transform
 Q, CARP, NE, SAL, WC = sys.argv[1:6]; PF = '/mnt/project-files/videos/nueva-etapa/'
-ZN, x0, y0, x1, y1 = (256, 118, 75, 143, 113) if Q == 'eu' else (512, 241, 177, 263, 217)
+ZN, x0, y0, x1, y1 = (256, 118, 75, 143, 113) if Q == 'eu' else (64, 12, 14, 44, 34) if Q == 'mu' else (512, 241, 177, 263, 217)
 if os.environ.get('RECORTE'): x0, y0, x1, y1 = map(int, os.environ['RECORTE'].split(','))
-N = ZN * 256; esc = 1 if Q == 'eu' else 2  # el mapa de España tiene el doble de detalle
+N = ZN * 256; esc = 2 if Q == 'es' else 1; PG = 50 if Q == 'mu' else 600; KE = 2.4 if Q == 'mu' else 1  # mundo («mu»): Atlántico, América y Europa a z6; el mapa de España tiene el doble de detalle
 rng = np.random.default_rng(7); A = lambda *v: np.array(v, np.float32)
 def mosaico(a, b, c, d):
     E = np.zeros(((d - b) * 256, (c - a) * 256), np.float32)
@@ -35,14 +35,14 @@ def cobertura(lon, lat):
 CLASE = {10: (46, 80, 44), 20: (112, 118, 66), 30: (122, 144, 76), 40: (146, 156, 88), 50: (142, 138, 120), 60: (192, 168, 122), 70: (238, 242, 246), 80: (40, 96, 132), 90: (92, 122, 82), 95: (52, 88, 56), 100: (132, 136, 98)}
 def suelo(lon, lat, sig):
     la0 = int(math.floor(lat[-1] / 3) * 3); la1 = int(math.floor(lat[0] / 3) * 3) + 3; lo0 = int(math.floor(lon[0] / 3) * 3); lo1 = int(math.floor(lon[-1] / 3) * 3) + 3
-    M = np.zeros(((la1 - la0) * 600, (lo1 - lo0) * 600), np.uint8)
+    M = np.zeros(((la1 - la0) * PG, (lo1 - lo0) * PG), np.uint8)
     for la in range(la0, la1, 3):
         for lo in range(lo0, lo1, 3):
             q = f'{WC}/{la}_{lo}.npy'
-            if os.path.exists(q): M[(la1 - la - 3) * 600:(la1 - la) * 600, (lo - lo0) * 600:(lo - lo0 + 3) * 600] = np.load(q)
+            if os.path.exists(q): M[(la1 - la - 3) * PG:(la1 - la) * PG, (lo - lo0) * PG:(lo - lo0 + 3) * PG] = np.load(q)
     T = np.zeros((256, 3), np.float32); hay = np.zeros(256, np.float32)
     for k, c in CLASE.items(): T[k] = c; hay[k] = 1
-    S = [sig / np.cos(np.radians(lat.mean())) * .8, sig]; fil = (la1 - lat) * 600 - .5; col = (lon - lo0) * 600 - .5
+    S = [sig / np.cos(np.radians(lat.mean())) * .8, sig]; fil = (la1 - lat) * PG - .5; col = (lon - lo0) * PG - .5
     sal = np.zeros((len(lat), len(lon), 3), np.float32); q = np.zeros((len(lat), len(lon)), np.float32)
     for i in range(0, len(lat), 768):  # por franjas: Europa entera no cabe en memoria
         ff = fil[i:i + 768]; a = max(0, int(ff[0]) - 24); trozo = M[a:int(ff[-1]) + 25, max(0, int(col[0]) - 24):int(col[-1]) + 25]
@@ -60,7 +60,7 @@ def ruido(h, w, *cap):
     return t
 def rampa(v, xs, cols): return np.stack([np.interp(v, xs, [c[i] for c in cols]) for i in range(3)], -1).astype(np.float32)
 def pinta(E, m, lon, lat, k=1):
-    h, w = E.shape; mpp = (156543 / ZN * np.cos(np.radians(lat)) / k)[:, None]; g = esc * k; L = np.maximum(E, 0)
+    h, w = E.shape; mpp = (156543 / ZN / KE * np.cos(np.radians(lat)) / k)[:, None]; g = esc * k; L = np.maximum(E, 0)
     s = .5 * luz(gaussian_filter(L, .7 * g), mpp, 3.2, 315, 44) + .32 * luz(gaussian_filter(L, 4 * g), mpp, 6, 315, 44) + .18 * luz(gaussian_filter(L, 2 * g), mpp, 4, 20, 50); s /= np.median(s[(E > 5) & (m > .5)])
     C = cobertura(lon, lat); r_ = ruido(h, w, (3 * g, .5), (11 * g, .6), (40 * g, .6))
     seco = np.clip((C[..., 0] - C[..., 1] - 4) / 26, 0, 1)  # desierto y estepa: siguen siendo arena
@@ -80,8 +80,8 @@ def pinta(E, m, lon, lat, k=1):
     mar = mar * 1.12; return np.clip(mar * (1 - m[..., None]) + t * m[..., None], 0, 255)
 f = lambda X, Y, z=None: ((np.asarray(X) + 180) / 360 * N - x0 * 256, (1 - np.arcsinh(np.tan(np.radians(np.clip(Y, -85, 85)))) / math.pi) / 2 * N - y0 * 256)
 def mascara(g, w, h): return gaussian_filter(rasterize([(mapping(q), 255) for q in g if not q.is_empty], out_shape=(h, w), transform=Affine.identity(), dtype='uint8').astype(np.float32) / 255, .75)
-E = mosaico(x0, y0, x1, y1); H, W = E.shape; caja = box(-30, 10, 35, 65)
-with fiona.open(f'zip://{PF}fuente-mapa/ne_10m_admin_0_countries.zip') as S: gs = [transform(f, shape(r['geometry']).buffer(0).intersection(caja)) for r in S.filter(bbox=(-20, 15, 30, 62))]
+E = mosaico(x0, y0, x1, y1); H, W = E.shape; caja = box(-125, -20, 85, 75) if Q == 'mu' else box(-30, 10, 35, 65)
+with fiona.open(f'zip://{PF}fuente-mapa/ne_10m_admin_0_countries.zip') as S: gs = [transform(f, shape(r['geometry']).buffer(0).intersection(caja)) for r in S.filter(bbox=(-120, -15, 75, 72) if Q == 'mu' else (-20, 15, 30, 62))]
 B = pinta(E, mascara(gs, W, H), *ejes(W, H, x0, y0)); print(Q, W, H, flush=True)
 if Q == 'es':  # recuadro de Canarias, en el mismo sitio que ya tenía
     G = json.load(open(PF + 'fuente-mapa-es/geo.json'))['can']; K, cx0, cy0 = G['K'], G['cx0'], G['cy0']; PX, PY, cw, ch = G['caja']; a, b = PX - G['dx'], PY - G['dy']

@@ -5,6 +5,7 @@ import { Activo, Persona, PERSONAS } from '../biblioteca';
 import { Marco } from '../Reel';
 import datosEU from './mapa.json';
 import datosES from './mapa-es.json';
+import datosMU from './mapa-mundo.json';
 
 export const FPS_P = 30;
 export type Pal = { w: string; s: number; e: number };
@@ -25,12 +26,15 @@ export type XY = [number, number];
 /** Puntos del mapa por nombre (mapa.json > pts). Uno nuevo: mapa-fuente/pais.py --punto. */
 export const P = datosEU.pts as unknown as Record<string, XY>;
 /** Lo mismo en el mapa de España (`mapa: 'espana'`): capitales de comunidad, ceuta, melilla… */
+/** Y en el del mundo (`mapa: 'mundo'`; mapa-fuente/mundo.py): Nueva York, Moscú, Washington… */
+export const PM = datosMU.pts as unknown as Record<string, XY>;
 export const PE = datosES.pts as unknown as Record<string, XY>;
 type Pais = { x: number; y: number; w: number; h: number; d: string };
 type Mapa = { dir: string; paises: Record<string, Pais>; bordes: string; W: number; H: number; min: number; trazo: number };
-const MAPAS: Record<'europa' | 'espana', Mapa> = {
+const MAPAS: Record<'europa' | 'espana' | 'mundo', Mapa> = {
   europa: { dir: 'mapa', paises: datosEU.paises as any, bordes: datosEU.bordes, W: 6400, H: 9728, min: 0.27, trazo: 1.8 },
   espana: { dir: 'mapa-es', paises: datosES.paises as any, bordes: datosES.bordes, W: datosES.ancho, H: datosES.alto, min: 0.192, trazo: 2 },
+  mundo: { dir: 'mapa-mu', paises: datosMU.paises as any, bordes: datosMU.bordes, W: datosMU.ancho, H: datosMU.alto, min: 0.38, trazo: 1.3 },
 };
 const FX = 540, FY = 800;
 
@@ -199,7 +203,7 @@ const Contador: React.FC<{ s: number; c: NonNullable<CasoMapa['contador']>; tu: 
 /** Todo lo que cambia de un vídeo a otro. */
 export type CasoMapa = {
   /** 'europa' (por defecto, puntos en P) o 'espana' (comunidades, puntos en PE). */
-  mapa?: 'europa' | 'espana';
+  mapa?: 'europa' | 'espana' | 'mundo';
   palabras: Pal[];
   /** Años y cifras dichos en palabras que se escriben en número: ['dos mil diecisiete', '2017'] */
   numeros?: [string, string][];
