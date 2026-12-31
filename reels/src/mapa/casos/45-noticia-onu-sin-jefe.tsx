@@ -111,14 +111,16 @@ export const caso: CasoMapa = {
     <Foto s={s} a={T.cons - 0.05} b={T.vot - 0.2} src="consejo.jpg" y={552} w={840} h={470} pos="40% 70%" pie="El Consejo, 23‑9‑2016" autor="Foto: Dpto. de Estado de EE. UU." rot={1.2} />
     <Papeletas s={s} a={T.vot} b={T.fav - 0.3} y={600} />
     <Sello s={s} a={T.bloq - 0.05} b={T.fav - 0.3} t="11 BLOQUEOS" c={ROJO} y={1040} z={118} />
-    <Asientos s={s} a={T.fav + 0.1} b={T.cinco - 0.3} y={560} />
+    <Foto s={s} a={T.fav - 0.05} b={T.tuvo - 0.25} src="grynspan.jpg" y={552} w={840} h={470} pos="55% 45%" pie="Grynspan, 14‑6‑2024" autor="Foto: UNCTAD · CC BY‑SA 2.0" />
+    <Asientos s={s} a={T.tuvo - 0.15} b={T.cinco - 0.3} y={560} />
     <Sello s={s} a={T.basta} b={T.cinco - 0.3} t="2 CON VETO, EN CONTRA" c={ROJO} y={1150} z={76} />
     <Cinco s={s} a={T.cinco} b={T.secr - 0.25} y={690} />
     <Sello s={s} a={T.veto} b={T.secr - 0.25} t="DERECHO DE VETO" c={ROJO} y={1010} z={104} />
     <Foto s={s} a={T.secr - 0.05} b={T.asi - 0.3} src="asientos.jpg" y={552} w={800} h={370} pos="35% 60%" pie="El Consejo, 23‑9‑2016" autor="Foto: Dpto. de Estado de EE. UU." rot={1} />
     <Cinco s={s} a={T.secr + 0.1} b={T.asi - 0.3} y={1006} w={146} paso={0.04} luz={[['us', T.was, T.ycon], ['ru', T.mos, T.ycon], ['gb', T.lond, T.asi]]} />
-    <Silla s={s} a={T.asi + 0.05} b={T.solo - 0.25} x={540} y={820} w={470} t="INTERINA" ct={BL} tt={T.inter} />
-    <Sello s={s} a={T.prim} b={T.solo - 0.25} t="PRIMERA MUJER EN EL CARGO" c={ONU} y={1100} z={70} />
+    <Silla s={s} a={T.asi + 0.05} b={T.cat - 0.2} x={540} y={820} w={470} t="INTERINA" ct={BL} tt={T.inter} />
+    <Foto s={s} a={T.cat - 0.1} b={T.solo - 0.25} src="pollard.jpg" y={552} w={740} h={425} pos="50% 0%" pie="Pollard, 2025" autor="Foto: D. Calma / OIEA · CC BY 4.0" rot={1.2} />
+    <Sello s={s} a={T.prim} b={T.solo - 0.25} t="PRIMERA MUJER EN EL CARGO" c={ONU} y={1125} z={66} />
     <Silla s={s} a={T.solo - 0.05} b={T.quit - 0.3} x={540} y={715} w={330} t="2 MESES" ct={AMA} tt={T.solo + 0.1} />
     <Tarjeta s={s} a={T.solo - 0.05} b={T.quit - 0.3} fecha="Consejo de Seguridad · Res. 2846" titulo="Del 1 de enero" marca="al 28 de febrero" />
     <Cinco s={s} a={T.quit - 0.1} b={T.erd - 0.2} y={760} paso={0.03} />
