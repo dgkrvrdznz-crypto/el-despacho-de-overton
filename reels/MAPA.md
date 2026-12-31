@@ -97,6 +97,8 @@ Las banderas quedan en project-files, para todos los hilos; los contornos y punt
 
 **Hasta dónde llega el mapa:** de 14° O a 21° E y de 20° N a 59° N (Lisboa, Londres, Berlín, Roma, Varsovia sí; Atenas, Kiev, Helsinki o Estados Unidos no). `pais.py` avisa si algo cae fuera.
 
+**Mapa del mundo** (31-12-2026): `mapa: 'mundo'` y puntos de `PM`. Va de 112° O a 67° E y de 13° S a 71° N, aproximadamente. Banderas y puntos nuevos: `mapa-fuente/mundo.py ISO3…` y `--punto nombre lon lat`. Zoom mínimo 0,38. Como no caben dos continentes a la vez, para enseñar varios países juntos se usan banderas redondas (`Cinco`, en `casos/45-noticia-onu-sin-jefe.tsx`, que es el modelo).
+
 **Ampliar la zona** no está automatizado. Hay que rehacer la base en una carpeta nueva y cambiar a mano los límites en cada paso:
 1. `tiles.py`: baja las teselas de altura (`x0,x1` salen de la longitud; `y0,y1`, de la latitud). Necesita una carpeta `t/`.
 2. `relieve.py`: une las teselas y calcula las sombras. Necesita en `r1/` el mapa `NE1_HR_LC_SR_W_DR` de Natural Earth (324 MB).
