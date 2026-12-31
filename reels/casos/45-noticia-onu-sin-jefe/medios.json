@@ -7,10 +7,14 @@
     "Rebeca Grynspan"
    ],
    "fuentes": [
+    "commons_web",
     "commons"
    ],
    "n": 2,
-   "min_ancho": 700
+   "min_ancho": 700,
+   "categorias": [
+    "Rebeca Grynspan"
+   ]
   },
   {
    "clave": "pollard",
@@ -19,10 +23,14 @@
     "Catherine Pollard"
    ],
    "fuentes": [
+    "commons_web",
     "commons"
    ],
    "n": 2,
-   "min_ancho": 700
+   "min_ancho": 700,
+   "categorias": [
+    "Catherine Pollard"
+   ]
   },
   {
    "clave": "peskov",
@@ -31,10 +39,14 @@
     "Dmitry Peskov"
    ],
    "fuentes": [
+    "commons_web",
     "commons"
    ],
    "n": 2,
-   "min_ancho": 700
+   "min_ancho": 700,
+   "categorias": [
+    "Dmitry Peskov"
+   ]
   },
   {
    "clave": "erdo",
@@ -43,10 +55,15 @@
     "Recep Tayyip Erdoğan 2025"
    ],
    "fuentes": [
+    "commons_web",
     "commons"
    ],
    "n": 2,
-   "min_ancho": 700
+   "min_ancho": 700,
+   "categorias": [
+    "Recep Tayyip Erdoğan in 2025",
+    "Recep Tayyip Erdoğan in 2026"
+   ]
   }
  ]
 }
