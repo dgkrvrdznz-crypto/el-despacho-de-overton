@@ -1,0 +1,4 @@
+Duración: 31.0 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 125 · diferencias detectadas: 2
+  guion «Ribera,» → se oye «Rivera.»
+  guion «decida» → se oye «decide»
