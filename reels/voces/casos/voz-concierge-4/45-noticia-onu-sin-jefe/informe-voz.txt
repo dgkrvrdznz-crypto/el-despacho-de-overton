@@ -1,0 +1,7 @@
+Duración: 35.9 s · motor: gemini-api · modo: gemini · voz es-es-concierge-4 (Gemini TTS, x1,2 y pausas recortadas)
+Palabras: 142 · diferencias detectadas: 5
+  guion «Guterres» → se oye «Gutiérrez»
+  guion «Grynspan,» → se oye «Greenspan,»
+  guion «Emiratos,» → se oye «Miratos,»
+  guion «Pollard,» → se oye «Bollard,»
+  guion «ley.» → se oye «? Logo,»
