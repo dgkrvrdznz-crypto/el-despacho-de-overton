@@ -17,7 +17,7 @@ from html import unescape
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-UA = 'EduReelsMediaSearch/1.0 (short educational videos with attribution; eldespachodeoverton@gmail.com) python-urllib'
+UA = 'EduReelsMediaSearch/1.0 python-urllib'
 CRED_OV = Path.home() / '.config' / 'overton' / 'openverse.json'  # client_id/secret de la app registrada (fuera del repo)
 _TOKEN = {}
 LIC_OK = re.compile(r'^(cc0|cc[- ]?zero|pdm|public domain|dominio público|pd|cc[- ]?by(?:[- ]sa)?(?:[- ][\d.]+)?)', re.I)

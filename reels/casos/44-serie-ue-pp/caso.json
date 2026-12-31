@@ -1,0 +1,154 @@
+{
+ "id": "44-serie-ue-pp",
+ "formato": "explicador",
+ "tipo": "serie",
+ "estetica": "mapa",
+ "gancho_pantalla": "España en la UE, en peligro",
+ "ficha": {
+  "fuentes": [
+   "Programa electoral del PP 2026, «La reconstrucción nacional», pág. 73",
+   "PP en el Parlamento Europeo, comunicado de Dolors Montserrat, 27-11-2024",
+   "Le Grand Continent, 27-11-2024",
+   "El Español, 9-12-2026; Euronews, 10-12-2026"
+  ],
+  "afirmaciones": [
+   [
+    "promete",
+    "programa, p. 73 (Europa Press/Infobae 30-11-2026)",
+    "ok",
+    "«España volverá a estar donde se decide Europa»"
+   ],
+   [
+    "votó contra la Comisión",
+    "Le Grand Continent; 3cat; Público",
+    "ok",
+    "370-282-36; el resto del PPE, a favor en su mayoría"
+   ],
+   [
+    "cuatro eurodiputados contra Gibraltar",
+    "El Nacional, Moncloa.com, Infobae",
+    "ok",
+    "comisiones AFET-INTA, 1-12-2026: 59-16-6; uno de Vox en contra"
+   ],
+   [
+    "no a Ribera",
+    "comunicado Montserrat",
+    "ok",
+    "«Sí a la Comisión y No a Teresa Ribera»; «Somos profundamente europeístas»"
+   ],
+   [
+    "competencia desleal",
+    "Francisco Millán Mon, El Español",
+    "ok",
+    ""
+   ],
+   [
+    "que decida el Congreso",
+    "Moncloa.com, Euronews",
+    "ok",
+    "piden debate del Congreso antes"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Sobrio, intrigante, documental, con ironía contenida. Misma energía en la crítica y en la respuesta.",
+  "frases": [
+   {
+    "t": "El futuro de España en la Unión Europea está en *peligro*.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Suena exagerado. Mira qué promete cada partido y qué *vota*. Hoy, el *PP*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Promete que España volverá a estar donde se decide *Europa*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Pero en Estrasburgo votó contra la Comisión de Von der Leyen, que es de su propia *familia*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y en diciembre, cuatro de sus eurodiputados votaron contra el tratado de Gibraltar, igual que *Vox*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "El PP responde. Su no era a Teresa *Ribera*, no a Europa. Se declara profundamente *europeísta*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y dice que ese tratado crea competencia *desleal*. Que decida el *Congreso*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Salir de la Unión no lo *pide*.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones a España fuera de la Unión? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*. El próximo, el *PSOE*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ]
+ },
+ "resaltar": [
+  "peligro",
+  "vota",
+  "PP",
+  "Europa",
+  "familia",
+  "Vox",
+  "Ribera",
+  "europeísta",
+  "desleal",
+  "Congreso",
+  "pide",
+  "impensable",
+  "número",
+  "PSOE"
+ ],
+ "banda": {
+  "giro": "El PP responde",
+  "golpes": [
+   "familia"
+  ],
+  "bpm": 90,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": "PENDIENTE"
+}
