@@ -1,0 +1,103 @@
+{
+ "pedidos": [
+  {
+   "clave": "guterres",
+   "tipo": "imagen",
+   "buscar": [
+    "António Guterres 2026",
+    "António Guterres General Assembly"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 4,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "grynspan",
+   "tipo": "imagen",
+   "buscar": [
+    "Rebeca Grynspan"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 4,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "pollard",
+   "tipo": "imagen",
+   "buscar": [
+    "Catherine Pollard United Nations"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "consejo",
+   "tipo": "imagen",
+   "buscar": [
+    "United Nations Security Council vote 2026",
+    "United Nations Security Council chamber meeting"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 4,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "erdogan",
+   "tipo": "imagen",
+   "buscar": [
+    "Recep Tayyip Erdoğan United Nations General Assembly",
+    "Erdoğan 2026"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 4,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "peskov",
+   "tipo": "imagen",
+   "buscar": [
+    "Dmitry Peskov"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 4,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "nusseibeh",
+   "tipo": "imagen",
+   "buscar": [
+    "Lana Nusseibeh"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 1000
+  },
+  {
+   "clave": "rubio",
+   "tipo": "imagen",
+   "buscar": [
+    "Marco Rubio 2026"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 1000
+  }
+ ]
+}

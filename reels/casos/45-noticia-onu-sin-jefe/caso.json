@@ -1,0 +1,167 @@
+{
+ "id": "45-noticia-onu-sin-jefe",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "mapa",
+ "gancho_pantalla": "La ONU se queda sin jefe",
+ "ficha": {
+  "fuentes": [
+   "Naciones Unidas, GA/12821, 23-12-2026",
+   "Consejo de Seguridad, resolución 2846 (2026)",
+   "Infobae, 16-12-2026; Reuters, 9-12-2026; CFR, 12-2026",
+   "The Moscow Times, 22-9-2026 (Peskov); Al Jazeera, 26-9-2026 (Erdogan)"
+  ],
+  "afirmaciones": [
+   [
+    "Guterres se va el 31-12 tras diez años",
+    "ONU",
+    "ok",
+    ""
+   ],
+   [
+    "once votaciones",
+    "GA/12821",
+    "ok",
+    "sondeos, el último el 16-12"
+   ],
+   [
+    "Grynspan 10 de 15",
+    "Infobae, EFE",
+    "ok",
+    "10-5"
+   ],
+   [
+    "Washington y Moscú",
+    "CFR, Washington Post, Reuters: 'reportedly'",
+    "ok, atribuido",
+    "votos secretos; Rubio (9-12) negó que EE. UU. se oponga a una candidatura latinoamericana; Infobae cita a EE. UU. y Francia o Reino Unido"
+   ],
+   [
+    "Londres contra Nusseibeh",
+    "Reuters, Infobae",
+    "ok, atribuido",
+    ""
+   ],
+   [
+    "primera mujer",
+    "GA/12821",
+    "ok",
+    "interina, 1-1 a 28-2-2027; no puede ser candidata"
+   ],
+   [
+    "Erdogan",
+    "discurso 22-9-2026: 'the will of more than 190 countries is subject to the whims of five'",
+    "ok, paráfrasis",
+    ""
+   ],
+   [
+    "Kremlin",
+    "Peskov, 22-9-2026: 'a very important element of the entire structure of the United Nations'",
+    "ok",
+    "apoya reformar el Consejo pero conservando el veto"
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Sobrio, intrigante, documental, con ironía contenida. Misma energía para las dos posturas sobre el veto.",
+  "frases": [
+   {
+    "t": "La ONU se queda sin *jefe*. Y casi nadie te lo *cuenta*.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "António Guterres se va tras diez años. Y no hay sucesor *elegido*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "El Consejo de Seguridad lo ha votado once veces. Once *bloqueos*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "La favorita, Rebeca Grynspan, tuvo diez apoyos de *quince*. No le basta. Cinco países tienen *veto*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "El voto es secreto, pero la prensa señala a Washington y a *Moscú*. Y contra la candidata de Emiratos, a *Londres*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Así que manda una interina. Catherine Pollard, la primera mujer al frente de la *ONU*. Solo dos meses, y sin poder *quedarse*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Quitamos el veto? Erdogan pide *abolirlo*. Dice que cinco países no pueden mandar sobre ciento *noventa*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "El Kremlin quiere *mantenerlo*. Dice que es una pieza muy importante de toda la *ONU*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones una ONU sin *veto*? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "general": 0.925
+ },
+ "resaltar": [
+  "peligro",
+  "vota",
+  "PP",
+  "Europa",
+  "familia",
+  "Vox",
+  "Ribera",
+  "europeísta",
+  "desleal",
+  "Congreso",
+  "pide",
+  "impensable",
+  "número",
+  "PSOE"
+ ],
+ "banda": {
+  "giro": "El PP responde",
+  "golpes": [
+   "familia"
+  ],
+  "bpm": 90,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": "La ONU se queda sin jefe, y casi nadie te lo cuenta. Mejor dicho: sin jefe definitivo.\n\nQUÉ PASA\nAntónio Guterres dejó el cargo el 31 de diciembre, tras diez años. El Consejo de Seguridad hizo once votaciones de sondeo para elegir sucesor y ninguna salió.\n\nQUIÉN BLOQUEA\nLa costarricense Rebeca Grynspan logró 10 apoyos de 15, pero también dos rechazos de países con veto. El voto es secreto: según varios medios, fueron Estados Unidos y Rusia. Marco Rubio negó el 9-12 que Washington se oponga a una candidatura latinoamericana. A Lana Nusseibeh, de Emiratos, la frenaría el Reino Unido.\n\nQUIÉN MANDA AHORA\nCatherine Pollard, de Guyana, interina del 1 de enero al 28 de febrero. Es la primera mujer al frente de la ONU y no podrá ser candidata al puesto definitivo.\n\nEL VETO, A DEBATE\nErdogan pide abolirlo: no ve justo que la voluntad de más de 190 países dependa de cinco.\nEl Kremlin acepta reformar el Consejo, pero con veto: es «un elemento muy importante» de toda la ONU.\nQuitarlo exige cambiar la Carta, y los cinco tendrían que aceptarlo (art. 108).\n\n¿Dónde pones una ONU sin veto? Del 1 (impensable) al 6 (ley). Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: ONU (GA/12821 y resolución 2846), Reuters, Infobae, CFR, Al Jazeera y The Moscow Times.\n\nFOTOS\n\nMUSICA Mapa: ESA WorldCover 2021 (CC BY 4.0), con datos Copernicus Sentinel modificados.\n\n#ONU #Guterres #ConsejoDeSeguridad"
+}
