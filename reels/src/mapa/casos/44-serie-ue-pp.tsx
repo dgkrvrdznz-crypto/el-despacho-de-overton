@@ -9,7 +9,7 @@ const { en, PAL } = lector(voz as any);
 const AZUL = '#1C47B8';
 const T = {
   peligro: en('peligro'), suena: en('Suena'), mira: en('Mira'), vota: en('vota'), hoy: en('Hoy'),
-  promete: en('Promete que'), donde: en('donde se'), pero: en('Pero en'), voto: en('votó contra'), leyen: en('Von der'), familia: en('familia'),
+  promete: en('Promete que'), donde: en('donde se'), pero: en('Pero en'), voto: en('votó contra'), leyen: en('Von der'), quees: en('que es'), familia: en('familia'),
   dic: en('Y en diciembre'), cuatro: en('cuatro'), contra: en('votaron contra'), gib: en('Gibraltar'), vox: en('igual que'),
   resp: en('El PP responde'), su: en('Su no'), ribera: en('Teresa'), noeu: en('no a Europa'), decl: en('Se declara'), eur: en('europeísta'),
   dice: en('Y dice'), desleal: en('desleal'), que: en('Que decida'), cong: en('Congreso'),
@@ -18,14 +18,14 @@ const T = {
 const ESTRELLA = 'M0 -17 L4.6 -5.6 L16.6 -5.2 L7.2 2.2 L10.4 13.8 L0 7.2 L-10.4 13.8 L-7.2 2.2 L-16.6 -5.2 L-4.6 -5.6Z';
 /** Corro de doce estrellas. `cae` de 0 (en su sitio) a 1 (descolgada): la de España cuelga de un hilo y se balancea. */
 const Corro: React.FC<{ s: number; a: number; b: number; x: number; y: number; w: number; cae: number; desde: number }> = ({ s, a, b, x, y, w, cae, desde }) => { const k = tw(s, a, a + 0.35, 0, 1, sale) * (1 - tw(s, b, b + 0.25)); if (k <= 0.01) return null;
-  const g = 6 * (Math.PI / 6), X0 = 190 * Math.sin(g), Y0 = -190 * Math.cos(g), d = 175 * cae, bal = cae * (7 + 20 * Math.exp(-Math.max(0, s - desde) * 1.3)) * Math.sin((s - desde) * 5.2);
+  const g = 6 * (Math.PI / 6), X0 = 190 * Math.sin(g), Y0 = -190 * Math.cos(g), d = 138 * cae, bal = cae * (7 + 20 * Math.exp(-Math.max(0, s - desde) * 1.3)) * Math.sin((s - desde) * 5.2);
   return <svg viewBox="-300 -300 600 600" width={w} height={w} style={{ position: 'absolute', left: x - w / 2, top: y - w / 2, overflow: 'visible', transform: `scale(${k * (1 + 0.01 * Math.sin(s * 3))})`, filter: 'drop-shadow(0 24px 34px rgba(0,0,0,.6))' }}>
     <defs><radialGradient id="cr" cx="38%" cy="28%"><stop offset="0" stopColor="#3F6BEA" /><stop offset="0.6" stopColor={AZUL} /><stop offset="1" stopColor="#0E2A7A" /></radialGradient></defs>
     <circle r={272} fill="url(#cr)" stroke="#fff" strokeWidth={9} />
     {Array.from({ length: 12 }).map((_, i) => i === 6 ? null : <path key={i} transform={`translate(${190 * Math.sin((i * Math.PI) / 6)} ${-190 * Math.cos((i * Math.PI) / 6)}) scale(2.35)`} d={ESTRELLA} fill="#FFD617" />)}
     <path transform={`translate(${X0} ${Y0}) scale(2.35)`} d={ESTRELLA} fill="none" stroke="#FFD617" strokeOpacity={0.55 * cae} strokeWidth={1.2} strokeDasharray="3 2.4" />
     <g transform={`translate(${X0} ${Y0}) rotate(${bal})`}><line y1={0} y2={d} stroke="#fff" strokeWidth={5} opacity={cae} />
-      <g transform={`translate(0 ${d}) scale(${2.35 + 2.1 * cae})`}><clipPath id="es"><path d={ESTRELLA} /></clipPath><g clipPath="url(#es)"><rect x={-20} y={-20} width={40} height={40} fill="#C60B1E" /><rect x={-20} y={-6.5} width={40} height={10} fill="#FFC400" /></g><path d={ESTRELLA} fill="none" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" /></g></g>
+      <g transform={`translate(0 ${d}) scale(${2.35 + 1.9 * cae})`}><clipPath id="es"><path d={ESTRELLA} /></clipPath><g clipPath="url(#es)"><rect x={-20} y={-20} width={40} height={40} fill="#C60B1E" /><rect x={-20} y={-6.5} width={40} height={10} fill="#FFC400" /></g><path d={ESTRELLA} fill="none" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" /></g></g>
   </svg>; };
 /** Cuánto cuelga la estrella: baja con cada voto y sube lo mismo con cada respuesta. */
 const caida = (s: number): [number, number] => {
@@ -33,7 +33,7 @@ const caida = (s: number): [number, number] => {
   if (s < T.pero) return [tw(s, T.peligro, T.peligro + 0.35, 0, 1, Easing.in(Easing.quad)) * (1 - tw(s, T.mira, T.mira + 0.4)), T.peligro + 0.35];
   if (s < T.resp) return [s < T.dic ? 0.5 * tw(s, T.voto, T.voto + 0.35, 0, 1, m) : 0.5 + 0.5 * tw(s, T.contra, T.contra + 0.35, 0, 1, m), s < T.contra ? T.voto : T.contra];
   return [1 - 0.5 * tw(s, T.noeu, T.noeu + 0.4) - 0.5 * tw(s, T.que, T.que + 0.4), T.contra]; };
-const Cita: React.FC<{ s: number; a: number; b: number; y: number; t: string; q: string }> = ({ s, a, b, y, t, q }) => { const o = tw(s, a, a + 0.25) * (1 - tw(s, b, b + 0.2)); return o <= 0 ? null : <div style={{ position: 'absolute', left: 150, width: 780, top: y, opacity: o, transform: `translateY(${(1 - o) * 24}px)`, background: NAVY, border: `5px solid ${AMA}`, borderRadius: 14, padding: '16px 28px 18px', boxSizing: 'border-box', boxShadow: '0 20px 46px rgba(0,0,0,.55)', textAlign: 'center' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 56, lineHeight: 1.02, color: BL }}>{t}</div><div style={{ fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 24, color: '#C9D2E6', marginTop: 8 }}>{q}</div></div>; };
+const Cita: React.FC<{ s: number; a: number; b: number; y: number; t: string; q: string }> = ({ s, a, b, y, t, q }) => { const o = tw(s, a, a + 0.25) * (1 - tw(s, b, b + 0.2)); return o <= 0 ? null : <div style={{ position: 'absolute', left: 150, width: 780, top: y, opacity: o, transform: `translateY(${(1 - o) * 24}px)`, background: NAVY, border: `5px solid ${AMA}`, borderRadius: 14, padding: '12px 20px 14px', boxSizing: 'border-box', boxShadow: '0 20px 46px rgba(0,0,0,.55)', textAlign: 'center' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 50, lineHeight: 1.02, color: BL }}>{t}</div><div style={{ fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 24, color: '#C9D2E6', marginTop: 5 }}>{q}</div></div>; };
 const MINI = { x: 235, y: 1010, w: 250 };
 
 export const caso: CasoMapa = {
@@ -64,14 +64,14 @@ export const caso: CasoMapa = {
   grandes: [
     { a: T.hoy - 0.25, b: T.promete + 0.15, p: P.mad, id: 'PERSONAJE_FEIJOO_HABLANDO_01', vb: [600, 800], w: 800, top: 480, corte: true },
     { a: T.pero - 0.05, b: T.leyen - 0.45, p: P.est, id: 'INSTITUCION_PARLAMENTO_EUROPEO_01', vb: [900, 900], w: 960, top: 270 },
-    { a: T.leyen - 0.3, b: T.dic - 0.3, p: P.est, id: 'PERSONAJE_VON_DER_LEYEN_DISCURSO_ATRIL_01', vb: [600, 960], w: 740, top: 480, corte: true },
+    { a: T.leyen - 0.3, b: T.quees - 0.05, p: P.est, id: 'PERSONAJE_VON_DER_LEYEN_DISCURSO_ATRIL_01', vb: [600, 960], w: 740, top: 480, corte: true },
     { a: T.que - 0.15, b: T.salir - 0.3, p: P.mad, id: 'INSTITUCION_CONGRESO_DIPUTADOS_01', vb: [900, 900], w: 960, top: 270 },
   ],
   portada: { seg: 2.6, a: 'España en la UE,', b: 'en peligro', s: 146 },
   gancho: { a: 'España en la UE,', b: 'en peligro', fin: T.suena },
   cabeceras: [
     [T.suena, T.hoy - 0.25, '¿Exagerado?', 'Lo que prometen y lo que votan'],
-    [T.hoy - 0.05, T.promete - 0.1, 'Hoy, el PP', '134 escaños, el más votado'],
+    [T.hoy - 0.05, T.promete - 0.1, 'Hoy, el PP', '134 escaños, primera fuerza'],
     [T.pero, T.leyen - 0.35, 'Estrasburgo', '27 de noviembre de 2024'],
     [T.leyen - 0.15, T.dic - 0.3, 'La Comisión', 'Aprobada por 370 a 282'],
     [T.dic, T.resp - 0.3, 'Tratado de Gibraltar', 'Voto en comisiones, 1‑12‑2026'],
@@ -83,20 +83,21 @@ export const caso: CasoMapa = {
   ],
   focos: [[-1, -0.5, T.hoy - 0.3, T.hoy], [T.promete + 0.4, T.promete + 0.7, T.pero - 0.3, T.pero], [T.dic + 0.7, T.dic + 1, T.resp - 0.3, T.resp], [T.resp, T.resp + 0.3, T.que - 0.3, T.que], [T.salir, T.salir + 0.3, T.tu - 0.2, T.tu]],
   piezas: (s) => { const [c, d] = caida(s); return <>
-    <Corro s={s} a={-1} b={T.hoy - 0.35} x={540} y={790} w={660} cae={c} desde={d} />
+    <Corro s={s} a={-1} b={T.hoy - 0.35} x={540} y={830} w={550} cae={c} desde={d} />
     <Documento s={s} a={T.promete + 0.1} b={T.pero - 0.75} rojo={T.donde + 0.1} cabecera="PROGRAMA ELECTORAL DEL PP" fecha="2026" antes="«España volverá a estar donde" marcado="se decide Europa" despues="»" pie="Recreación. Programa, pág. 73" />
     <Sello s={s} a={T.voto} b={T.leyen - 0.4} t="VOTÓ EN CONTRA" c={ROJO} y={1110} z={108} />
-    <Sello s={s} a={T.familia} b={T.dic - 0.3} t="PARTIDO POPULAR EUROPEO" c={AZUL} y={1115} z={76} />
-    <Foto s={s} a={T.dic + 0.35} b={T.resp - 0.3} src="verja.jpg" y={552} w={820} h={470} pie="VERJA" autor="AUTOR" />
-    <Sello s={s} a={T.contra} b={T.vox - 0.15} t="4 DEL PP, EN CONTRA" c={ROJO} y={1110} z={96} />
-    <Sello s={s} a={T.vox} b={T.resp - 0.3} t="Y 1 DE VOX" c={ROJO} y={1110} z={96} />
-    <Foto s={s} a={T.su - 0.1} b={T.decl - 0.3} src="ribera.jpg" y={552} w={760} h={470} pie="RIBERA" autor="AUTOR" rot={1.2} />
-    <Cita s={s} a={T.noeu - 0.05} b={T.decl - 0.3} y={1075} t="«No a Teresa Ribera»" q="Comunicado del PP, 27‑11‑2024" />
-    <Foto s={s} a={T.decl - 0.1} b={T.dice - 0.3} src="mont.jpg" y={552} w={760} h={470} pie="MONT" autor="AUTOR" />
-    <Cita s={s} a={T.eur - 0.35} b={T.dice - 0.3} y={1075} t="«Somos profundamente europeístas»" q="Comunicado del PP, 27‑11‑2024" />
-    <Foto s={s} a={T.dice + 0.1} b={T.que - 0.3} src="penon.jpg" y={552} w={800} h={470} pie="PENON" autor="AUTOR" rot={1.2} />
-    <Cita s={s} a={T.desleal - 0.45} b={T.que - 0.3} y={1075} t="«Crea competencia desleal»" q="F. Millán Mon, eurodiputado del PP" />
-    <Corro s={s} a={T.salir - 0.1} b={T.tu - 0.1} x={540} y={840} w={660} cae={0} desde={0} />
+    <Foto s={s} a={T.quees - 0.1} b={T.dic - 0.3} src="ppe.jpg" y={552} w={800} h={470} pos="62% 40%" pie="Feijóo, Zagreb, 30‑1‑2026" autor="Foto: EPP · CC BY 4.0" />
+    <Sello s={s} a={T.familia} b={T.dic - 0.3} t="PARTIDO POPULAR EUROPEO" c={AZUL} y={930} z={64} />
+    <Foto s={s} a={T.dic + 0.35} b={T.resp - 0.3} src="verja.jpg" y={552} w={820} h={470} pie="Gibraltar, 23‑4‑2001" autor="Foto: NASA (ISS)" />
+    <Sello s={s} a={T.contra} b={T.vox - 0.15} t="4 DEL PP, EN CONTRA" c={ROJO} y={925} z={96} />
+    <Sello s={s} a={T.vox} b={T.resp - 0.3} t="Y 1 DE VOX" c={ROJO} y={925} z={96} />
+    <Foto s={s} a={T.su - 0.1} b={T.decl - 0.3} src="ribera.jpg" y={552} w={780} h={370} pos="50% 60%" pie="Ribera, 27‑11‑2024" autor="Foto: Comisión Europea · CC BY 4.0" rot={1.2} />
+    <Cita s={s} a={T.noeu - 0.05} b={T.decl - 0.3} y={1040} t="«No a Teresa Ribera»" q="Comunicado del PP, 27‑11‑2024" />
+    <Foto s={s} a={T.decl - 0.1} b={T.dice - 0.3} src="mont.jpg" y={552} w={680} h={370} pos="50% 25%" pie="Montserrat, 26‑7‑2017" autor="Foto: C. Cifuentes · CC BY 2.0" />
+    <Cita s={s} a={T.eur - 0.35} b={T.dice - 0.3} y={1040} t="«Somos profundamente europeístas»" q="Comunicado del PP, 27‑11‑2024" />
+    <Foto s={s} a={T.dice + 0.1} b={T.que - 0.3} src="penon.jpg" y={552} w={780} h={370} pie="El Peñón, 23‑4‑2001" autor="Foto: NASA (ISS)" rot={1.2} />
+    <Cita s={s} a={T.desleal - 0.45} b={T.que - 0.3} y={1040} t="«Crea competencia desleal»" q="F. Millán Mon, eurodiputado del PP" />
+    <Corro s={s} a={T.salir - 0.1} b={T.tu - 0.1} x={540} y={850} w={600} cae={0} desde={0} />
     <Corro s={s} a={T.voto - 0.1} b={T.leyen - 0.4} {...MINI} y={700} x={840} cae={c} desde={d} />
   </>; },
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'ESPAÑA FUERA DE LA UE', pregunta: '¿DÓNDE LA PONES TÚ?' },
