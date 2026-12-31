@@ -2,6 +2,7 @@
 // Hilo visual: el corro de doce estrellas; la de España se descuelga con cada voto y vuelve a su sitio con cada respuesta.
 import React from 'react';
 import { Easing } from 'remotion';
+import { Activo } from '../../biblioteca';
 import voz from './44-serie-ue-pp.palabras.json';
 import { AMA, BL, COND, NAVY, P, ROJO, CasoMapa, Documento, Foto, Sello, lector, sale, tw } from '../ReelMapa';
 
@@ -30,10 +31,15 @@ const Corro: React.FC<{ s: number; a: number; b: number; x: number; y: number; w
 /** Cuánto cuelga la estrella: baja con cada voto y sube lo mismo con cada respuesta. */
 const caida = (s: number): [number, number] => {
   const m = Easing.out(Easing.back(1.8));
-  if (s < T.pero) return [tw(s, T.peligro, T.peligro + 0.35, 0, 1, Easing.in(Easing.quad)) * (1 - tw(s, T.mira, T.mira + 0.4)), T.peligro + 0.35];
+  if (s < T.pero) return s < T.peligro ? [0.2 * tw(s, 0.2, T.peligro - 0.5), 0] : [tw(s, T.peligro, T.peligro + 0.35, 0.2, 1, Easing.in(Easing.quad)), T.peligro + 0.35];
   if (s < T.resp) return [s < T.dic ? 0.5 * tw(s, T.voto, T.voto + 0.35, 0, 1, m) : 0.5 + 0.5 * tw(s, T.contra, T.contra + 0.35, 0, 1, m), s < T.contra ? T.voto : T.contra];
   return [1 - 0.5 * tw(s, T.noeu, T.noeu + 0.4) - 0.5 * tw(s, T.que, T.que + 0.4), T.contra]; };
 const Cita: React.FC<{ s: number; a: number; b: number; y: number; t: string; q: string }> = ({ s, a, b, y, t, q }) => { const o = tw(s, a, a + 0.25) * (1 - tw(s, b, b + 0.2)); return o <= 0 ? null : <div style={{ position: 'absolute', left: 150, width: 780, top: y, opacity: o, transform: `translateY(${(1 - o) * 24}px)`, background: NAVY, border: `5px solid ${AMA}`, borderRadius: 14, padding: '12px 20px 14px', boxSizing: 'border-box', boxShadow: '0 20px 46px rgba(0,0,0,.55)', textAlign: 'center' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 50, lineHeight: 1.02, color: BL }}>{t}</div><div style={{ fontFamily: "'Inter',sans-serif", fontWeight: 600, fontSize: 24, color: '#C9D2E6', marginTop: 5 }}>{q}</div></div>; };
+/** Los partidos de la serie, por orden de escaños: retratos en círculo que entran uno a uno. */
+const LISTA = [['PERSONAJE_FEIJOO_RETRATO_SERIO_01', 'PP', '134'], ['PERSONAJE_SANCHEZ_RETRATO_SERIO_01', 'PSOE', '116'], ['PERSONAJE_ABASCAL_RETRATO_SERIO_01', 'Vox', '52']];
+const Trio: React.FC<{ s: number; a: number; b: number }> = ({ s, a, b }) => <>{LISTA.map(([id, n, e], i) => { const k = tw(s, a + i * 0.28, a + i * 0.28 + 0.35, 0, 1, sale) * (1 - tw(s, b, b + 0.22)); return k <= 0.01 ? null : <div key={id} style={{ position: 'absolute', left: 60 + i * 325, top: 610, width: 310, textAlign: 'center', transform: `scale(${k})` }}>
+  <div style={{ width: 298, height: 298, margin: '0 auto', borderRadius: 160, overflow: 'hidden', border: '7px solid #fff', background: AZUL, boxShadow: '0 20px 40px rgba(0,0,0,.55)', boxSizing: 'border-box' }}><svg viewBox="90 125 420 420" width={284} height={284} style={{ display: 'block' }}><Activo id={id} f={Math.round(s * 30)} /></svg></div>
+  <div style={{ fontFamily: COND, fontWeight: 800, fontSize: 84, lineHeight: 1, color: BL, marginTop: 18, textShadow: '0 4px 16px rgba(0,0,0,.8)' }}>{n}</div><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 42, lineHeight: 1, color: AMA, marginTop: 8, textShadow: '0 4px 16px rgba(0,0,0,.8)' }}>{e} escaños</div></div>; })}</>;
 const MINI = { x: 235, y: 1010, w: 250 };
 
 export const caso: CasoMapa = {
@@ -67,7 +73,7 @@ export const caso: CasoMapa = {
     { a: T.leyen - 0.3, b: T.quees - 0.05, p: P.est, id: 'PERSONAJE_VON_DER_LEYEN_DISCURSO_ATRIL_01', vb: [600, 960], w: 740, top: 480, corte: true },
     { a: T.que - 0.15, b: T.salir - 0.3, p: P.mad, id: 'INSTITUCION_CONGRESO_DIPUTADOS_01', vb: [900, 900], w: 960, top: 270 },
   ],
-  portada: { seg: 2.6, a: 'España en la UE,', b: 'en peligro', s: 146 },
+  portada: { seg: T.peligro + 0.75, a: 'España en la UE,', b: 'en peligro', s: 146 },
   gancho: { a: 'España en la UE,', b: 'en peligro', fin: T.suena },
   cabeceras: [
     [T.suena, T.hoy - 0.25, '¿Exagerado?', 'Lo que prometen y lo que votan'],
@@ -83,7 +89,8 @@ export const caso: CasoMapa = {
   ],
   focos: [[-1, -0.5, T.hoy - 0.3, T.hoy], [T.promete + 0.4, T.promete + 0.7, T.pero - 0.3, T.pero], [T.dic + 0.7, T.dic + 1, T.resp - 0.3, T.resp], [T.resp, T.resp + 0.3, T.que - 0.3, T.que], [T.salir, T.salir + 0.3, T.tu - 0.2, T.tu]],
   piezas: (s) => { const [c, d] = caida(s); return <>
-    <Corro s={s} a={-1} b={T.hoy - 0.35} x={540} y={830} w={550} cae={c} desde={d} />
+    <Corro s={s} a={-1} b={T.mira - 0.15} x={540} y={830} w={550} cae={c} desde={d} />
+    <Trio s={s} a={T.mira} b={T.hoy - 0.3} />
     <Documento s={s} a={T.promete + 0.1} b={T.pero - 0.75} rojo={T.donde + 0.1} cabecera="PROGRAMA ELECTORAL DEL PP" fecha="2026" antes="«España volverá a estar donde" marcado="se decide Europa" despues="»" pie="Recreación. Programa, pág. 73" />
     <Sello s={s} a={T.voto} b={T.leyen - 0.4} t="VOTÓ EN CONTRA" c={ROJO} y={1110} z={108} />
     <Foto s={s} a={T.quees - 0.1} b={T.dic - 0.3} src="ppe.jpg" y={552} w={800} h={470} pos="62% 40%" pie="Feijóo, Zagreb, 30‑1‑2026" autor="Foto: EPP · CC BY 4.0" />
