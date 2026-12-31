@@ -200,7 +200,7 @@ ${relacionados(a)}
 <p class="ig">¿Estudias Derecho o Relaciones Internacionales? <a href="/colabora/">Escribe con nosotros</a>.</p>
 <p class="ig">${REELS[a.id] ? `<a href="${esc(REELS[a.id])}" rel="noopener">Míralo en 45 segundos en Instagram ↗</a>` : `Cada análisis, también en vídeo: <a href="${IG}" rel="noopener">síguenos en Instagram ↗</a>`}</p>
 </main>
-<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a><br>Medio colaborador de Iluminados TV</footer>
 <script src="/js/vistas.js" defer></script>
 </body>
 </html>
@@ -403,7 +403,7 @@ ${grupos.length > 1 ? `<nav class="indice" aria-label="Secciones">${grupos.map((
 ${grupos.map(([t, n, l]) => `<section id="${t}" aria-labelledby="h-${t}"><h2 id="h-${t}">${esc(n)}<small>${l.length}</small></h2><ul>${l.map(item).join('')}</ul></section>`).join('\n')}
 <div class="cta">¿Prefieres verlos en vídeo? <a href="${IG}" rel="noopener">Síguenos en Instagram</a>. ¿Quieres debatirlos? <a href="/foro/">Entra en el foro</a>.</div>
 </main>
-<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a></footer>
+<footer>El Despacho de Overton · <a href="${IG}" rel="noopener">Instagram</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/politica-privacidad.html">Privacidad</a><br>Medio colaborador de Iluminados TV</footer>
 <script src="/js/vistas.js" defer></script>
 </body>
 </html>

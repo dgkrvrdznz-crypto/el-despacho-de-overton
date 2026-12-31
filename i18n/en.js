@@ -538,6 +538,7 @@ var D = {
 "¿Quieres publicar?":"Want to publish?",
 "Colaboradores":"Partners",
 "Sé el primero":"Be the first",
+"Medio colaborador de Iluminados TV":"Media partner of Iluminados TV",
 "© 2026 El Despacho de Overton. Contenido divulgativo, no asesoramiento jurídico.":"© 2026 El Despacho de Overton. Educational content, not legal advice.",
 "Privacidad":"Privacy",
 "Aviso legal":"Legal notice",
