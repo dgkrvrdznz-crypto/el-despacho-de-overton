@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:12:39.885Z",
+ "updated": "2027-01-01T03:50:19.397Z",
  "sources": [
   {
    "id": "tjue",
@@ -28,6 +28,91 @@
   }
  ],
  "items": [
+  {
+   "t": "The French café filling a public health gap for new parents",
+   "url": "https://www.rapporteur.com/news/the-french-cafe-filling-a-public-health-gap-for-new-parents/",
+   "date": "2027-01-01T03:00:41.000Z",
+   "src": "euractiv",
+   "pais": "fr"
+  },
+  {
+   "t": "Trump signs bill banning Chinese car sales in US for 15 years",
+   "url": "https://www.rapporteur.com/news/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/",
+   "date": "2026-12-31T14:42:14.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Spanish conservative races to form government before EU budget summit",
+   "url": "https://www.rapporteur.com/news/spanish-conservative-races-to-form-government-before-eu-budget-summit/",
+   "date": "2026-12-31T11:56:16.000Z",
+   "src": "euractiv",
+   "tema": "diplomacia",
+   "pais": "es"
+  },
+  {
+   "t": "Germany to set off fireworks despite growing opposition",
+   "url": "https://www.rapporteur.com/news/germany-to-set-off-fireworks-despite-growing-opposition/",
+   "date": "2026-12-31T11:43:56.000Z",
+   "src": "euractiv",
+   "pais": "de"
+  },
+  {
+   "t": "Russia-Ukraine New Year’s truce appears to hold",
+   "url": "https://www.rapporteur.com/news/russia-ukraine-new-years-truce-appears-to-hold/",
+   "date": "2026-12-31T11:17:35.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Turkey wants US to end sanctions ‘as soon as possible’",
+   "url": "https://www.rapporteur.com/news/turkey-wants-us-to-end-sanctions-as-soon-as-possible/",
+   "date": "2026-12-31T11:07:57.000Z",
+   "src": "euractiv",
+   "tema": "diplomacia"
+  },
+  {
+   "t": "Iran ‘loaded, locked’ against threat of renewed attacks",
+   "url": "https://www.rapporteur.com/news/iran-loaded-locked-against-threat-of-renewed-attacks/",
+   "date": "2026-12-31T10:37:06.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Ireland led the EU for six months. What happened?",
+   "url": "https://www.rapporteur.com/news/ireland-led-the-eu-for-six-months-what-happened/",
+   "date": "2026-12-31T05:58:28.000Z",
+   "src": "euractiv",
+   "pais": "ie"
+  },
+  {
+   "t": "In 2026, the electric car went mainstream. Can it stay there?",
+   "url": "https://www.rapporteur.com/news/in-2026-the-electric-car-went-mainstream-can-it-stay-there/",
+   "date": "2026-12-31T03:00:56.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Europe’s 2027 deadline",
+   "url": "https://www.rapporteur.com/opinion/europes-2027-deadline/",
+   "date": "2026-12-31T03:00:47.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "EU ends year with fresh animal disease outbreaks",
+   "url": "https://www.rapporteur.com/news/eu-ends-year-with-fresh-animal-disease-outbreaks/",
+   "date": "2026-12-31T03:00:23.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Paris blames AI for surge in cyberattacks after parliament hit",
+   "url": "https://www.rapporteur.com/news/paris-blames-ai-for-surge-in-cyberattacks-after-parliament-hit/",
+   "date": "2026-12-30T15:32:08.000Z",
+   "src": "euractiv",
+   "pais": "fr"
+  },
+  {
+   "t": "Athens moves to block ministers testifying over spyware scandal",
+   "url": "https://www.rapporteur.com/news/athens-moves-to-block-ministers-testifying-over-spyware-scandal/",
+   "date": "2026-12-30T14:58:09.000Z",
+   "src": "euractiv"
+  },
   {
    "t": "Trump hails ‘extremely good’ Cuba talks amid fears of escalation",
    "url": "https://www.rapporteur.com/news/trump-hails-extremely-good-cuba-talks-amid-fears-of-escalation/",
@@ -70,91 +155,6 @@
    "date": "2026-12-29T16:08:09.000Z",
    "src": "euractiv",
    "tema": "economia"
-  },
-  {
-   "t": "Surge in deaths as migrants try ever longer sea routes to Spain",
-   "url": "https://www.rapporteur.com/news/surge-in-deaths-as-migrants-try-ever-longer-sea-routes-to-spain/",
-   "date": "2026-12-29T15:46:23.000Z",
-   "src": "euractiv",
-   "tema": "migracion",
-   "pais": "es"
-  },
-  {
-   "t": "Calls for Portugal blood donation plan amid donor decline",
-   "url": "https://www.rapporteur.com/news/calls-for-portugal-blood-donation-plan-amid-donor-decline/",
-   "date": "2026-12-29T15:37:14.000Z",
-   "src": "euractiv",
-   "pais": "pt"
-  },
-  {
-   "t": "Europe’s gas stockpile dwindles as Russian import ban looms",
-   "url": "https://www.rapporteur.com/news/europes-gas-stockpile-dwindles-as-russian-import-ban-looms/",
-   "date": "2026-12-29T14:32:33.000Z",
-   "src": "euractiv",
-   "tema": "comercio"
-  },
-  {
-   "t": "Spain’s Vox backs US strike on Cuba, complicating coalition talks",
-   "url": "https://www.rapporteur.com/news/spains-vox-backs-us-strike-on-cuba-complicating-coalition-talks/",
-   "date": "2026-12-29T13:48:46.000Z",
-   "src": "euractiv",
-   "pais": "es"
-  },
-  {
-   "t": "Manila extends pork import ban in fresh blow to European producers",
-   "url": "https://www.rapporteur.com/news/manila-extends-pork-import-ban-in-fresh-blow-to-european-producers/",
-   "date": "2026-12-29T13:18:58.000Z",
-   "src": "euractiv",
-   "tema": "comercio"
-  },
-  {
-   "t": "Foreign minister says Britain ‘can’t support’ US strikes on Cuba",
-   "url": "https://www.rapporteur.com/news/foreign-minister-says-britain-cant-support-us-strikes-on-cuba/",
-   "date": "2026-12-29T10:22:17.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "China says further US attacks on Cuba would threaten regional peace",
-   "url": "https://www.rapporteur.com/news/china-says-further-us-attacks-on-cuba-would-threaten-regional-peace/",
-   "date": "2026-12-29T08:45:48.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "EXCLUSIVE: Lawmakers split on EU data centre sustainability",
-   "url": "https://www.rapporteur.com/news/exclusive-lawmakers-split-on-eu-data-centre-sustainability/",
-   "date": "2026-12-29T08:00:53.000Z",
-   "src": "euractiv",
-   "tema": "datos"
-  },
-  {
-   "t": "Mining the Moon: A quantum leap too far?",
-   "url": "https://www.rapporteur.com/news/mining-the-moon-a-quantum-leap-too-far/",
-   "date": "2026-12-29T05:00:36.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "The campaign to give Antarctica a voice in court",
-   "url": "https://www.rapporteur.com/news/the-campaign-to-give-antarctica-a-voice-in-court/",
-   "date": "2026-12-29T03:00:19.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Ditch green rules or Arab majors could leave EU, Gulf countries warn",
-   "url": "https://www.rapporteur.com/news/ditch-green-rules-or-arab-majors-could-leave-eu-gulf-countries-warn/",
-   "date": "2026-12-28T16:59:31.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Trump says US ‘may go all the way’ on Cuba",
-   "url": "https://www.rapporteur.com/news/trump-says-us-may-go-all-the-way-on-cuba/",
-   "date": "2026-12-28T15:41:38.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Europe urges restraint after US strikes on Cuba",
-   "url": "https://www.rapporteur.com/news/europe-urges-restraint-after-us-strikes-on-cuba/",
-   "date": "2026-12-28T12:35:39.000Z",
-   "src": "euractiv"
   },
   {
    "t": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
