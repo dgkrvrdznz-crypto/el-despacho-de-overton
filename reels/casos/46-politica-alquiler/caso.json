@@ -1,0 +1,149 @@
+{
+ "id": "46-politica-alquiler",
+ "formato": "explicador",
+ "tipo": "politica",
+ "estetica": "mapa",
+ "gancho_pantalla": "La primera generación que vive peor que sus padres",
+ "ficha": {
+  "fuentes": [
+   "Banco de España, blog, 5-2-2025 (Encuesta Financiera de las Familias; opinión de sus autores)",
+   "Consejo de la Juventud de España, Observatorio de Emancipación, 26-5-2026",
+   "RDL 29/2026 (BOE-A-2026-20823) y convalidación de 12-11-2026 (BOE-A-2026-23755)",
+   "El País, 8-11-2026, según Infobae y Diariocrítico",
+   "idealista/news y Europa Press (Infobae), 12-11-2026",
+   "Eurostat, educación superior 25-34 años: 40,7 % en 2005 y 52,5 % en 2025 (El Español, 4-9-2026)"
+  ],
+  "afirmaciones": [
+   [
+    "riqueza mediana a los 45",
+    "Banco de España",
+    "ok",
+    ">200.000 € (nacidos hacia 1960) frente a 107.031 € (hacia 1980), euros de 2022"
+   ],
+   [
+    "98,7 % del salario medio joven",
+    "CJE",
+    "ok",
+    ""
+   ],
+   [
+    "35-34",
+    "idealista, Infobae",
+    "ok",
+    "Diputación Permanente"
+   ],
+   [
+    "Feijóo derogará",
+    "Infobae, Diariocrítico, The Objective",
+    "ok",
+    "«Los decretos perjudican a los inquilinos y a los propietarios»"
+   ],
+   [
+    "Rodríguez",
+    "idealista, Infobae",
+    "ok",
+    "«Proteger al inquilino y dar seguridad al pequeño propietario no es contradictorio, sino una necesidad»"
+   ],
+   [
+    "un millón de viviendas",
+    "The Objective, Demócrata",
+    "ok",
+    ""
+   ]
+  ]
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Sobrio, intrigante, documental, con ironía contenida. Misma energía en la crítica y en la respuesta.",
+  "frases": [
+   {
+    "t": "Somos la primera generación que vive *peor* que sus padres.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Exagerado. En estudios vamos mejor. En dinero, *no*.",
+    "tono": "ironia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "A los cuarenta y cinco años, los nacidos hacia el *sesenta* tenían doscientos mil euros. Los del *ochenta*, ciento siete mil. Casi la *mitad*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Y los más jóvenes? Alquilar solo les cuesta casi todo el *sueldo*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "En noviembre, el Congreso salvó un decreto por un *voto*. El alquiler sube al año, como mucho, un dos por ciento. Y puedes pedir dos años *más* de contrato.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "*Feijóo* promete derogarlo. Dice que perjudica a inquilinos y a propietarios. Su plan, construir un millón de *viviendas*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "La ministra Isabel *Rodríguez* lo defiende. Dice que protege al inquilino y da seguridad al pequeño *propietario*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones un tope al alquiler? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "general": 0.925
+ },
+ "resaltar": [
+  "peor",
+  "padres",
+  "sesenta",
+  "ochenta",
+  "mitad",
+  "sueldo",
+  "voto",
+  "Feijóo",
+  "viviendas",
+  "Rodríguez",
+  "propietario",
+  "impensable",
+  "número"
+ ],
+ "banda": {
+  "giro": "Feijóo promete",
+  "golpes": [
+   "mitad"
+  ],
+  "bpm": 90,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": "Somos la primera generación que vive peor que sus padres. ¿Exagerado? En parte. Los datos:\n\nEN ESTUDIOS, MEJOR: el 52,5 % de los españoles de 25 a 34 años tiene estudios superiores; en 2005 era el 40,7 % (Eurostat).\n\nEN DINERO, PEOR: a los 45 años, el hogar típico de los nacidos hacia 1960 tenía algo más de 200.000 € de riqueza neta. El de los nacidos hacia 1980, 107.031 € (Banco de España, mediana en euros de 2022).\n\nEL ALQUILER: vivir solo cuesta el 98,7 % del sueldo medio de un joven (Consejo de la Juventud, 2026).\n\nEL DECRETO: limita al 2 % la subida anual hasta finales de 2027 y permite pedir hasta dos años más de contrato, con condiciones. Se convalidó por 35 votos a 34 el 12 de noviembre y sigue en vigor.\n\nFEIJÓO (PP): lo derogará porque perjudica «a los inquilinos y a los propietarios», y promete un millón de viviendas.\nISABEL RODRÍGUEZ (PSOE): proteger al inquilino y dar seguridad al pequeño propietario «no es contradictorio, sino una necesidad».\n\n¿Dónde pones un tope al alquiler? Del 1 (impensable) al 6 (ley). Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: las citadas, BOE, El País, Infobae, idealista y Demócrata.\n\nFOTOS\n\nMUSICA Mapa: ESA WorldCover 2021 (CC BY 4.0), con datos Copernicus Sentinel modificados.\n\n#Alquiler #Vivienda #Jóvenes"
+}

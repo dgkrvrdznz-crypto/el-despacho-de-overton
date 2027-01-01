@@ -1,0 +1,85 @@
+{
+ "pedidos": [
+  {
+   "clave": "isabel",
+   "tipo": "imagen",
+   "buscar": [
+    "Isabel Rodríguez García ministra Vivienda"
+   ],
+   "categorias": [
+    "Isabel Rodríguez García"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 900
+  },
+  {
+   "clave": "mani",
+   "tipo": "imagen",
+   "buscar": [
+    "manifestación vivienda Madrid 2024"
+   ],
+   "categorias": [
+    "Housing protests in Spain",
+    "2024 housing protests in Spain"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 900
+  },
+  {
+   "clave": "pisos",
+   "tipo": "imagen",
+   "buscar": [
+    "bloques de viviendas Madrid"
+   ],
+   "categorias": [
+    "Apartment buildings in Madrid"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 900
+  },
+  {
+   "clave": "obra",
+   "tipo": "imagen",
+   "buscar": [
+    "viviendas en construcción España"
+   ],
+   "categorias": [
+    "Residential buildings under construction in Spain"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 900
+  },
+  {
+   "clave": "alquila",
+   "tipo": "imagen",
+   "buscar": [
+    "se alquila cartel"
+   ],
+   "categorias": [
+    "For rent signs in Spain"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 900
+  }
+ ]
+}
