@@ -1,7 +1,8 @@
 // Reel 46: el alquiler y el tope del 2 %. Hilo visual: dos edificios, el de los padres y el nuestro; cada piso vale 20.000 € de riqueza.
 import React from 'react';
+import { Easing } from 'remotion';
 import voz from './46-politica-alquiler.palabras.json';
-import { AMA, BL, COND, NAVY, PE as E, ROJO, VERDE, UI, CasoMapa, Foto, Sello, lector, sale, suave, tw } from '../ReelMapa';
+import { AMA, BL, COND, NAVY, PE as E, ROJO, VERDE, UI, CasoMapa, Foto, Sello, lector, sale, tw } from '../ReelMapa';
 
 const { en, PAL } = lector(voz as any);
 const AZUL = '#1C47B8';
@@ -27,12 +28,12 @@ const Edificio: React.FC<{ s: number; x: number; n: number; c: string; c2: strin
   </div>; };
 const Fila: React.FC<{ s: number; a: number; b: number; y: number; t: string; v: string; sube: boolean }> = ({ s, a, b, y, t, v, sube }) => { const k = ent(s, a, b); return k <= 0.01 ? null : <div style={{ position: 'absolute', left: 120, width: 840, top: y, height: 270, background: NAVY, border: `7px solid ${sube ? VERDE : ROJO}`, borderRadius: 22, transform: `scale(${k})`, boxShadow: '0 24px 54px rgba(0,0,0,.6)', boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 36px', gap: 34 }}>
   <svg viewBox="0 0 100 120" width={140} height={168} style={{ transform: `translateY(${(sube ? -1 : 1) * 8 * Math.sin(s * 6)}px) rotate(${sube ? 0 : 180}deg)` }}><path d="M50 4 L96 56 H70 V116 H30 V56 H4Z" fill={sube ? VERDE : ROJO} /></svg>
-  <div style={{ flex: 1 }}><div style={{ fontFamily: COND, fontWeight: 700, fontSize: 48, lineHeight: 1, color: BL }}>{t}</div><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 92, lineHeight: 1.05, color: AMA, marginTop: 6, whiteSpace: 'nowrap' }}>{v}</div></div></div>; };
+  <div style={{ flex: 1 }}><div style={{ fontFamily: COND, fontWeight: 700, fontSize: 46, lineHeight: 1, color: BL, whiteSpace: 'nowrap' }}>{t}</div><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 92, lineHeight: 1.05, color: AMA, marginTop: 6, whiteSpace: 'nowrap' }}>{v}</div></div></div>; };
 /** El sueldo como una barra que se va llenando de alquiler. */
 const Sueldo: React.FC<{ s: number; a: number; b: number; lleno: number }> = ({ s, a, b, lleno }) => { const k = ent(s, a, b), p = 98.7 * tw(s, a + 0.25, lleno, 0, 1); return k <= 0.01 ? null : <div style={{ position: 'absolute', left: 110, width: 860, top: 985, transform: `scale(${k})`, background: NAVY, borderRadius: 20, padding: '18px 26px 22px', boxSizing: 'border-box', boxShadow: '0 24px 54px rgba(0,0,0,.6)' }}>
-  <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: COND, fontWeight: 800, fontSize: 46, lineHeight: 1, color: BL }}><span>SUELDO MEDIO JOVEN</span><span style={{ color: AMA }}>{s > lleno ? '98,7 %' : `${Math.round(p)} %`}</span></div>
+  <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: COND, fontWeight: 800, fontSize: 46, lineHeight: 1, color: BL }}><span>SUELDO MEDIO JOVEN</span><span style={{ color: AMA }}>{s > lleno - 0.1 ? '98,7 %' : ''}</span></div>
   <div style={{ marginTop: 14, height: 96, borderRadius: 12, background: VERDE, overflow: 'hidden', position: 'relative', border: '4px solid #fff' }}><div style={{ position: 'absolute', inset: 0, width: `${p}%`, background: ROJO, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: COND, fontWeight: 800, fontSize: 62, color: BL, whiteSpace: 'nowrap', overflow: 'hidden' }}>ALQUILER</div></div></div>; };
-const Votos: React.FC<{ s: number; a: number; b: number; gana: number }> = ({ s, a, b, gana }) => <>{([['SÍ', 35, 'PSOE, Sumar, ERC, PNV, EH Bildu, Podemos', VERDE], ['NO', 34, 'PP, Vox, Junts', ROJO]] as [string, number, string, string][]).map(([t, n, q, c], i) => { const k = ent(s, a + i * 0.18, b); return k <= 0.01 ? null : <div key={t} style={{ position: 'absolute', left: 110 + i * 440, top: 980, width: 420, height: 218, background: NAVY, border: `7px solid ${c}`, borderRadius: 18, boxSizing: 'border-box', transform: `scale(${k * (i === 0 ? 1 + 0.05 * tw(s, gana, gana + 0.15) : 1)})`, textAlign: 'center', boxShadow: '0 20px 44px rgba(0,0,0,.6)' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 118, lineHeight: 0.98, color: BL, marginTop: 4 }}><span style={{ fontSize: 62, color: c === ROJO ? '#FF8796' : '#6FE296' }}>{t} </span>{Math.round(n * tw(s, a + i * 0.18, gana, 0, 1, suave))}</div><div style={{ fontFamily: UI, fontWeight: 600, fontSize: 25, lineHeight: 1.2, color: '#DCE3F2', padding: '4px 16px 0' }}>{q}</div></div>; })}</>;
+const Votos: React.FC<{ s: number; a: number; b: number; gana: number }> = ({ s, a, b, gana }) => <>{([['SÍ', 35, 'PSOE, Sumar, ERC, PNV, EH Bildu, Podemos', VERDE], ['NO', 34, 'PP, Vox, Junts', ROJO]] as [string, number, string, string][]).map(([t, n, q, c], i) => { const k = ent(s, a + i * 0.18, b); return k <= 0.01 ? null : <div key={t} style={{ position: 'absolute', left: 110 + i * 440, top: 996, width: 420, height: 206, background: NAVY, border: `7px solid ${c}`, borderRadius: 18, boxSizing: 'border-box', transform: `scale(${k * (i === 0 ? 1 + 0.05 * tw(s, gana, gana + 0.15) : 1)})`, textAlign: 'center', boxShadow: '0 20px 44px rgba(0,0,0,.6)' }}><div style={{ fontFamily: COND, fontWeight: 800, fontSize: 118, lineHeight: 0.98, color: BL, marginTop: 4 }}><span style={{ fontSize: 62, color: c === ROJO ? '#FF8796' : '#6FE296' }}>{t} </span>{n}</div><div style={{ fontFamily: UI, fontWeight: 600, fontSize: 25, lineHeight: 1.2, color: '#DCE3F2', padding: '4px 16px 0' }}>{q}</div></div>; })}</>;
 /** La flecha del precio sube y choca con el tope. */
 const Tope: React.FC<{ s: number; a: number; b: number; choca: number }> = ({ s, a, b, choca }) => { const k = ent(s, a, b), p = tw(s, a + 0.25, choca, 0, 1), g = s > choca ? Math.exp(-(s - choca) * 5) * Math.sin((s - choca) * 40) * 9 : 0; return k <= 0.01 ? null : <svg viewBox="0 0 860 640" width={860} height={640} style={{ position: 'absolute', left: 110, top: 545, transform: `scale(${k})`, overflow: 'visible', filter: 'drop-shadow(0 24px 34px rgba(0,0,0,.6))' }}>
   <rect width={860} height={640} rx={26} fill={NAVY} /><g stroke="rgba(255,255,255,.14)" strokeWidth={3}>{[1, 2, 3, 4].map((i) => <line key={i} x1={40} x2={820} y1={i * 120 + 60} y2={i * 120 + 60} />)}</g>
@@ -59,7 +60,7 @@ export const caso: CasoMapa = {
     [T.sube - 0.2, T.sube + 0.6, 2800, 4000, 0.2, 0], [T.fei - 0.3, T.fei + 0.4, E.madrid[0], E.madrid[1], 0.7, 0], [T.plan - 0.2, T.plan + 0.5, 2800, 3900, 0.24, 0],
     [T.isa - 0.3, T.isa + 0.4, E.madrid[0], E.madrid[1], 0.7, 0], [T.tu - 0.4, T.tu + 0.9, 2800, 4000, 0.2, 0],
   ],
-  banderas: TODAS.map(([id, de], i) => ({ id, de, k: (s: number) => s < T.sube - 0.5 ? tw(s, -0.5 + (i % 6) * 0.06, 0.5 + (i % 6) * 0.06) : tw(s, T.sube - 0.1 + (i % 6) * 0.06, T.sube + 0.6 + (i % 6) * 0.06), op: (s: number) => s < T.sube - 0.5 ? 1 - tw(s, T.cua - 0.2, T.cua + 0.3) : 1 - tw(s, T.fei - 0.3, T.fei) + tw(s, T.tu - 0.3, T.tu + 0.3) })),
+  banderas: TODAS.map(([id, de], i) => ({ id, de, k: (s: number) => s < T.sube - 0.5 ? tw(s, -0.5 + (i % 6) * 0.06, 0.5 + (i % 6) * 0.06) : tw(s, T.sube - 0.1 + (i % 6) * 0.06, T.sube + 0.6 + (i % 6) * 0.06), op: (s: number) => s < T.sube - 0.5 ? 1 - tw(s, T.cua - 0.2, T.cua + 0.3) : 1 - tw(s, T.fei - 0.3, T.fei) + 0.999 * tw(s, T.tu + 0.5, T.tu + 1.1) })),
   rutas: [],
   puntos: [[E.madrid, T.nov, T.sube], [E.madrid, T.fei, T.plan], [E.madrid, T.isa, T.tu]],
   aviso: 'Dibujos: recreación',
@@ -79,27 +80,29 @@ export const caso: CasoMapa = {
     [T.isa, T.tu - 0.3, 'Rodríguez, a favor', 'Ministra de Vivienda en funciones, PSOE'],
   ],
   focos: [[-1, -0.5, T.jov - 0.3, T.jov], [T.jov, T.jov + 0.3, T.tu - 0.2, T.tu + 0.2]],
-  piezas: (s) => { const nos = 10 - 4.65 * tw(s, T.peor, T.peor + 0.55), o1 = 1 - tw(s, T.est - 0.2, T.est), p = tw(s, T.cua + 0.1, T.dosc + 0.3), q = tw(s, T.och - 0.2, T.cien + 0.3), fin = 1 - tw(s, T.jov + 0.25, T.jov + 0.45); return <>
+  piezas: (s) => { const nos = 10 - [0.25, 0.7, 1.15, 1.6].reduce((q, x) => q + tw(s, x, x + 0.16, 0, 0.6, Easing.in(Easing.quad)), 0) - 2.25 * tw(s, T.peor, T.peor + 0.3, 0, 1, Easing.in(Easing.quad)), o1 = 1 - tw(s, T.est - 0.2, T.est), p = tw(s, T.cua + 0.1, T.dosc + 0.3), q = tw(s, T.och - 0.2, T.cien + 0.3), fin = 1 - tw(s, T.jov + 0.25, T.jov + 0.45); return <>
     <Edificio s={s} x={300} n={10} c="#C9733F" c2="#D98650" t="NUESTROS PADRES" o={o1} />
     <Edificio s={s} x={780} n={nos} c="#3E66C9" c2="#5279DC" t="NOSOTROS" o={o1} />
     <Sello s={s} a={T.exa} b={T.est - 0.2} t="EXAGERADO" c={ROJO} y={830} z={140} />
-    <Fila s={s} a={T.est} b={T.cua - 0.25} y={560} t="Estudios superiores, 2005 → 2025" v="40,7 → 52,5 %" sube />
+    <Fila s={s} a={T.est} b={T.cua - 0.25} y={560} t="Estudios superiores, 2005‑2025" v="40,7 → 52,5 %" sube />
     <Fila s={s} a={T.din} b={T.cua - 0.25} y={865} t="Riqueza a los 45 años" v="Casi la mitad" sube={false} />
     <Edificio s={s} x={300} n={10 * p} c="#C9733F" c2="#D98650" t="NACIDOS HACIA 1960" v={s > T.dosc ? '+200.000 €' : undefined} o={Math.min(tw(s, T.cua, T.cua + 0.2), fin)} />
     <Edificio s={s} x={780} n={5.35 * q} c="#3E66C9" c2="#5279DC" t="HACIA 1980" v={s > T.cien ? '107.031 €' : undefined} o={Math.min(tw(s, T.och - 0.25, T.och - 0.05), fin)} />
-    <Sello s={s} a={T.mitad - 0.1} b={T.jov + 0.25} t="CASI LA MITAD" c={ROJO} y={900} z={112} />
-    <Foto s={s} a={T.jov + 0.3} b={T.alq - 0.05} src="mani.jpg" y={552} w={820} h={520} pie="MANI" autor="MANI" />
-    <Foto s={s} a={T.alq - 0.05} b={T.nov - 0.3} src="pisos.jpg" y={545} w={800} h={370} pie="PISOS" autor="PISOS" rot={1.2} />
+    <Sello s={s} a={T.mitad - 0.1} b={T.jov + 0.25} t="CASI LA MITAD" c={ROJO} y={985} z={112} />
+    <Foto s={s} a={T.jov + 0.3} b={T.alq - 0.05} src="aravaca.jpg" y={552} w={820} h={520} pie="Madrid, 9‑5‑2009" autor="Foto: M. Peinado · CC BY 2.0" />
+    <Foto s={s} a={T.alq - 0.05} b={T.nov - 0.3} src="pisos.jpg" y={545} w={800} h={370} pie="Madrid, 23‑4‑2008" autor="Foto: M. Peinado · CC BY 2.0" rot={1.2} />
     <Sueldo s={s} a={T.alq} b={T.nov - 0.3} lleno={T.sue + 0.05} />
     <Foto s={s} a={T.nov - 0.05} b={T.sube - 0.25} src="congreso.jpg" y={545} w={800} h={370} pie="Congreso, 16‑11‑2023" autor="Fuente: Congreso de los Diputados" />
-    <Votos s={s} a={T.nov + 0.5} b={T.sube - 0.25} gana={T.voto - 0.1} />
+    <Votos s={s} a={T.voto - 0.75} b={T.sube - 0.25} gana={T.voto - 0.1} />
     <Tope s={s} a={T.sube} b={T.pide - 0.2} choca={T.dos} />
     <Contrato s={s} a={T.pide} b={T.fei - 0.3} suma={T.dosa - 0.1} />
-    <Foto s={s} a={T.fei - 0.1} b={T.plan - 0.2} src="feijoo.jpg" y={552} w={720} h={400} pos="51% 40%" pie="Feijóo, 2023" autor="Fuente: Congreso de los Diputados" />
+    <Foto s={s} a={T.fei - 0.1} b={T.dice - 0.3} src="feijoo.jpg" y={545} w={690} h={552} pos="51% 40%" pie="Feijóo, 2023" autor="Congreso de los Diputados" />
+    <Foto s={s} a={T.dice - 0.25} b={T.plan - 0.2} src="feijoo.jpg" y={545} w={500} h={400} pos="51% 40%" pie="Feijóo, 2023" autor="Congreso de los Diputados" />
     <Cita s={s} a={T.dice - 0.1} b={T.plan - 0.2} y={1025} t="«Los decretos perjudican a los inquilinos y a los propietarios»" q="Feijóo, El País, 8‑11‑2026" />
-    <Millon s={s} a={T.plan} b={T.isa - 0.3} n={T.mill} />
-    <Foto s={s} a={T.isa - 0.1} b={T.tu - 0.3} src="isabel.jpg" y={552} w={720} h={400} pie="ISABEL" autor="ISABEL" rot={1.2} />
-    <Cita s={s} a={T.prot - 0.1} b={T.tu - 0.3} y={1015} z={43} t="«Proteger al inquilino y dar seguridad al pequeño propietario no es contradictorio, sino una necesidad»" q="Isabel Rodríguez, 12‑11‑2026" />
+    <Millon s={s} a={T.plan - 0.3} b={T.isa - 0.3} n={T.mill} />
+    <Foto s={s} a={T.isa - 0.1} b={T.prot - 0.3} src="isabel.jpg" y={545} w={690} h={552} pos="50% 13%" pie="Toledo, 2020" autor="E. García‑Page · CC BY‑SA 2.0" rot={1.2} />
+    <Foto s={s} a={T.prot - 0.25} b={T.tu - 0.3} src="isabel.jpg" y={545} w={500} h={400} pos="50% 13%" pie="Toledo, 2020" autor="E. García‑Page · CC BY‑SA 2.0" rot={1.2} />
+    <Cita s={s} a={T.prot - 0.1} b={T.tu - 0.3} y={1026} z={40} t="«Proteger al inquilino y dar seguridad al pequeño propietario no es contradictorio, sino una necesidad»" q="Isabel Rodríguez, 12‑11‑2026" />
   </>; },
   cierre: { entra: T.tu, uno: T.uno, seis: T.seis, pide: T.num, tema: 'UN TOPE AL ALQUILER', pregunta: '¿DÓNDE LO PONES TÚ?' },
   sonidos: [[T.peor + 0.3, 'golpe', 0.4], [T.exa, 'sello', 0.38], [T.dosc, 'golpe-suave', 0.35], [T.mitad, 'sello', 0.38], [T.alq, 'papel', 0.35], [T.voto - 0.1, 'golpe-overton', 0.35], [T.dos, 'golpe', 0.38], [T.dosa, 'papel', 0.38], [T.plan, 'golpe-suave', 0.32], [T.isa, 'golpe-suave', 0.32], [T.prot, 'papel', 0.35]] as [number, string, number][],
