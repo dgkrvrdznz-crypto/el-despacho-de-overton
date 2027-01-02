@@ -4,7 +4,8 @@
    "clave": "INSTITUCION_ONU_SEDE",
    "tipo": "imagen",
    "buscar": [
-    "Headquarters of the United Nations New York"
+    "United Nations Headquarters New York building incategory:\"Quality images\"",
+    "United Nations Headquarters New York building"
    ],
    "fuentes": [
     "commons"
@@ -16,7 +17,8 @@
    "clave": "INSTITUCION_PALACIO_NACIONES",
    "tipo": "imagen",
    "buscar": [
-    "Palais des Nations Geneva Allée des Nations flags"
+    "Palais des Nations Geneva flags incategory:\"Quality images\"",
+    "Palais des Nations Geneva flags"
    ],
    "fuentes": [
     "commons"
@@ -28,7 +30,8 @@
    "clave": "INSTITUCION_CIJ_PALACIO_PAZ",
    "tipo": "imagen",
    "buscar": [
-    "Peace Palace The Hague Vredespaleis"
+    "Peace Palace The Hague incategory:\"Quality images\"",
+    "Peace Palace The Hague"
    ],
    "fuentes": [
     "commons"
@@ -40,7 +43,8 @@
    "clave": "INSTITUCION_CPI_SEDE",
    "tipo": "imagen",
    "buscar": [
-    "International Criminal Court building The Hague 2019"
+    "International Criminal Court building The Hague incategory:\"Quality images\"",
+    "International Criminal Court building The Hague"
    ],
    "fuentes": [
     "commons"
@@ -52,6 +56,7 @@
    "clave": "INSTITUCION_TEDH",
    "tipo": "imagen",
    "buscar": [
+    "European Court of Human Rights building Strasbourg incategory:\"Quality images\"",
     "European Court of Human Rights building Strasbourg"
    ],
    "fuentes": [
@@ -64,7 +69,8 @@
    "clave": "INSTITUCION_CONSEJO_EUROPA",
    "tipo": "imagen",
    "buscar": [
-    "Palais de l'Europe Strasbourg"
+    "Palais de l'Europe Strasbourg Council of Europe incategory:\"Quality images\"",
+    "Palais de l'Europe Strasbourg Council of Europe"
    ],
    "fuentes": [
     "commons"
@@ -76,7 +82,8 @@
    "clave": "INSTITUCION_PARLAMENTO_EUROPEO",
    "tipo": "imagen",
    "buscar": [
-    "European Parliament Strasbourg Louise Weiss building"
+    "European Parliament Strasbourg building exterior incategory:\"Quality images\"",
+    "European Parliament Strasbourg building exterior"
    ],
    "fuentes": [
     "commons"
@@ -88,7 +95,8 @@
    "clave": "INSTITUCION_COMISION_BERLAYMONT",
    "tipo": "imagen",
    "buscar": [
-    "Berlaymont building Brussels European Commission"
+    "Berlaymont building Brussels incategory:\"Quality images\"",
+    "Berlaymont building Brussels"
    ],
    "fuentes": [
     "commons"
@@ -100,7 +108,8 @@
    "clave": "INSTITUCION_CONSEJO_UE",
    "tipo": "imagen",
    "buscar": [
-    "Europa building Brussels"
+    "Europa building Brussels Council incategory:\"Quality images\"",
+    "Europa building Brussels Council"
    ],
    "fuentes": [
     "commons"
@@ -112,7 +121,8 @@
    "clave": "INSTITUCION_TJUE",
    "tipo": "imagen",
    "buscar": [
-    "Court of Justice of the European Union Luxembourg Kirchberg towers"
+    "Court of Justice European Union Luxembourg towers incategory:\"Quality images\"",
+    "Court of Justice European Union Luxembourg towers"
    ],
    "fuentes": [
     "commons"
@@ -124,7 +134,8 @@
    "clave": "INSTITUCION_BCE",
    "tipo": "imagen",
    "buscar": [
-    "European Central Bank Frankfurt Ostend skyscraper"
+    "European Central Bank Frankfurt Seat incategory:\"Quality images\"",
+    "European Central Bank Frankfurt Seat"
    ],
    "fuentes": [
     "commons"
@@ -136,7 +147,8 @@
    "clave": "INSTITUCION_OTAN",
    "tipo": "imagen",
    "buscar": [
-    "NATO headquarters Brussels new building"
+    "NATO headquarters Brussels exterior incategory:\"Quality images\"",
+    "NATO headquarters Brussels exterior"
    ],
    "fuentes": [
     "commons"
@@ -148,7 +160,8 @@
    "clave": "INSTITUCION_OMC",
    "tipo": "imagen",
    "buscar": [
-    "Centre William Rappard World Trade Organization Geneva"
+    "Centre William Rappard Geneva incategory:\"Quality images\"",
+    "Centre William Rappard Geneva"
    ],
    "fuentes": [
     "commons"
@@ -160,6 +173,7 @@
    "clave": "INSTITUCION_FMI",
    "tipo": "imagen",
    "buscar": [
+    "International Monetary Fund headquarters Washington incategory:\"Quality images\"",
     "International Monetary Fund headquarters Washington"
    ],
    "fuentes": [
@@ -172,7 +186,8 @@
    "clave": "INSTITUCION_BANCO_MUNDIAL",
    "tipo": "imagen",
    "buscar": [
-    "World Bank headquarters Washington"
+    "World Bank headquarters Washington building incategory:\"Quality images\"",
+    "World Bank headquarters Washington building"
    ],
    "fuentes": [
     "commons"
@@ -184,7 +199,8 @@
    "clave": "INSTITUCION_UNION_AFRICANA",
    "tipo": "imagen",
    "buscar": [
-    "African Union Conference Center Addis Ababa"
+    "African Union headquarters Addis Ababa building incategory:\"Quality images\"",
+    "African Union headquarters Addis Ababa building"
    ],
    "fuentes": [
     "commons"
@@ -196,7 +212,8 @@
    "clave": "INSTITUCION_OEA",
    "tipo": "imagen",
    "buscar": [
-    "Organization of American States headquarters Washington Pan American Union Building"
+    "Organization of American States building Washington Pan American Union incategory:\"Quality images\"",
+    "Organization of American States building Washington Pan American Union"
    ],
    "fuentes": [
     "commons"
@@ -208,7 +225,8 @@
    "clave": "INSTITUCION_OMS",
    "tipo": "imagen",
    "buscar": [
-    "World Health Organization headquarters Geneva"
+    "World Health Organization headquarters Geneva building incategory:\"Quality images\"",
+    "World Health Organization headquarters Geneva building"
    ],
    "fuentes": [
     "commons"
@@ -220,7 +238,8 @@
    "clave": "INSTITUCION_ACNUR",
    "tipo": "imagen",
    "buscar": [
-    "UNHCR headquarters Geneva"
+    "UNHCR headquarters Geneva building incategory:\"Quality images\"",
+    "UNHCR headquarters Geneva building"
    ],
    "fuentes": [
     "commons"
@@ -232,19 +251,8 @@
    "clave": "INSTITUCION_CICR",
    "tipo": "imagen",
    "buscar": [
-    "ICRC headquarters Geneva"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INSTITUCION_OIT",
-   "tipo": "imagen",
-   "buscar": [
-    "International Labour Organization headquarters Geneva"
+    "International Committee of the Red Cross headquarters Geneva incategory:\"Quality images\"",
+    "International Committee of the Red Cross headquarters Geneva"
    ],
    "fuentes": [
     "commons"
@@ -256,6 +264,7 @@
    "clave": "INSTITUCION_TIDM",
    "tipo": "imagen",
    "buscar": [
+    "International Tribunal for the Law of the Sea Hamburg incategory:\"Quality images\"",
     "International Tribunal for the Law of the Sea Hamburg"
    ],
    "fuentes": [
@@ -268,19 +277,8 @@
    "clave": "INSTITUCION_OIEA",
    "tipo": "imagen",
    "buscar": [
+    "Vienna International Centre UNO City incategory:\"Quality images\"",
     "Vienna International Centre UNO City"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INSTITUCION_INTERPOL",
-   "tipo": "imagen",
-   "buscar": [
-    "Interpol headquarters Lyon"
    ],
    "fuentes": [
     "commons"
@@ -292,6 +290,7 @@
    "clave": "INSTITUCION_EUROPOL",
    "tipo": "imagen",
    "buscar": [
+    "Europol headquarters The Hague incategory:\"Quality images\"",
     "Europol headquarters The Hague"
    ],
    "fuentes": [
@@ -304,7 +303,8 @@
    "clave": "INSTITUCION_CONGRESO_DIPUTADOS",
    "tipo": "imagen",
    "buscar": [
-    "Congreso de los Diputados Madrid fachada leones"
+    "Congreso de los Diputados Madrid fachada incategory:\"Quality images\"",
+    "Congreso de los Diputados Madrid fachada"
    ],
    "fuentes": [
     "commons"
@@ -316,6 +316,7 @@
    "clave": "INSTITUCION_CASA_BLANCA",
    "tipo": "imagen",
    "buscar": [
+    "White House north facade incategory:\"Quality images\"",
     "White House north facade"
    ],
    "fuentes": [
@@ -328,6 +329,7 @@
    "clave": "INSTITUCION_CAPITOLIO",
    "tipo": "imagen",
    "buscar": [
+    "United States Capitol west front incategory:\"Quality images\"",
     "United States Capitol west front"
    ],
    "fuentes": [
@@ -340,7 +342,8 @@
    "clave": "INSTITUCION_KREMLIN",
    "tipo": "imagen",
    "buscar": [
-    "Moscow Kremlin Spasskaya Tower Senate"
+    "Moscow Kremlin Senate incategory:\"Quality images\"",
+    "Moscow Kremlin Senate"
    ],
    "fuentes": [
     "commons"
@@ -352,6 +355,7 @@
    "clave": "INSTITUCION_BUNDESTAG",
    "tipo": "imagen",
    "buscar": [
+    "Reichstag building Berlin incategory:\"Quality images\"",
     "Reichstag building Berlin"
    ],
    "fuentes": [
@@ -364,7 +368,8 @@
    "clave": "INSTITUCION_DOWNING_STREET",
    "tipo": "imagen",
    "buscar": [
-    "10 Downing Street front door"
+    "10 Downing Street door incategory:\"Quality images\"",
+    "10 Downing Street door"
    ],
    "fuentes": [
     "commons"
@@ -376,6 +381,7 @@
    "clave": "INSTITUCION_GRAN_SALON_PUEBLO",
    "tipo": "imagen",
    "buscar": [
+    "Great Hall of the People Beijing incategory:\"Quality images\"",
     "Great Hall of the People Beijing"
    ],
    "fuentes": [
@@ -388,6 +394,7 @@
    "clave": "INSTITUCION_PENTAGONO",
    "tipo": "imagen",
    "buscar": [
+    "The Pentagon aerial incategory:\"Quality images\"",
     "The Pentagon aerial"
    ],
    "fuentes": [
@@ -400,7 +407,8 @@
    "clave": "INSTITUCION_NUREMBERG",
    "tipo": "imagen",
    "buscar": [
-    "Palace of Justice Nuremberg Justizpalast"
+    "Justizpalast Nürnberg incategory:\"Quality images\"",
+    "Justizpalast Nürnberg"
    ],
    "fuentes": [
     "commons"
@@ -412,7 +420,8 @@
    "clave": "INSTITUCION_MONCLOA",
    "tipo": "imagen",
    "buscar": [
-    "Palacio de la Moncloa edificio fachada"
+    "Palacio de la Moncloa incategory:\"Quality images\"",
+    "Palacio de la Moncloa"
    ],
    "fuentes": [
     "commons"
@@ -424,7 +433,8 @@
    "clave": "INSTITUCION_SENADO",
    "tipo": "imagen",
    "buscar": [
-    "Palacio del Senado Madrid fachada"
+    "Palacio del Senado Madrid incategory:\"Quality images\"",
+    "Palacio del Senado Madrid"
    ],
    "fuentes": [
     "commons"
@@ -436,19 +446,8 @@
    "clave": "INSTITUCION_ZARZUELA",
    "tipo": "imagen",
    "buscar": [
-    "Palacio de la Zarzuela Madrid"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INSTITUCION_TRIBUNAL_SUPREMO",
-   "tipo": "imagen",
-   "buscar": [
-    "Tribunal Supremo Madrid Salesas"
+    "Palacio de la Zarzuela incategory:\"Quality images\"",
+    "Palacio de la Zarzuela"
    ],
    "fuentes": [
     "commons"
@@ -460,7 +459,8 @@
    "clave": "INSTITUCION_TRIBUNAL_CONSTITUCIONAL",
    "tipo": "imagen",
    "buscar": [
-    "Tribunal Constitucional de España edificio Madrid"
+    "Tribunal Constitucional de España Madrid edificio incategory:\"Quality images\"",
+    "Tribunal Constitucional de España Madrid edificio"
    ],
    "fuentes": [
     "commons"
@@ -472,7 +472,8 @@
    "clave": "INSTITUCION_REAL_CASA_CORREOS",
    "tipo": "imagen",
    "buscar": [
-    "Real Casa de Correos Madrid"
+    "Real Casa de Correos Madrid Puerta del Sol incategory:\"Quality images\"",
+    "Real Casa de Correos Madrid Puerta del Sol"
    ],
    "fuentes": [
     "commons"
@@ -484,43 +485,8 @@
    "clave": "INSTITUCION_PALAU_GENERALITAT",
    "tipo": "imagen",
    "buscar": [
+    "Palau de la Generalitat de Catalunya façana incategory:\"Quality images\"",
     "Palau de la Generalitat de Catalunya façana"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INSTITUCION_AJURIA_ENEA",
-   "tipo": "imagen",
-   "buscar": [
-    "Ajuria Enea"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INSTITUCION_PALACIO_SAN_TELMO",
-   "tipo": "imagen",
-   "buscar": [
-    "Palacio de San Telmo Sevilla fachada"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INTERIOR_CONSEJO_SEGURIDAD_SALA",
-   "tipo": "imagen",
-   "buscar": [
-    "United Nations Security Council chamber"
    ],
    "fuentes": [
     "commons"
@@ -532,6 +498,7 @@
    "clave": "INTERIOR_ASAMBLEA_GENERAL_HEMICICLO",
    "tipo": "imagen",
    "buscar": [
+    "United Nations General Assembly hall incategory:\"Quality images\"",
     "United Nations General Assembly hall"
    ],
    "fuentes": [
@@ -544,7 +511,8 @@
    "clave": "INTERIOR_CIJ_SALA_AUDIENCIAS",
    "tipo": "imagen",
    "buscar": [
-    "International Court of Justice Great Hall of Justice"
+    "International Court of Justice courtroom Great Hall of Justice incategory:\"Quality images\"",
+    "International Court of Justice courtroom Great Hall of Justice"
    ],
    "fuentes": [
     "commons"
@@ -556,19 +524,8 @@
    "clave": "INTERIOR_CPI_SALA_JUICIO",
    "tipo": "imagen",
    "buscar": [
+    "International Criminal Court courtroom incategory:\"Quality images\"",
     "International Criminal Court courtroom"
-   ],
-   "fuentes": [
-    "commons"
-   ],
-   "n": 3,
-   "min_ancho": 1400
-  },
-  {
-   "clave": "INTERIOR_PARLAMENTO_EUROPEO_HEMICICLO",
-   "tipo": "imagen",
-   "buscar": [
-    "European Parliament Strasbourg hemicycle"
    ],
    "fuentes": [
     "commons"
@@ -580,7 +537,8 @@
    "clave": "INTERIOR_CONGRESO_HEMICICLO",
    "tipo": "imagen",
    "buscar": [
-    "hemiciclo Congreso de los Diputados España"
+    "Congreso de los Diputados hemiciclo incategory:\"Quality images\"",
+    "Congreso de los Diputados hemiciclo"
    ],
    "fuentes": [
     "commons"
@@ -592,7 +550,8 @@
    "clave": "INTERIOR_SALA_PRENSA",
    "tipo": "imagen",
    "buscar": [
-    "press briefing room lectern"
+    "press briefing room empty incategory:\"Quality images\"",
+    "press briefing room empty"
    ],
    "fuentes": [
     "commons"
@@ -604,7 +563,8 @@
    "clave": "INTERIOR_CUMBRE_MESA_REDONDA",
    "tipo": "imagen",
    "buscar": [
-    "Europa building Council meeting room round table"
+    "European Council summit round table room incategory:\"Quality images\"",
+    "European Council summit round table room"
    ],
    "fuentes": [
     "commons"
@@ -616,7 +576,8 @@
    "clave": "OBJETO_AVION_PRESIDENCIAL",
    "tipo": "imagen",
    "buscar": [
-    "Airbus A330 government aircraft landing side view"
+    "Air Force One in flight incategory:\"Quality images\"",
+    "Air Force One in flight"
    ],
    "fuentes": [
     "commons"
@@ -628,7 +589,8 @@
    "clave": "OBJETO_BUQUE_GUERRA",
    "tipo": "imagen",
    "buscar": [
-    "frigate warship at sea side view"
+    "guided missile destroyer underway aerial incategory:\"Quality images\"",
+    "guided missile destroyer underway aerial"
    ],
    "fuentes": [
     "commons"
@@ -640,7 +602,8 @@
    "clave": "OBJETO_BUQUE_MERCANTE",
    "tipo": "imagen",
    "buscar": [
-    "container ship at sea side view"
+    "container ship at sea incategory:\"Quality images\"",
+    "container ship at sea"
    ],
    "fuentes": [
     "commons"
@@ -652,7 +615,8 @@
    "clave": "OBJETO_TANQUE",
    "tipo": "imagen",
    "buscar": [
-    "Leopard 2 tank side view"
+    "Leopard 2 tank incategory:\"Quality images\"",
+    "Leopard 2 tank"
    ],
    "fuentes": [
     "commons"
@@ -664,6 +628,7 @@
    "clave": "OBJETO_DRON",
    "tipo": "imagen",
    "buscar": [
+    "MQ-9 Reaper in flight incategory:\"Quality images\"",
     "MQ-9 Reaper in flight"
    ],
    "fuentes": [
@@ -676,7 +641,8 @@
    "clave": "OBJETO_SATELITE",
    "tipo": "imagen",
    "buscar": [
-    "satellite in orbit solar panels"
+    "satellite in orbit spacecraft incategory:\"Quality images\"",
+    "satellite in orbit spacecraft"
    ],
    "fuentes": [
     "commons"
@@ -688,7 +654,8 @@
    "clave": "OBJETO_MISIL",
    "tipo": "imagen",
    "buscar": [
-    "cruise missile museum display"
+    "ballistic missile launch incategory:\"Quality images\"",
+    "ballistic missile launch"
    ],
    "fuentes": [
     "commons"
@@ -700,7 +667,8 @@
    "clave": "OBJETO_VEHICULO_ONU",
    "tipo": "imagen",
    "buscar": [
-    "United Nations peacekeeping vehicle white UN"
+    "United Nations white vehicle UN peacekeeping patrol incategory:\"Quality images\"",
+    "United Nations white vehicle UN peacekeeping patrol"
    ],
    "fuentes": [
     "commons"
@@ -712,7 +680,8 @@
    "clave": "OBJETO_CASCO_AZUL",
    "tipo": "imagen",
    "buscar": [
-    "United Nations peacekeeping blue helmet"
+    "UN peacekeeper blue helmet incategory:\"Quality images\"",
+    "UN peacekeeper blue helmet"
    ],
    "fuentes": [
     "commons"
@@ -724,6 +693,7 @@
    "clave": "OBJETO_CAMPAMENTO_REFUGIADOS",
    "tipo": "imagen",
    "buscar": [
+    "refugee camp tents UNHCR incategory:\"Quality images\"",
     "refugee camp tents UNHCR"
    ],
    "fuentes": [
@@ -736,6 +706,7 @@
    "clave": "OBJETO_PALOMA_PAZ",
    "tipo": "imagen",
    "buscar": [
+    "white dove flying incategory:\"Quality images\"",
     "white dove flying"
    ],
    "fuentes": [
@@ -748,7 +719,8 @@
    "clave": "OBJETO_BARRERA_FRONTERIZA",
    "tipo": "imagen",
    "buscar": [
-    "border fence Melilla Ceuta"
+    "border barrier fence incategory:\"Quality images\"",
+    "border barrier fence"
    ],
    "fuentes": [
     "commons"

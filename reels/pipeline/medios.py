@@ -68,6 +68,10 @@ def commons(q, tipo, n):
         'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': f'{q} {filtro}', 'gsrnamespace': 6,
         'gsrlimit': max(n * 4, 12), 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 2000})
     d = get(u); out = []
+    for k in range(5):  # con mucha carga, la API contesta 200 pero con un error dentro: sin esto parecía «0 resultados»
+        if 'error' not in d: break
+        if k == 4: raise RuntimeError(d['error'].get('code', 'error de la API'))
+        time.sleep(10 * (k + 1)); d = get(u)
     for p in sorted(d.get('query', {}).get('pages', {}).values(), key=lambda p: p.get('index', 99)):
         ii = p['imageinfo'][0]; m = ii.get('extmetadata', {})
         lic = m.get('LicenseShortName', {}).get('value', '')
@@ -225,7 +229,7 @@ def main(cid):
                         informe.append(f'{clave}: no se pudo bajar {c["url"][:80]} ({str(e)[:60]})'); continue
                     c['archivo'] = f'medios/{f.name}'; c['busqueda'] = q
                     creditos[f.stem] = c; elegidos.append(c)
-                    time.sleep(3 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
+                    time.sleep(6 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
         print(f'{clave}: {len(elegidos)}/{n}', flush=True)
         informe.append(f'{clave}: {len(elegidos)} de {n} ({", ".join(c["fuente"] + " · " + c["licencia"] for c in elegidos)})')
     cred_f.write_text(json.dumps(creditos, ensure_ascii=False, indent=1))
