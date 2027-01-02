@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:50:19.397Z",
+ "updated": "2027-01-02T03:31:47.400Z",
  "sources": [
   {
    "id": "tjue",
@@ -28,6 +28,42 @@
   }
  ],
  "items": [
+  {
+   "t": "UN force begins withdrawal from Lebanon",
+   "url": "https://www.rapporteur.com/news/un-force-begins-withdrawal-from-lebanon/",
+   "date": "2027-01-01T16:43:44.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Fragile truce between Ukraine and Russia appears to hold",
+   "url": "https://www.rapporteur.com/news/fragile-truce-between-ukraine-and-russia-appears-to-hold/",
+   "date": "2027-01-01T15:11:20.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Weekly schedule of President António Costa",
+   "url": "https://www.consilium.europa.eu/es/press/press-releases/2027/01/01/weekly-schedule-of-president-antonio-costa/",
+   "date": "2027-01-01T15:00:00.000Z",
+   "src": "consejo"
+  },
+  {
+   "t": "Iran is ‘misbehaving’, warns US",
+   "url": "https://www.rapporteur.com/news/iran-is-misbehaving-warns-us/",
+   "date": "2027-01-01T11:01:29.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "Trump: Castros to ‘leave’ Cuba",
+   "url": "https://www.rapporteur.com/news/trump-castros-to-leave-cuba/",
+   "date": "2027-01-01T08:11:06.000Z",
+   "src": "euractiv"
+  },
+  {
+   "t": "EU bans Russian LNG as tension with US, Qatar rises",
+   "url": "https://www.rapporteur.com/news/eu-bans-russian-lng-as-tension-with-us-qatar-rises/",
+   "date": "2027-01-01T05:00:11.000Z",
+   "src": "euractiv"
+  },
   {
    "t": "The French café filling a public health gap for new parents",
    "url": "https://www.rapporteur.com/news/the-french-cafe-filling-a-public-health-gap-for-new-parents/",
@@ -124,37 +160,6 @@
    "url": "https://www.rapporteur.com/news/google-says-hacker-accessed-code-from-two-ai-models/",
    "date": "2026-12-30T09:51:28.000Z",
    "src": "euractiv"
-  },
-  {
-   "t": "Brazil seeks retaliation as EU delays lifting poultry ban",
-   "url": "https://www.rapporteur.com/news/brazil-seeks-retaliation-as-eu-delays-lifting-poultry-ban/",
-   "date": "2026-12-30T09:24:44.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Russian missiles pound Ukraine hours before New Year truce",
-   "url": "https://www.rapporteur.com/news/russian-missiles-pound-ukraine-hours-before-new-year-truce/",
-   "date": "2026-12-30T08:31:01.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "A guilt-free pleasure? What’s changing for chocolate in 2027",
-   "url": "https://www.rapporteur.com/news/a-guilt-free-pleasure-whats-changing-for-chocolate-in-2027/",
-   "date": "2026-12-30T03:00:35.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Athens to enforce child social media ban from January",
-   "url": "https://www.rapporteur.com/news/athens-to-enforce-child-social-media-ban-from-january/",
-   "date": "2026-12-29T16:09:00.000Z",
-   "src": "euractiv"
-  },
-  {
-   "t": "Several European banks take services offline over cyber threat",
-   "url": "https://www.rapporteur.com/news/several-european-banks-take-services-offline-over-cyber-threat/",
-   "date": "2026-12-29T16:08:09.000Z",
-   "src": "euractiv",
-   "tema": "economia"
   },
   {
    "t": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
