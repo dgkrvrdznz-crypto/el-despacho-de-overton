@@ -1,0 +1,760 @@
+{
+ "pedidos": [
+  {
+   "clave": "INSTITUCION_ONU_SEDE",
+   "tipo": "imagen",
+   "buscar": [
+    "Headquarters of the United Nations New York"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_PALACIO_NACIONES",
+   "tipo": "imagen",
+   "buscar": [
+    "Palais des Nations Geneva Allée des Nations flags"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CIJ_PALACIO_PAZ",
+   "tipo": "imagen",
+   "buscar": [
+    "Peace Palace The Hague Vredespaleis"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CPI_SEDE",
+   "tipo": "imagen",
+   "buscar": [
+    "International Criminal Court building The Hague 2019"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_TEDH",
+   "tipo": "imagen",
+   "buscar": [
+    "European Court of Human Rights building Strasbourg"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CONSEJO_EUROPA",
+   "tipo": "imagen",
+   "buscar": [
+    "Palais de l'Europe Strasbourg"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_PARLAMENTO_EUROPEO",
+   "tipo": "imagen",
+   "buscar": [
+    "European Parliament Strasbourg Louise Weiss building"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_COMISION_BERLAYMONT",
+   "tipo": "imagen",
+   "buscar": [
+    "Berlaymont building Brussels European Commission"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CONSEJO_UE",
+   "tipo": "imagen",
+   "buscar": [
+    "Europa building Brussels"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_TJUE",
+   "tipo": "imagen",
+   "buscar": [
+    "Court of Justice of the European Union Luxembourg Kirchberg towers"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_BCE",
+   "tipo": "imagen",
+   "buscar": [
+    "European Central Bank Frankfurt Ostend skyscraper"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OTAN",
+   "tipo": "imagen",
+   "buscar": [
+    "NATO headquarters Brussels new building"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OMC",
+   "tipo": "imagen",
+   "buscar": [
+    "Centre William Rappard World Trade Organization Geneva"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_FMI",
+   "tipo": "imagen",
+   "buscar": [
+    "International Monetary Fund headquarters Washington"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_BANCO_MUNDIAL",
+   "tipo": "imagen",
+   "buscar": [
+    "World Bank headquarters Washington"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_UNION_AFRICANA",
+   "tipo": "imagen",
+   "buscar": [
+    "African Union Conference Center Addis Ababa"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OEA",
+   "tipo": "imagen",
+   "buscar": [
+    "Organization of American States headquarters Washington Pan American Union Building"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OMS",
+   "tipo": "imagen",
+   "buscar": [
+    "World Health Organization headquarters Geneva"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_ACNUR",
+   "tipo": "imagen",
+   "buscar": [
+    "UNHCR headquarters Geneva"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CICR",
+   "tipo": "imagen",
+   "buscar": [
+    "ICRC headquarters Geneva"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OIT",
+   "tipo": "imagen",
+   "buscar": [
+    "International Labour Organization headquarters Geneva"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_TIDM",
+   "tipo": "imagen",
+   "buscar": [
+    "International Tribunal for the Law of the Sea Hamburg"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_OIEA",
+   "tipo": "imagen",
+   "buscar": [
+    "Vienna International Centre UNO City"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_INTERPOL",
+   "tipo": "imagen",
+   "buscar": [
+    "Interpol headquarters Lyon"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_EUROPOL",
+   "tipo": "imagen",
+   "buscar": [
+    "Europol headquarters The Hague"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CONGRESO_DIPUTADOS",
+   "tipo": "imagen",
+   "buscar": [
+    "Congreso de los Diputados Madrid fachada leones"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CASA_BLANCA",
+   "tipo": "imagen",
+   "buscar": [
+    "White House north facade"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_CAPITOLIO",
+   "tipo": "imagen",
+   "buscar": [
+    "United States Capitol west front"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_KREMLIN",
+   "tipo": "imagen",
+   "buscar": [
+    "Moscow Kremlin Spasskaya Tower Senate"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_BUNDESTAG",
+   "tipo": "imagen",
+   "buscar": [
+    "Reichstag building Berlin"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_DOWNING_STREET",
+   "tipo": "imagen",
+   "buscar": [
+    "10 Downing Street front door"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_GRAN_SALON_PUEBLO",
+   "tipo": "imagen",
+   "buscar": [
+    "Great Hall of the People Beijing"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_PENTAGONO",
+   "tipo": "imagen",
+   "buscar": [
+    "The Pentagon aerial"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_NUREMBERG",
+   "tipo": "imagen",
+   "buscar": [
+    "Palace of Justice Nuremberg Justizpalast"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_MONCLOA",
+   "tipo": "imagen",
+   "buscar": [
+    "Palacio de la Moncloa edificio fachada"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_SENADO",
+   "tipo": "imagen",
+   "buscar": [
+    "Palacio del Senado Madrid fachada"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_ZARZUELA",
+   "tipo": "imagen",
+   "buscar": [
+    "Palacio de la Zarzuela Madrid"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_TRIBUNAL_SUPREMO",
+   "tipo": "imagen",
+   "buscar": [
+    "Tribunal Supremo Madrid Salesas"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_TRIBUNAL_CONSTITUCIONAL",
+   "tipo": "imagen",
+   "buscar": [
+    "Tribunal Constitucional de España edificio Madrid"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_REAL_CASA_CORREOS",
+   "tipo": "imagen",
+   "buscar": [
+    "Real Casa de Correos Madrid"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_PALAU_GENERALITAT",
+   "tipo": "imagen",
+   "buscar": [
+    "Palau de la Generalitat de Catalunya façana"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_AJURIA_ENEA",
+   "tipo": "imagen",
+   "buscar": [
+    "Ajuria Enea"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INSTITUCION_PALACIO_SAN_TELMO",
+   "tipo": "imagen",
+   "buscar": [
+    "Palacio de San Telmo Sevilla fachada"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_CONSEJO_SEGURIDAD_SALA",
+   "tipo": "imagen",
+   "buscar": [
+    "United Nations Security Council chamber"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_ASAMBLEA_GENERAL_HEMICICLO",
+   "tipo": "imagen",
+   "buscar": [
+    "United Nations General Assembly hall"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_CIJ_SALA_AUDIENCIAS",
+   "tipo": "imagen",
+   "buscar": [
+    "International Court of Justice Great Hall of Justice"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_CPI_SALA_JUICIO",
+   "tipo": "imagen",
+   "buscar": [
+    "International Criminal Court courtroom"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_PARLAMENTO_EUROPEO_HEMICICLO",
+   "tipo": "imagen",
+   "buscar": [
+    "European Parliament Strasbourg hemicycle"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_CONGRESO_HEMICICLO",
+   "tipo": "imagen",
+   "buscar": [
+    "hemiciclo Congreso de los Diputados España"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_SALA_PRENSA",
+   "tipo": "imagen",
+   "buscar": [
+    "press briefing room lectern"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "INTERIOR_CUMBRE_MESA_REDONDA",
+   "tipo": "imagen",
+   "buscar": [
+    "Europa building Council meeting room round table"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_AVION_PRESIDENCIAL",
+   "tipo": "imagen",
+   "buscar": [
+    "Airbus A330 government aircraft landing side view"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_BUQUE_GUERRA",
+   "tipo": "imagen",
+   "buscar": [
+    "frigate warship at sea side view"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_BUQUE_MERCANTE",
+   "tipo": "imagen",
+   "buscar": [
+    "container ship at sea side view"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_TANQUE",
+   "tipo": "imagen",
+   "buscar": [
+    "Leopard 2 tank side view"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_DRON",
+   "tipo": "imagen",
+   "buscar": [
+    "MQ-9 Reaper in flight"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_SATELITE",
+   "tipo": "imagen",
+   "buscar": [
+    "satellite in orbit solar panels"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_MISIL",
+   "tipo": "imagen",
+   "buscar": [
+    "cruise missile museum display"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_VEHICULO_ONU",
+   "tipo": "imagen",
+   "buscar": [
+    "United Nations peacekeeping vehicle white UN"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_CASCO_AZUL",
+   "tipo": "imagen",
+   "buscar": [
+    "United Nations peacekeeping blue helmet"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_CAMPAMENTO_REFUGIADOS",
+   "tipo": "imagen",
+   "buscar": [
+    "refugee camp tents UNHCR"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_PALOMA_PAZ",
+   "tipo": "imagen",
+   "buscar": [
+    "white dove flying"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  },
+  {
+   "clave": "OBJETO_BARRERA_FRONTERIZA",
+   "tipo": "imagen",
+   "buscar": [
+    "border fence Melilla Ceuta"
+   ],
+   "fuentes": [
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 1400
+  }
+ ]
+}
