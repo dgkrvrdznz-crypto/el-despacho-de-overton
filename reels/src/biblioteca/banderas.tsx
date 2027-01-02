@@ -2,6 +2,7 @@
 // los escudos complejos se reducen a una forma reconocible y las banderas con escritura (Irak, Arabia Saudí)
 // llevan trazos abstractos en lugar de letras. Con `ondea` se mueven con el fotograma.
 import React from 'react';
+import { Trama, useNatural } from './natural-base';
 
 type Dib = () => React.ReactNode;
 const W = 300, H = 200;
@@ -136,7 +137,7 @@ export const BANDERAS: Record<string, { nombre: string; d: Dib; aviso?: string }
 /** Bandera rectangular de 300x200 (escalable con w). Con `ondea` se curva y se mueve con el fotograma. */
 export const Bandera: React.FC<{ pais: string; w?: number; f?: number; ondea?: boolean; x?: number; y?: number; mastil?: boolean }> = ({ pais, w = 300, f = 0, ondea = false, x = 0, y = 0, mastil = false }) => {
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const b = BANDERAS[pais] ?? BANDERAS.onu;
+  const nat = useNatural(), b = BANDERAS[pais] ?? BANDERAS.onu;
   const s = w / W;
   const ph = f / 7;
   const borde = (t: number) => Math.sin(t * 5.2 - ph) * 9 * t;
@@ -145,19 +146,19 @@ export const Bandera: React.FC<{ pais: string; w?: number; f?: number; ondea?: b
   const bot = Array.from({ length: N + 1 }).map((_, i) => { const t = 1 - i / N; return `${(t * W).toFixed(1)},${(H + borde(t)).toFixed(1)}`; });
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {mastil && <><rect x={-12} y={-20} width={9} height={H * 3.2} rx={4} fill="#8E97A6" /><circle cx={-7.5} cy={-24} r={9} fill="#C8A85A" /></>}
+      {mastil && <><rect x={-12} y={-20} width={9} height={H * 3.2} rx={4} fill="#8E97A6" />{nat && <rect x={-10} y={-18} width={2.6} height={H * 3.2 - 4} rx={1.3} fill="#F2F5F9" opacity={0.8} />}<circle cx={-7.5} cy={-24} r={9} fill="#C8A85A" />{nat && <circle cx={-10} cy={-27} r={3} fill="#FFF6D6" opacity={0.85} />}</>}
       {ondea ? (
         <>
           <defs>
             <clipPath id={`b${id}`}><polygon points={[...top, ...bot].join(' ')} /></clipPath>
             <linearGradient id={`g${id}`} x1="0" x2="1">{Array.from({ length: 7 }).map((_, i) => { const t = i / 6; const v = Math.sin(t * 5.2 - ph - 1.2); return <stop key={i} offset={t} stopColor={v > 0 ? '#fff' : '#000'} stopOpacity={Math.abs(v) * 0.16 * t + 0.02} />; })}</linearGradient>
           </defs>
-          <g clipPath={`url(#b${id})`}><g>{b.d()}</g><rect x={0} y={-20} width={W} height={H + 40} fill={`url(#g${id})`} /></g>
+          <g clipPath={`url(#b${id})`}><g>{b.d()}</g><rect x={0} y={-20} width={W} height={H + 40} fill={`url(#g${id})`} />{nat && <><Trama id={`t${id}`} t="lana" lado={70} /><rect x={0} y={-20} width={W} height={H + 40} fill={`url(#t${id})`} opacity={0.4} /><rect x={0} y={-20} width={W} height={H + 40} fill={`url(#g${id})`} opacity={0.9} /></>}</g>
         </>
       ) : (
         <>
           <defs><clipPath id={`b${id}`}><rect width={W} height={H} rx={6} /></clipPath></defs>
-          <g clipPath={`url(#b${id})`}>{b.d()}</g>
+          <g clipPath={`url(#b${id})`}>{b.d()}{nat && <><Trama id={`t${id}`} t="lana" lado={70} /><rect width={W} height={H} fill={`url(#t${id})`} opacity={0.4} /><linearGradient id={`g${id}`} x1="0" x2="1" y1="0" y2="0.25">{[0.14, -0.1, 0.12, -0.16, 0.08, -0.2].map((v, i) => <stop key={i} offset={i / 5} stopColor={v > 0 ? '#fff' : '#000'} stopOpacity={Math.abs(v)} />)}</linearGradient><rect width={W} height={H} fill={`url(#g${id})`} /></>}</g>
           <rect width={W} height={H} rx={6} fill="none" stroke="rgba(0,0,0,.12)" strokeWidth={2} />
         </>
       )}

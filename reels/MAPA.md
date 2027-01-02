@@ -138,3 +138,7 @@ Los datos salen de `naturalearth.s3.amazonaws.com` y `s3.amazonaws.com/elevation
 - **La música va cambiando** (Bitan, 30-12 14:48; sustituye a «Rising Tide» en todos): rotar cuatro familias del catálogo por turno, no por tema, para poder comparar: intriga electrónica, electrónica reflexiva, suspense con pulso y tensión política (guitarra); con víctimas, menores o guerra, saltarse la que no pegue. No repetir pista en cuatro Reels. Apuntar cada Reel en `sonido/registro-musica.csv` y rellenar sus datos a los siete días (informe de los lunes). Se compara el porcentaje visto y los saltos, nunca las visitas solas. Primero se compara la música, con los efectos iguales; con cuatro Reels por familia (hacia el 15-01) se le enseña a Bitan y se pasa a comparar efectos.
 - **Sonido:** biblioteca y catálogo en project-files videos/OVERTON_AUDIO_LIBRARY/ (leer `SISTEMA.md` y elegir en `catalogo.csv`). Efectos en el hueco ANTES o DESPUÉS de la palabra clave, nunca encima; de 8 a 14 por vídeo; el mismo golpe para las dos posturas; firma de seis pasos al acabar la voz (`firma: false` la quita).
 - **Crédito de la música en el pie** si es CC BY: «Música: «Título», de Autor (web), CC BY 4.0.»
+
+## Acabado natural (Bitan, 2-01-2027)
+
+Desde el caso 48 los dibujos salen con el acabado natural sin hacer nada (`natural: false` en el caso lo quita). Las formas dibujadas a mano en `casos/<id>.tsx` necesitan como primera línea `/** @jsxRuntime automatic @jsxImportSource ../../biblioteca/natural-jsx */`. Detalle en `biblioteca/BIBLIOTECA.md` §11.

@@ -23,7 +23,7 @@ export const MazoN: React.FC<{ g: number }> = ({ g }) => {
       <Lineal id={id + 'h'} p={[0, -70, 0, 30]} s={cil(m)} /><Lineal id={id + 'l'} p={[0, -70, 0, 30]} s={laton} /><Lineal id={id + 'm'} p={[30, 0, 64, 0]} s={cil('#8A5A32')} />
       <clipPath id={id + 'c'}><ellipse cx={-40} cy={130} rx={150} ry={40} /></clipPath><clipPath id={id + 'f'}><path d="M-190 130 A150 40 0 0 0 110 130 V170 A150 40 0 0 1 -190 170Z" /></clipPath><clipPath id={id + 'k'}><rect x={-60} y={-70} width={150} height={100} rx={22} /></clipPath>
     </defs>
-    <SombraN cx={-24} cy={196} rx={176} ry={34} o={0.6} />
+    <SombraN cx={-24} cy={196} rx={176} ry={34} o={0.45} />
     <path d="M-190 130 A150 40 0 0 0 110 130 V170 A150 40 0 0 1 -190 170Z" fill={`url(#${id}b)`} />
     <g clipPath={`url(#${id}f)`}><Veta x={-190} y={132} w={300} h={76} c={m} n={20} sem={4} /><path d="M-190 136 A150 40 0 0 0 110 136" stroke="#1E0F06" strokeWidth={5} opacity={0.5} fill="none" /><path d="M-190 160 A150 40 0 0 0 110 160" stroke="#1E0F06" strokeWidth={3} opacity={0.5} fill="none" /><path d="M-190 163 A150 40 0 0 0 110 163" stroke="#E5B98A" strokeWidth={1.6} opacity={0.5} fill="none" /></g>
     <ellipse cx={-40} cy={130} rx={150} ry={40} fill={`url(#${id}t)`} />

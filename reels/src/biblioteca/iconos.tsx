@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Iconos unificados (300x300, centro 0,0): disco de color con pictograma blanco, trazo 18, puntas redondas.
 // Sirven para listas, tarjetas, contadores y para marcar puntos sobre un mapa.
 import React from 'react';

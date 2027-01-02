@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Interiores y escenas completas en vertical (1080x1920). Respetan la franja de subtítulos (y 280-460) sin
 // elementos importantes y dejan lo principal entre y=470 y y=1440, centrado en x=540. Las escenas se pueden
 // protagonizar con personajes reales pasando sus fichas (props a, b); por defecto usan figuras sin cara.
@@ -27,7 +28,7 @@ const EstrellasUE: React.FC<{ x: number; y: number; r: number; c?: string }> = (
   <g>{Array.from({ length: 12 }).map((_, i) => { const a = (i / 12) * Math.PI * 2; const cx = x + Math.cos(a) * r, cy = y + Math.sin(a) * r, s = r * 0.13; return <polygon key={i} fill={c} points={Array.from({ length: 10 }).map((_, k) => { const an = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? s * 0.4 : s; return `${cx + Math.cos(an) * rr},${cy + Math.sin(an) * rr}`; }).join(' ')} />; })}</g>
 );
 export const Cabezas: React.FC<{ n: number; x0: number; x1: number; y: number; r: number; colores?: string[]; f?: number; brazos?: number }> = ({ n, x0, x1, y, r, colores = ['#2C479F', '#4F6FD0', '#3A3F4A', '#6E2233'], f = 0, brazos = 0 }) => (
-  <g>{Array.from({ length: n }).map((_, i) => { const x = x0 + (x1 - x0) * (i / Math.max(1, n - 1)), c = colores[i % colores.length], dy = Math.sin(f / 12 + i) * 2; return <g key={i} transform={`translate(${x} ${y + dy})`}>{brazos > 0 && rnd(i + 7) < brazos && <path d={`M${r * 0.6} ${r * 0.6} L${r * 1.0} ${-r * 1.8}`} stroke={c} strokeWidth={r * 0.55} strokeLinecap="round" />}<circle cy={-r * 0.2} r={r} fill={tono(['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4], 0.95)} /><path d={`M${-r * 1.5} ${r * 3} V${r * 1.6} Q${-r * 1.5} ${r * 0.8} 0 ${r * 0.8} Q${r * 1.5} ${r * 0.8} ${r * 1.5} ${r * 1.6} V${r * 3} Z`} fill={c} /></g>; })}</g>
+  <g>{Array.from({ length: n }).map((_, i) => { const x = x0 + (x1 - x0) * (i / Math.max(1, n - 1)), c = colores[i % colores.length], dy = Math.sin(f / 12 + i) * 2; return <g key={i} transform={`translate(${x} ${y + dy})`}>{brazos > 0 && rnd(i + 7) < brazos && <path d={`M${r * 0.6} ${r * 0.6} L${r * 1.0} ${-r * 1.8}`} stroke={c} strokeWidth={r * 0.55} strokeLinecap="round" />}<circle cy={-r * 0.2} r={r} fill={tono(['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4], 0.95)} data-mat="nuca" data-pelo={i} /><path d={`M${-r * 1.5} ${r * 3} V${r * 1.6} Q${-r * 1.5} ${r * 0.8} 0 ${r * 0.8} Q${r * 1.5} ${r * 0.8} ${r * 1.5} ${r * 1.6} V${r * 3} Z`} fill={c} /></g>; })}</g>
 );
 export const Flash: React.FC<{ x: number; y: number; f: number; k: number }> = ({ x, y, f, k }) => { const on = (f + k * 17) % 41 < 3; return on ? <g transform={`translate(${x} ${y})`}><circle r={46} fill="#fff" opacity={0.35} /><polygon points="0,-40 9,-9 40,0 9,9 0,40 -9,9 -40,0 -9,-9" fill="#fff" /></g> : null; };
 export const Camara: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => <g transform={`translate(${x} ${y}) scale(${s})`}><rect x={-46} y={-30} width={92} height={60} rx={10} fill="#2A2E38" /><rect x={-20} y={-42} width={40} height={14} rx={4} fill="#2A2E38" /><circle r={20} fill="#5B6B84" /><circle r={11} fill="#14161B" /><rect x={28} y={-24} width={12} height={8} rx={2} fill="#E9EDF2" /></g>;
@@ -44,7 +45,7 @@ export const ConsejoSeguridad: React.FC<EscenaProps> = ({ f = 0 }) => (
     <Moqueta y={1080} c="#2A4F78" />
     <path d="M120 1060 Q540 830 960 1060 L900 1130 Q540 940 180 1130 Z" fill="#E2C597" stroke="#B8935C" strokeWidth={4} />
     <path d="M180 1130 Q540 940 900 1130 L880 1160 Q540 980 200 1160 Z" fill="#B8935C" />
-    {Array.from({ length: 15 }).map((_, i) => { const t = i / 14, a = Math.PI * (1.08 - t * 1.16); const x = 540 + Math.cos(a) * 360, y = 1080 - Math.sin(a) * 170; return <g key={i}><circle cx={x} cy={y - 40} r={20} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4]} /><path d={`M${x - 28} ${y + 6} Q${x} ${y - 22} ${x + 28} ${y + 6}Z`} fill={['#1E2A4A', '#3A3F4A', '#6E2233'][i % 3]} /></g>; })}
+    {Array.from({ length: 15 }).map((_, i) => { const t = i / 14, a = Math.PI * (1.08 - t * 1.16); const x = 540 + Math.cos(a) * 360, y = 1080 - Math.sin(a) * 170; return <g key={i}><circle cx={x} cy={y - 40} r={20} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4]} data-mat="cabeza" data-pelo={i} /><path d={`M${x - 28} ${y + 6} Q${x} ${y - 22} ${x + 28} ${y + 6}Z`} fill={['#1E2A4A', '#3A3F4A', '#6E2233'][i % 3]} /></g>; })}
     <rect x={470} y={1300} width={140} height={90} rx={10} fill="#1B365A" /><circle cx={540} cy={1345} r={26} fill="none" stroke="#E9D9A6" strokeWidth={4} />
   </g>
 );
@@ -55,7 +56,7 @@ export const AsambleaGeneral: React.FC<EscenaProps> = () => (
     <EmblemaONU x={540} y={720} r={170} c="#F7EED3" />
     <rect x={300} y={1030} width={480} height={180} fill="#3E6B58" /><rect x={290} y={1020} width={500} height={24} fill="#5A8A73" /><rect x={460} y={950} width={160} height={90} rx={8} fill="#2F5446" />
     {[0, 1, 2, 3].map((r) => <path key={r} d={`M${-40 - r * 40} ${1300 + r * 120} Q540 ${1180 + r * 110} ${1120 + r * 40} ${1300 + r * 120}`} stroke="#6B4A2E" strokeWidth={50} fill="none" />)}
-    {[0, 1, 2, 3].map((r) => Array.from({ length: 12 + r * 2 }).map((_, i) => { const t = i / (11 + r * 2); const x = -10 - r * 30 + t * (1100 + r * 60), y = 1270 + r * 120 - Math.sin(t * Math.PI) * (100 + r * 10); return <circle key={r + '-' + i} cx={x} cy={y} r={16} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][(i + r) % 4]} />; }))}
+    {[0, 1, 2, 3].map((r) => Array.from({ length: 12 + r * 2 }).map((_, i) => { const t = i / (11 + r * 2); const x = -10 - r * 30 + t * (1100 + r * 60), y = 1270 + r * 120 - Math.sin(t * Math.PI) * (100 + r * 10); return <circle key={r + '-' + i} cx={x} cy={y} r={16} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][(i + r) % 4]} data-mat="nuca" data-pelo={i} />; }))}
   </g>
 );
 export const SalaCIJ: React.FC<EscenaProps> = ({ f = 0 }) => (
@@ -87,7 +88,7 @@ export const HemicicloPE: React.FC<EscenaProps> = () => (
     <rect x={240} y={480} width={600} height={300} rx={20} fill="#1F45B8" /><EstrellasUE x={540} y={630} r={110} />
     <MesaFrente x={340} y={820} w={400} h={110} c="#E9EDF2" />
     {Array.from({ length: 7 }).map((_, r) => <path key={r} d={`M${-60 - r * 60} ${1160 + r * 115} Q540 ${960 + r * 100} ${1140 + r * 60} ${1160 + r * 115}`} stroke={r % 2 ? '#3B63D6' : '#2F55C0'} strokeWidth={70} fill="none" />)}
-    {Array.from({ length: 7 }).map((_, r) => Array.from({ length: 12 + r * 2 }).map((_, i) => { const t = i / (11 + r * 2); const x = -40 - r * 50 + t * (1160 + r * 100), y = 1140 + r * 115 - Math.sin(t * Math.PI) * (190 - r * 6); return <circle key={r + '-' + i} cx={x} cy={y} r={15} fill={['#E8B894', '#C68863', '#F3CFB3', '#8A5638'][(i * 3 + r) % 4]} />; }))}
+    {Array.from({ length: 7 }).map((_, r) => Array.from({ length: 12 + r * 2 }).map((_, i) => { const t = i / (11 + r * 2); const x = -40 - r * 50 + t * (1160 + r * 100), y = 1140 + r * 115 - Math.sin(t * Math.PI) * (190 - r * 6); return <circle key={r + '-' + i} cx={x} cy={y} r={15} fill={['#E8B894', '#C68863', '#F3CFB3', '#8A5638'][(i * 3 + r) % 4]} data-mat="nuca" data-pelo={i + r} />; }))}
   </g>
 );
 export const HemicicloCongreso: React.FC<EscenaProps> = () => (
@@ -96,7 +97,7 @@ export const HemicicloCongreso: React.FC<EscenaProps> = () => (
     <rect x={260} y={480} width={560} height={420} fill="#7A4A2A" /><path d="M260 480 Q540 380 820 480" fill="#8A5A36" />{Array.from({ length: 7 }).map((_, i) => <rect key={i} x={290 + i * 76} y={520} width={40} height={360} fill="#5C3B22" />)}
     <MesaFrente x={300} y={900} w={480} h={130} c="#6B4423" />
     {Array.from({ length: 6 }).map((_, r) => <path key={r} d={`M${-60 - r * 60} ${1200 + r * 120} Q540 ${1010 + r * 100} ${1140 + r * 60} ${1200 + r * 120}`} stroke={r % 2 ? '#B3263C' : '#9E1F33'} strokeWidth={74} fill="none" />)}
-    {Array.from({ length: 6 }).map((_, r) => Array.from({ length: 11 + r * 2 }).map((_, i) => { const t = i / (10 + r * 2); const x = -40 - r * 50 + t * (1160 + r * 100), y = 1180 + r * 120 - Math.sin(t * Math.PI) * (180 - r * 6); return <circle key={r + '-' + i} cx={x} cy={y} r={15} fill={['#E8B894', '#F3CFB3', '#C68863'][(i + r) % 3]} />; }))}
+    {Array.from({ length: 6 }).map((_, r) => Array.from({ length: 11 + r * 2 }).map((_, i) => { const t = i / (10 + r * 2); const x = -40 - r * 50 + t * (1160 + r * 100), y = 1180 + r * 120 - Math.sin(t * Math.PI) * (180 - r * 6); return <circle key={r + '-' + i} cx={x} cy={y} r={15} fill={['#E8B894', '#F3CFB3', '#C68863'][(i + r) % 3]} data-mat="nuca" data-pelo={i + r} />; }))}
   </g>
 );
 export const SalaPrensa: React.FC<EscenaProps> = ({ f = 0, paises = ['ue', 'es'] }) => (
@@ -113,7 +114,7 @@ export const MesaRedonda: React.FC<EscenaProps> = ({ f = 0, paises = ['de', 'fr'
     <Fondo c1="#D8E2EC" c2="#A9B4C8" />
     <rect y={470} width={W} height={200} fill="#B9C6D6" />{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 140} y={470} width={130} height={200} fill="#D2DCE8" />)}
     <ellipse cx={540} cy={1060} rx={500} ry={300} fill="#3A4E78" /><ellipse cx={540} cy={1040} rx={430} ry={240} fill="#E2C597" stroke="#B8935C" strokeWidth={6} /><ellipse cx={540} cy={1040} rx={300} ry={150} fill="#3A4E78" />
-    {paises.map((p, i) => { const a = (i / paises.length) * Math.PI * 2 - Math.PI / 2; const x = 540 + Math.cos(a) * 370, y = 1040 + Math.sin(a) * 200; return <g key={i}><circle cx={x + Math.cos(a) * 70} cy={y + Math.sin(a) * 50 - 30} r={24} fill={['#E8B894', '#F3CFB3', '#C68863'][i % 3]} /><Bandera pais={p} w={46} x={x - 23} y={y - 16} /></g>; })}
+    {paises.map((p, i) => { const a = (i / paises.length) * Math.PI * 2 - Math.PI / 2; const x = 540 + Math.cos(a) * 370, y = 1040 + Math.sin(a) * 200; return <g key={i}><circle cx={x + Math.cos(a) * 70} cy={y + Math.sin(a) * 50 - 30} r={24} fill={['#E8B894', '#F3CFB3', '#C68863'][i % 3]} data-mat="cabeza" data-pelo={i} /><Bandera pais={p} w={46} x={x - 23} y={y - 16} /></g>; })}
     <EstrellasUE x={540} y={1040} r={80} />
   </g>
 );
@@ -141,7 +142,7 @@ export const MesaMultilateral: React.FC<EscenaProps> = ({ f = 0, paises = ['us',
   <g>
     <Fondo c1="#EEF1F6" c2="#C9D3DE" />
     <path d="M140 1440 L340 640 L740 640 L940 1440 Z" fill="#7A5232" /><path d="M200 1400 L370 690 L710 690 L880 1400 Z" fill="#9A6A42" />
-    {paises.map((p, i) => { const lado = i % 2 ? 1 : -1, k = Math.floor(i / 2), t = k / Math.max(1, Math.ceil(paises.length / 2) - 1); const y = 760 + t * 560, x = 540 + lado * (200 + t * 160); return <g key={i}><circle cx={x + lado * 90} cy={y - 10} r={36} fill={['#E8B894', '#F3CFB3', '#C68863', '#8A5638'][i % 4]} /><path d={`M${x + lado * 90 - 50} ${y + 70} Q${x + lado * 90} ${y + 10} ${x + lado * 90 + 50} ${y + 70}Z`} fill={['#1E2A4A', '#3A3F4A', '#6E2233'][i % 3]} /><Bandera pais={p} w={70} x={x - 35} y={y - 20} /><Papel x={x - lado * 60 - 30} y={y} w={60} rot={lado * 8} /></g>; })}
+    {paises.map((p, i) => { const lado = i % 2 ? 1 : -1, k = Math.floor(i / 2), t = k / Math.max(1, Math.ceil(paises.length / 2) - 1); const y = 760 + t * 560, x = 540 + lado * (200 + t * 160); return <g key={i}><circle cx={x + lado * 90} cy={y - 10} r={36} fill={['#E8B894', '#F3CFB3', '#C68863', '#8A5638'][i % 4]} data-mat="cabeza" data-pelo={i} /><path d={`M${x + lado * 90 - 50} ${y + 70} Q${x + lado * 90} ${y + 10} ${x + lado * 90 + 50} ${y + 70}Z`} fill={['#1E2A4A', '#3A3F4A', '#6E2233'][i % 3]} /><Bandera pais={p} w={70} x={x - 35} y={y - 20} /><Papel x={x - lado * 60 - 30} y={y} w={60} rot={lado * 8} /></g>; })}
     <circle cx={540} cy={1040} r={60} fill="#C8A85A" opacity={0.3} />
   </g>
 );
@@ -250,7 +251,7 @@ export const ConsejoDividido: React.FC<EscenaProps> = ({ f = 0 }) => (
     <defs><clipPath id="izq"><rect width={540} height={H} /></clipPath><clipPath id="der"><rect x={540} width={540} height={H} /></clipPath></defs>
     <g clipPath="url(#izq)"><Fondo c1="#3B63D6" c2="#13286B" /></g><g clipPath="url(#der)"><Fondo c1="#D6304A" c2="#5A1020" /></g>
     <path d="M120 1060 Q540 830 960 1060 L900 1130 Q540 940 180 1130 Z" fill="#E2C597" stroke="#B8935C" strokeWidth={4} />
-    {Array.from({ length: 15 }).map((_, i) => { const t = i / 14, a = Math.PI * (1.08 - t * 1.16); const x = 540 + Math.cos(a) * 360, y = 1080 - Math.sin(a) * 170; return <g key={i}><circle cx={x} cy={y - 40} r={22} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4]} /><path d={`M${x - 30} ${y + 6} Q${x} ${y - 22} ${x + 30} ${y + 6}Z`} fill={t < 0.5 ? '#13286B' : '#5A1020'} /></g>; })}
+    {Array.from({ length: 15 }).map((_, i) => { const t = i / 14, a = Math.PI * (1.08 - t * 1.16); const x = 540 + Math.cos(a) * 360, y = 1080 - Math.sin(a) * 170; return <g key={i}><circle cx={x} cy={y - 40} r={22} fill={['#E8B894', '#C68863', '#8A5638', '#F3CFB3'][i % 4]} data-mat="cabeza" data-pelo={i} /><path d={`M${x - 30} ${y + 6} Q${x} ${y - 22} ${x + 30} ${y + 6}Z`} fill={t < 0.5 ? '#13286B' : '#5A1020'} /></g>; })}
     <path d="M540 470 L520 640 L560 760 L525 900 L555 1060 L530 1440" stroke="#F4F1EA" strokeWidth={10} fill="none" strokeLinejoin="round" />
   </g>
 );

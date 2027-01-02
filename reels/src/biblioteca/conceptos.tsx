@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Conceptos jurídicos y geopolíticos como metáforas visuales (900x900, centradas en 0,0, transparentes).
 // Combinan objetos de la biblioteca en una pequeña escena con lectura inmediata en el móvil y sin letras.
 import React from 'react';

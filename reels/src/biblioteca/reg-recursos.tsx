@@ -1,5 +1,7 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Registro de fondos, mapas, gráficos, iconos y banderas.
 import React from 'react';
+import { Volumen } from './natural-jsx/Forma';
 import type { Activo } from './base';
 import { FONDOS } from './fondos';
 import { MAPAS, Mapa, MapaEspana } from './mapas';
@@ -46,7 +48,7 @@ export const REG_ICONOS: Activo[] = Object.entries(ICONOS).map(([k, i]) => ({
   aparece: i.nombre + '.', emocion: 'neutro', funcion: 'Marcar ideas en listas, tarjetas, contadores o puntos de un mapa.', usoReel: 'Viñeta de lista, chincheta en un mapa, refuerzo de una palabra clave.',
   claves: [...i.claves, 'icono'], estilo: 'Disco de color, trazo blanco de 18 px con puntas redondas.', w: 300, h: 300, transparente: true, tipo: 'ilustración', real: 'genérico',
   aviso: '', animacion: 'Aparece con muelle (scale 0→1) y un leve giro.', registro: 'gris',
-  pinta: () => <g transform="translate(150 150)"><circle r={140} fill={i.c} stroke={i.c === '#fff' ? '#D5DBE5' : 'none'} strokeWidth={6} />{i.d}</g>, codigo: `<svg viewBox="-150 -150 300 300"><circle r={140} fill={ICONOS.${k}.c} />{ICONOS.${k}.d}</svg>`,
+  pinta: () => <g transform="translate(150 150)"><circle r={140} data-mat="mate" fill={i.c} stroke={i.c === '#fff' ? '#D5DBE5' : 'none'} strokeWidth={6} /><Volumen k={0.45}>{i.d}</Volumen></g>, codigo: `<svg viewBox="-150 -150 300 300"><circle r={140} fill={ICONOS.${k}.c} />{ICONOS.${k}.d}</svg>`,
 }));
 export const REG_BANDERAS: Activo[] = Object.entries(BANDERAS).map(([k, b]) => ({
   id: `BANDERA_${k.toUpperCase()}_01`, cat: 'BANDERA', sub: 'bandera ondeando', quien: b.nombre, desc: `Bandera de ${b.nombre} ondeando, sin mástil.`,

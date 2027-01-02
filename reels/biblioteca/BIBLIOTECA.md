@@ -128,3 +128,16 @@ Reglas propias:
 - Los cargos están comprobados a **26-12-2026** y van a cambiar: investidura prevista en enero de 2027, ministros en funciones, congresos de PSOE y Podemos. Comprobar el cargo en cada vídeo y corregir `rol` en la ficha.
 - Mismo trato gráfico para todos los partidos: elegir gestos por lo que dice la frase, no por el color político.
 - `feijoo_cazadora` es una PARODIA pedida por Bitan (cazadora de parches, cadenas y pendiente; parches inventados). Solo en piezas de humor y con el rótulo «sátira»; nunca en una noticia. Para todo lo demás, `feijoo`.
+
+## 11. Acabado natural (Bitan, 2-01-2027)
+
+Los mismos dibujos, con materiales, luz y proporciones más creíbles. Cambia la superficie, nunca el movimiento: poses, gestos, tiempos (`movimiento.ts`) y cámara son los de siempre.
+
+- **Cuándo se aplica**: solo en los Reels desde el caso 48 (`PRIMER_NATURAL` en `src/biblioteca/natural-base.tsx`), tanto con mapa como en formato explicador. Los anteriores se vuelven a generar idénticos. `natural: false` (o `true`) en el caso manda sobre el número.
+- **A mano**: `<Natural>…</Natural>` alrededor de cualquier pieza. Sin él, sale el dibujo plano.
+- **Cómo funciona**: personas, edificios, mazo, balanza y mapas tienen dibujo propio (`natural*.tsx`, `mapas.tsx`). En las demás familias, la primera línea `/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */` hace que cada forma reciba luz y textura según su material, que se deduce del color (metal, acero, madera, papel, cuero, mate). Remotion necesita `@jsxRuntime automatic` en esa línea: sin eso ignora el resto y las piezas salen planas sin dar error.
+- **Si el material no sale bien**: `data-mat="papel|cuero|mate|madera|metal|acero|hoja"` en la forma o en su grupo; `data-tubo` para cilindros; `data-crudo` para dejarla plana; `data-mat="cabeza"` o `"nuca"` en los discos que hacen de cabeza del público. `<Volumen k={0.6}>` baja la intensidad (fondos, gráficos e iconos ya la llevan baja).
+- **Dibujos propios de un caso** (`src/mapa/casos/*.tsx`): si llevan formas dibujadas a mano, poner como primera línea `/** @jsxRuntime automatic @jsxImportSource ../../biblioteca/natural-jsx */` para que no desentonen con las piezas.
+- **Recortes ceñidos a la cara** (un círculo): `<Persona primerPlano … />`. En el acabado natural la cabeza es algo más pequeña y sin eso el recorte corta la barbilla.
+- Los fondos neutros (degradado con puntos o líneas) apenas cambian a propósito: están para que se lean los subtítulos.
+- Luz siempre arriba a la izquierda. Una pieza nueva se revisa con y sin `<Natural>`.

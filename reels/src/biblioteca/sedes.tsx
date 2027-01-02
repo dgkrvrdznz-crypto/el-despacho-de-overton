@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Sedes reales en isométrico (proyección de 30°, la misma de components/Iso.tsx). Cada sede va sobre su
 // plaza, con árboles y banderas que se mueven con el fotograma. Rasgos de cada edificio simplificados para que
 // se reconozca la silueta en un móvil; no son planos de arquitectura.

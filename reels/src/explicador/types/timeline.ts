@@ -41,6 +41,8 @@ export type EscenaSpec = {
 
 export type CasoExplicador = {
   id: string;
+  /** Acabado natural de los dibujos: sí por defecto desde el caso 48; `false` lo quita. */
+  natural?: boolean;
   escenas: EscenaSpec[];
   resaltar: string[];
   subtitulos?: { modo?: 'pill' | 'frame' | 'underline' | 'acumula' };
