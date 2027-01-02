@@ -35,7 +35,8 @@ jobs:
           retention-days: 7
   guardar:
     needs: medios
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+    # la biblioteca real pesa demasiado para el repo: sus fotos se recogen del artefacto
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/') && !contains(needs.medios.outputs.lista, 'biblioteca-real')
     runs-on: ubuntu-latest
     permissions:
       contents: write
