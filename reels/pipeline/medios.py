@@ -231,6 +231,7 @@ def main(cid):
                     creditos[f.stem] = c; elegidos.append(c)
                     time.sleep(6 if 'wikimedia' in c['url'] else 0.5)  # Wikimedia limita mucho a los clientes sin registrar
         print(f'{clave}: {len(elegidos)}/{n}', flush=True)
+        cred_f.write_text(json.dumps(creditos, ensure_ascii=False, indent=1))
         informe.append(f'{clave}: {len(elegidos)} de {n} ({", ".join(c["fuente"] + " · " + c["licencia"] for c in elegidos)})')
     cred_f.write_text(json.dumps(creditos, ensure_ascii=False, indent=1))
     (sal / 'informe.txt').write_text('\n'.join(informe) + '\n')

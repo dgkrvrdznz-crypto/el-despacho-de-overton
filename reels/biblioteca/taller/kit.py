@@ -88,13 +88,13 @@ def madera(osc='#1d0d06',cla='#5b2e15',eje='Z',esc=1.,barniz=.34,rug=.32):
     r=n.rango(n.noise(7,8,.65),rug*.7,rug*1.5)
     return n.fin(Base_Color=c,Roughness=n.math('ADD',r,.16),Specular_IOR_Level=.3,Coat_Weight=barniz,Coat_Roughness=n.rango(n.noise(5,9,.7),.05,.2),Normal=n.bump(por,.18,.004,n.bump(fib,.12,.006)))
 @memo
-def metal(c='#c79a4b',osc='#5a3a14',rug=.24,patina=.5,cepillo=0,gasto=1.):
+def metal(c='#c79a4b',osc='#5a3a14',rug=.24,patina=.5,cepillo=0,gasto=1.,pulido=0.):
     n=N('metal'); m1=n.noise(3.2,8,.68); m2=n.noise(26,8,.7); ray=n.noise(60,4,.7,n.map((1,1,.04) if cepillo!=2 else (.04,1,1)))
     p=n.math('MULTIPLY',n.ramp(m1,(.38,0.),(.85,.8)),patina); ao=n.n('AmbientOcclusion',{'samples':4},Distance=.12)
     hue=n.ramp(ao.outputs['AO'],(.35,1.),(.85,0.)); p=n.math('MAXIMUM',p,n.math('MULTIPLY',hue,min(1,patina*1.1)))
     col=n.mix(p,c,osc); w=n.borde(.012,8*gasto); col=n.mix(n.math('MULTIPLY',w,.5),col,n.mix(.35,c,'#ffffff'))
-    r=n.math('ADD',n.rango(m2,rug*.65,rug*1.55),n.math('MULTIPLY',p,.22)); 
-    return n.fin(Base_Color=col,Metallic=1.,Roughness=r,Normal=n.bump(ray if cepillo else n.noise(90,5,.65),.10 if cepillo else .05,.003,n.bump(m1,.04,.02)))
+    r=n.math('ADD',n.rango(m2,rug*(.65+.25*pulido),rug*(1.55-.4*pulido)),n.math('MULTIPLY',p,.22)); 
+    return n.fin(Base_Color=col,Metallic=1.,Roughness=r,Normal=n.bump(ray if cepillo else n.noise(90,5,.65),.10 if cepillo else .05*(1-.8*pulido),.003,n.bump(m1,.04*(1-.9*pulido),.02)))
 def laton(**k): return metal('#cfa35a','#8a5f2a',**k)
 def oro(**k): return metal('#dcb060','#946a2c',**{'rug':.2,'patina':.35,**k})
 def acero(**k): return metal('#a9adb1','#3a3d41',**{'rug':.28,'patina':.4,**k})

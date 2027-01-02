@@ -127,7 +127,7 @@ def MEGAFONO():
     tubo([(.25,0,-.3),(.34,0,-.75),(.42,0,-1.25)],.12,n,padre=g,radios=[1.1,1,1.05]); tubo([(.2,-.05,-.42),(.14,-.05,-.62),(.24,-.05,-.72)],.035,r,padre=g)
     apoya(g); escena('OBJETO_MEGAFONO_01',dist=13,alt=10,giro=-30,lleno=.92,suelo=False)
 def GASODUCTO():
-    t=pintura('#8a8f94',rug=.5,desgaste=1.,suc=.8,coat=.1,gasto='#6b4a35'); a=acero(patina=.6,rug=.35); r=pintura('#8a0f16',rug=.35,desgaste=.6,suc=.4)
+    t=pintura('#5d646b',rug=.45,desgaste=.3,suc=.35,coat=.2,gasto='#6b4a35'); a=acero(patina=.6,rug=.35); r=pintura('#8a0f16',rug=.35,desgaste=.6,suc=.4)
     g=grupo((0,0,1.0),(0,0,0)); E=(0,90,0); torno([(.42,-2.6),(.42,2.6)],t,rot=E,padre=g); torno([(.36,-2.6),(.42,-2.6)],t,rot=E,padre=g); torno([(.36,2.6),(.42,2.6)],t,rot=E,padre=g); torno([(.36,-2.6),(.36,2.6)],hierro(),rot=E,padre=g)
     for x in(-1.55,-.62,.62,1.55):
         for d in(-.065,.065): torno([(.42,d-.055),(.66,d-.055),(.67,d-.04),(.67,d+.04),(.66,d+.055),(.42,d+.055)],t,loc=(x,0,0),rot=E,padre=g,suave=.01)
@@ -143,13 +143,13 @@ def GASODUCTO():
     escena('OBJETO_GASODUCTO_01',dist=14,alt=15,giro=-28,lleno=.95)
 def MAPA_PAPEL():
     g=grupo((0,0,0),(0,0,-6)); m=papel('#ffffff',img=T+'p_mapa.png',edad=.35)
-    def f(u,v): a=abs((u*4)%2-1); b=abs((v*2)%2-1); return ((u-.5)*3.9*.985,(v-.5)*2.7,.17*a+.06*b+.01*math.sin(u*9+v*5))
+    def f(u,v): a=abs((u*4)%2-1); b=abs((v*2)%2-1); return ((u-.5)*3.9*.985,(v-.5)*2.7,.12*a+.045*b+.01*math.sin(u*9+v*5))
     rejilla(160,100,f,m,.006,padre=g); ro=pintura('#7c0f1c',rug=.25,desgaste=0,suc=0,metalbajo=False); ac=acero(patina=.05,rug=.15)
     pts=[(-1.05,-.35),(.18,.28),(1.2,-.1)]
-    for x,y in pts: z=f(x/3.84+.5,y/2.7+.5)[2]; q=grupo((x,y,z),(9,14,0),1,g); torno([(0,0),(.012,.03),(.012,.3),(0,.3)],ac,padre=q); torno([(0,.24),(.06,.25),(.07,.27),(.045,.3),(.035,.42),(.055,.46),(.075,.48),(.075,.5),(.05,.53),(0,.54)],ro,padre=q,suave=.01)
+    for x,y in pts: z=f(x/3.84+.5,y/2.7+.5)[2]; q=grupo((x,y,z-.215),(9,14,0),1,g); torno([(0,0),(.012,.03),(.012,.3),(0,.3)],ac,padre=q); torno([(0,.24),(.06,.25),(.07,.27),(.045,.3),(.035,.42),(.055,.46),(.075,.48),(.075,.5),(.05,.53),(0,.54)],ro,padre=q,suave=.01)
     hi=plastico('#7c0f1c',rug=.9)
-    for a,b in zip(pts,pts[1:]): tubo([(a[0]+.03,a[1],f(a[0]/3.84+.5,a[1]/2.7+.5)[2]+.16),((a[0]+b[0])/2,(a[1]+b[1])/2,.27),(b[0]+.03,b[1],f(b[0]/3.84+.5,b[1]/2.7+.5)[2]+.16)],.009,hi,padre=g,res=4)
-    apoya(g); escena('OBJETO_MAPA_PAPEL_01',dist=12,alt=46,giro=-8,lleno=.95)
+    for a,b in zip(pts,pts[1:]): tubo([(a[0]+.03,a[1],f(a[0]/3.84+.5,a[1]/2.7+.5)[2]+.05),((a[0]+b[0])/2,(a[1]+b[1])/2,.19),(b[0]+.03,b[1],f(b[0]/3.84+.5,b[1]/2.7+.5)[2]+.05)],.009,hi,padre=g,res=4)
+    apoya(g); escena('OBJETO_MAPA_PAPEL_01',dist=12,alt=46,giro=-8,lleno=.86)
 def PASAPORTE_ABIERTO():
     g=grupo((0,0,0),(0,0,9)); W,H=1.75,2.45; c=cuero('#3d0c18',gasto='#8a4a50',esc=1.6)
     for s in(-1,1):
