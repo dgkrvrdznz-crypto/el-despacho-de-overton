@@ -1,0 +1,105 @@
+{
+ "pedidos": [
+  {
+   "clave": "trump",
+   "tipo": "imagen",
+   "buscar": [
+    "Donald Trump 2026 White House"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 700,
+   "categorias": [
+    "Donald Trump in December 2026",
+    "Donald Trump in 2026"
+   ]
+  },
+  {
+   "clave": "mojtaba",
+   "tipo": "imagen",
+   "buscar": [
+    "Mojtaba Khamenei"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 700,
+   "categorias": [
+    "Portraits of Mojtaba Khamenei",
+    "Mojtaba Khamenei by year",
+    "Mojtaba Khamenei"
+   ]
+  },
+  {
+   "clave": "eisenkot",
+   "tipo": "imagen",
+   "buscar": [
+    "Gadi Eisenkot"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 700,
+   "categorias": [
+    "Gadi Eisenkot"
+   ]
+  },
+  {
+   "clave": "teheran",
+   "tipo": "imagen",
+   "buscar": [
+    "Tehran skyline Milad Tower"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 700,
+   "categorias": [
+    "Skylines of Tehran",
+    "Views of Tehran"
+   ]
+  },
+  {
+   "clave": "aula",
+   "tipo": "imagen",
+   "buscar": [
+    "Iran school classroom"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 3,
+   "min_ancho": 700,
+   "categorias": [
+    "Classrooms in Iran",
+    "Schools in Tehran"
+   ]
+  },
+  {
+   "clave": "pezeshkian",
+   "tipo": "imagen",
+   "buscar": [
+    "Masoud Pezeshkian 2026"
+   ],
+   "fuentes": [
+    "commons_web",
+    "commons"
+   ],
+   "n": 2,
+   "min_ancho": 700,
+   "categorias": [
+    "Masoud Pezeshkian in 2026"
+   ]
+  }
+ ]
+}

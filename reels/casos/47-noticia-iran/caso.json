@@ -1,0 +1,119 @@
+{
+ "id": "47-noticia-iran",
+ "formato": "explicador",
+ "tipo": "noticia",
+ "estetica": "mapa",
+ "gancho_pantalla": "Lo que Trump acaba de hacer en Irán",
+ "ficha": {
+  "fuentes": [
+   "AFP (unitel.bo) 2-1-2027: Irán pide reunión del Consejo",
+   "EFE (Infobae) 2-1-2027: clases presenciales, respuesta iraní",
+   "CBS News 1/2-1-2027: objetivo Jamenei, «absolute duty to act»",
+   "Al Jazeera 2-1-2027: 27 provincias (Media Luna Roja), tregua rota el 8-7-2026",
+   "Iran International 2-1-2027: documento de la Casa Blanca; CNN no ve amenaza inminente",
+   "Carta de la ONU, arts. 2.4, 42 y 51"
+  ],
+  "afirmaciones": []
+ },
+ "voz": {
+  "modo": "continuo",
+  "velocidad": 1.12,
+  "instrucciones": "Sobrio, intrigante, documental. Gravedad contenida. Misma energía para Trump y para Irán.",
+  "frases": [
+   {
+    "t": "Lo que Trump acaba de hacer en *Irán*, y casi nadie te *explica*.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Allí la tregua se rompió en *julio*. Y desde hoy, ningún colegio da clase *presencial*.",
+    "tono": "gravedad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Esta madrugada, Estados Unidos e *Israel* lo han bombardeado juntos. La Media Luna Roja cuenta veintisiete *provincias*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Irán ha respondido con misiles contra Israel y el *Golfo*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "El objetivo, según militares de Estados Unidos: el líder supremo, Mojtaba *Jamenei*.",
+    "tono": "sorpresa",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "¿Es *legal*? La Carta de la ONU prohíbe usar la fuerza. Salvo dos *casos*. Con permiso del Consejo de *Seguridad*. O para defenderse de un ataque *armado*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Trump dice que tenía el deber de *actuar*. Que Irán podía armar un misil químico en *semanas*.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Irán lo llama agresión y violación *flagrante* de la paz. Y pide una reunión *urgente* de la ONU.",
+    "tono": "contundencia",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   },
+   {
+    "t": "Y tú, ¿dónde pones atacar primero para *defenderse*? Del uno, *impensable*, al seis, *ley*. Escribe tu *número*.",
+    "tono": "complicidad",
+    "silencio": 0,
+    "pausa": 0,
+    "vel": 1.12
+   }
+  ],
+  "general": 0.925
+ },
+ "resaltar": [
+  "Irán",
+  "Israel",
+  "Golfo",
+  "Jamenei",
+  "legal",
+  "Seguridad",
+  "armado",
+  "actuar",
+  "semanas",
+  "flagrante",
+  "urgente",
+  "defenderse",
+  "número"
+ ],
+ "banda": {
+  "giro": "Es legal",
+  "golpes": [
+   "juntos"
+  ],
+  "bpm": 90,
+  "tono": "la",
+  "estilo": "animado"
+ },
+ "subtitulos": {
+  "modo": "acumula"
+ },
+ "musica_vol": 0.18,
+ "escenas": [],
+ "pie": "Lo que Trump acaba de hacer en Irán, y casi nadie te explica: qué dice el derecho. Datos a 2 de enero de 2027 por la mañana; pueden cambiar.\n\nDE DÓNDE VIENE\nLa guerra empezó el 28-2-2026. Hubo tregua en abril y Trump la dio por terminada el 8 de julio. Desde hoy, Irán suspende las clases presenciales.\n\nQUÉ HA PASADO\nEsta madrugada, EE. UU. e Israel han bombardeado Irán. La Media Luna Roja iraní habla de 27 de las 31 provincias. Irán ha respondido con misiles contra Israel y países del Golfo. Hay muertos en Irán, Irak y Dubái; las cifras son provisionales. Según militares de EE. UU. citados por CBS, un objetivo era el líder supremo, Mojtaba Jamenei: su estado no está confirmado.\n\nQUÉ DICE LA CARTA DE LA ONU\nProhíbe usar la fuerza (art. 2.4), salvo con permiso del Consejo de Seguridad (art. 42) o en legítima defensa ante un ataque armado (art. 51). Si cabe defenderse antes de recibirlo es lo que se discute.\n\nQUÉ DICE CADA PARTE\nTrump: tenía «el deber absoluto de actuar». La Casa Blanca sostiene que Irán podría armar un misil con un agente químico o biológico en semanas.\nIrán: es una «agresión» y una «flagrante violación de la paz», y pide una reunión de emergencia del Consejo.\n\n¿Dónde pones atacar primero para defenderse? Del 1 (impensable) al 6 (ley). Escribe tu número.\n\nSomos un medio neutral, sin afiliación a ningún partido: publicamos datos objetivos, no opiniones. Aquí se debate con respeto; las faltas de respeto no se toleran.\n\nFuentes: Carta de la ONU, AFP, EFE, CBS, Al Jazeera e Iran International.\n\nFotos: FOTOS.\n\nMúsica: MUSICA. Mapa: ESA WorldCover 2021 (CC BY 4.0), con datos Copernicus Sentinel modificados.\n\n#Irán #Trump #DerechoInternacional"
+}
