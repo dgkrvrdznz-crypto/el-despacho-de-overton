@@ -1,0 +1,38 @@
+{
+ "OBJETO_BALANZA_JUSTICIA_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_CANDADO_SANCIONES_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_DOCUMENTO_JURIDICO_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_LIBROS_DERECHO_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_MAZO_JUDICIAL_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_PLANETA_ESTILIZADO_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_RESOLUCION_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_SENTENCIA_01": {
+  "w": 600,
+  "h": 600
+ },
+ "OBJETO_TRATADO_LACRE_01": {
+  "w": 600,
+  "h": 600
+ }
+}
