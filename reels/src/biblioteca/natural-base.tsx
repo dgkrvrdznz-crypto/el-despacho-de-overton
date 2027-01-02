@@ -1,5 +1,6 @@
 // Base común del acabado natural: el interruptor, las mezclas de color y las piezas de luz. Ver natural.tsx.
 import React from 'react';
+import { T_LANA, T_PIEDRA, T_PIEL } from './natural-texturas';
 
 const Ctx = React.createContext(false);
 export const Natural: React.FC<{ si?: boolean; children: React.ReactNode }> = ({ si = true, children }) => <Ctx.Provider value={si}>{children}</Ctx.Provider>;
@@ -28,3 +29,8 @@ export const Realce: React.FC<{ caja: [number, number, number, number]; capa: Re
   return <g>{children}<mask id={id} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h} style={{ maskType: 'alpha' }}>{children}</mask><g mask={`url(#${id})`}>{capa}</g></g>;
 };
 
+
+/** Textura en mosaico, pegada al dibujo (se mueve con él). `lado`: tamaño del mosaico en unidades del dibujo. */
+export const Trama: React.FC<{ id: string; t: 'piel' | 'lana' | 'piedra'; lado: number; rot?: number }> = ({ id, t, lado, rot = 0 }) => <pattern id={id} width={lado} height={lado} patternUnits="userSpaceOnUse" patternTransform={rot ? `rotate(${rot})` : undefined}><image href={{ piel: T_PIEL, lana: T_LANA, piedra: T_PIEDRA }[t]} width={lado} height={lado} preserveAspectRatio="none" /></pattern>;
+/** Desenfoque para sombras de pliegues. */
+export const Difusa: React.FC<{ id: string; d: number; caja: [number, number, number, number] }> = ({ id, d, caja: [x, y, w, h] }) => <filter id={id} filterUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}><feGaussianBlur stdDeviation={d} /></filter>;

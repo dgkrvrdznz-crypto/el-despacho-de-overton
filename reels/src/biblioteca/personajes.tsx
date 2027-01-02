@@ -246,7 +246,7 @@ const Cadenas: React.FC<{ k: number }> = ({ k }) => {
 /** Torso desde el cuello (y=170) hasta `abajo`, con hombros de ±sw. */
 export const Torso: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: number; talle?: boolean }> = ({ fi, sw = 235, abajo = 470, cuelga = 0, talle }) => {
   const t = <TorsoPlano {...{ fi, sw, abajo, cuelga }} />;
-  return useNatural() ? <TorsoN {...{ fi, sw, abajo, talle }}>{t}</TorsoN> : t;
+  return useNatural() ? <TorsoN {...{ fi, sw, abajo, talle }} pin={fi.extras?.includes('pin') ? <Bandera pais={fi.pais} w={26} /> : undefined}>{t}</TorsoN> : t;
 };
 const TorsoPlano: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: number }> = ({ fi, sw = 235, abajo = 470, cuelga = 0 }) => {
   const k = sw / 235;
@@ -355,7 +355,7 @@ export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 's
   const inclina = pose === 'saluda' ? 0 : v.balanceo * (base === 930 ? 0.5 : 1);
   // El tronco se inclina y respira con los pies (o el borde inferior) clavados; todo lo que cuelga de él va dentro del mismo grupo.
   const tronco = `translate(0 ${base}) skewX(${red(inclina)}) scale(1 ${red(1000 + v.respira * (base === 930 ? 1.6 : 4)) / 1000}) translate(0 ${-base})`;
-  const cabeza = <g transform={`translate(0 ${red(v.asiente * 0.6)}) rotate(${red(v.ladea + v.asiente * 0.12)} 0 150)`}><Cabeza fi={fi} gesto={gesto} giro={giro + v.giro} f={f} mira={mira + v.mira} alza={v.ceja} pelo={red((tarde(7).giro - v.giro) * 22 + (tarde(7).ladea - v.ladea) * 0.9)} voz={voz} esc={base === 930 ? 0.84 : 0.91} /></g>;
+  const cabeza = <g transform={`translate(0 ${red(v.asiente * 0.6)}) rotate(${red(v.ladea + v.asiente * 0.12)} 0 150)`}><Cabeza fi={fi} gesto={gesto} giro={giro + v.giro} f={f} mira={mira + v.mira} alza={v.ceja} pelo={red((tarde(7).giro - v.giro) * 22 + (tarde(7).ladea - v.ladea) * 0.9)} voz={voz} esc={base === 930 ? 0.78 : 0.87} /></g>;
   const cuelga = red((Math.sin(f / 13) * 1.3 + tarde(5).golpe * 2.6) * e);
 
   if (pose === 'busto' || pose === 'bandera') {

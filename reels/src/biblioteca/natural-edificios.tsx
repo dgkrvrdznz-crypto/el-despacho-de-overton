@@ -2,7 +2,7 @@
 // Las medidas y la proyección llegan ya calculadas desde Iso.tsx y sedes.tsx: aquí solo se pintan las caras.
 import React from 'react';
 import { rnd, tono } from './base';
-import { Lineal, Mancha, mez, n1, useUid } from './natural-base';
+import { Difusa, Lineal, Mancha, Trama, mez, n1, useUid } from './natural-base';
 
 type V2 = [number, number];
 const P = (p: V2[]) => p.map((q) => `${n1(q[0])},${n1(q[1])}`).join(' ');
@@ -22,6 +22,7 @@ export const Pared: React.FC<{ q: [V2, V2, V2, V2]; c: string; k: number; liso?:
       {Array.from({ length: nh - 1 }).map((_, i) => { const t = (i + 1) / nh, A = ent(a, d, t), B = ent(b, c2, t); return <path key={i} d={`M${n1(A[0])} ${n1(A[1])} L${n1(B[0])} ${n1(B[1])}`} stroke={tono(base, 0.55)} strokeWidth={0.5} opacity={0.32} />; })}
     </g>}
     {!liso && h > 60 && w > 50 && (() => { const z = (u: V2, v: number): V2 => [u[0], u[1] + v]; return <g><polygon points={P([z(d, 7), z(c2, 7), z(c2, 12), z(d, 12)])} fill="#10182C" opacity={0.2} /><polygon points={P([d, c2, z(c2, 7), z(d, 7)])} fill={tono(base, 1.09)} /><path d={`M${n1(d[0])} ${n1(d[1] + 3.5)} L${n1(c2[0])} ${n1(c2[1] + 3.5)}`} stroke={tono(base, 0.72)} strokeWidth={0.8} opacity={0.6} /><polygon points={P([a, b, z(b, -7), z(a, -7)])} fill={tono(base, 0.7)} opacity={0.55} /></g>; })()}
+    {h > 18 && w > 18 && <><Trama id={id + 't'} t="piedra" lado={70} /><polygon points={P([a, b, c2, d])} fill={`url(#${id}t)`} opacity={liso ? 0.14 : 0.42} /></>}
     <path d={`M${n1(d[0])} ${n1(d[1] + 0.8)} L${n1(c2[0])} ${n1(c2[1] + 0.8)}`} stroke="#fff" strokeWidth={1.1} opacity={k >= 0.9 ? 0.55 : 0.2} />
   </g>;
 };
@@ -30,6 +31,7 @@ export const VentanaN: React.FC<{ q: [V2, V2, V2, V2]; c: string; k: number }> =
   const g = H(c), w = Math.abs(b[0] - a[0]), h = a[1] - d[1], l = mez(tono(g, k >= 0.9 ? 1.1 : 0.72), '#F2F8FF', k >= 0.9 ? 0.25 : 0.04), o = mez(tono(g, k >= 0.9 ? 0.52 : 0.4), '#14233C', 0.35);
   const m0 = ent(d, a, 0.42), m1 = ent(c2, b, 0.3);
   return <g><polygon points={P([a, b, c2, d])} fill={o} /><polygon points={P([[d[0] + w * 0.1, d[1] + h * 0.07], [c2[0], c2[1] + h * 0.07], m1, m0])} fill={l} opacity={0.72} />
+    {w > 7 && h > 9 && (() => { const t = rnd(a[0] * 0.7 + a[1] * 1.3), cor = t > 0.45; return <>{cor && <><polygon points={P([d, ent(d, c2, 0.24), ent(a, b, 0.17), a])} fill="#F1E7D2" opacity={k >= 0.9 ? 0.5 : 0.26} /><polygon points={P([ent(d, c2, 0.76), c2, b, ent(a, b, 0.83)])} fill="#F1E7D2" opacity={k >= 0.9 ? 0.42 : 0.2} /></>}{t < 0.16 && <polygon points={P([a, b, c2, d])} fill="#FFCF7A" opacity={0.42} />}<polygon points={P([[d[0] - 1.6, d[1] - 2.8], [c2[0] + 1.6, c2[1] - 2.8], [c2[0] + 1.6, c2[1] - 0.6], [d[0] - 1.6, d[1] - 0.6]])} fill="#FBF3E2" opacity={k >= 0.9 ? 0.8 : 0.35} /><path d={`M${n1(ent(d, a, 0.38)[0])} ${n1(ent(d, a, 0.38)[1])} L${n1(ent(c2, b, 0.38)[0])} ${n1(ent(c2, b, 0.38)[1])}`} stroke="#E9E6DE" strokeWidth={0.7} opacity={0.6} /></>; })()}
     {w > 5 && h > 7 && <path d={`M${n1((a[0] + b[0]) / 2)} ${n1((a[1] + b[1]) / 2)} V${n1((d[1] + c2[1]) / 2)}`} stroke="#E9E6DE" strokeWidth={0.7} opacity={0.65} />}
     <path d={`M${n1(a[0])} ${n1(a[1])} L${n1(d[0])} ${n1(d[1])} L${n1(c2[0])} ${n1(c2[1])}`} stroke="#0C1526" strokeWidth={1} opacity={0.45} fill="none" /><path d={`M${n1(a[0] - 0.8)} ${n1(a[1] + 0.8)} L${n1(b[0] + 0.8)} ${n1(b[1] + 0.8)}`} stroke="#fff" strokeWidth={1.2} opacity={k >= 0.9 ? 0.7 : 0.3} /></g>;
 };
@@ -43,8 +45,8 @@ export const Azotea: React.FC<{ q: V2[]; c: string }> = ({ q, c }) => {
 /** Sombra que el volumen echa sobre la plaza, hacia la derecha y el fondo. */
 export const SombraProyectada: React.FC<{ q: V2[]; h: number }> = ({ q, h }) => {
   const env = (l: V2[]) => { const s = [...l].sort((u, v) => u[0] - v[0] || u[1] - v[1]), cr = (o: V2, a: V2, b: V2) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const m = (z: V2[]) => { const r: V2[] = []; for (const p of z) { while (r.length > 1 && cr(r[r.length - 2], r[r.length - 1], p) <= 0) r.pop(); r.push(p); } r.pop(); return r; }; return [...m(s), ...m([...s].reverse())]; };
-  const L = Math.min(h * 0.55, 46);
-  return <g>{[1.12, 1, 0.86].map((t, i) => <polygon key={i} points={P(env([...q, ...q.map((p): V2 => [p[0] + L * t, p[1] + L * 0.1 * t])]))} fill="#101A33" opacity={0.085} strokeLinejoin="round" />)}
+  const L = Math.min(h * 0.55, 46), id = useUid(), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]), x0 = Math.min(...xs) - 20, y0 = Math.min(...ys) - 20;
+  return <g filter={`url(#${id})`}><Difusa id={id} d={2.6} caja={[x0, y0, Math.max(...xs) - x0 + 90, Math.max(...ys) - y0 + 40]} />{[1.12, 1, 0.86].map((t, i) => <polygon key={i} points={P(env([...q, ...q.map((p): V2 => [p[0] + L * t, p[1] + L * 0.1 * t])]))} fill="#101A33" opacity={0.13} strokeLinejoin="round" />)}
     {[7, 3.5].map((g) => <polygon key={g} points={P(env(q))} fill="none" stroke="#101A33" strokeWidth={g} strokeLinejoin="round" opacity={0.12} />)}</g>;
 };
 /** Faldón de tejado con hiladas de teja. */
@@ -75,12 +77,12 @@ export const ArbolN: React.FC<{ px: number; py: number; s: number }> = ({ px, py
 );
 /** Suelo de la plaza: losas y luz rasante. */
 export const SueloN: React.FC<{ q: [V2, V2, V2, V2]; c: string; n: number; m: number }> = ({ q: [a, b, c2, d], c, n, m }) => {
-  const id = useUid(); return <g><Lineal id={id} p={[a[0], a[1], b[0], b[1]]} s={[[0, mez(tono(c, 1.02), '#FFF2D8', 0.3)], [1, mez(tono(c, 0.9), '#8FA0BC', 0.12)]]} /><polygon points={P([a, b, c2, d])} fill={`url(#${id})`} />
-    <g stroke="#6F675A" strokeWidth={0.6} opacity={0.2}>{Array.from({ length: n - 1 }).map((_, i) => { const A = ent(a, b, (i + 1) / n), B = ent(d, c2, (i + 1) / n); return <path key={i} d={`M${n1(A[0])} ${n1(A[1])} L${n1(B[0])} ${n1(B[1])}`} />; })}{Array.from({ length: m - 1 }).map((_, i) => { const A = ent(a, d, (i + 1) / m), B = ent(b, c2, (i + 1) / m); return <path key={'m' + i} d={`M${n1(A[0])} ${n1(A[1])} L${n1(B[0])} ${n1(B[1])}`} />; })}</g></g>;
+  const id = useUid(); return <g><Lineal id={id} p={[a[0], a[1], b[0], b[1]]} s={[[0, mez(tono(c, 1.02), '#FFF2D8', 0.3)], [1, mez(tono(c, 0.9), '#8FA0BC', 0.12)]]} /><polygon points={P([a, b, c2, d])} fill={`url(#${id})`} /><Trama id={id + 't'} t="piedra" lado={110} /><polygon points={P([a, b, c2, d])} fill={`url(#${id}t)`} opacity={0.3} />
+    <g stroke="#6F675A" strokeWidth={0.6} opacity={0.34}>{Array.from({ length: n - 1 }).map((_, i) => { const A = ent(a, b, (i + 1) / n), B = ent(d, c2, (i + 1) / n); return <path key={i} d={`M${n1(A[0])} ${n1(A[1])} L${n1(B[0])} ${n1(B[1])}`} />; })}{Array.from({ length: m - 1 }).map((_, i) => { const A = ent(a, d, (i + 1) / m), B = ent(b, c2, (i + 1) / m); return <path key={'m' + i} d={`M${n1(A[0])} ${n1(A[1])} L${n1(B[0])} ${n1(B[1])}`} />; })}</g></g>;
 };
 /** Césped o agua: la misma parcela con grano o destellos. */
 export const ParcelaN: React.FC<{ q: [V2, V2, V2, V2]; agua?: boolean }> = ({ q: [a, b, c, d], agua }) => {
   const id = useUid(), pt = (u: number, v: number) => ent(ent(a, b, u), ent(d, c, u), v);
   return <g><Lineal id={id} p={[a[0], a[1], c[0], c[1]]} s={agua ? [[0, '#A9C9DE'], [1, '#4E7FA6']] : [[0, '#9DB97F'], [1, '#6F9560']]} /><polygon points={P([a, b, c, d])} fill={`url(#${id})`} stroke={agua ? '#DAD6CB' : '#C9C4B4'} strokeWidth={2} strokeLinejoin="round" />
-    {Array.from({ length: agua ? 24 : 110 }).map((_, i) => { const p = pt(0.02 + rnd(i) * 0.96, 0.04 + rnd(i + 200) * 0.92); return agua ? <path key={i} d={`M${n1(p[0] - 5)} ${n1(p[1])} q5 -2 10 0`} stroke="#F3FAFF" strokeWidth={0.9} opacity={0.4} fill="none" /> : <path key={i} d={`M${n1(p[0])} ${n1(p[1])} l${n1(rnd(i + 5) * 2 - 1)} -2.6`} stroke={i % 2 ? '#4E7748' : '#BFD498'} strokeWidth={0.8} opacity={0.55} />; })}</g>;
+    {Array.from({ length: agua ? 30 : 260 }).map((_, i) => { const p = pt(0.02 + rnd(i) * 0.96, 0.04 + rnd(i + 200) * 0.92); return agua ? <path key={i} d={`M${n1(p[0] - 5)} ${n1(p[1])} q5 -2 10 0`} stroke="#F3FAFF" strokeWidth={0.9} opacity={0.4} fill="none" /> : <path key={i} d={`M${n1(p[0])} ${n1(p[1])} l${n1(rnd(i + 5) * 2 - 1)} -2.6`} stroke={i % 2 ? '#4E7748' : '#BFD498'} strokeWidth={0.8} opacity={0.55} />; })}</g>;
 };
