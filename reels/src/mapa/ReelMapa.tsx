@@ -204,8 +204,6 @@ const Contador: React.FC<{ s: number; c: NonNullable<CasoMapa['contador']>; tu: 
 export type CasoMapa = {
   /** 'europa' (por defecto, puntos en P) o 'espana' (comunidades, puntos en PE). */
   mapa?: 'europa' | 'espana' | 'mundo';
-  /** Objetos, iconos, banderas y sedes de la biblioteca en su versión real (src/biblioteca/real.tsx). */
-  real?: boolean;
   palabras: Pal[];
   /** Años y cifras dichos en palabras que se escriben en número: ['dos mil diecisiete', '2017'] */
   numeros?: [string, string][];

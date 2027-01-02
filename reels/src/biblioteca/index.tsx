@@ -4,15 +4,13 @@
 import React from 'react';
 import { ACTIVOS } from './registro';
 import type { Activo as TActivo, Categoria } from './base';
-import { PintaReal, REAL, useRealismo } from './real';
 
 const POR_ID = new Map(ACTIVOS.map((a) => [a.id, a]));
 export const activo = (id: string) => POR_ID.get(id);
 
 /** Pinta un activo por su nombre de archivo (sin .png), en su propio sistema de coordenadas 0..w x 0..h. */
 export const Activo: React.FC<{ id: string; f?: number }> = ({ id, f = 0 }) => {
-  const a = POR_ID.get(id), real = useRealismo();
-  if (real && REAL[id]) return <PintaReal id={id} />;
+  const a = POR_ID.get(id);
   if (!a) throw new Error(`Activo desconocido: ${id}. Búscalo con buscar() o en biblioteca/catalogo.json`);
   return <>{a.pinta(f)}</>;
 };
@@ -41,4 +39,3 @@ export { FONDO_OSCURO, DE_SIEMPRE, esOscuro } from './fondos-meta';
 export { MAPAS, Mapa, enMapa, MapaEspana, regiones } from './mapas';
 export { GRAFICOS } from './graficos';
 export { ICONOS } from './iconos';
-export { Realismo, useRealismo, REAL } from './real';

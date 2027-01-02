@@ -6,6 +6,8 @@ import React from 'react';
 import { P, tono } from './base';
 import { Bandera } from './banderas';
 import { PERSONAS_ES } from './personajes-es';
+import { AtrilN, BrazoN, CabezaN, ManoN, PiernaN, TorsoN, ZapatoN, useNatural } from './natural';
+import { Mancha } from './natural-base';
 import { codo, cuerpoVivo, enfasis, gira, lim, mezcla, mezclaPt, parpado, silabas, suave, tramo, type Pt } from './movimiento';
 
 export type Gesto = 'serio' | 'habla' | 'enfado' | 'sorpresa' | 'sonrisa' | 'tension' | 'duda';
@@ -34,7 +36,7 @@ export type Ficha = {
   rol?: string; epoca?: string; aviso?: string;
 };
 
-const CARAS = { oval: [100, 128, 0.55], redonda: [110, 120, 0.78], cuadrada: [106, 126, 0.86], alargada: [93, 138, 0.55], ancha: [116, 124, 0.8], fina: [94, 128, 0.42] } as const;
+export const CARAS = { oval: [100, 128, 0.55], redonda: [110, 120, 0.78], cuadrada: [106, 126, 0.86], alargada: [93, 138, 0.55], ancha: [116, 124, 0.8], fina: [94, 128, 0.42] } as const;
 
 // ── Cabeza ────────────────────────────────────────────────────────────────────────────────────────────
 const cabezaD = (W: number, H: number, j: number) => `M${-W} 0 C${-W} ${-H * 1.33} ${W} ${-H * 1.33} ${W} 0 C${W} ${H * 0.6} ${W * j} ${H} 0 ${H} C${-W * j} ${H} ${-W} ${H * 0.6} ${-W} 0Z`;
@@ -43,7 +45,7 @@ const casquete = (W: number, H: number, hl: number, th: number, ys = -12, ext = 
   return `M${-W - ext} ${ys} C${-W - ext} ${top} ${W + ext} ${top} ${W + ext} ${ys} L${W - 16} ${ys} Q${W - 12} ${t + 8} ${W * 0.72} ${t - 4} C${W * 0.45} ${t - 14} ${W * 0.16} ${hl + 4} 0 ${hl} C${-W * 0.16} ${hl + 4} ${-W * 0.45} ${t - 14} ${-W * 0.72} ${t - 4} Q${-W + 12} ${t + 8} ${-W + 16} ${ys}Z`;
 };
 
-const PeloAtras: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) => {
+export const PeloAtras: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) => {
   const c = tono(fi.peloC, 0.86);
   switch (fi.pelo) {
     case 'bob': return <path d={`M${-W - 26} ${H * 0.42} C${-W - 44} ${-H * 1.66} ${W + 44} ${-H * 1.66} ${W + 26} ${H * 0.42} Q0 ${H * 0.5} ${-W - 26} ${H * 0.42}Z`} fill={c} />;
@@ -59,7 +61,7 @@ const PeloAtras: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) 
   }
 };
 
-const PeloDelante: React.FC<{ fi: Ficha; W: number; H: number; dx: number }> = ({ fi, W, H, dx }) => {
+export const PeloDelante: React.FC<{ fi: Ficha; W: number; H: number; dx: number }> = ({ fi, W, H, dx }) => {
   const c = fi.peloC, k = tono(c, 0.78), luz = tono(c, 1.25);
   const sx = dx * 0.25;
   const g = (el: React.ReactNode) => <g transform={`translate(${sx} 0)`}>{el}</g>;
@@ -90,7 +92,7 @@ const PeloDelante: React.FC<{ fi: Ficha; W: number; H: number; dx: number }> = (
   }
 };
 
-const Barbas: React.FC<{ fi: Ficha; W: number; H: number; j: number; dx: number }> = ({ fi, W, H, j, dx }) => {
+export const Barbas: React.FC<{ fi: Ficha; W: number; H: number; j: number; dx: number }> = ({ fi, W, H, j, dx }) => {
   if (!fi.barba) return null;
   const c = fi.barbaC ?? fi.peloC, my = H * 0.5, mw = W * 0.34;
   const bigote = (gr = 1, cae = 0) => <path d={`M${dx - mw * 1.05 * gr} ${my - 2 + cae} Q${dx - mw * 0.6} ${my - 26 * gr} ${dx} ${my - 18 * gr} Q${dx + mw * 0.6} ${my - 26 * gr} ${dx + mw * 1.05 * gr} ${my - 2 + cae} Q${dx + mw * 0.5} ${my - 10} ${dx} ${my - 8} Q${dx - mw * 0.5} ${my - 10} ${dx - mw * 1.05 * gr} ${my - 2 + cae}Z`} fill={c} />;
@@ -108,7 +110,7 @@ const Barbas: React.FC<{ fi: Ficha; W: number; H: number; j: number; dx: number 
   }
 };
 
-const Lentes: React.FC<{ t: Gafas; W: number; ex: number; ey: number; dx: number }> = ({ t, W, ex, ey, dx }) => {
+export const Lentes: React.FC<{ t: Gafas; W: number; ex: number; ey: number; dx: number }> = ({ t, W, ex, ey, dx }) => {
   const col = t === 'finas' ? '#8C8F96' : t === 'aviador' ? '#B8913A' : '#1B1D22';
   const sw = t === 'gruesas' ? 10 : t === 'finas' ? 3.5 : 5.5;
   const L = dx - ex, R = dx + ex;
@@ -122,7 +124,7 @@ const Lentes: React.FC<{ t: Gafas; W: number; ex: number; ey: number; dx: number
   );
 };
 
-const CEJAS: Record<Gesto, [number, number, number]> = { serio: [3, 0, -6], habla: [-2, 0, -8], enfado: [14, -8, 0], sorpresa: [-16, -14, -14], sonrisa: [-4, -2, -10], tension: [-12, 5, -4], duda: [0, 0, -6] };
+export const CEJAS: Record<Gesto, [number, number, number]> = { serio: [3, 0, -6], habla: [-2, 0, -8], enfado: [14, -8, 0], sorpresa: [-16, -14, -14], sonrisa: [-4, -2, -10], tension: [-12, 5, -4], duda: [0, 0, -6] };
 
 const Cara: React.FC<{ fi: Ficha; W: number; H: number; gesto: Gesto; dx: number; f: number; mira: number; alza: number; voz?: number }> = ({ fi, W, H, gesto, dx, f, mira, alza: alzaVida, voz }) => {
   const ex = W * 0.4, ey = -6, my = H * 0.5, mw = W * 0.34;
@@ -169,7 +171,7 @@ const Cara: React.FC<{ fi: Ficha; W: number; H: number; gesto: Gesto; dx: number
   );
 };
 
-const Gorros: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) => {
+export const Gorros: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) => {
   const c = fi.gorroC;
   switch (fi.gorro) {
     case 'kepi': return <g><path d={`M${-W * 0.82} ${-H * 0.62} L${-W * 0.74} ${-H * 1.32} Q0 ${-H * 1.42} ${W * 0.74} ${-H * 1.32} L${W * 0.82} ${-H * 0.62} Z`} fill={c ?? '#5B5A3E'} /><rect x={-W * 0.82} y={-H * 0.78} width={W * 1.64} height={22} fill="#C8A85A" /><path d={`M${-W * 0.85} ${-H * 0.62} Q0 ${-H * 0.5} ${W * 0.85} ${-H * 0.62} Q0 ${-H * 0.38} ${-W * 0.85} ${-H * 0.62}Z`} fill="#1B1B1B" /></g>;
@@ -193,7 +195,8 @@ const Gorros: React.FC<{ fi: Ficha; W: number; H: number }> = ({ fi, W, H }) => 
 };
 
 /** Cabeza completa centrada en (0,0): unos ±120 de ancho y de -200 a +140 de alto. */
-export const Cabeza: React.FC<{ fi: Ficha; gesto?: Gesto; giro?: number; f?: number; mira?: number; alza?: number; pelo?: number; voz?: number }> = ({ fi, gesto = 'serio', giro = 0, f = 0, mira = 0, alza = 0, pelo = 0, voz }) => {
+export const Cabeza: React.FC<{ fi: Ficha; gesto?: Gesto; giro?: number; f?: number; mira?: number; alza?: number; pelo?: number; voz?: number; esc?: number }> = ({ fi, gesto = 'serio', giro = 0, f = 0, mira = 0, alza = 0, pelo = 0, voz, esc }) => {
+  if (useNatural()) return <CabezaN {...{ fi, gesto, giro, f, mira, alza, pelo, voz, esc }} />;
   const [W, H, j] = CARAS[fi.cara ?? 'oval'];
   const dx = giro * W * 0.22;
   const orejaG = fi.orejas === 'grandes';
@@ -241,7 +244,11 @@ const Cadenas: React.FC<{ k: number }> = ({ k }) => {
 
 // ── Ropa (torso) ──────────────────────────────────────────────────────────────────────────────────────
 /** Torso desde el cuello (y=170) hasta `abajo`, con hombros de ±sw. */
-export const Torso: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: number }> = ({ fi, sw = 235, abajo = 470, cuelga = 0 }) => {
+export const Torso: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: number; talle?: boolean }> = ({ fi, sw = 235, abajo = 470, cuelga = 0, talle }) => {
+  const t = <TorsoPlano {...{ fi, sw, abajo, cuelga }} />;
+  return useNatural() ? <TorsoN {...{ fi, sw, abajo, talle }}>{t}</TorsoN> : t;
+};
+const TorsoPlano: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: number }> = ({ fi, sw = 235, abajo = 470, cuelga = 0 }) => {
   const k = sw / 235;
   const c = fi.trajeC ?? '#1E2A4A', osc = tono(c, 0.78), cl = tono(c, 1.15);
   const hombros = `M${-sw} ${abajo} L${-sw} ${330} Q${-sw + 3} ${225} ${-120 * k} ${192} Q${-60 * k} 176 0 176 Q${60 * k} 176 ${120 * k} 192 Q${sw - 3} 225 ${sw} 330 L${sw} ${abajo} Z`;
@@ -279,7 +286,7 @@ export const Torso: React.FC<{ fi: Ficha; sw?: number; abajo?: number; cuelga?: 
 
 // ── Manos y brazos ────────────────────────────────────────────────────────────────────────────────────
 /** Mano con dedos articulados. `saca` extiende el índice (0-1), `dedo` lo gira por la base y la punta, `abre` separa los dedos. */
-const Mano: React.FC<{ x: number; y: number; piel: string; tipo?: 'puno' | 'abierta' | 'dedo'; rot?: number; s?: number; saca?: number; dedo?: [number, number]; abre?: number; tamb?: number }> = ({ x, y, piel, tipo = 'puno', rot = 0, s = 1, saca = 1, dedo = [0, 0], abre = 0, tamb }) => (
+const Mano: React.FC<{ x: number; y: number; piel: string; tipo?: 'puno' | 'abierta' | 'dedo'; rot?: number; s?: number; saca?: number; dedo?: [number, number]; abre?: number; tamb?: number }> = ({ x, y, piel, tipo = 'puno', rot = 0, s = 1, saca = 1, dedo = [0, 0], abre = 0, tamb }) => useNatural() ? <ManoN {...{ x, y, piel, tipo, rot, s, saca, dedo, abre, tamb }} /> : (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     {tipo === 'abierta' && [-24, -8, 8, 24].map((dx, i) => <rect key={i} x={dx - 7} y={-62 + Math.abs(dx) * 0.4} width={15} height={48} rx={7} fill={piel} transform={`rotate(${(dx / 24) * abre} ${dx} -16)`} />)}
     {tipo === 'dedo' && saca > 0.02 && <g transform={`rotate(${dedo[0]} 0 -22) translate(0 ${(1 - saca) * 40})`}>
@@ -292,13 +299,13 @@ const Mano: React.FC<{ x: number; y: number; piel: string; tipo?: 'puno' | 'abie
       : [-21, -7, 7, 21].map((dx, i) => <rect key={i} x={dx - 7} y={6 - Math.max(0, Math.sin(tamb - i * 0.9)) * 9} width={14} height={24} rx={7} fill={piel} stroke={tono(piel, 0.8)} strokeWidth={2} />)}
   </g>
 );
-const Brazo: React.FC<{ pts: [number, number][]; c: string; g?: number }> = ({ pts, c, g = 64 }) => (
+const Brazo: React.FC<{ pts: [number, number][]; c: string; g?: number; puno?: string }> = ({ pts, c, g = 64, puno }) => useNatural() ? <BrazoN {...{ pts, c, g, puno }} /> : (
   <path d={`M${pts.map((p) => p.join(' ')).join(' L')}`} stroke={c} strokeWidth={g} fill="none" strokeLinecap="round" strokeLinejoin="round" />
 );
 const mangaColor = (fi: Ficha) => ({ habito: '#1B1B1B', sotana: '#16171B', manto: '#F4F1E6', thobe: '#FAFAF7', camisa: fi.trajeC ?? '#F2F4F7', chaleco: fi.camisaC ?? '#F2F4F7', kurta: fi.camisaC ?? '#F4F1E6' } as Record<string, string>)[fi.ropa] ?? tono(fi.trajeC ?? '#1E2A4A', 0.92);
 
 // ── Accesorios de pose ────────────────────────────────────────────────────────────────────────────────
-export const Atril: React.FC<{ c?: string; emblema?: string }> = ({ c = P.navy, emblema }) => (
+export const Atril: React.FC<{ c?: string; emblema?: string }> = ({ c = P.navy, emblema }) => useNatural() ? <AtrilN c={c} emblema={emblema ? <g transform="translate(-60 470)"><Bandera pais={emblema} w={120} /></g> : undefined} /> : (
   <g>
     <path d="M-200 330 L200 330 L170 900 L-170 900 Z" fill={c} />
     <path d="M-214 300 L214 300 L200 340 L-200 340 Z" fill={tono(c, 1.25)} />
@@ -339,7 +346,8 @@ type PersonaProps = {
 const red = (v: number) => Math.round(v * 100) / 100;
 
 export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 'serio', giro = 0, f: fo = 0, mira = 0, atrilC, atrilEmblema, fase = 0, energia = 1, voz }) => {
-  const f = fo + fase, e = energia;
+  const f = fo + fase, e = energia, nat = useNatural();
+  const puno = ['traje', 'gala'].includes(fi.ropa) ? fi.camisaC ?? '#F4F3EF' : undefined;
   const piel = fi.piel, manga = mangaColor(fi), manga2 = tono(manga, 0.95);
   const v = cuerpoVivo(f, gesto, e), tarde = (n: number) => cuerpoVivo(f - n, gesto, e);
   const ciclo = (n: number) => ((f % n) + n) % n;
@@ -347,13 +355,13 @@ export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 's
   const inclina = pose === 'saluda' ? 0 : v.balanceo * (base === 930 ? 0.5 : 1);
   // El tronco se inclina y respira con los pies (o el borde inferior) clavados; todo lo que cuelga de él va dentro del mismo grupo.
   const tronco = `translate(0 ${base}) skewX(${red(inclina)}) scale(1 ${red(1000 + v.respira * (base === 930 ? 1.6 : 4)) / 1000}) translate(0 ${-base})`;
-  const cabeza = <g transform={`translate(0 ${red(v.asiente * 0.6)}) rotate(${red(v.ladea + v.asiente * 0.12)} 0 150)`}><Cabeza fi={fi} gesto={gesto} giro={giro + v.giro} f={f} mira={mira + v.mira} alza={v.ceja} pelo={red((tarde(7).giro - v.giro) * 22 + (tarde(7).ladea - v.ladea) * 0.9)} voz={voz} /></g>;
+  const cabeza = <g transform={`translate(0 ${red(v.asiente * 0.6)}) rotate(${red(v.ladea + v.asiente * 0.12)} 0 150)`}><Cabeza fi={fi} gesto={gesto} giro={giro + v.giro} f={f} mira={mira + v.mira} alza={v.ceja} pelo={red((tarde(7).giro - v.giro) * 22 + (tarde(7).ladea - v.ladea) * 0.9)} voz={voz} esc={base === 930 ? 0.84 : 0.91} /></g>;
   const cuelga = red((Math.sin(f / 13) * 1.3 + tarde(5).golpe * 2.6) * e);
 
   if (pose === 'busto' || pose === 'bandera') {
     let mano: React.ReactNode = null;
     // La mano entra desde abajo, acompaña y se retira: el antebrazo manda y los dedos llegan tarde.
-    const antebrazo = (x: number, y: number, el: React.ReactNode) => <g key={x}><Brazo pts={[[x + Math.sign(x) * 34, 540], [x + Math.sign(x) * 6, y + 44]]} c={manga} g={70} />{el}</g>;
+    const antebrazo = (x: number, y: number, el: React.ReactNode) => <g key={x}><Brazo pts={[[x + Math.sign(x) * 34, 540], [x + Math.sign(x) * 6, y + 44]]} c={manga} puno={puno} g={70} />{el}</g>;
     if (gesto === 'habla') {
       const u = ciclo(240), s = tramo(u, 4, 16, 196, 20), y = mezcla(610, 372, s) + v.golpe * 26, x = 184 + Math.sin(f / 17) * 9 * e;
       mano = s > 0.01 && antebrazo(x, y, <Mano x={x} y={y} piel={piel} tipo="abierta" rot={-6 + (Math.sin(f / 11) * 7 - tarde(3).golpe * 16) * e} abre={8 + (Math.sin((f - 6) / 11) * 5 + tarde(6).golpe * 9) * e} />);
@@ -378,8 +386,8 @@ export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 's
     const m = mezclaPt(apoyo, alto, s); m[0] += Math.sin(Math.PI * lim(s)) * 26;
     const hD: Pt = [186, 262], hI: Pt = [-186, 262], mI: Pt = [-150, 320];
     return <g>
-      <g transform={tronco}>{cabeza}<Torso fi={fi} cuelga={cuelga} /></g>
-      <Brazo pts={[hI, codo(hI, mI, 92, 104, -1), mI]} c={manga} g={58} /><Brazo pts={[hD, mezclaPt(codo(hD, apoyo, 98, 112, 1), codo(hD, alto, 98, 112, 1), s), m]} c={manga2} g={58} />
+      <g transform={tronco}>{cabeza}<Torso fi={fi} cuelga={cuelga} talle /></g>
+      <Brazo pts={[hI, codo(hI, mI, 92, 104, -1), mI]} c={manga} puno={puno} g={58} /><Brazo pts={[hD, mezclaPt(codo(hD, apoyo, 98, 112, 1), codo(hD, alto, 98, 112, 1), s), m]} c={manga2} puno={puno} g={58} />
       <Atril c={atrilC} emblema={atrilEmblema} />
       <Mano x={mI[0]} y={mI[1]} piel={piel} rot={-10} tamb={u > 150 || gesto !== 'habla' ? f / 3 : 0} />
       <Mano x={m[0]} y={m[1]} piel={piel} tipo="dedo" saca={suave((s - 0.3) / 0.5)} rot={10 + (agita(2) * 13 - tarde(2).golpe * 9 * (1 - no)) * s} dedo={[agita(4) * 15 + tarde(4).golpe * 12 * s * (1 - no), agita(6) * 17 + tarde(6).golpe * 16 * s * (1 - no)]} />
@@ -391,8 +399,8 @@ export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 's
     const u = ciclo(230), s = e > 0 ? tramo(u, 20, 16, 86, 22) : 0;
     const m = mezclaPt([22, 366], [176 + Math.sin(f / 9) * 8, 262 + enfasis(f, 24) * 14 * s], s), c: Pt = mezclaPt([120, 372], [236, 366], s);
     return <g><g transform={tronco}>{cabeza}<Torso fi={fi} abajo={400} cuelga={cuelga} /></g><MesaNegociacion fi={fi} />
-      <Brazo pts={[[-200, 330], [-120, 372], [-20, 372]]} c={manga} g={60} /><Mano x={-14} y={360} piel={piel} tamb={u > 130 && u < 190 ? f / 2.6 : 0} />
-      <Brazo pts={[[200, 330], c, m]} c={manga2} g={60} /><Mano x={m[0]} y={m[1]} piel={tono(piel, 0.96)} tipo={s > 0.3 ? 'abierta' : 'puno'} rot={mezcla(0, 14 + Math.sin((f - 4) / 9) * 9, s)} abre={8 + Math.sin((f - 7) / 9) * 6} /></g>;
+      <Brazo pts={[[-200, 330], [-120, 372], [-20, 372]]} c={manga} puno={puno} g={60} /><Mano x={-14} y={360} piel={piel} tamb={u > 130 && u < 190 ? f / 2.6 : 0} />
+      <Brazo pts={[[200, 330], c, m]} c={manga2} puno={puno} g={60} /><Mano x={m[0]} y={m[1]} piel={tono(piel, 0.96)} tipo={s > 0.3 ? 'abierta' : 'puno'} rot={mezcla(0, 14 + Math.sin((f - 4) / 9) * 9, s)} abre={8 + Math.sin((f - 7) / 9) * 6} /></g>;
   }
 
   // ── Cuerpo entero ──
@@ -435,16 +443,16 @@ export const Persona: React.FC<PersonaProps> = ({ fi, pose = 'busto', gesto = 's
   const pie = (q: number) => anda * Math.max(0, Math.sin(paso) * q) * 46;
   return (
     <g>
-      <ellipse cx={0} cy={945} rx={200 + bote} ry={26} fill="#0B1430" opacity={0.16} />
+      {nat ? <><Mancha x={14} y={946} rx={216 + bote} ry={32} c="#0B1430" o={0.5} /><Mancha x={0} y={944} rx={124 + bote} ry={14} c="#05070E" o={0.5} nucleo={0.3} /></> : <ellipse cx={0} cy={945} rx={200 + bote} ry={26} fill="#0B1430" opacity={0.16} />}
       <g transform={anda ? `translate(${red(Math.sin(paso) * 7 * anda)} 0)` : undefined}>
         {larga ? <><g fill="#15161A">{[-1, 1].map((q) => <ellipse key={q} cx={q * 56} cy={930 - pie(q) * 0.5} rx={58} ry={22} />)}</g>
           <g transform={tronco}><path d={`M-150 560 L${-170 + pie(-1) * 0.3} 930 Q${Math.sin(paso) * 40 * anda} ${930 - Math.abs(bote)} ${170 - pie(1) * 0.3} 930 L150 560Z`} fill={fi.ropa === 'thobe' ? '#FAFAF7' : fi.ropa === 'habito' ? '#F2EFE8' : fi.trajeC ?? '#1B1B1B'} /></g></>
-          : <>{[-1, 1].map((q) => <ellipse key={'p' + q} cx={q * 56} cy={928 - pie(q)} rx={58} ry={22 + pie(q) * 0.16} fill="#15161A" transform={cruzados && q > 0 ? `rotate(${-golpeteo * 9} 10 940)` : undefined} />)}
-            <g transform={tronco} fill={pant}>{[-1, 1].map((q) => <rect key={q} x={q < 0 ? -96 : 10} y={560 + bote} width={86} height={360 - bote - pie(q)} rx={20} />)}</g></>}
+          : <>{[-1, 1].map((q) => nat ? <g key={'p' + q} transform={cruzados && q > 0 ? `rotate(${-golpeteo * 9} 10 940)` : undefined}><ZapatoN cx={q * 56} cy={928 - pie(q)} ry={22 + pie(q) * 0.16} /></g> : <ellipse key={'p' + q} cx={q * 56} cy={928 - pie(q)} rx={58} ry={22 + pie(q) * 0.16} fill="#15161A" transform={cruzados && q > 0 ? `rotate(${-golpeteo * 9} 10 940)` : undefined} />)}
+            <g transform={tronco} fill={pant}>{[-1, 1].map((q) => nat ? <PiernaN key={q} x={q < 0 ? -98 : 5} y={560 + bote} w={93} h={360 - bote - pie(q)} c={pant} /> : <rect key={q} x={q < 0 ? -96 : 10} y={560 + bote} width={86} height={360 - bote - pie(q)} rx={20} />)}</g></>}
         <g transform={`${tronco} translate(0 ${red(bote)})`}>
           {cabeza}
           <Torso fi={fi} sw={152} abajo={600} cuelga={cuelga * 0.8} />
-          <Brazo pts={cruzados ? [[-128, 236], [-150, 380], [60, 400]] : I.pts} c={manga} g={60} /><Brazo pts={cruzados ? [[128, 236], [150, 360], [-60, 370]] : D.pts} c={manga2} g={60} />
+          <Brazo pts={cruzados ? [[-128, 236], [-150, 380], [60, 400]] : I.pts} c={manga} puno={puno} g={60} /><Brazo pts={cruzados ? [[128, 236], [150, 360], [-60, 370]] : D.pts} c={manga2} puno={puno} g={60} />
           {cruzados ? <><Mano x={-70} y={380} piel={piel} tamb={ciclo(150) < 60 ? f / 2.8 : 0} rot={90} s={0.92} /><Mano x={70} y={396} piel={piel} /></> : <>{I.mano}{D.mano}</>}
         </g>
       </g>

@@ -85,9 +85,6 @@ Medidas: sedes `vb [900,900]`, `w` 960, `top` 270 (345 si son torres altas, como
 - **Final en bucle:** automático. En los últimos 0,6 s el cierre se abre en círculo y deja el primer fotograma. En el guion, que la primera frase pueda leerse como respuesta a la última.
 - **Votos:** el flujo «Instagram · comentarios» cuenta los votos del 1 al 6 (líneas `VOTOS` del registro; un voto por persona). Con 10 o más y un ganador claro, ponerlos en el cierre del Reel siguiente: `cierre.antes: { tema: 'LA AMNISTÍA', votos: [n1..n6] }`. Con menos, no se enseñan. Nunca inventar ni redondear, y no llamarlo encuesta.
 
-## Biblioteca real (Bitan, 2-01-2027)
-Con `real: true` en el caso, las piezas de la biblioteca salen en su versión fotográfica (objetos en 3D, banderas de tela, sedes en foto). Lista en `src/biblioteca/real.json`, criterio y uso en `biblioteca/taller/LEEME.md`, modelo en `src/mapa/casos/muestra-real.tsx`. Las fotos de sedes llevan su autor y licencia: ponerlos en `aviso`.
-
 ## Países y puntos
 Ya hechas: ESP, BEL, DEU, ITA, LUX, FRA, NLD, PRT, GBR, IRL, CHE, AUT, POL y UE (pinta los 27 a la vez, con las estrellas).
 ```
