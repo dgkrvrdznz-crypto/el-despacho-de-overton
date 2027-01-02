@@ -41,12 +41,10 @@ if (!solo) {
   const cols = ['archivo', 'id', 'cat', 'sub', 'quien', 'desc', 'aparece', 'emocion', 'funcion', 'usoReel', 'claves', 'estilo', 'w', 'h', 'transparente', 'tipo', 'real', 'aviso', 'animacion', 'registro', 'codigo'];
   const esc = (v) => { const s = Array.isArray(v) ? v.join('; ') : String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   fs.writeFileSync(path.join(AQUI, 'catalogo.csv'), [cols.join(','), ...meta.map((m) => cols.map((c) => esc(m[c])).join(','))].join('\n'));
-  // Página de consulta: metadatos en datos.json y los SVG por categoría (se cargan aparte)
+  // Página de consulta: metadatos en datos.json; los dibujos los pinta animar.js en vivo, con el acabado nuevo o el anterior
   const PAG = path.join(AQUI, 'pagina');
   for (const f of fs.readdirSync(PAG)) if (/^(datos|svg-.*)\.json$/.test(f)) fs.unlinkSync(path.join(PAG, f));
   fs.writeFileSync(path.join(PAG, 'datos.json'), '[\n' + activos.map(({ svg, ...m }) => JSON.stringify(m)).join(',\n') + '\n]');
-  const cats = [...new Set(activos.map((a) => a.cat))];
-  for (const c of cats) fs.writeFileSync(path.join(PAG, `svg-${c}.json`), '[\n' + activos.filter((a) => a.cat === c).map((a) => JSON.stringify([a.id, a.svg])).join(',\n') + '\n]');
 }
 console.log(`${activos.length} activos`);
 
