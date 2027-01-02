@@ -15,7 +15,7 @@ jobs:
   medios:
     runs-on: ubuntu-latest
     outputs: { lista: '${{ steps.casos.outputs.lista }}' }
-    timeout-minutes: 150
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -29,15 +29,13 @@ jobs:
         working-directory: reels
         run: python3 -u pipeline/medios.py ${{ steps.casos.outputs.lista }}
       - uses: actions/upload-artifact@v4
-        if: always()  # si se corta a medias, lo ya descargado no se pierde
         with:
           name: medios
           path: reels/public/*/medios/
           retention-days: 7
   guardar:
     needs: medios
-    # la biblioteca real pesa demasiado para el repo: sus fotos se recogen del artefacto
-    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/') && !contains(needs.medios.outputs.lista, 'biblioteca-real')
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
