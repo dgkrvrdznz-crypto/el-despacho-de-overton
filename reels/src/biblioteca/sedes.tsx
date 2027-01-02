@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Sedes reales en isométrico (proyección de 30°, la misma de components/Iso.tsx). Cada sede va sobre su
 // plaza, con árboles y banderas que se mueven con el fotograma. Rasgos de cada edificio simplificados para que
 // se reconozca la silueta en un móvil; no son planos de arquitectura.
@@ -5,6 +6,9 @@ import React from 'react';
 import { iso, Caja, Cilindro, Cupula, Arbol } from '../explicador/components/Iso';
 import { tono, rnd } from './base';
 import { Bandera } from './banderas';
+import { mez, useNatural } from './natural-base';
+import { Azotea, Faldon, ParcelaN, Pared, SombraProyectada, SueloN, VentanaN } from './natural-edificios';
+import { LeonN } from './natural-objetos';
 
 type V2 = [number, number];
 const pts = (p: V2[]) => p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
@@ -12,6 +16,7 @@ const I = (x: number, y: number, z = 0): V2 => iso(x, y, z);
 
 /** Prisma de planta poligonal (x,y) extruido de z a z+h, con ventanas opcionales en las caras vistas. */
 export const Prisma: React.FC<{ p: V2[]; z?: number; h: number; c: string; techo?: string; ven?: { filas: number; cada: number; color?: string; alto?: number } }> = ({ p, z = 0, h, c, techo, ven }) => {
+  const nat = useNatural();
   const area = p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + (a[0] * b[1] - b[0] * a[1]); }, 0);
   const or = area > 0 ? 1 : -1;
   const caras = p.map((a, i) => {
@@ -21,8 +26,10 @@ export const Prisma: React.FC<{ p: V2[]; z?: number; h: number; c: string; techo
   }).filter((k) => k.nx + k.ny > 0.01).sort((u, v) => u.m - v.m);
   return (
     <g>
+      {nat && z <= 1 && h > 12 && <SombraProyectada q={p.map(([x, y]) => I(x, y, z))} h={h} />}
       {caras.map((k, i) => {
         const sh = 0.78 + 0.18 * ((k.ny + 1) / 2) - 0.04 * ((k.nx + 1) / 2);
+        const ln = Math.max(0.62, Math.min(1, 0.84 + 0.17 * k.ny - 0.17 * k.nx)), izq = I(k.a[0], k.a[1])[0] <= I(k.b[0], k.b[1])[0], li = izq ? k.a : k.b, ld = izq ? k.b : k.a; // luz según hacia dónde mira la cara
         const col = tono(c, sh);
         const vs: React.ReactNode[] = [];
         if (ven) {
@@ -30,12 +37,14 @@ export const Prisma: React.FC<{ p: V2[]; z?: number; h: number; c: string; techo
           for (let fi = 0; fi < ven.filas; fi++) for (let j = 0; j < n; j++) {
             const t0 = (j + 0.22) / n, t1 = (j + 0.78) / n, z0 = z + h * (0.1 + 0.82 * fi / ven.filas), z1 = z0 + (h * 0.82 / ven.filas) * al;
             const P0: V2 = [k.a[0] + (k.b[0] - k.a[0]) * t0, k.a[1] + (k.b[1] - k.a[1]) * t0], P1: V2 = [k.a[0] + (k.b[0] - k.a[0]) * t1, k.a[1] + (k.b[1] - k.a[1]) * t1];
+            if (nat) { const [Wi, Wd] = izq ? [P0, P1] : [P1, P0]; vs.push(<VentanaN key={fi + '-' + j} q={[I(Wi[0], Wi[1], z0), I(Wd[0], Wd[1], z0), I(Wd[0], Wd[1], z1), I(Wi[0], Wi[1], z1)]} c={ven.color ?? '#8FB4D9'} k={ln} />); continue; }
             vs.push(<polygon key={fi + '-' + j} points={pts([I(P0[0], P0[1], z0), I(P1[0], P1[1], z0), I(P1[0], P1[1], z1), I(P0[0], P0[1], z1)])} fill={tono(ven.color ?? '#8FB4D9', sh + 0.1)} opacity={0.92} />);
           }
         }
+        if (nat) return <g key={i}><Pared q={[I(li[0], li[1], z), I(ld[0], ld[1], z), I(ld[0], ld[1], z + h), I(li[0], li[1], z + h)]} c={c} k={ln} liso={p.length > 8} />{vs}</g>;
         return <g key={i}><polygon points={pts([I(k.a[0], k.a[1], z), I(k.b[0], k.b[1], z), I(k.b[0], k.b[1], z + h), I(k.a[0], k.a[1], z + h)])} fill={col} stroke={tono(c, 0.62)} strokeWidth={0.8} />{vs}</g>;
       })}
-      <polygon points={pts(p.map(([x, y]) => I(x, y, z + h)))} fill={techo ?? tono(c, 1.1)} stroke={tono(c, 0.7)} strokeWidth={0.8} />
+      {nat ? <Azotea q={p.map(([x, y]) => I(x, y, z + h))} c={techo ?? c} /> : <polygon points={pts(p.map(([x, y]) => I(x, y, z + h)))} fill={techo ?? tono(c, 1.1)} stroke={tono(c, 0.7)} strokeWidth={0.8} />}
     </g>
   );
 };
@@ -46,6 +55,8 @@ const Tejado: React.FC<{ x: number; y: number; w: number; d: number; z: number; 
   const r = Math.min(w, d) / 2; const along = w >= d;
   const r1: V2 = along ? [x + r, y + d / 2] : [x + w / 2, y + r], r2: V2 = along ? [x + w - r, y + d / 2] : [x + w / 2, y + d - r];
   const A = I(x, y + d, z), B = I(x + w, y + d, z), C = I(x + w, y, z), D = I(x, y, z), R1 = I(r1[0], r1[1], z + h), R2 = I(r2[0], r2[1], z + h);
+  const nat = useNatural();
+  if (nat) return along ? <g><Faldon q={[D, C, R2, R1]} c={c} k={0.9} /><Faldon q={[A, D, R1]} c={c} k={1} /><Faldon q={[A, B, R2, R1]} c={c} k={1.04} /><Faldon q={[B, C, R2]} c={c} k={0.66} /></g> : <g><Faldon q={[A, D, R1, R2]} c={c} k={1} /><Faldon q={[D, C, R1]} c={c} k={0.9} /><Faldon q={[A, B, R2]} c={c} k={1.04} /><Faldon q={[B, C, R1, R2]} c={c} k={0.66} /></g>;
   return <g stroke={tono(c, 0.6)} strokeWidth={0.8}>{along ? <><polygon points={pts([D, C, R2, R1])} fill={tono(c, 1.12)} /><polygon points={pts([A, D, R1])} fill={tono(c, 1.06)} /><polygon points={pts([A, B, R2, R1])} fill={tono(c, 0.95)} /><polygon points={pts([B, C, R2])} fill={tono(c, 0.78)} /></> : <><polygon points={pts([A, D, R1, R2])} fill={tono(c, 1.06)} /><polygon points={pts([D, C, R1])} fill={tono(c, 1.12)} /><polygon points={pts([A, B, R2])} fill={tono(c, 0.95)} /><polygon points={pts([B, C, R1, R2])} fill={tono(c, 0.78)} /></>}</g>;
 };
 /** Hilera de columnas delante de una fachada (cara y = y0), de x0 a x1. */
@@ -53,29 +64,34 @@ const Columnas: React.FC<{ x0: number; x1: number; y: number; z?: number; h: num
   <g>{Array.from({ length: n }).map((_, i) => <Cilindro key={i} x={x0 + (x1 - x0) * (i / (n - 1))} y={y} z={z} r={r} h={h} c={c} />)}</g>
 );
 /** Frontón triangular sobre la fachada y = y0. */
-const Fronton: React.FC<{ x0: number; x1: number; y: number; z: number; h: number; c?: string }> = ({ x0, x1, y, z, h, c = '#EDE8DC' }) => (
+const Fronton: React.FC<{ x0: number; x1: number; y: number; z: number; h: number; c?: string }> = ({ x0, x1, y, z, h, c = '#EDE8DC' }) => useNatural() ? (() => { const A = I(x0, y, z), B = I(x1, y, z), T = I((x0 + x1) / 2, y, z + h), m: V2 = [(A[0] + B[0] + T[0]) / 3, (A[1] + B[1] + T[1]) / 3], d = (q: V2, t: number): V2 => [q[0] + (m[0] - q[0]) * t, q[1] + (m[1] - q[1]) * t], b = mez(tono(c, 1), '#FFEBC8', 0.14); return <g><polygon points={pts([A, B, T])} fill={b} stroke={tono(b, 0.8)} strokeWidth={0.6} strokeLinejoin="round" /><polygon points={pts([d(A, 0.24), d(B, 0.24), d(T, 0.24)])} fill={tono(b, 0.74)} /><polygon points={pts([d(A, 0.24), d(B, 0.24), d(T, 0.24)].map(([u, v]): V2 => [u + 0.8, v + 2.4]))} fill={tono(b, 0.9)} /><polyline points={pts([A, T, B])} fill="none" stroke="#fff" strokeWidth={1.3} opacity={0.6} /></g>; })() : (
   <polygon points={pts([I(x0, y, z), I(x1, y, z), I((x0 + x1) / 2, y, z + h)])} fill={c} stroke={tono(c, 0.7)} strokeWidth={1} />
 );
 const Mastil: React.FC<{ x: number; y: number; z?: number; pais: string; f: number; alto?: number; w?: number }> = ({ x, y, z = 0, pais, f, alto = 90, w = 44 }) => {
   const [px, py] = I(x, y, z);
-  return <g><line x1={px} y1={py} x2={px} y2={py - alto} stroke="#7D8696" strokeWidth={2.5} /><Bandera pais={pais} w={w} x={px + 1} y={py - alto} f={f + x} ondea /></g>;
+  const nat = useNatural();
+  return <g><line x1={px} y1={py} x2={px} y2={py - alto} stroke="#7D8696" strokeWidth={2.5} />{nat && <><line x1={px - 0.6} y1={py} x2={px - 0.6} y2={py - alto} stroke="#EEF2F7" strokeWidth={0.8} /><circle cx={px} cy={py - alto - 1.5} r={2.6} fill="#C9A24A" /></>}<Bandera pais={pais} w={w} x={px + 1} y={py - alto} f={f + x} ondea /></g>;
 };
 /** Plaza: suelo de baldosa o césped alrededor de la sede, con árboles. */
 const Plaza: React.FC<{ w: number; d: number; c?: string; cesped?: boolean; arboles?: number; agua?: boolean; semilla?: number }> = ({ w, d, c = '#E6E3DA', cesped = true, arboles = 8, agua, semilla = 1 }) => {
-  const x = -w / 2, y = -d / 2;
+  const x = -w / 2, y = -d / 2, nat = useNatural();
   return (
     <g>
       <polygon points={pts([I(x, y + d, 0), I(x + w, y + d, 0), I(x + w, y + d, -14), I(x, y + d, -14)])} fill={tono(c, 0.82)} />
       <polygon points={pts([I(x + w, y, 0), I(x + w, y + d, 0), I(x + w, y + d, -14), I(x + w, y, -14)])} fill={tono(c, 0.7)} />
-      <polygon points={pts([I(x, y), I(x + w, y), I(x + w, y + d), I(x, y + d)])} fill={c} />
-      {cesped && <polygon points={pts([I(x + 14, y + d - 70), I(x + w - 14, y + d - 70), I(x + w - 14, y + d - 14), I(x + 14, y + d - 14)])} fill="#BFD9AE" />}
-      {agua && <polygon points={pts([I(x + w - 80, y + 14), I(x + w - 14, y + 14), I(x + w - 14, y + d - 14), I(x + w - 80, y + d - 14)])} fill="#9CC7E4" />}
+      {nat ? <SueloN q={[I(x, y + d), I(x + w, y + d), I(x + w, y), I(x, y)]} c={c} n={Math.round(w / 26)} m={Math.round(d / 26)} /> : <polygon points={pts([I(x, y), I(x + w, y), I(x + w, y + d), I(x, y + d)])} fill={c} />}
+      {cesped && nat && <ParcelaN q={[I(x + 14, y + d - 14), I(x + w - 14, y + d - 14), I(x + w - 14, y + d - 70), I(x + 14, y + d - 70)]} />}
+      {agua && nat && <ParcelaN agua q={[I(x + w - 80, y + d - 14), I(x + w - 14, y + d - 14), I(x + w - 14, y + 14), I(x + w - 80, y + 14)]} />}
+      {cesped && !nat && <polygon points={pts([I(x + 14, y + d - 70), I(x + w - 14, y + d - 70), I(x + w - 14, y + d - 14), I(x + 14, y + d - 14)])} fill="#BFD9AE" />}
+      {agua && !nat && <polygon points={pts([I(x + w - 80, y + 14), I(x + w - 14, y + 14), I(x + w - 14, y + d - 14), I(x + w - 80, y + d - 14)])} fill="#9CC7E4" />}
     </g>
   );
 };
 const ArbolesFila: React.FC<{ w: number; d: number; n?: number; semilla?: number }> = ({ w, d, n = 6, semilla = 1 }) => (
   <g>{Array.from({ length: n }).map((_, i) => <Arbol key={i} x={-w / 2 + 30 + (w - 60) * (i / Math.max(1, n - 1))} y={d / 2 - 40} s={1.6 + rnd(i + semilla) * 0.6} />)}</g>
 );
+
+const Leon: React.FC<{ x: number }> = ({ x }) => { const p = I(x + 20, 165, 20); return useNatural() ? <LeonN x={p[0] + 1} y={p[1] + 2} /> : <path d={`M${p[0] - 18} ${p[1]} q0 -30 18 -34 q20 -2 22 20 l-6 14 Z`} fill="#6E6656" />; };
 
 type Sede = { nombre: string; ciudad: string; inst: string; claves: string[]; aviso?: string; pinta: (f: number) => React.ReactNode; esc?: number; dy?: number };
 const PIEDRA = '#E4DED0', BLANCO = '#EEF0F3', CRISTAL = '#7FA6CF', CRIS_OSC = '#5E86B5', LADRILLO = '#B5553A', PIZARRA = '#5B6B84';
@@ -192,7 +208,7 @@ export const SEDES: Record<string, Sede> = {
   CONGRESO_DIPUTADOS: { nombre: 'Congreso de los Diputados', ciudad: 'Madrid', inst: 'Cortes Generales de España', claves: ['Congreso', 'Congreso de los Diputados', 'Madrid', 'Carrera de San Jerónimo', 'leones', 'España'], pinta: (f) => <g>
     <Plaza w={560} d={460} /><Prisma p={rect(-190, -130, 320, 220)} h={130} c="#E8DFC8" ven={{ filas: 3, cada: 34, color: '#6E5A3A' }} />
     <Columnas x0={-90} x1={30} y={94} h={110} n={6} /><Fronton x0={-100} x1={40} y={94} z={110} h={44} c="#EFE7D2" />
-    {[-150, 100].map((x, i) => <g key={i}><Caja x={x} y={150} w={40} d={30} h={20} c="#BFB59E" /><path d={(() => { const p = I(x + 20, 165, 20); return `M${p[0] - 18} ${p[1]} q0 -30 18 -34 q20 -2 22 20 l-6 14 Z`; })()} fill="#6E6656" /></g>)}
+    {[-150, 100].map((x, i) => <g key={i}><Caja x={x} y={150} w={40} d={30} h={20} c="#BFB59E" /><Leon x={x} /></g>)}
     <Mastil x={-40} y={-20} z={130} pais="es" f={f} alto={60} /><Mastil x={-10} y={-20} z={130} pais="ue" f={f} alto={60} /></g>, dy: 40 },
   CASA_BLANCA: { nombre: 'Casa Blanca', ciudad: 'Washington D. C.', inst: 'Presidencia de EE. UU.', claves: ['Casa Blanca', 'Washington', 'presidente de EE. UU.', 'Despacho Oval'], pinta: (f) => <g>
     <Plaza w={560} d={460} c="#CFE3BF" cesped={false} /><Prisma p={rect(-230, -80, 400, 120)} h={90} c="#F4F4F2" ven={{ filas: 2, cada: 30, color: '#7D8C9E' }} />

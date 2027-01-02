@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Cuarta tanda de fondos (27-12-2026, Bitan: «haz más»). Sitios reales reconocibles (siluetas simplificadas, recreación
 // ilustrada, sin letras), sitios del día a día, neutros con patrones nuevos y mesas con otras texturas.
 // Reglas de siempre: 1080x1920, movimiento propio con f, franja de subtítulos (y 280-460) tranquila,

@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Escenas de la política española (1080x1920). Por defecto llevan figuras sin cara: los políticos se ponen con a y b.
 import React from 'react';
 import { P, rnd } from './base';
@@ -16,7 +17,7 @@ const TribunaCongreso: React.FC = () => (
     <Fondo c1="#6A3A26" c2="#2E160E" />
     <rect x={90} y={480} width={900} height={560} fill="#7A4A2A" />{[110, 300, 710, 900].map((x) => <g key={x}><rect x={x} y={480} width={70} height={560} fill="#E8DCC0" /><rect x={x - 10} y={480} width={90} height={26} fill="#C8A85A" /></g>)}
     <path d="M400 480 H680 V760 Q540 820 400 760Z" fill="#8E1C30" /><path d="M400 480 H680 V500 H400Z" fill="#C8A85A" />
-    <MesaFrente x={170} y={880} w={740} h={150} c="#6B4423" />{[250, 400, 680, 830].map((x, i) => <g key={x}><circle cx={x} cy={820} r={32} fill={PIEL[i % 3]} /><path d={`M${x - 50} 882 V868 Q${x - 48} 846 ${x} 846 Q${x + 48} 846 ${x + 50} 868 V882Z`} fill={['#26406E', '#6E2233', '#3A3F4A', '#2F5D50'][i]} /></g>)}
+    <MesaFrente x={170} y={880} w={740} h={150} c="#6B4423" />{[250, 400, 680, 830].map((x, i) => <g key={x}><circle cx={x} cy={820} r={32} fill={PIEL[i % 3]} data-mat="cabeza" data-pelo={i} /><path d={`M${x - 50} 882 V868 Q${x - 48} 846 ${x} 846 Q${x + 48} 846 ${x + 50} 868 V882Z`} fill={['#26406E', '#6E2233', '#3A3F4A', '#2F5D50'][i]} /></g>)}
   </g>
 );
 const DebateInvestidura: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ministro }) => (
@@ -60,11 +61,11 @@ const JuraCargo: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ministro }) => (
 );
 const ConsejoMinistros: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ministro }) => (
   <g>
-    <Fondo c1="#EDE8DC" c2="#C9C1AE" />{[80, 420, 760].map((x) => <g key={x}><rect x={x} y={490} width={240} height={420} fill="#BFDDEB" stroke="#fff" strokeWidth={16} /><circle cx={x + 80} cy={850} r={70} fill="#6FA05A" /><circle cx={x + 170} cy={870} r={60} fill="#5B8A4A" /><rect x={x + 8} y={880} width={224} height={24} fill="#8DB87A" /></g>)}
+    <Fondo c1="#EDE8DC" c2="#C9C1AE" />{[80, 420, 760].map((x) => <g key={x}><rect x={x} y={490} width={240} height={420} fill="#BFDDEB" stroke="#fff" strokeWidth={16} /><circle cx={x + 80} cy={850} r={70} fill="#6FA05A" data-mat="hoja" /><circle cx={x + 170} cy={870} r={60} fill="#5B8A4A" data-mat="hoja" /><rect x={x + 8} y={880} width={224} height={24} fill="#8DB87A" /></g>)}
     <Mastil x={360} y={1080} pais="es" f={f} alto={430} w={110} /><Mastil x={710} y={1080} pais="ue" f={f} alto={430} w={110} />
     <PS fi={a} x={540} y={900} s={0.5} f={f} gesto="habla" />
     <ellipse cx={540} cy={1430} rx={500} ry={330} fill="#4A2E1A" /><ellipse cx={540} cy={1405} rx={500} ry={330} fill="#8A5A32" /><ellipse cx={540} cy={1405} rx={330} ry={190} fill="#A87442" />
-    {Array.from({ length: 12 }).map((_, i) => { const k = i % 6; const izq = i < 6; const y = 1230 + k * 82, dx = Math.sqrt(Math.max(0, 1 - ((y - 1405) / 350) ** 2)) * 500; const x = 540 + (izq ? -1 : 1) * dx; return <g key={i}><path d={`M${x - 52} ${y + 74} V${y + 50} Q${x - 50} ${y + 22} ${x} ${y + 22} Q${x + 50} ${y + 22} ${x + 52} ${y + 50} V${y + 74}Z`} fill={['#26406E', '#A3202E', '#3A3F4A', '#1F6E6A', '#6E4A8A', '#2E323B'][(k + (izq ? 0 : 3)) % 6]} /><circle cx={x} cy={y} r={32} fill={PIEL[i % 3]} /><path d={`M${x - 33} ${y} A33 33 0 0 1 ${x + 33} ${y} Q${x} ${y - 20} ${x - 33} ${y}Z`} fill={['#3A2A20', '#8A6240', '#9A9A9A', '#1E1A18'][i % 4]} /></g>; })}
+    {Array.from({ length: 12 }).map((_, i) => { const k = i % 6; const izq = i < 6; const y = 1230 + k * 82, dx = Math.sqrt(Math.max(0, 1 - ((y - 1405) / 350) ** 2)) * 500; const x = 540 + (izq ? -1 : 1) * dx; return <g key={i}><path d={`M${x - 52} ${y + 74} V${y + 50} Q${x - 50} ${y + 22} ${x} ${y + 22} Q${x + 50} ${y + 22} ${x + 52} ${y + 50} V${y + 74}Z`} fill={['#26406E', '#A3202E', '#3A3F4A', '#1F6E6A', '#6E4A8A', '#2E323B'][(k + (izq ? 0 : 3)) % 6]} /><circle cx={x} cy={y} r={32} fill={PIEL[i % 3]} data-mat="cabeza" data-pelo={i} /><path d={`M${x - 33} ${y} A33 33 0 0 1 ${x + 33} ${y} Q${x} ${y - 20} ${x - 33} ${y}Z`} fill={['#3A2A20', '#8A6240', '#9A9A9A', '#1E1A18'][i % 4]} /></g>; })}
     {[[390, 1300], [560, 1290], [450, 1430], [600, 1440]].map(([x, y], i) => <Papel key={i} x={x} y={y} w={66} rot={(i - 1.5) * 9} />)}
   </g>
 );
@@ -92,7 +93,7 @@ const ColegioElectoral: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ciudadana 
 };
 const Mitin: React.FC<EscenaProps> = ({ f = 0, a = FIGURAS.ministro }) => (
   <g>
-    <Fondo c1="#3B7DD8" c2="#13286B" /><rect x={90} y={480} width={900} height={620} rx={16} fill="#F4F6FA" /><circle cx={540} cy={760} r={250} fill="#E1E8F4" /><circle cx={540} cy={760} r={170} fill="#C9D6EC" />
+    <Fondo c1="#3B7DD8" c2="#13286B" /><rect x={90} y={480} width={900} height={620} rx={16} fill="#F4F6FA" /><circle cx={540} cy={760} r={250} fill="#E1E8F4" data-crudo /><circle cx={540} cy={760} r={170} fill="#C9D6EC" data-crudo />
     {[-1, 1].map((s) => <path key={s} d={`M${540 + s * 420} 470 L${540 + s * 100} 1300 H${540 + s * 420}Z`} fill="#fff" opacity={0.14 + 0.06 * Math.sin(f / 10 + s)} />)}
     <rect x={60} y={1280} width={960} height={70} fill="#26304A" /><PS fi={a} x={540} y={760} s={0.7} pose="senala" gesto="habla" giro={0.3} f={f} />
     <Cabezas n={9} x0={30} x1={1050} y={1450} r={36} f={f * 2} brazos={0.45} /><Cabezas n={7} x0={50} x1={1030} y={1620} r={50} f={f * 2 + 8} brazos={0.4} /><Cabezas n={5} x0={90} x1={990} y={1800} r={68} f={f * 2 + 15} />

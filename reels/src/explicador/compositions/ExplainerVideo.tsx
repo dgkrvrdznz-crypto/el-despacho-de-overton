@@ -2,6 +2,7 @@
 // subtítulos, voz y música. 1080x1920 a 60 fps.
 import React from 'react';
 import { esOscuro } from '../../biblioteca/fondos-meta';
+import { Natural, esNatural } from '../../biblioteca/natural-base';
 import { AmbienteProvider, DatosDelante } from '../components/Ambiente';
 import { AbsoluteFill, Sequence, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 import type { CasoExplicador, EscenaSpec, EscenaProps, Fondo } from '../types/timeline';
@@ -87,7 +88,8 @@ const Barrido: React.FC<{ color: string }> = ({ color }) => {
   return <AbsoluteFill style={{ background: color, clipPath: `inset(0 ${100 - x}% 0 ${y}%)` }} />;
 };
 
-export const ExplainerVideo: React.FC<ExplainerProps> = ({ caso, palabras }) => {
+export const ExplainerVideo: React.FC<ExplainerProps> = (p) => <Natural si={esNatural(p.caso.id, p.caso.natural)}><Video {...p} /></Natural>;
+const Video: React.FC<ExplainerProps> = ({ caso, palabras }) => {
   const { fps } = useVideoConfig();
   const ps = palabras.palabras; const W = ps.map((p) => norm(p.w));
   const total = palabras.duracion + COLA_EXP;

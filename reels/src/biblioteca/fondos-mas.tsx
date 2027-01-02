@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Segunda tanda de fondos (26-12-2026): todos tienen movimiento propio y dejan tranquila la franja de subtítulos (y 280-460).
 // Ninguno lleva letras. Los lugares son evocaciones, no planos exactos.
 import React from 'react';

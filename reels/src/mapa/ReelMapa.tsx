@@ -70,7 +70,7 @@ const Bandera: React.FC<{ id: string; de: XY; k: number; op?: number; z: number;
 /** Cara redonda que viaja por la ruta. */
 const Cara: React.FC<{ p: XY; r?: number; quien: keyof typeof PERSONAS; f: number; op: number }> = ({ p, r = 92, quien, f, op }) => op <= 0 ? null : <g transform={`translate(${p[0]} ${p[1]})`} opacity={op}>
   <ellipse cy={r * 0.16} rx={r * 1.12} ry={r * 1.12} fill="#000" opacity={0.35} filter="url(#desenf)" /><clipPath id="cara"><circle r={r} /></clipPath><circle r={r + 7} fill="#fff" />
-  <g clipPath="url(#cara)"><rect x={-r} y={-r} width={2 * r} height={2 * r} fill="#C9B88F" /><g transform={`translate(0 ${r * 0.12}) scale(${r / 104})`}><Persona fi={PERSONAS[quien]} pose={'parado' as any} gesto="sonrisa" f={f * 2} /></g></g>
+  <g clipPath="url(#cara)"><rect x={-r} y={-r} width={2 * r} height={2 * r} fill="#C9B88F" /><g transform={`translate(0 ${r * 0.12}) scale(${r / 104})`}><Persona fi={PERSONAS[quien]} pose={'parado' as any} gesto="sonrisa" f={f * 2} primerPlano /></g></g>
   <circle r={r} fill="none" stroke="#000" strokeOpacity={0.18} strokeWidth={3} /></g>;
 
 /** Titular de dos líneas, condensado, con sombra: arriba. */
@@ -205,6 +205,8 @@ export type CasoMapa = {
   /** 'europa' (por defecto, puntos en P) o 'espana' (comunidades, puntos en PE). */
   mapa?: 'europa' | 'espana' | 'mundo';
   palabras: Pal[];
+  /** Acabado natural de los dibujos (biblioteca/BIBLIOTECA.md §11): sí por defecto desde el caso 48; `false` lo quita. */
+  natural?: boolean;
   /** Años y cifras dichos en palabras que se escriben en número: ['dos mil diecisiete', '2017'] */
   numeros?: [string, string][];
   /** Palabras en amarillo en los subtítulos, sin tildes y en minúsculas. */

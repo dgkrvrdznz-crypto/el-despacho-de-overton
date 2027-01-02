@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic @jsxImportSource ./natural-jsx */
 // Tercera tanda de fondos (27-12-2026, Bitan: «más fondos para distinguir los Reels y sostener la atención»).
 // Mismas reglas que las anteriores: 1080x1920, movimiento propio con f, sin letras, franja de subtítulos (y 280-460)
 // tranquila y el centro (y 460-1440) limpio para el objeto principal: el detalle va en los bordes.

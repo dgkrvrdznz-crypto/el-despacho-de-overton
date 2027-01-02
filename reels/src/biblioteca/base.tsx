@@ -2,6 +2,7 @@
 // utilidades de color y tipos. Todas las piezas son SVG puro dibujado en código: sin letras dentro,
 // fondo transparente salvo los fondos, y un parámetro `f` (fotograma) para el movimiento.
 import React from 'react';
+import { Mancha, useNatural } from './natural-base';
 
 export const P = {
   navy: '#13286B', navy2: '#1C3488', navyOsc: '#0C1A4A', claro: '#E9EDF2', gris: '#D5DBE5', gris2: '#B9C2D0',
@@ -25,7 +26,7 @@ export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 4375
 export const onda = (f: number, v = 1, fase = 0) => Math.sin(f / 9 * v + fase);
 
 /** Sombra suave en el suelo, común a casi todas las piezas exentas. */
-export const SombraSuelo: React.FC<{ cx?: number; cy: number; rx: number; ry?: number; o?: number }> = ({ cx = 0, cy, rx, ry, o = 0.18 }) => (
+export const SombraSuelo: React.FC<{ cx?: number; cy: number; rx: number; ry?: number; o?: number }> = ({ cx = 0, cy, rx, ry, o = 0.18 }) => useNatural() ? <><Mancha x={cx + rx * 0.08} y={cy} rx={rx * 1.2} ry={(ry ?? rx * 0.16) * 1.5} c="#0B1430" o={o * 2.2} nucleo={0.15} /><Mancha x={cx} y={cy - (ry ?? rx * 0.16) * 0.2} rx={rx * 0.9} ry={(ry ?? rx * 0.16) * 0.7} c="#05070E" o={o * 1.5} nucleo={0.35} /></> : (
   <ellipse cx={cx} cy={cy} rx={rx} ry={ry ?? rx * 0.16} fill="#0B1430" opacity={o} />
 );
 

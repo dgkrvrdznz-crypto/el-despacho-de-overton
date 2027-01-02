@@ -6,6 +6,7 @@ import { feature } from 'topojson-client';
 import { paises, ligero } from './geo';
 import ccaa from './datos/espana-ccaa.json';
 import { P, tono } from './base';
+import { Trama, n1, useNatural, useUid } from './natural-base';
 
 const S = 1080;
 type M = { nombre: string; claves: string[]; bbox?: [number, number, number, number]; proj?: 'mercator' | 'equal' | 'polar'; destacar: Record<string, string>; flechas?: [number, number, number, number][]; aviso?: string; funcion: string };
@@ -47,6 +48,20 @@ const proyeccion = (m: M) => {
   return geoMercator().fitExtent([[40, 40], [S - 40, S - 40]], caja as never);
 };
 
+// Acabado natural: mar con fondo y espuma en la costa; tierra con grosor, grano de relieve y luz. El trazado de las fronteras no cambia.
+const MarN: React.FC<{ tierra: string }> = ({ tierra }) => {
+  const id = useUid();
+  return <g><linearGradient id={id} x1="0" y1="0" x2="0.7" y2="1"><stop offset={0} stopColor="#fff" stopOpacity={0.4} /><stop offset={0.5} stopColor="#8DB3D4" stopOpacity={0.16} /><stop offset={1} stopColor="#3E6C97" stopOpacity={0.34} /></linearGradient><Trama id={id + 't'} t="piedra" lado={240} />
+    <rect width={S} height={S} fill={`url(#${id})`} /><rect width={S} height={S} fill={`url(#${id}t)`} opacity={0.35} />
+    {[30, 18, 9].map((w) => <path key={w} d={tierra} fill="none" stroke="#F4FAFF" strokeWidth={w} strokeLinejoin="round" opacity={0.2} />)}
+    <path d={tierra} fill="#1E3550" opacity={0.3} transform="translate(4 7)" /><path d={tierra} fill="#1E3550" opacity={0.2} transform="translate(2 3)" /></g>;
+};
+const TierraN: React.FC<{ tierra: string }> = ({ tierra }) => {
+  const id = useUid();
+  return <g><Trama id={id + 't'} t="piedra" lado={170} /><linearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={n1(S * 0.7)} y2={S}><stop offset={0} stopColor="#FFF3DA" stopOpacity={0.2} /><stop offset={0.5} stopColor="#FFF3DA" stopOpacity={0} /><stop offset={1} stopColor="#16203A" stopOpacity={0.22} /></linearGradient>
+    <path d={tierra} fill={`url(#${id}t)`} opacity={0.85} /><path d={tierra} fill={`url(#${id})`} /></g>;
+};
+
 const cacheMapa: Record<string, { d: string; c: string; n: string }[]> = {};
 export const capas = (id: string) => {
   if (cacheMapa[id]) return cacheMapa[id];
@@ -57,7 +72,7 @@ export const capas = (id: string) => {
 };
 
 export const Mapa: React.FC<{ id: string; f?: number; mar?: string; tierra?: string; resaltar?: Record<string, string> }> = ({ id, f = 0, mar = '#DCE6F0', tierra = '#E6DFCF', resaltar }) => {
-  const m = MAPAS[id]; const pr = proyeccion(m);
+  const nat = useNatural(), m = MAPAS[id]; const pr = proyeccion(m), tierras = nat ? capas(id).map((k) => k.d).join('') : '';
   const destacados = { ...m.destacar, ...(resaltar ?? {}) };
   const clip = 'mapa' + id;
   return (
@@ -66,7 +81,9 @@ export const Mapa: React.FC<{ id: string; f?: number; mar?: string; tierra?: str
       <rect width={S} height={S} fill={mar} />
       {m.proj === 'equal' && <path d={geoPath(pr)({ type: 'Sphere' } as never) ?? ''} fill="#C5DFF2" />}
       {m.proj === 'polar' && <circle cx={S / 2} cy={S / 2} r={520 * Math.sin((55 * Math.PI) / 180)} fill="#C5DFF2" />}
+      {nat && <MarN tierra={tierras} />}
       {capas(id).map((k, i) => { const c = destacados[k.n] ?? (k.c || ''); return <path key={i} d={k.d} fill={c || tierra} stroke={c ? tono(c, 0.7) : '#C9C1AE'} strokeWidth={c ? 1.6 : 1} />; })}
+      {nat && <TierraN tierra={tierras} />}
       {m.flechas?.map(([a, b, c, d], i) => { const p0 = pr([a, b]), p1 = pr([c, d]); if (!p0 || !p1) return null; const mx = (p0[0] + p1[0]) / 2 - (p1[1] - p0[1]) * 0.3, my = (p0[1] + p1[1]) / 2 + (p1[0] - p0[0]) * 0.3; const len = 600; return <g key={i}><path d={`M${p0[0]} ${p0[1]} Q${mx} ${my} ${p1[0]} ${p1[1]}`} stroke={P.rojo} strokeWidth={9} fill="none" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={Math.max(0, len - f * 10)} /><circle cx={p1[0]} cy={p1[1]} r={12} fill={P.rojo} /></g>; })}
     </g>
   );
@@ -92,9 +109,10 @@ export const regiones = (): Region[] => {
 };
 /** Códigos INE: 01 Andalucía, 02 Aragón, 03 Asturias, 04 Baleares, 05 Canarias, 06 Cantabria, 07 CyL, 08 CLM, 09 Cataluña,
  *  10 C. Valenciana, 11 Extremadura, 12 Galicia, 13 Madrid, 14 Murcia, 15 Navarra, 16 País Vasco, 17 La Rioja, 18 Ceuta, 19 Melilla. */
-export const MapaEspana: React.FC<{ f?: number; colores?: Record<string, string>; base?: string; mar?: string; escalonado?: boolean }> = ({ f = 0, colores = {}, base = '#E6DFCF', mar = '#DCE6F0', escalonado = true }) => (
+export const MapaEspana: React.FC<{ f?: number; colores?: Record<string, string>; base?: string; mar?: string; escalonado?: boolean }> = ({ f = 0, colores = {}, base = '#E6DFCF', mar = '#DCE6F0', escalonado = true }) => { const nat = useNatural(), tierras = nat ? regiones().map((r) => r.d).join('') : ''; return (
   <g>
-    <rect width={S} height={S} fill={mar} /><rect x={40} y={872} width={440} height={186} rx={14} fill="none" stroke="#A9B4C8" strokeWidth={4} />
+    <rect width={S} height={S} fill={mar} />{nat && <MarN tierra={tierras} />}<rect x={40} y={872} width={440} height={186} rx={14} fill="none" stroke="#A9B4C8" strokeWidth={4} />
     {regiones().map((r, i) => { const v = escalonado ? Math.max(0, Math.min(1, (f - i * 3) / 10)) : 1; const c = colores[r.id]; return <g key={r.id}><path d={r.d} fill={base} stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" />{c && <path d={r.d} fill={c} opacity={v} stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" />}</g>; })}
+    {nat && <TierraN tierra={tierras} />}
   </g>
-);
+); };
